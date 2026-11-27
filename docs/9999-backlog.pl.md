@@ -13,7 +13,7 @@ tags: [backlog, delivery, acceptance, priorities]
 - **P1**: kolejne rozszerzenia; wchodzą do P0 tylko po wyborze do zakresu pierwszego pokazu.
 - **P2**: dalszy rozwój poza bazową demonstracją.
 
-Repozytorium zawiera dokumentację i katalogi z pustymi `.gitkeep`; brak kodu aplikacji Next.js, konfiguracji Terraform i wdrożenia AWS. Bieżący zakres użytkownika obejmuje tylko foldery i dokumentację. Pobrany prototyp w sąsiednim katalogu jest materiałem referencyjnym. Nie wykonywano płatnych wywołań modelu.
+Repozytorium zawiera dokumentację, katalogi, `.gitignore` i szablony env; lokalnie utworzono certyfikat DEV/QA i prywatne kopie env poza Git. Brak kodu aplikacji Next.js, konfiguracji Terraform i wdrożenia AWS. Użytkownik rozszerzył etap folderów o certyfikat, reguły ignorowania i wymagane env w stylu `modulon-poc`. Pobrany prototyp w sąsiednim katalogu jest materiałem referencyjnym. Nie wykonywano płatnych wywołań modelu.
 
 ## Wykonane
 
@@ -23,6 +23,8 @@ Repozytorium zawiera dokumentację i katalogi z pustymi `.gitkeep`; brak kodu ap
 - [x] **DONE-04 — Weryfikacja katalogowa AWS.** Dokumentacja potwierdza Qwen3 32B i AgentCore we Frankfurcie. Dostępność na konkretnym koncie, limity i inferencja pozostają zadaniami P0.
 - [x] **DONE-05 — Dokumentacja i backlog.** Przygotowano README, mapę, założenia, analizę, architekturę i ten backlog. Wyniki walidacji dokumentacji należy odczytywać z raportu bieżącej sesji; samo utworzenie plików nie oznacza poprawnego wdrożenia aplikacji.
 - [x] **DONE-06 — Struktura i podział środowisk.** Utworzono `app/`, dwie warstwy `infra/aws/`, `infra/docker/` i katalogi DEV/QA/PROD z pustymi `.gitkeep`. Zapisano wspólne API Harness i oddzielne sesje. Dowód: [struktura i środowiska](0202-repository-environments.pl.md). Nie utworzono kodu ani konfiguracji uruchomieniowej.
+- [x] **DONE-07 — Certyfikat DEV/QA i ignorowanie plików lokalnych.** WSL2 mkcert wygenerował `*.mobywatelai.local` oraz domenę bazową. Sprawdzono zgodność klucza, nazwy DEV/QA i istniejące zaufanie Windows do CA. `.gitignore` wyklucza TLS, lokalne sekrety i artefakty; żaden prywatny klucz nie jest śledzony. Dowód: [lokalny TLS](0203-local-tls.pl.md). Konfiguracja serwerów HTTPS i hosts pozostaje do wykonania.
+- [x] **DONE-08 — Env i env.example w stylu źródłowym.** Przygotowano cztery szablony i cztery ignorowane kopie: Web DEV w `app/` oraz DEV/QA/PROD w `infra/environments/`. Zachowano sekcje, angielskie komentarze i istotne nazwy `modulon-poc`; dostosowano hosty, cookies, certyfikaty i kontrakt Harness. Brakujące endpointy i poświadczenia są puste. Dowód: [konfiguracja środowiskowa](0204-environment-configuration.pl.md). Nie zaimplementowano loaderów ani launcherów.
 
 ## P0 — decyzje i próba integracji
 
@@ -68,8 +70,10 @@ Repozytorium zawiera dokumentację i katalogi z pustymi `.gitkeep`; brak kodu ap
 
 - [ ] Zainicjalizować Next.js, TypeScript, App Router i ustalone narzędzia projektu w `app/`.
 - [ ] Rozdzielić kod klienta, logikę serwera, kontrakty zdarzeń i dostęp do modelu.
-- [ ] Przygotować przykład konfiguracji bez sekretów oraz instrukcję lokalnego uruchomienia.
-- [ ] Przed utworzeniem sekretów, certyfikatów i artefaktów dodać właściwe reguły ignorowania; `.gitkeep` nie jest takim zabezpieczeniem.
+- [x] Przygotować potrzebne szablony konfiguracji bez sekretów oraz prywatne kopie startowe.
+- [ ] Zaimplementować odczyt i walidację własnego env aplikacji oraz instrukcję faktycznego uruchomienia.
+- [x] Dodać reguły ignorowania lokalnych certyfikatów, dotenv i artefaktów Next.js/Terraform; `.gitkeep` sam nie jest zabezpieczeniem.
+- [ ] Przy implementacji Docker dodać `.dockerignore` i sprawdzić, że kontekst build nie zawiera kluczy ani sekretów.
 
 **Odbiór:** aplikacja uruchamia się lokalnie, przechodzi build i kontrolę typów; frontend nie zawiera poświadczeń AI. Zależności: P0-01.
 
@@ -124,7 +128,8 @@ Repozytorium zawiera dokumentację i katalogi z pustymi `.gitkeep`; brak kodu ap
 ### P0-15 — Przygotować DEV i lokalne QA kontenera
 
 - [ ] Dodać uruchamianie Next.js na localhost i konfigurację DEV.
-- [ ] Przygotować opcjonalny HTTPS: ustalić lokalizację procesu Next.js, certyfikat mkcert z WSL2 i zaufanie przeglądarki Windows.
+- [x] Wygenerować wspólny certyfikat `*.mobywatelai.local` przez mkcert w WSL2 i sprawdzić istniejące zaufanie Windows do CA.
+- [ ] Skonfigurować lokalizację procesu Next.js, porty i mapowanie nazw DEV/QA oraz podłączyć przygotowane pliki do serwerów HTTPS.
 - [ ] Zaimplementować jedną definicję obrazu w `infra/docker/` oraz konfigurację QA w `infra/environments/qa/`.
 - [ ] Budować i uruchamiać obraz lokalnie, sprawdzając start, health check, konfigurację runtime i brak sekretów w obrazie.
 - [ ] Sprawdzić ten sam adres i kontrakt API Harness w DEV oraz QA, z osobnymi sesjami.
@@ -186,6 +191,18 @@ Repozytorium zawiera dokumentację i katalogi z pustymi `.gitkeep`; brak kodu ap
 - [ ] **P2-02 — Aktualizacja wiedzy.** Powtarzalne pobieranie, wersjonowanie źródeł i kontrola zmian po ustaleniu warunków wykorzystania.
 - [ ] **P2-03 — Rzeczywiste integracje urzędowe.** Osobny zakres obejmujący dostęp do API, uprawnienia, identyfikację użytkownika, ochronę danych i odbiór z właścicielem systemu.
 - [ ] **P2-04 — Automatyzacja CI/CD.** Po sprawdzeniu lokalnych kontraktów build/deploy zautomatyzować je z procedurą wycofania. Terraform dla Harness jest obowiązkiem P0-03, a podział warstw i deploy na Lightsail należą do P0-12; nie są odkładane do P2.
+
+## Pomysły do dopracowania i wyboru zakresu
+
+Szczegóły, scenariusze, proponowane MVP i otwarte pytania zapisano w [pomysłach funkcjonalnych](0103-feature-ideas.pl.md). Poniższe pozycje pozostają propozycjami bez przypisanego priorytetu wykonania; nie zastępują uzgodnionej architektury ani nie oznaczają rozpoczęcia implementacji.
+
+- [ ] **IDEA-01 — mObywatel SOS.** Doprecyzować tryb awaryjny, scenariusz utraty i dostęp z własnego lub innego telefonu.
+- [ ] **IDEA-02 — Ograniczone widzenie.** Wybrać zakres uproszczonego interfejsu i test z technologiami asystującymi; powiązać z P1-05.
+- [ ] **IDEA-03 — Dowód i PESEL.** Wybrać prowadzony proces, rozdzielić skutki operacji i sprawdzić aktualne źródła.
+- [ ] **IDEA-04 — Znaleziony dokument.** Rozdzielić cudzy znaleziony dowód od odnalezienia własnego i ustalić źródło instrukcji przekazania.
+- [ ] **IDEA-05 — Kalendarz i terminy.** Wybrać integrację, przypomnienia oraz znaczenie „przedłuż sprawę”.
+- [ ] **IDEA-06 — Bielik / „polski AWS”.** Doprecyzować oczekiwanie i kryteria porównania z Qwen; powiązać z P2-01.
+- [ ] **IDEA-07 — MCP i dokumenty urzędowe.** Ustalić źródła, narzędzia odczytu, wersjonowanie i uprawnienia do pism użytkownika.
 
 ## Kolejność realizacji
 

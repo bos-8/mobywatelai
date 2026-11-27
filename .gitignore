@@ -1,0 +1,33 @@
+# Local TLS material (keep the directory, never certificates or private keys).
+/infra/certs/*
+!/infra/certs/.gitkeep
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Local configuration; safe examples may be committed.
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Next.js and package-manager output.
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+*.log
+
+# Terraform local state, plans and machine-specific inputs.
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json
+crash.log
+crash.*.log
+.terraformrc
+terraform.rc

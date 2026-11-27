@@ -27,7 +27,9 @@ Termin konkursu jest ograniczeniem planowania. Gotowość aplikacji oraz samo wy
 | D-08 | Dwie niezależne warstwy: Harness przez Terraform oraz build/deploy kontenera na Lightsail | Uzgodnione z użytkownikiem |
 | D-09 | DEV na localhost; QA jako lokalny build i test kontenera Docker; PROD jako kontener na AWS | Uzgodnione z użytkownikiem |
 | D-10 | To samo API Harness dla DEV, QA i PROD | Uzgodnione z użytkownikiem |
-| D-11 | Na obecnym etapie wyłącznie katalogi, puste `.gitkeep` i dokumentacja | Użytkownik wykluczył teraz kod aplikacji i Terraform |
+| D-11 | Na obecnym etapie katalogi, dokumentacja, certyfikaty, `.gitignore` oraz env i env.example | Kod aplikacji i Terraform nadal poza bieżącym zakresem |
+| D-12 | Certyfikat `*.mobywatelai.local` wspólny dla DEV i QA, poza Git | Wygenerowany zgodnie z prośbą użytkownika |
+| D-13 | Potrzebne części env zachowują styl, nazwy i komentarze projektu `modulon-poc` | Przygotowano dostosowane szablony i prywatne kopie |
 
 Wcześniejsza propozycja ECS Fargate została zastąpiona wyborem Lightsail. Bielik nie jest modelem bazowym w uzgodnionym wariancie. Wcześniejsze określenie „Qwen 3.8 32B” zostało wyjaśnione jako Qwen3 32B.
 
@@ -35,7 +37,9 @@ AgentCore uruchamia warstwę agenta i orkiestrację narzędzi. Model jest wywoł
 
 Wybór zarządzanego Harness zamyka wcześniejsze pytanie O-02 o wariant bazowy. Próba obsługi narzędzi i potwierdzania nadal jest wymagana; ewentualna zmiana na własny Runtime wymaga nowej decyzji. Szczegóły podziału opisuje [struktura i środowiska](0202-repository-environments.pl.md).
 
-HTTPS w DEV z lokalnym certyfikatem wygenerowanym przez mkcert w WSL2 jest opcją do przygotowania, a nie działającą funkcją. Nie wygenerowano certyfikatów ani nie zmieniono magazynu zaufania Windows lub WSL2.
+Wygenerowano w WSL2 certyfikat mkcert dla `*.mobywatelai.local` i `mobywatelai.local`, do wspólnego użycia w DEV i QA. Sprawdzono dopasowanie klucza, nazwy DEV/QA i zaufanie Windows do istniejącego CA. Nie instalowano CA ponownie. Sam serwer HTTPS i mapowanie nazw lokalnych pozostają do skonfigurowania; szczegóły opisuje [lokalny TLS](0203-local-tls.pl.md).
+
+Szablony env proponują startowo DEV na `https://dev.mobywatelai.local:3000` oraz QA na `https://qa.mobywatelai.local:8443`. Są to wartości konfiguracji do przyszłych launcherów, nie działające adresy. Pozostałe parametry oraz sposób ich mapowania opisuje [konfiguracja środowiskowa](0204-environment-configuration.pl.md).
 
 ## Zalecenia projektowe do realizacji
 
@@ -96,6 +100,6 @@ Rozważany DynamoDB jest propozycją magazynu stanu, nie uzgodnioną usługą. A
 
 ## Stan realizacji
 
-W tym repozytorium przygotowano dokumentację i strukturę katalogów z pustymi `.gitkeep`. Nie utworzono kodu aplikacji Next.js, konfiguracji Terraform, Dockerfile, Compose, certyfikatów, zasobów Lightsail, load balancera ani agenta w AgentCore. Dostęp do modelu na konkretnym koncie AWS pozostaje niezweryfikowany.
+W tym repozytorium przygotowano dokumentację, strukturę katalogów, `.gitignore` i szablony env. Lokalnie utworzono ignorowane pliki env oraz certyfikat DEV/QA i klucz. Nie utworzono kodu aplikacji Next.js, konfiguracji Terraform, Dockerfile, Compose, zasobów Lightsail, load balancera ani agenta w AgentCore. Dostęp do modelu na konkretnym koncie AWS pozostaje niezweryfikowany.
 
 [Projekt](0100-project.pl.md) · [Architektura](0201-target-architecture.pl.md) · [Backlog](9999-backlog.pl.md)
