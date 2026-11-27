@@ -9,6 +9,8 @@ tags: [architecture, nextjs, lightsail, agentcore, qwen]
 
 Poniższy opis jest planem realizacji. Uzgodniono technologie bazowe, lecz aplikacja i infrastruktura nie zostały wdrożone. Elementy wymagające wyboru są oznaczone jako propozycje lub decyzje otwarte.
 
+Repozytorium ma już katalogi z pustymi `.gitkeep`. Next.js będzie w `app/`, a `infra/` obejmuje niezależną warstwę Harness/Terraform oraz warstwę kontenera i Lightsail. DEV, QA i PROD używają tego samego API Harness; QA jest lokalnym testem obrazu, a nie osobnym wdrożeniem AWS. Kanoniczny podział: [struktura i środowiska](0202-repository-environments.pl.md).
+
 ## Topologia
 
 Komponenty regionalne mają być umieszczone we Frankfurcie (`eu-central-1`). Backend Next.js pośredniczy między przeglądarką a AgentCore. AgentCore korzysta z Qwen przez Bedrock; na Lightsail nie jest potrzebny serwer inferencji GPU.
@@ -50,8 +52,8 @@ Pamięć agenta nie zastępuje rejestru potwierdzonych operacji aplikacji. LLM p
 - Model bazowy: **Qwen3 32B**, identyfikator **`qwen.qwen3-32b-v1:0`**.
 - Docelowy region wywołań: **`eu-central-1`**.
 - Preferować inferencję w regionie, zgodnie z uzgodnieniem Frankfurt; nie włączać automatycznie routingu globalnego lub do innych regionów.
-- **Propozycja:** zacząć od zarządzanego AgentCore Harness, jeżeli obsłuży wymagane narzędzia i zatrzymanie procesu na potwierdzenie.
-- Gdy próba wykaże niedopasowanie Harness, rozważyć własną pętlę w AgentCore Runtime. Ta decyzja nie oznacza przeniesienia inferencji Qwen do własnego kontenera.
+- Uzgodniony wariant bazowy to zarządzany AgentCore Harness, zarządzany przez Terraform w osobnej warstwie infrastruktury.
+- Próba nadal musi potwierdzić obsługę narzędzi i zatrzymanie procesu na zgodę. Jeżeli Harness nie spełni wymagań, najpierw zapisać ograniczenie i uzgodnić zmianę wariantu; nie zastępować go automatycznie własnym Runtime.
 - Nie utrzymywać dwóch niezależnych pętli decydujących o wykonaniu tej samej akcji w Next.js i AgentCore.
 - Ustawić jawne limity iteracji, tokenów, czasu i długości kontekstu; wartości dobrać po pomiarze scenariusza.
 - Oddzielnie sprawdzić dostęp modelu na koncie, uprawnienia, limity, wywołanie narzędzia i kontynuację rozmowy.

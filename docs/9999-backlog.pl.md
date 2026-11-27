@@ -13,7 +13,7 @@ tags: [backlog, delivery, acceptance, priorities]
 - **P1**: kolejne rozszerzenia; wchodzą do P0 tylko po wyborze do zakresu pierwszego pokazu.
 - **P2**: dalszy rozwój poza bazową demonstracją.
 
-Repozytorium zawiera dokumentację; brak aplikacji Next.js i wdrożenia AWS. Pobrany prototyp w sąsiednim katalogu jest materiałem referencyjnym. Nie wykonywano płatnych wywołań modelu.
+Repozytorium zawiera dokumentację i katalogi z pustymi `.gitkeep`; brak kodu aplikacji Next.js, konfiguracji Terraform i wdrożenia AWS. Bieżący zakres użytkownika obejmuje tylko foldery i dokumentację. Pobrany prototyp w sąsiednim katalogu jest materiałem referencyjnym. Nie wykonywano płatnych wywołań modelu.
 
 ## Wykonane
 
@@ -22,6 +22,7 @@ Repozytorium zawiera dokumentację; brak aplikacji Next.js i wdrożenia AWS. Pob
 - [x] **DONE-03 — Wybór technologii bazowych.** Next.js WEB + SERVER, Lightsail z load balancerem, Frankfurt, AgentCore i Qwen3 32B `qwen.qwen3-32b-v1:0` uzgodniono z użytkownikiem.
 - [x] **DONE-04 — Weryfikacja katalogowa AWS.** Dokumentacja potwierdza Qwen3 32B i AgentCore we Frankfurcie. Dostępność na konkretnym koncie, limity i inferencja pozostają zadaniami P0.
 - [x] **DONE-05 — Dokumentacja i backlog.** Przygotowano README, mapę, założenia, analizę, architekturę i ten backlog. Wyniki walidacji dokumentacji należy odczytywać z raportu bieżącej sesji; samo utworzenie plików nie oznacza poprawnego wdrożenia aplikacji.
+- [x] **DONE-06 — Struktura i podział środowisk.** Utworzono `app/`, dwie warstwy `infra/aws/`, `infra/docker/` i katalogi DEV/QA/PROD z pustymi `.gitkeep`. Zapisano wspólne API Harness i oddzielne sesje. Dowód: [struktura i środowiska](0202-repository-environments.pl.md). Nie utworzono kodu ani konfiguracji uruchomieniowej.
 
 ## P0 — decyzje i próba integracji
 
@@ -38,39 +39,44 @@ Repozytorium zawiera dokumentację; brak aplikacji Next.js i wdrożenia AWS. Pob
 - [ ] Wybrać magazyn trwałego stanu sesji, spraw i potwierdzeń; rozstrzygnąć kandydaturę DynamoDB.
 - [ ] Ustalić jedną lub dwie instancje Lightsail, pakiet, budżet i domenę.
 - [ ] Zaprojektować uwierzytelnianie backendu do AgentCore i retencję danych.
+- [ ] Ustalić niezależne stany Terraform dla Harness i hostingu aplikacji oraz podział danych i sesji DEV/QA/PROD.
 
 **Odbiór:** otwarte decyzje O-03–O-06 i O-08 mają zapisane rozstrzygnięcia lub konkretny warunek odroczenia. Koszt obejmuje load balancer i model. Nie powstają zasoby wyłącznie na podstawie tego dokumentu. Zależności: P0-01.
 
 ### P0-03 — Potwierdzić dostęp do AWS i modelu
 
 - [ ] Zweryfikować konto, region `eu-central-1`, wymagane uprawnienia i limity.
-- [ ] Przy uzgodnionym uruchomieniu zasobów skonfigurować agenta oraz wykonać ograniczony test Qwen3 32B.
+- [ ] Zaimplementować samodzielną warstwę Terraform w `infra/aws/harness/`, z jawnymi limitami, uprawnieniami i danymi wyjściowymi wspólnego API.
+- [ ] Sprawdzić formatowanie, walidację i plan Terraform przed uzgodnionym utworzeniem zasobów.
+- [ ] Przy uzgodnionym uruchomieniu zasobów utworzyć Harness bez aplikacji i Lightsail oraz wykonać ograniczony test Qwen3 32B.
 - [ ] Sprawdzić wynik i rozliczalne użycie, zamiast uznawać sam status zasobu za sukces.
 
-**Odbiór:** zapisane konto i region bez sekretów oraz udane rzeczywiste żądanie przez AgentCore do właściwego modelu. Brak uprawnień lub limitów jest jawnym blokerem. Zależności: P0-02.
+**Odbiór:** zapisane konto i region bez sekretów, samodzielny stan warstwy Harness oraz udane rzeczywiste żądanie przez AgentCore do właściwego modelu. Dostęp do tego samego API jest przewidziany dla DEV/QA/PROD. Brak uprawnień lub limitów jest jawnym blokerem. Zależności: P0-02.
 
-### P0-04 — Wybrać Harness lub własny Runtime na podstawie próby narzędzi
+### P0-04 — Sprawdzić cykl narzędzi w wybranym Harness
 
 - [ ] Sprawdzić narzędzie odczytowe i kontynuację sesji.
 - [ ] Sprawdzić przygotowanie akcji, zatrzymanie na potwierdzenie i wznowienie po odpowiedzi UI.
 - [ ] Wybrać mechanizm przekazywania wywołań do logiki domenowej Next.js.
 - [ ] Zapisać granicę orkiestracji: tylko jedna pętla decydująca o kolejnych krokach agenta.
 
-**Odbiór:** działająca próba pełnego cyklu narzędzia z odmową i zgodą. Decyzja O-02 zostaje zamknięta. Gdy Harness nie spełnia wymagań, opisany jest uzasadniony wariant Runtime. Zależności: P0-03.
+**Odbiór:** działająca próba pełnego cyklu narzędzia z odmową i zgodą w zarządzanym Harness. Wybór wariantu bazowego O-02 został już rozstrzygnięty przez użytkownika. Jeżeli test wykaże ograniczenie, zapisać je i uzgodnić zmianę zamiast samodzielnie zastępować Harness własnym Runtime. Zależności: P0-03.
 
 ## P0 — aplikacja
 
 ### P0-05 — Utworzyć aplikację Next.js
 
-- [ ] Zainicjalizować Next.js, TypeScript, App Router i ustalone narzędzia projektu.
+- [ ] Zainicjalizować Next.js, TypeScript, App Router i ustalone narzędzia projektu w `app/`.
 - [ ] Rozdzielić kod klienta, logikę serwera, kontrakty zdarzeń i dostęp do modelu.
 - [ ] Przygotować przykład konfiguracji bez sekretów oraz instrukcję lokalnego uruchomienia.
+- [ ] Przed utworzeniem sekretów, certyfikatów i artefaktów dodać właściwe reguły ignorowania; `.gitkeep` nie jest takim zabezpieczeniem.
 
 **Odbiór:** aplikacja uruchamia się lokalnie, przechodzi build i kontrolę typów; frontend nie zawiera poświadczeń AI. Zależności: P0-01.
 
 ### P0-06 — Zaimplementować sesje i stan kontrolowany przez serwer
 
 - [ ] Tworzyć izolowaną sesję odwiedzającego i mapowanie do sesji AgentCore.
+- [ ] Oddzielić kontekst DEV/QA/PROD mimo wspólnego API, również w pamięci długoterminowej agenta, jeżeli będzie włączona.
 - [ ] Przechowywać historię, profil demo i stan spraw w wybranym magazynie.
 - [ ] Odrzucać obcy identyfikator sesji oraz podstawione wyniki narzędzi.
 - [ ] Zdefiniować wygasanie i reset demonstracji.
@@ -115,24 +121,37 @@ Repozytorium zawiera dokumentację; brak aplikacji Next.js i wdrożenia AWS. Pob
 
 ## P0 — udostępnienie i odbiór
 
+### P0-15 — Przygotować DEV i lokalne QA kontenera
+
+- [ ] Dodać uruchamianie Next.js na localhost i konfigurację DEV.
+- [ ] Przygotować opcjonalny HTTPS: ustalić lokalizację procesu Next.js, certyfikat mkcert z WSL2 i zaufanie przeglądarki Windows.
+- [ ] Zaimplementować jedną definicję obrazu w `infra/docker/` oraz konfigurację QA w `infra/environments/qa/`.
+- [ ] Budować i uruchamiać obraz lokalnie, sprawdzając start, health check, konfigurację runtime i brak sekretów w obrazie.
+- [ ] Sprawdzić ten sam adres i kontrakt API Harness w DEV oraz QA, z osobnymi sesjami.
+
+**Odbiór:** DEV uruchamia się lokalnie; QA przechodzi lokalny test obrazu. Jeśli HTTPS w DEV zostanie włączony, certyfikat jest zaufany na urządzeniu przeglądarki, a klucze nie trafiają do Git ani obrazu. Obraz zaakceptowany w QA ma niezmienny identyfikator i jest przeznaczony do wydania w PROD. QA nie tworzy osobnego Harness ani środowiska AWS. Zależności: P0-02, P0-05, P0-08.
+
 ### P0-11 — Dodać kontrolę użycia i diagnostykę
 
 - [ ] Limity żądań, współbieżności i kosztu wykonywane po stronie serwera.
 - [ ] Identyfikator żądania, czasy, błędy i użycie modelu bez sekretów w logach.
 - [ ] Minimalizacja treści i retencja logów zgodnie z decyzją projektu.
 - [ ] Uzgodnione alarmy kosztowe i procedura ograniczenia lub wyłączenia publicznego API.
+- [ ] Oznaczenie użycia przez DEV/QA/PROD i sprawdzenie wpływu testów na wspólny budżet oraz limity Harness.
 
 **Odbiór:** bezpośrednie HTTP podlega limitom; przekroczenie limitu zwraca czytelny błąd, a poświadczenia nie trafiają do klienta lub logu. Zależności: P0-02, P0-08.
 
 ### P0-12 — Przygotować wdrożenie na Lightsail
 
-- [ ] Zbudować wersjonowany obraz i przygotować konfigurację reverse proxy oraz restartu.
+- [ ] Zaimplementować niezależną warstwę hostingu i deployu w `infra/aws/lightsail/`, bez zarządzania wspólnym Harness przy wydaniu aplikacji.
+- [ ] Wdrożyć ten sam wersjonowany obraz, który sprawdzono w lokalnym QA, oraz przygotować konfigurację reverse proxy i restartu.
 - [ ] Skonfigurować instancję lub instancje, Lightsail Load Balancer, DNS i HTTPS w uzgodnionym regionie.
 - [ ] Dodać niezależny od modelu `/api/health` i sprawdzić docelowe porty oraz ekspozycję instancji.
 - [ ] Sprawdzić streaming i timeouty na pełnej ścieżce publicznej.
 - [ ] Zapisać procedurę wdrożenia, powrotu do poprzedniego obrazu i odtworzenia stanu.
+- [ ] Sprawdzić wspólne API Harness w PROD i izolację sesji od lokalnych DEV oraz QA.
 
-**Odbiór:** HTTPS, health check, restart, kontrolowany błąd AI i poprzednia wersja obrazu zostały sprawdzone. Sama działająca maszyna lub load balancer nie zamykają zadania. Zależności: P0-02, P0-05, P0-08, P0-11. Utworzenie płatnych zasobów i publiczne wdrożenie wymagają osobnego uzgodnienia wykonania.
+**Odbiór:** HTTPS, health check, restart, kontrolowany błąd AI i poprzednia wersja obrazu zostały sprawdzone. Obraz ma identyfikator zaakceptowany w QA, a deploy i rollback nie zmieniają zasobów ani stanu Terraform Harness. Sama działająca maszyna lub load balancer nie zamykają zadania. Zależności: P0-02, P0-05, P0-08, P0-11, P0-15. Utworzenie płatnych zasobów i publiczne wdrożenie wymagają osobnego uzgodnienia wykonania.
 
 ### P0-13 — Wykonać odbiór całego procesu
 
@@ -166,16 +185,17 @@ Repozytorium zawiera dokumentację; brak aplikacji Next.js i wdrożenia AWS. Pob
 - [ ] **P2-01 — Porównanie Bielika lub innych modeli.** Wymienny adapter i ten sam zestaw scenariuszy; pomiar jakości narzędzi, polszczyzny, czasu i kosztu. Nie zmienia uzgodnionego Qwen3 32B bez nowej decyzji.
 - [ ] **P2-02 — Aktualizacja wiedzy.** Powtarzalne pobieranie, wersjonowanie źródeł i kontrola zmian po ustaleniu warunków wykorzystania.
 - [ ] **P2-03 — Rzeczywiste integracje urzędowe.** Osobny zakres obejmujący dostęp do API, uprawnienia, identyfikację użytkownika, ochronę danych i odbiór z właścicielem systemu.
-- [ ] **P2-04 — Automatyzacja infrastruktury i wdrożeń.** Po sprawdzeniu ręcznego kontraktu wdrożenia wybrać narzędzia i automatyzować z procedurą wycofania.
+- [ ] **P2-04 — Automatyzacja CI/CD.** Po sprawdzeniu lokalnych kontraktów build/deploy zautomatyzować je z procedurą wycofania. Terraform dla Harness jest obowiązkiem P0-03, a podział warstw i deploy na Lightsail należą do P0-12; nie są odkładane do P2.
 
 ## Kolejność realizacji
 
 1. P0-01 i P0-02: zamknąć zakres oraz decyzje o danych i dostępie.
-2. P0-03 i P0-04: potwierdzić rzeczywisty model i cykl narzędzi AgentCore.
+2. P0-03 i P0-04: przygotować samodzielną warstwę Terraform Harness i potwierdzić rzeczywisty model oraz cykl narzędzi.
 3. P0-05: szkielet Next.js; może powstawać równolegle z próbą AgentCore.
 4. P0-06–P0-10: sesje, potwierdzenia, integracja, wiedza i pełny proces UI.
-5. P0-11 i P0-12: limity, diagnostyka i publiczna ścieżka Lightsail.
-6. P0-13 i P0-14: odbiór, materiały i decyzja użytkownika o zgłoszeniu.
+5. P0-15 i P0-11: DEV na localhost, lokalne QA obrazu, limity i diagnostyka wspólnego API.
+6. P0-12: wydać sprawdzony w QA obraz przez niezależną warstwę Lightsail.
+7. P0-13 i P0-14: odbiór, materiały i decyzja użytkownika o zgłoszeniu.
 
 ## Aktualizacja backlogu
 

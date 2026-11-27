@@ -23,10 +23,19 @@ Termin konkursu jest ograniczeniem planowania. Gotowość aplikacji oraz samo wy
 | D-04 | Region docelowy Frankfurt, `eu-central-1` | Uzgodnione w rozmowie |
 | D-05 | Warstwa agenta udostępniona przez API Amazon Bedrock AgentCore | Uzgodnione z użytkownikiem |
 | D-06 | Model Qwen3 32B z katalogu Amazon Bedrock, `qwen.qwen3-32b-v1:0` | Użytkownik potwierdził dokładny wariant |
+| D-07 | Aplikacja Next.js w `app/`, infrastruktura i uruchamianie w `infra/` | Uzgodnione z użytkownikiem |
+| D-08 | Dwie niezależne warstwy: Harness przez Terraform oraz build/deploy kontenera na Lightsail | Uzgodnione z użytkownikiem |
+| D-09 | DEV na localhost; QA jako lokalny build i test kontenera Docker; PROD jako kontener na AWS | Uzgodnione z użytkownikiem |
+| D-10 | To samo API Harness dla DEV, QA i PROD | Uzgodnione z użytkownikiem |
+| D-11 | Na obecnym etapie wyłącznie katalogi, puste `.gitkeep` i dokumentacja | Użytkownik wykluczył teraz kod aplikacji i Terraform |
 
 Wcześniejsza propozycja ECS Fargate została zastąpiona wyborem Lightsail. Bielik nie jest modelem bazowym w uzgodnionym wariancie. Wcześniejsze określenie „Qwen 3.8 32B” zostało wyjaśnione jako Qwen3 32B.
 
 AgentCore uruchamia warstwę agenta i orkiestrację narzędzi. Model jest wywoływany przez Amazon Bedrock; nie planujemy instalowania wag Qwen na serwerze Lightsail.
+
+Wybór zarządzanego Harness zamyka wcześniejsze pytanie O-02 o wariant bazowy. Próba obsługi narzędzi i potwierdzania nadal jest wymagana; ewentualna zmiana na własny Runtime wymaga nowej decyzji. Szczegóły podziału opisuje [struktura i środowiska](0202-repository-environments.pl.md).
+
+HTTPS w DEV z lokalnym certyfikatem wygenerowanym przez mkcert w WSL2 jest opcją do przygotowania, a nie działającą funkcją. Nie wygenerowano certyfikatów ani nie zmieniono magazynu zaufania Windows lub WSL2.
 
 ## Zalecenia projektowe do realizacji
 
@@ -65,7 +74,6 @@ Nie zakładamy automatycznie odtworzenia wszystkich 66 narzędzi prototypu przed
 | ID | Pytanie | Punkt rozstrzygnięcia |
 | --- | --- | --- |
 | O-01 | Jaki proces jest obowiązkowy w pierwszym pokazie? | Przed realizacją scenariuszy |
-| O-02 | Czy używamy AgentCore Harness, czy własnego kodu w AgentCore Runtime? | Próba obsługi narzędzi i przerwania na potwierdzenie |
 | O-03 | Jak backend Lightsail uwierzytelnia się do AgentCore? | Przed integracją chmurową |
 | O-04 | Gdzie trwale przechowujemy sesje, sprawy i oczekujące akcje? | Przed pierwszym procesem ze zmianą stanu |
 | O-05 | Jedna czy dwie instancje Lightsail, jaki pakiet i budżet? | Przed utworzeniem zasobów |
@@ -88,6 +96,6 @@ Rozważany DynamoDB jest propozycją magazynu stanu, nie uzgodnioną usługą. A
 
 ## Stan realizacji
 
-W tym repozytorium przygotowano dokumentację. Nie utworzono aplikacji Next.js, zasobów Lightsail, load balancera ani agenta w AgentCore. Dostęp do modelu na konkretnym koncie AWS pozostaje niezweryfikowany.
+W tym repozytorium przygotowano dokumentację i strukturę katalogów z pustymi `.gitkeep`. Nie utworzono kodu aplikacji Next.js, konfiguracji Terraform, Dockerfile, Compose, certyfikatów, zasobów Lightsail, load balancera ani agenta w AgentCore. Dostęp do modelu na konkretnym koncie AWS pozostaje niezweryfikowany.
 
 [Projekt](0100-project.pl.md) · [Architektura](0201-target-architecture.pl.md) · [Backlog](9999-backlog.pl.md)
