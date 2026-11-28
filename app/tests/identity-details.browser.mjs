@@ -74,8 +74,8 @@ async function openDetails(persona, locale, labels) {
     const root = document.querySelector('[data-identity-details]');
     return { persona: root.dataset.identityPersona, values: [...root.querySelectorAll('.ui-card-fields strong')].map(el => el.textContent),
       labels: [...root.querySelectorAll('.ui-card-fields small')].map(el => el.textContent),
-      portrait: root.querySelector('img').getAttribute('src'), reference: root.querySelector('[data-identity-reference]').textContent, focused: document.activeElement === root.querySelector('h1'),
-      overflow: root.scrollWidth > root.clientWidth, back: root.querySelector('[data-identity-back]').getAttribute('aria-label') };
+      portrait: root.querySelector('img').getAttribute('src'), reference: root.querySelector('[data-identity-reference]').textContent, focused: document.activeElement === document.querySelector('[data-phone-document-title]'),
+      overflow: root.scrollWidth > root.clientWidth, back: document.querySelector('[data-identity-back]').getAttribute('aria-label') };
   })()`);
   assert.equal(actual.persona, persona.id);
   assert.deepEqual(actual.values, [
@@ -137,6 +137,10 @@ try {
       await back();
       assert.equal(await evaluate("document.querySelector('[data-phone-prompt]').maxLength"), 2000);
       await click('[data-phone-document="driving"]');
+      await until(() => evaluate("Boolean(document.querySelector('[data-document-details=driving]'))"), "driving details");
+      await click("[data-document-back]");
+      await until(() => evaluate("document.activeElement?.matches('[data-phone-document=driving]')"), "driving return focus");
+      await click(`.phone-app-header button[aria-label="${home.phone.inbox}"]`);
       await until(() => evaluate("Boolean(document.querySelector('[data-phone-notice-description]'))"), "unchanged unavailable action");
       assert.equal(await evaluate("document.querySelector('[data-phone-notice-description]').textContent"), home.phone.featureUnavailable);
       await click(".phone-notice button");

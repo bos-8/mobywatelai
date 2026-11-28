@@ -1,10 +1,12 @@
 ---
 file: .ai/router.md
 brief: "Repository memory router."
-updated: 2026-11-28T19:31:45.2291448+01:00
+updated: 2026-11-28T20:43:27.6518502+01:00
 ---
 
 # Repository memory
+
+- [Aktualny stan: szczegóły wszystkich kart i tytuł obok godła](./memories/2026-11-28/20261128-204327-5e3345e6-document-sheets-header-handoff.md)
 
 - [Aktualny stan: blokada telefonu w menu i pasku, Bootstrap Icons i testy](./memories/2026-11-28/20261128-193145-fdc26542-phone-lock-controls-handoff.md)
 
@@ -23,7 +25,7 @@ updated: 2026-11-28T19:31:45.2291448+01:00
 ## TODO
 
 - Wybrać pierwszy proces, reset i retencję sesji oraz sposób wyboru Qwen/Bielik. Dane bazowe są już uzgodnione jako wspólne, stałe mocki: D-33 w [założeniach](../docs/0101-assumptions.pl.md).
-- Zachować niezatwierdzone poprawki DEV, QR, blokady UI i dokumentacji. HEAD to `8458332`, wypchnięty wcześniej na origin/main; bieżący zapis pamięci nie wykonuje commita ani pusha.
+- Zachować niezatwierdzone szczegóły wszystkich kart, wspólny nagłówek, tłumaczenia, testy i dokumentację. Aktualny HEAD to `fceec5e` na `main`, po scaleniu wcześniejszych szczegółów mDowodu z QR i blokadą; bieżący zapis pamięci nie wykonuje commita ani pusha.
 - Użytkownik potwierdził HTTPS z telefonu. Nadal otwarte są fizyczny aparat Android/iOS, zimny start workera po jednostkowym timeoutcie produkcyjnego smoke oraz pełny audyt dostępności; kamera w Edge była testowym MediaStream z canvas.
 
 - Odróżniać działający skaner publicznych fixture od prawdziwej autoryzacji lekarza, systemowej blokady i bezpiecznej wymiany backendowej: [QR i Bielik](../docs/0112-qr-emergency-bielik-tools.pl.md).
@@ -35,6 +37,8 @@ updated: 2026-11-28T19:31:45.2291448+01:00
 - Bielik z wąskimi narzędziami: pomoc seniorom, PESEL/utrata dowodu, oszustwa, zmiana motywu po zgodzie i przygotowanie zgłoszeń; rzeczywiste wywołania LLM i służb pozostają do wdrożenia. [Zakres D-45–D-50](../docs/0112-qr-emergency-bielik-tools.pl.md).
 
 ## Project direction
+
+- Wszystkie przypisane karty otwierają szczegóły wysuwane od dołu, z własnymi polami; sam stos kart nie dostaje animacji wejścia. W szczegółach nazwa dokumentu jest obok godła, z powrotem i mobilnym menu w jednym nagłówku, bez powtórzonego tytułu nad danymi. [Implementacja i sprawdzenia](./memories/2026-11-28/20261128-204327-5e3345e6-document-sheets-header-handoff.md).
 
 - Blokada aplikacji ma wspólny stan w HomeWorkspace: przycisk „Zablokuj telefon”/„Odblokuj” u góry menu i klikalne Lock/Unlock przed ikonami sieci w symulowanym pasku. Ikony UI pochodzą z react-bootstrap-icons; menu mobilne działa także przy blokadzie.
 

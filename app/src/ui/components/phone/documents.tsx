@@ -8,7 +8,7 @@ import type { DemoDocumentKind, DemoPersona } from "@/schema/demo-personas";
 import { Card } from "@/ui/basic/card";
 
 type DocumentVisual = { icon: typeof CreditCard2Front; backgroundColor: string; image?: string };
-const visuals: Record<DemoDocumentKind, DocumentVisual> = {
+export const documentVisuals: Record<DemoDocumentKind, DocumentVisual> = {
   identity: { icon: CreditCard2Front, backgroundColor: "#006eb7", image: "/demo/card-mdowod-bez.png" },
   driving: { icon: CreditCard2Front, backgroundColor: "#804d98", image: "/demo/card-prawo-jazdy-bez.png" },
   vehicle: { icon: CarFront, backgroundColor: "#db842c", image: "/demo/card-pojazdy-bez.png" },
@@ -36,7 +36,7 @@ export function PhoneDocuments({ persona, onSelect }: { persona: DemoPersona; on
     <div className="phone-heading"><h1>{t("documents")}</h1><span>{t("documentCount", { count: persona.documents.length })}</span></div>
     <div className="phone-documents" style={{ "--card-count": persona.documents.length } as CSSProperties}>
       {[...persona.documents].reverse().map((kind, index) => {
-        const { icon: Icon, backgroundColor, image } = visuals[kind];
+        const { icon: Icon, backgroundColor, image } = documentVisuals[kind];
         const title = kind === "driving" && persona.id === "A02" ? t("temporaryDriving") : t(`cards.${kind}`);
         return <Card key={kind} title={title} aria-label={title} icon={<Icon />}
           footer={t("details")} className="phone-document" data-phone-document={kind}
