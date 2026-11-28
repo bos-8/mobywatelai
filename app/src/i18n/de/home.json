@@ -127,7 +127,24 @@
       "temporaryDriving": "Vorläufiger Führerschein",
       "checkDocuments": "Dokumente prüfen",
       "allDocuments": "Alle Dokumente",
-      "checkDate": "Termin prüfen"
+      "checkDate": "Termin prüfen",
+      "identityDetails": {
+        "back": "Zurück zu den Dokumenten",
+        "fullName": "Vor- und Nachname",
+        "birthDate": "Geburtsdatum",
+        "city": "Ort",
+        "documentNumber": "Dokumentnummer",
+        "validUntil": "Dokumentgültigkeit",
+        "noData": "Keine Daten",
+        "statusLabel": "Dokumentstatus",
+        "status": {
+          "valid": "Gültig",
+          "expires_today": "Ablaufdatum ist heute",
+          "expired": "Ablaufdatum überschritten",
+          "unknown": "Keine Daten"
+        },
+        "asOf": "Stand vom {date}"
+      }
     },
     "personas": {
       "title": "Person auswählen",

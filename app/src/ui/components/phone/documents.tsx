@@ -23,7 +23,8 @@ const visuals: Record<DemoDocumentKind, DocumentVisual> = {
   protection: { icon: ShieldCheck, backgroundColor: "#386e81" },
 };
 
-function DocumentPortrait({ persona }: { persona: DemoPersona }) {
+/** Decorative portrait shared by document cards and their read-only details. */
+export function DocumentPortrait({ persona }: { persona: DemoPersona }) {
   return <span className="phone-avatar" aria-hidden="true">
     <Image src={persona.portrait} width={256} height={336} sizes="74px" alt="" />
   </span>;

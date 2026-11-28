@@ -127,7 +127,24 @@
       "temporaryDriving": "Tymczasowe prawo jazdy",
       "checkDocuments": "Sprawdź swoje dokumenty",
       "allDocuments": "Wszystkie dokumenty",
-      "checkDate": "Sprawdź termin"
+      "checkDate": "Sprawdź termin",
+      "identityDetails": {
+        "back": "Wróć do dokumentów",
+        "fullName": "Imię i nazwisko",
+        "birthDate": "Data urodzenia",
+        "city": "Miejscowość",
+        "documentNumber": "Numer dokumentu",
+        "validUntil": "Ważność dokumentu",
+        "noData": "Brak danych",
+        "statusLabel": "Status dokumentu",
+        "status": {
+          "valid": "Ważny",
+          "expires_today": "Termin ważności przypada dzisiaj",
+          "expired": "Termin ważności minął",
+          "unknown": "Brak danych"
+        },
+        "asOf": "Stan na {date}"
+      }
     },
     "personas": {
       "title": "Wybierz osobę",

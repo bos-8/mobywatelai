@@ -27,7 +27,7 @@ tags: [qr, emergency, bielik, tools, consent, accessibility, reporting]
 4. Podgląd pokazuje kartę A16, a czytający pozostaje A14/A15. Wybór innej persony czy zamknięcie ekranu usuwa bieżący wynik i zatrzymuje aparat.
 5. Powtórzyć ze zwykłym profilem A04: odczyt karty innej osoby jest odrzucony. Kod A17 jest odrzucany niezależnie od czytającego, ponieważ udostępnienie jest wyłączone.
 
-Kliknięcie mDowodu otwiera własny kod tożsamości. Kliknięcie karty zdrowia otwiera wariant ratunkowy. W widoku skanera dostępne są też przyciski „Mój mDowód” i „Ratunkowy”. Tryb blokady udostępnia wyłącznie ratunkowy wariant własnej karty.
+Kliknięcie mDowodu otwiera szczegóły dokumentu z fikcyjnym numerem, terminem i statusem według daty scenariusza. Własny QR jest dostępny przez ikonę skanera w nagłówku i „Mój mDowód”; powrót z QR zachowuje otwarty widok szczegółów. Kliknięcie karty zdrowia otwiera wariant ratunkowy. W widoku skanera jest też przycisk „Ratunkowy”. Tryb blokady udostępnia wyłącznie ratunkowy wariant własnej karty.
 
 ## Zakres danych ratunkowych
 
