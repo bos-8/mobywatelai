@@ -199,6 +199,29 @@
       "checkDocuments": "Dokumente prüfen",
       "allDocuments": "Alle Dokumente",
       "checkDate": "Termin prüfen",
+      "calendar": {
+        "add": "Zum Kalender hinzufügen",
+        "addForTask": "Zum Kalender hinzufügen: {task}",
+        "title": "Zu Google Kalender hinzufügen",
+        "instructions": "Prüfen Sie den Termin. Google öffnet sich in einem neuen Tab — bestätigen Sie das Speichern mit dem dort ausgewählten Konto.",
+        "chooseDeadline": "Frist auswählen",
+        "taskLabel": "{document} — {deadline}",
+        "eventTitle": "{task} — {name}",
+        "eventDescription": "Profil: {name}. In den Dokumentdaten gespeicherte Frist: {date}. Dieser Termin ist eine Erinnerung und verlängert weder die Frist noch die Gültigkeit des Dokuments.",
+        "eventLabel": "Termin",
+        "profileLabel": "Profil",
+        "dateLabel": "Datum — ganztägig",
+        "deadlineNote": "Der Kalendereintrag ändert die Frist nicht. Benachrichtigungen legen Sie bei Google fest. Die App erhält keine Speicherbestätigung.",
+        "openGoogle": "In Google Kalender öffnen",
+        "cancel": "Abbrechen",
+        "noDate": "Für diese Aufgabe ist kein Datum gespeichert. Ein Termin kann nicht vorbereitet werden.",
+        "noDateShort": "Kein Datum",
+        "deadlines": {
+          "validUntil": "Gültigkeitsende",
+          "inspectionUntil": "Hauptuntersuchung",
+          "insuranceUntil": "Versicherungsende"
+        }
+      },
       "identityDetails": {
         "back": "Zurück zu den Dokumenten",
         "fullName": "Vor- und Nachname",
