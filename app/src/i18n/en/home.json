@@ -59,7 +59,24 @@
       "temporaryDriving": "Temporary driving licence",
       "checkDocuments": "Check your documents",
       "allDocuments": "All documents",
-      "checkDate": "Check the date"
+      "checkDate": "Check the date",
+      "identityDetails": {
+        "back": "Back to documents",
+        "fullName": "Full name",
+        "birthDate": "Date of birth",
+        "city": "City",
+        "documentNumber": "Document number",
+        "validUntil": "Document validity",
+        "noData": "No data",
+        "statusLabel": "Document status",
+        "status": {
+          "valid": "Valid",
+          "expires_today": "Expiry date is today",
+          "expired": "Expiry date has passed",
+          "unknown": "No data"
+        },
+        "asOf": "Status as of {date}"
+      }
     },
     "personas": {
       "title": "Choose a person",
