@@ -9,7 +9,7 @@ tags: [architecture, sessions, qr, sharing, demo, contracts]
 
 Użytkownik wymaga równoczesnego uruchomienia kilku osób: np. A16 na komputerze i A14 na telefonie. Telefon ma zeskanować kod z ekranu komputera i sprawdzić wybrany dokument lub zakres danych A16, zachowując własną tożsamość A14. Możliwy jest też kierunek odwrotny, jeżeli urządzenie skanujące ma odpowiednie wejście obrazu.
 
-Wymaganie jest uzgodnione; poniższy protokół, nazwy identyfikatorów i endpointy są projektem do implementacji. Aktualna aplikacja nie ma jeszcze przełącznika person, sesji domenowych ani skanera/wymiany QR. Katalog danych: [awatary](0107-avatar-catalog.pl.md).
+Wymaganie jest uzgodnione; poniższy protokół, nazwy identyfikatorów i endpointy są projektem do implementacji. Aktualna aplikacja ma lokalny przełącznik A01–A18, ale nie ma sesji domenowych ani skanera/wymiany QR. Katalog danych: [awatary](0107-avatar-catalog.pl.md); [portrety i wybór UI](0111-avatar-portraits.pl.md).
 
 ## Stałe mocki i oddzielne sesje
 
@@ -18,7 +18,7 @@ Użytkownik doprecyzował wspólny stan demonstracji: dane person, dokumentów, 
 | Warstwa | Zachowanie w bazowym demo |
 | --- | --- |
 | Katalog person i dokumentów | Wspólne, wersjonowane dane tylko do odczytu; A16 ma te same dane na komputerze i telefonie |
-| Wyniki narzędzi domenowych | Deterministyczne mocki dla wybranego scenariusza, zawsze oznaczone DEMO |
+| Wyniki narzędzi domenowych | Deterministyczne mocki dla wybranego scenariusza; naturalne komunikaty, jedyne oznaczenie trybu przy godzinie według D-37 |
 | Rozmowa LLM | Faktyczne generowanie odpowiedzi przez wybrany model, z osobnym kontekstem rozmowy |
 | Sesja i QR | Zmienne technicznie identyfikatory, zgody, terminy ważności, statusy wymiany i błędy; oddzielne dla każdego uruchomienia |
 
@@ -61,7 +61,7 @@ Mechanizm poświadczeń jest elementem przyszłego backendu, z krótką ważnoś
 3. **B skanuje kod** przez skaner aplikacji lub otwiera link. Zachowuje swój kontekst i wysyła żądanie przystąpienia do wymiany. Gdy link otwiera nową kartę bez kontekstu, najpierw wybiera swoją personę. QR nigdy nie wybiera automatycznie persony A jako tożsamości skanującego.
 4. **Serwer wiąże próbę z B.** Jedna aktywna próba zajmuje zaproszenie atomowo; równoczesny skan C nie dostaje danych. A widzi żądanie od wskazanej persony demo i zakres do akceptacji. Pokazanie awatara B nie jest potwierdzeniem rzeczywistej tożsamości ani zawodu człowieka.
 5. **A zatwierdza lub odrzuca.** Zatwierdzenie dotyczy konkretnego B i niezmiennego zakresu, nigdy „wszystkich danych teraz i później”. Zmiana danych lub persony wymaga nowego zaproszenia. Odrzucona próba nie ujawnia dokumentu; A może wygenerować nowy kod.
-6. **B odbiera wynik.** Backend udostępnia minimalny snapshot zatwierdzonych pól tylko dla kontekstu B, z oznaczeniem DEMO, źródłem fixture i czasem wykonania. A otrzymuje potwierdzenie udostępnienia. Obie osoby nadal mają własne rozmowy i sprawy.
+6. **B odbiera wynik.** Backend udostępnia minimalny snapshot zatwierdzonych pól tylko dla kontekstu B, ze źródłem i czasem wykonania. Wynik nie powtarza etykiety DEMO — obowiązuje D-37. A otrzymuje potwierdzenie udostępnienia. Obie osoby nadal mają własne rozmowy i sprawy.
 7. **Zaproszenie staje się zużyte.** Ponowny skan nie tworzy nowego udostępnienia. Powtórne pobranie wyniku przez to samo B może być idempotentne w określonym czasie; nie jest nową wymianą. Otwarty podgląd i retencja wyniku wymagają ustalenia przed implementacją.
 
 Zwykłe „Sprawdź dane” to przepływ odczytowy z kontrolowaną zgodą. Nie uruchamia rozmowy LLM jako warunku zeskanowania i nie nadaje praw do wykonania akcji za drugą osobę.

@@ -7,14 +7,15 @@ tags: [avatars, personas, fixtures, demo, scenarios]
 
 ## Zasady danych
 
-To dokument danych demonstracyjnych do późniejszej implementacji. Imiona, nazwiska, daty urodzenia, historie, świadczenia i informacje zdrowotne są wymyślone. Miejscowości stanowią tło scenariuszy. Nie są to dane z rejestrów ani prawdziwych pacjentów. Nie wykonano jeszcze grafik, loadera profili ani przełącznika w aplikacji.
+Imiona, nazwiska, daty urodzenia, historie, świadczenia i informacje zdrowotne są wymyślone. Miejscowości stanowią tło scenariuszy. Nie są to dane z rejestrów ani prawdziwych pacjentów. Wykonano nowe portrety A01–A18, stały katalog aplikacyjny i selektor z wyszukiwaniem oraz tabelką informacji. Aktualizuje on podstawowe karty telefonu. Pełne procesy domenowe, sesje i QR pozostają do implementacji. [Wygląd, prompty i pliki](0111-avatar-portraits.pl.md).
 
 Wiek poniżej obliczono dla stałej **daty odniesienia demo: 2026-11-28**. Przyszła aplikacja ma jawnie używać daty scenariusza albo przeliczać wiek według aktualnego dnia; nie mieszać tych trybów. Lokalny zegar podglądu telefonu jest niezależny od daty fixture.
 
-- `personaId`: A01–A18, stały identyfikator wzorca. Przyszły plik ilustracji powiązany przez ten identyfikator; grafika nie jest dokumentem tożsamości.
+- `personaId`: A01–A18, stały identyfikator wzorca. Portret ma ścieżkę `/avatars/a01.webp` itd.; grafika nie jest dokumentem tożsamości. Korekcja wzroku jest jawnie zapisana w katalogu wyglądu: sześć osób w okularach i A16 w soczewkach, bez wywodzenia rozpoznania z fotografii.
 - Identyfikator osoby w fixture: `DEMO-PERSON-A01` itd. Identyfikator przykładowego dokumentu: `DEMO-A01-SCHOOL-01` itd. Nie stosować realistycznych numerów PESEL, dowodów, PWZ ani telefonów.
 - Domyślne dane: język PL, brak udostępnienia danych obcej sesji, brak zgody na rozsyłanie SOS i brak automatycznie włączonej lokalizacji. Wyjątki są jawne w scenariuszu, nie wynikają z zawodu czy choroby.
 - Dokumenty i świadczenia są przypisane jawnie do fikcyjnej postaci; ten katalog nie ocenia ustawowych uprawnień. Przypisanie dokumentu w fixture nie jest jego rzeczywistym wydaniem.
+- Zgodnie z D-43 każda osoba A01–A18 ma w aplikacji mDowód, także niepełnoletnia A01 i A18 z dodatkowym dokumentem ochrony czasowej. Pozostałe przypisania pozostają osobne.
 - Dane profili i dokumentów są stałymi, wspólnymi mockami. Każde uruchomienie dostaje własny kontekst rozmowy, zgód i stanu procesu, ale odczytuje te same dane bazowe. Dwa uruchomienia A14 nie oznaczają jednej współdzielonej rozmowy. LLM generuje odpowiedzi na podstawie mocków, nie generuje danych osoby. [Zasady sesji i QR](0207-multi-session-qr.pl.md).
 
 ## Indeks
@@ -45,7 +46,7 @@ Wiek poniżej obliczono dla stałej **daty odniesienia demo: 2026-11-28**. Przys
 ### A01 — Lena Zielińska
 
 - **Kim jest:** uczennica szkoły średniej. Córka Anny A05; lubi wycieczki i dojeżdża do szkoły komunikacją.
-- **Dokumenty demo:** legitymacja szkolna `DEMO-A01-SCHOOL-01`, KDR dziecka `DEMO-A01-KDR-01`. Brak prawa jazdy.
+- **Dokumenty demo:** mDowód `DEMO-A01-ID-01`, legitymacja szkolna `DEMO-A01-SCHOOL-01`, KDR dziecka `DEMO-A01-KDR-01`. Brak prawa jazdy.
 - **Co robi:** okazuje uprawnienie do ulgi, sprawdza termin ważności legitymacji i pyta o dokument potrzebny podczas podróży.
 - **Scenariusz danych:** może udostępnić wybrany dokument w demonstracji. Zasady zgody osoby niepełnoletniej i opiekuna wymagają osobnego odbioru; relacja rodzinna nie daje automatycznie pełnego dostępu do sesji dziecka.
 

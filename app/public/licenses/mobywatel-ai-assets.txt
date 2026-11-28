@@ -1,0 +1,32 @@
+Pochodzenie grafik interfejsu
+
+Pliki skopiowano bez modyfikowania zawartości z lokalnego projektu
+../mobywatel-ai/mockup/assets/. Informację o autorze i licencję kodu
+zachowano w mobywatel-ai.txt obok tego pliku.
+
+Skopiowane zasoby:
+- icon-mobywatel.svg
+- logo-mobywatel.svg
+- logo-mobywatel-ai.svg
+- logo-mobywatel-ai-white.svg
+- logo-mobywatel.png
+- card-mdowod-bez.png, card-prawo-jazdy-bez.png, card-pojazdy-bez.png
+- card-kdr-bez.png, card-legitymacja-bez.png
+- strip-mdowod.png, strip-prawo-jazdy.png, strip-pojazdy.png
+- strip-kdr.png, strip-legitymacja.png
+
+README projektu źródłowego, sekcja „Licencja”, wyłącza z MIT:
+- godło RP, nazwę, logo i oznaczenia mObywatela oraz wygląd dokumentów;
+- zdjęcia osób z pokazu;
+- opisy usług pochodzące z gov.pl.
+
+Źródło wskazuje wykorzystanie tych grafik w celach pokazowych i odrębne
+prawa ich właścicieli. Ta kopia nie nadaje grafikom licencji MIT.
+Nie ustalono w tym zadaniu dodatkowych zezwoleń właścicieli grafik.
+
+Nie skopiowano logo-mobywatel-mono.svg: plik źródłowy zawiera HTML,
+a nie grafikę SVG. Nie kopiowano ekranów ani kart z wpisanymi danymi osób.
+Źródłowe portrety foto-*.jpg zostały wycofane z aplikacji i usunięte
+z public/demo. Aplikacja używa 18 nowych, wygenerowanych portretów
+w public/avatars; nie korzystają one ze zdjęć osób z referencji.
+Ich opisy i prompty zawiera docs/0111-avatar-portraits.pl.md.

@@ -14,7 +14,10 @@ tags: [project, requirements, reference]
 | [Profile i awatary](0105-demo-personas.pl.md) | Propozycja 18 fikcyjnych profili, grupy wieku, rodzina, świadczenia, kierowcy, zdrowie i warianty dostępności |
 | [Zgłoś sytuację niebezpieczną](0106-danger-reporting-sos.pl.md) | Dobór działań przez LLM, SOS medyczny, karta/QR, 15-sekundowa aktywacja oraz zgłoszenia kolejowe |
 | [Katalog danych awatarów](0107-avatar-catalog.pl.md) | Fikcyjne nazwiska, daty urodzenia, zajęcia, dokumenty, krótkie historie i pary do demonstracji QR |
+| [Scenariusze i Obywatel Check](0108-scenarios-citizen-check.pl.md) | Zgłoszenia, terminy dokumentów i spraw, urodziny oraz checklista PESEL, zdrowia/SOS i bezpieczeństwa |
+| [Choroby i moduły aplikacji](0109-health-card-modules.pl.md) | Katalog chorób karty zdrowia/SOS, alergie, leki, urządzenia, zgody i opisy 12 proponowanych modułów funkcjonalnych |
 
 Realizację opisują [architektura](0200-architecture.pl.md) i [backlog](9999-backlog.pl.md).
+Portrety i sposób wyboru postaci: [szczegółowe opisy, prompty i selektor osób](0111-avatar-portraits.pl.md).
 
 [Mapa dokumentacji](0000-overview.md)

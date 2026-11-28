@@ -7,7 +7,7 @@ tags: [personas, demo, fixtures, accessibility, coverage]
 
 ## Status i zakres
 
-Użytkownik wymaga zróżnicowania wieku i sytuacji życiowej oraz profili do scenariuszy kierowcy, zdrowia i SOS. Poniższy zestaw 18 postaci, ich imiona i połączenia cech są propozycją do wyboru. Na prośbę użytkownika przygotowano [szczegółowy katalog fikcyjnych danych](0107-avatar-catalog.pl.md); nie utworzono jeszcze grafik, aplikacyjnych fixtures ani przełącznika użytkownika. To macierz pokrycia scenariuszy, bez deklaracji reprezentatywności statystycznej mieszkańców Polski.
+Użytkownik wymaga zróżnicowania wieku i sytuacji życiowej oraz profili do scenariuszy kierowcy, zdrowia i SOS. Dla poniższych 18 postaci wykonano aplikacyjny katalog podstawowych danych, [nowe portrety i selektor z podglądem informacji](0111-avatar-portraits.pl.md). Każda osoba ma mDowód zgodnie z założeniem mockupu D-43. [Szczegółowy katalog](0107-avatar-catalog.pl.md) opisuje także przyszłe warianty i procesy, których sam przełącznik UI nie wdraża. To macierz pokrycia scenariuszy, bez deklaracji reprezentatywności statystycznej mieszkańców Polski.
 
 Awatar jest ilustracją osoby. Profil zawiera oddzielnie wiek, rodzinę, zajęcie, dokumenty, potrzeby dostępności i warianty zdarzeń. Mandat, choroba i pobieranie świadczenia są stanami danych, nie cechami wyglądu. Nie tworzyć osobnego awatara dla każdej kombinacji.
 

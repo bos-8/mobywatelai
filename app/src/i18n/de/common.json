@@ -29,7 +29,6 @@
         "available": "Web: verfügbar",
         "unavailable": "Web: nicht verfügbar"
       },
-      "disclaimer": "Konzeptdemonstration. Diese Website ist kein Angebot der öffentlichen Verwaltung.",
       "referenceLicense": "Lizenz der Benutzeroberfläche aus modulon-poc"
     },
     "navigation": {
@@ -42,7 +41,7 @@
       "team": "Team"
     },
     "metadata": {
-      "description": "Eine Demonstration einfacherer Behördengänge."
+      "description": "Ihre Dokumente und Anliegen an einem Ort."
     }
   }
 }

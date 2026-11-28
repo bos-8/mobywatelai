@@ -29,7 +29,6 @@
         "available": "Web: available",
         "unavailable": "Web: unavailable"
       },
-      "disclaimer": "A concept demonstration. This website is not a public administration service.",
       "referenceLicense": "License of the interface from modulon-poc"
     },
     "navigation": {
@@ -42,7 +41,7 @@
       "team": "Team"
     },
     "metadata": {
-      "description": "A demonstration of simpler administrative services."
+      "description": "Your documents and services in one place."
     }
   }
 }

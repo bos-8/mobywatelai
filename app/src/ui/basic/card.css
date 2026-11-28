@@ -1,0 +1,17 @@
+.ui-card { position: relative; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; overflow: hidden; border: 0; border-radius: 18px; background: hsl(var(--card)) center/cover no-repeat; color: hsl(var(--card-foreground)); padding: 0; text-align: left; cursor: pointer; box-shadow: 0 5px 18px -8px #0f193c66; transition: transform 180ms ease; }
+.ui-card:hover:not(:disabled) { transform: translateY(-3px); }
+.ui-card:disabled { cursor: default; }
+.ui-card:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 3px; }
+.ui-card-header { display: flex; flex-shrink: 0; align-items: center; gap: 8px; padding: 14px 16px; font-size: 17px; line-height: 24px; font-weight: 600; text-shadow: 0 1px 2px #0003; }
+.ui-card-title { min-width: 0; overflow-wrap: anywhere; }
+.ui-card-icon, .ui-card-trailing { display: inline-flex; flex-shrink: 0; }
+.ui-card-icon svg { width: 20px; height: 20px; }
+.ui-card-trailing { margin-left: auto; }
+.ui-card-trailing svg { width: 16px; height: 20px; }
+.ui-card-content { display: block; min-height: 0; }
+.ui-card-footer { display: block; margin-top: auto; padding: 12px 15px; font-size: 9px; font-weight: 600; letter-spacing: .07em; opacity: .9; }
+.ui-card-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; }
+.ui-card-fields small, .ui-card-fields strong { display: block; overflow-wrap: anywhere; }
+.ui-card-fields small { font-size: 11px; opacity: .85; }
+.ui-card-fields strong { font-size: 14px; font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .ui-card { transition: none; } }

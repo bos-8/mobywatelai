@@ -77,7 +77,7 @@ Implementację i granice sprawdzeń opisuje [widok telefonu i aside](0206-nextjs
 
 | ID | Kierunek wskazany przez użytkownika | Status |
 | --- | --- | --- |
-| D-28 | Zróżnicowane profile: osoba niepełnoletnia, 18-latek, młody dorosły, dorosły, osoba przed emeryturą i emeryt; rodzina, świadczenia, bezrobocie, JDG i różne stany kierowcy | Wymagania zapisane; proponowany zestaw 18 profili i ich dane pozostają do zatwierdzenia, grafiki i przełącznik nie są wykonane |
+| D-28 | Zróżnicowane profile: osoba niepełnoletnia, 18-latek, młody dorosły, dorosły, osoba przed emeryturą i emeryt; rodzina, świadczenia, bezrobocie, JDG i różne stany kierowcy | Dla A01–A18 wykonano nowe portrety, katalog podstawowych danych i przełącznik UI; pełne procesy, sesje i warianty zdarzeń pozostają do realizacji |
 | D-29 | SOS medyczny po zasłabnięciu lub wypadku, minimalne informacje bez odblokowania, karta/QR m.in. dla padaczki i powiadomienie pobliskich pomagających, także bez internetu | Wymaganie koncepcyjne; rzeczywiste blokada ekranu i łączność lokalna wymagają osobnej próby mobilnej oraz projektu zgód i weryfikacji pomagających |
 | D-30 | Przytrzymanie przycisku przez 15 sekund aktywuje rozsyłanie SOS | Wymaganie użytkownika zapisane do testu dostępności i użycia alarmowego; odczyt karty i kontakt 112 mają oddzielną natychmiastową ścieżkę |
 | D-31 | Jedno wejście „Zgłoś sytuację niebezpieczną”; LLM dobiera scenariusz i działania, także awarię rogatek lub przeszkodę na torach | Funkcja do implementacji; proponowana granica: zamknięty katalog narzędzi, walidacja backendu, świadoma aktywacja działań zewnętrznych i wynik oparty na potwierdzeniu odbiorcy |
@@ -87,6 +87,26 @@ Implementację i granice sprawdzeń opisuje [widok telefonu i aside](0206-nextjs
 Scenariusz i dane nie są tym samym co awatar: mandat, punkty, termin ważności lub choroba mogą być z góry przygotowanymi wariantami jednego profilu. Model nie zmienia tych danych. Nie zakładać świadczeń i uprawnień na podstawie samego wieku czy wyglądu. [Macierz profili](0105-demo-personas.pl.md), [fikcyjne dane awatarów](0107-avatar-catalog.pl.md). Szczegóły D-32 i D-33: [równoległe sesje i QR](0207-multi-session-qr.pl.md).
 
 Przy zagrożeniu na torach kontakt alarmowy nie może czekać na model, zdjęcie ani 15-sekundowy hold. Usterka bez bezpośredniego zagrożenia ma osobną ścieżkę techniczną według Żółtej Naklejki PLK. Dokument zawiera źródła, warunki odbioru i propozycję kontraktów: [zgłoszenia zagrożeń i SOS](0106-danger-reporting-sos.pl.md).
+
+## Scenariusze codzienne i Obywatel Check
+
+| ID | Kierunek wskazany przez użytkownika | Status |
+| --- | --- | --- |
+| D-34 | Zgłoszenia obejmują także zwierzę na drodze, inne niebezpieczeństwo i niepokojące zachowanie; auto na przejeździe można zgłosić przez asystenta lub funkcję aplikacji | Wymagania do realizacji; wspólna karta zgłoszenia, rozróżnienie pilności i właściwego odbiorcy, obserwowalne fakty zamiast diagnozowania osoby |
+| D-35 | Aplikacja przypomina o wygasającym prawie jazdy i innych terminach, a na urodziny pokazuje torcik | Wymagania zapisane; progi i zestaw pozostałych terminów są propozycją. Reguły oparte na jawnej dacie scenariusza i danych, bez generowania dat przez LLM |
+| D-36 | „Obywatel Check” sprawdza m.in. zastrzeżenie PESEL oraz dobrowolną kartę zdrowia/SOS: grupę krwi, choroby takie jak padaczka, alergie i wybrane dane istotne dla pomocy | Wymaganie koncepcyjne; widoczne źródło, brak danych i zakres zgody. „mPacjent” to robocza nazwa projektu, bez potwierdzonej integracji lub tak nazwanej oficjalnej karty mObywatela |
+| D-37 | Jedyne oznaczenie trybu w interfejsie to czerwone `• DEMO` przy godzinie; reszta wygląda i komunikuje się jak zwykła aplikacja | Usunięto powtórzenia z nagłówka, kart, panelu i tekstów PL/EN/DE. Dane i wyniki nadal są mockowane; brakująca funkcja ma naturalny komunikat niedostępności, a sukces wymaga wykonania procesu |
+| D-38 | Kropka przy `DEMO` lekko pulsuje jak wskaźnik nagrywania | Animacja dotyczy tylko kropki, cykl 2,2 s; napis jest nieruchomy, a `prefers-reduced-motion` wyłącza pulsowanie. To efekt wizualny, bez uruchamiania nagrywania |
+| D-39 | Pierwotny wybór 18 osób miał formę pionowej karuzeli z lekką perspektywą 3D | Karuzelę zastąpiono selektorem z wyszukiwaniem według D-41; nowe portrety pozostają w użyciu |
+| D-40 | Każda osoba dostaje nowy portret po przygotowaniu opisu i promptu; kilka osób ma okulary, jedna soczewki | Wykonano 18 nowych obrazów bez portretów źródłowych. Okulary A01/A03/A09/A10/A12/A14, przezroczyste soczewki A16; eksport WebP 256 × 336 px, około 146 KiB łącznie. [Opisy i prompty](0111-avatar-portraits.pl.md) |
+| D-41 | Wybór osoby ma formę rozwijanej listy ze zdjęciami i wyszukiwaniem | Wyszukiwanie po imieniu/nazwisku, wieku, roli i opisie; profil zmienia się dopiero po zatwierdzeniu, nie przy przewijaniu lub przeglądaniu wyników |
+| D-42 | Najechanie na osobę pokazuje większy podgląd z tabelką: imię, nazwisko, wiek i krótki opis | Podgląd działa także przy fokusie z klawiatury. Osobny przycisk informacji otwiera go dotykiem, bez wyboru osoby; Escape zamyka podgląd |
+| D-43 | Każda z 18 osób musi mieć mDowód | Wspólne przypisanie w mockach, także A01 i A18; inne karty nadal zależą od profilu. To założenie interfejsu demonstracji, bez oceny uprawnień w rzeczywistych rejestrach |
+| D-44 | Karty dokumentów na ekranie telefonu nie pokazują szewronów | Usunięto ikonę z `PhoneDocuments`; karta nadal jest przyciskiem. Wspólny `Card` zachowuje opcjonalny slot `trailing` do innych zastosowań |
+
+[Katalog 16 scenariuszy i 12 checków](0108-scenarios-citizen-check.pl.md) zawiera propozycje przypisań do awatarów, terminy, źródła i kryteria odbioru. Przygotowane dane i wyniki nadal są stałymi mockami według D-33. Rozbudowa katalogu nie oznacza wyboru zakresu P0-01 ani wdrożenia funkcji.
+
+[Choroby i moduły](0109-health-card-modules.pl.md) rozwijają D-36 o propozycję dziewięciu grup chorób, osobne sekcje leków/urządzeń/dostępności i opisy modułów całej aplikacji. Pierwsze istniejące profile zdrowotne to A16 z padaczką i A17 z cukrzycą. Kolejne choroby i zakres modułów wymagają wyboru, bez automatycznego rozszerzenia P0.
 
 ## Zalecenia projektowe do realizacji
 
@@ -141,7 +161,7 @@ Rozważany DynamoDB jest propozycją magazynu stanu, nie uzgodnioną usługą. A
 3. Dwa niezależne okna lub urządzenia nie współdzielą cudzej rozmowy ani stanu sprawy.
 4. Model nie może sam potwierdzić ani wykonać oczekującej operacji domenowej.
 5. Błąd modelu nie jest prezentowany jako pomyślne wykonanie działania.
-6. Interfejs jasno oznacza dane i operacje demonstracyjne.
+6. Oznaczenie trybu znajduje się wyłącznie przy godzinie zgodnie z D-37; naturalne komunikaty pokazują faktyczny stan operacji, a niedostępna funkcja nie ogłasza sukcesu.
 7. Limit kosztów, dostęp do API i zachowanie przy przeciążeniu są sprawdzone.
 8. Wyniki testów rzeczywistego modelu i pełnej ścieżki przez load balancer są zapisane przed uznaniem wdrożenia za gotowe.
 

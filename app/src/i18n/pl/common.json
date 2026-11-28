@@ -29,7 +29,6 @@
         "available": "Web: dostępny",
         "unavailable": "Web: niedostępny"
       },
-      "disclaimer": "Demonstracja koncepcji. Serwis nie jest usługą administracji publicznej.",
       "referenceLicense": "Licencja interfejsu z projektu modulon-poc"
     },
     "navigation": {
@@ -42,7 +41,7 @@
       "team": "Zespół"
     },
     "metadata": {
-      "description": "Demonstracja prostszego załatwiania spraw urzędowych."
+      "description": "Twoje dokumenty i sprawy w jednym miejscu."
     }
   }
 }

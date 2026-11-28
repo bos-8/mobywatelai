@@ -19,7 +19,7 @@ W uzgodnionym bazowym demo dane zdarzeń i wyniki narzędzi są mockowane, a odp
 2. Użytkownik opisuje sytuację. Wariant tekstowy jest bazą; mikrofon wymaga późniejszej integracji głosu. Lokalizacja jest pozyskiwana za zgodą lub podawana ręcznie, z widocznym źródłem i możliwością poprawy.
 3. LLM proponuje kategorię i wybiera narzędzia z zamkniętego katalogu. Może przygotować opis, wskazać brakujące dane, odczytać zatwierdzoną instrukcję i dopasować typ zgłoszenia. Nie jest jedyną bramką dostępu do pomocy ani źródłem dowolnych instrukcji medycznych.
 4. Backend waliduje argumenty, uprawnienia, sesję i odbiorcę. Stan wymagający działania zewnętrznego trafia do karty potwierdzenia: co zostanie przekazane, komu i z jaką lokalizacją. Czytanie niesekretnych instrukcji nie wymaga takiego potwierdzenia.
-5. Po świadomej aktywacji użytkownika backend wykonuje dozwoloną akcję. UI pokazuje odrębnie przygotowanie, próbę wysłania, potwierdzenie przyjęcia i błąd. Odebranie zgłoszenia nie oznacza przyjazdu pomocy. Brak integracji daje wyraźny wynik DEMO.
+5. Po świadomej aktywacji użytkownika backend wykonuje dozwoloną akcję. UI pokazuje odrębnie przygotowanie, próbę wysłania, potwierdzenie przyjęcia i błąd. Odebranie zgłoszenia nie oznacza przyjazdu pomocy. Przygotowany proces mockowany może zwrócić swój ustalony wynik; brak gotowego procesu daje komunikat niedostępności. Nie dodaje się etykiet DEMO na kartach lub w odpowiedzi LLM — jedyne oznaczenie trybu jest przy godzinie według D-37.
 
 Proponowane moduły mieszczą się w uzgodnionym Next.js SERVER i Harness. Nie dodaje się nowej usługi tylko na potrzeby samej klasyfikacji. Model nie tworzy sam adresów odbiorców ani numerów telefonów; pochodzą z kontrolowanych źródeł.
 
@@ -30,6 +30,8 @@ Proponowane moduły mieszczą się w uzgodnionym Next.js SERVER i Harness. Nie d
 | „Ktoś zasłabł” lub „miałem wypadek” | SOS medyczny | Natychmiastowa ścieżka 112, zatwierdzona karta pomocy i opcjonalny alarm do zapisanych odbiorców demo |
 | „Auto stoi na torach” | Bezpośrednie zagrożenie na przejeździe | Ścieżka 112, identyfikacja przejazdu, przygotowanie krótkiego opisu dla operatora |
 | „Rogatka jest uszkodzona” bez opisu bezpośredniego zagrożenia | Usterka infrastruktury | Wyjaśnienie różnicy, kontakt techniczny z właściwej naklejki i podgląd zgłoszenia |
+| „Na jezdni leży potrącone zwierzę” | Zdarzenie drogowe lub niepilne usunięcie zwierzęcia | Rozróżnienie zagrożenia ruchu/kolizji od zgłoszenia do właściwego zarządcy drogi lub gminy; bez wymogu zdjęcia i kontaktu ze zwierzęciem |
+| „Ktoś zachowuje się niepokojąco” | Zagrożenie wymagające opisu faktów | Co się dzieje, gdzie i czy ktoś jest zagrożony; pilny kontakt 112 albo właściwy kanał niepilny, bez diagnozowania obserwowanej osoby |
 | „Nie wiem, co się stało” | Sytuacja nieokreślona | Łatwy wybór kategorii i dostęp do 112; brak automatycznego uznania sytuacji za niegroźną |
 
 Przy dwuznacznym opisie należy dopytać krótko, bez blokowania kontaktu alarmowego. Niedziałający model lub internet nie może usuwać ręcznego wyboru i przygotowanych wcześniej instrukcji dostępnych lokalnie.
@@ -55,9 +57,11 @@ Proponowane reguły:
 
 Numer 112 jest oficjalną ścieżką zgłoszeń alarmowych; możliwość połączenia nie wynika z działania naszego LLM. [Numer alarmowy 112](https://www.gov.pl/web/numer-alarmowy-112/numeralarmowy112).
 
+Szczegółowy [katalog chorób i modułów karty zdrowia](0109-health-card-modules.pl.md) obejmuje m.in. padaczkę, cukrzycę, astmę, POChP, choroby serca i hemofilię. Rozdziela rozpoznania, alergie, leki, urządzenia oraz preferencje komunikacyjne. To propozycje danych i funkcji; nie oznaczają zatwierdzonych instrukcji medycznych ani nowej zgody na ujawnienie diagnozy.
+
 ## Ograniczenia obecnego WEB i praca offline
 
-Obecny podgląd Next.js nie ma zaimplementowanego dostępu z systemowej blokady ekranu, lokalnego rozgłaszania SOS ani powiadamiania cudzych telefonów offline. W demonstracji można pokazać symulowany ekran blokady i kontrolowane urządzenia, jawnie oznaczając symulację.
+Obecny podgląd Next.js nie ma zaimplementowanego dostępu z systemowej blokady ekranu, lokalnego rozgłaszania SOS ani powiadamiania cudzych telefonów offline. W demonstracji można pokazać przygotowany ekran blokady i kontrolowane urządzenia; oznaczenie trybu pozostaje wyłącznie przy godzinie według D-37, a zakres symulacji jest opisany w dokumentacji.
 
 Łączność między urządzeniami bez internetu jest technicznie możliwa np. przez Nearby Connections, wykorzystujące Bluetooth/BLE/Wi-Fi. To kandydat do osobnej próby mobilnej, nie potwierdzona zdolność aktualnego WEB. Trzeba sprawdzić platformy, uprawnienia, działanie w tle, przy blokadzie i bez uruchomionej aplikacji odbiorcy. Brak internetu, brak sieci komórkowej, wyłączone radio i brak pobliskich odbiorców to różne stany. [Dokumentacja Nearby Connections](https://developers.google.com/nearby/connections/overview).
 
@@ -74,6 +78,8 @@ Sugerowany przebieg:
 3. Przygotować opis: co blokuje przejazd, czy są osoby zagrożone, identyfikator i lokalizacja z oznaczeniem niepewności. Pokazać użytkownikowi rozpoznane dane; model nie może dopisać niezaobserwowanych faktów.
 4. Pokazać właściwy kontakt z kontrolowanego źródła. Różne przejazdy mogą mieć różne numery techniczne; nie hardkodować jednego fikcyjnego numeru dla wszystkich.
 5. Nie deklarować zatrzymania ruchu pociągów, przekazania zgłoszenia PLK ani powiadomienia dyżurnego bez rzeczywistej integracji i potwierdzenia. Zdjęcie i rozmowa z modelem nie mogą być warunkiem przejścia do kontaktu alarmowego. Materiał dla użytkownika powinien opierać się na oficjalnej procedurze i nie wymagać wejścia na tory dla zrobienia zdjęcia.
+
+Przypadki drogowe i niepokojące zachowanie rozwija [katalog scenariuszy SC-03/SC-04](0108-scenarios-citizen-check.pl.md), z oficjalnymi źródłami wyboru kanału. Proponowany Obywatel Check opisuje również pochodzenie grupy krwi, kontakt ICE i dobrowolną kartę SOS; nie tworzy automatycznie nowej zgody na udostępnienie danych.
 
 ## Proponowany kontrakt działań
 

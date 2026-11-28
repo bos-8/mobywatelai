@@ -3,15 +3,11 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import { ChevronBarRight, LayoutSidebarReverse, Phone, ThreeDotsVertical, X } from "react-bootstrap-icons";
-import { usePathname } from "@/i18n/navigation";
-import { primaryNavigation } from "@/config/navigation";
 import { Button } from "@/ui/basic/button";
-import { LangSelector } from "@/ui/components/lang-selector";
-import { ThemeSelector } from "@/ui/components/theme-selector";
-import { ContrastSelector } from "@/ui/components/contrast-selector";
+import { DEFAULT_PERSONA_ID, getDemoPersona, type DemoPersonaId } from "@/schema/demo-personas";
 import { PhonePreview } from "@/ui/components/phone-preview";
 import { PhoneScreen } from "@/ui/components/phone-screen";
-import { NavigationGroup } from "./navigation-group";
+import { WorkspacePanelContent } from "./workspace-panel-content";
 
 const subscribeDesktop = (callback: () => void) => {
   const query = window.matchMedia("(min-width: 1024px)");
@@ -23,9 +19,6 @@ const serverDesktop = () => true;
 
 export function HomeWorkspace({ languageCookieName }: { languageCookieName: string }) {
   const t = useTranslations("home.workspace");
-  const navigation = useTranslations("common.navigation");
-  const common = useTranslations("common");
-  const pathname = usePathname();
   const id = useId();
   const workspace = useRef<HTMLDivElement>(null);
   const overlay = useRef<HTMLDialogElement>(null);
@@ -34,6 +27,8 @@ export function HomeWorkspace({ languageCookieName }: { languageCookieName: stri
   const [overlayOpen, setOverlayOpen] = useState(false);
   const [widthPercent, setWidthPercent] = useState(50);
   const [resizing, setResizing] = useState(false);
+  const [personaId, setPersonaId] = useState<DemoPersonaId>(DEFAULT_PERSONA_ID);
+  const persona = getDemoPersona(personaId);
   const desktop = useSyncExternalStore(subscribeDesktop, desktopSnapshot, serverDesktop);
 
   useEffect(() => {
@@ -73,34 +68,10 @@ export function HomeWorkspace({ languageCookieName }: { languageCookieName: stri
 
   const closeOverlay = () => { overlay.current?.close(); setOverlayOpen(false); };
   const openOverlay = () => { overlay.current?.showModal(); setOverlayOpen(true); };
-  const panelContent = (mobile: boolean) => <div className="workspace-panel-body">
-    {mobile && <>
-      <NavigationGroup items={primaryNavigation} pathname={pathname} label={navigation("primary")} variant="mobile" onNavigate={closeOverlay} />
-      <div className="workspace-preferences" aria-label={t("preferences")}>
-        <LangSelector placement="bottom" cookieName={languageCookieName} tooltipTopLayer />
-        <ThemeSelector tooltipTopLayer /><ContrastSelector tooltipTopLayer />
-      </div>
-    </>}
-    <section className="workspace-info">
-      <span className="workspace-kicker">{t("preview")}</span>
-      <h2>{t("device")}</h2>
-      <p>{t("screenSize")}</p>
-      <dl className="workspace-facts">
-        <div><dt>{t("viewLabel")}</dt><dd>{t("viewValue")}</dd></div>
-        <div><dt>{t("dataLabel")}</dt><dd>{t("dataValue")}</dd></div>
-      </dl>
-    </section>
-    <section className="workspace-info">
-      <h2>{t("aboutTitle")}</h2>
-      <p>{t("description")}</p>
-      <p className="workspace-disclaimer">{common("footer.disclaimer")}</p>
-    </section>
-    <a href="/licenses/mobywatel-ai.txt" target="_blank" rel="noopener noreferrer" className="workspace-source-link">{t("sourceLicense")}</a>
-  </div>;
 
   return <div ref={workspace} className="home-workspace" data-home-workspace data-expanded={expanded} data-resizing={resizing}>
     <div className="phone-stage">
-      <PhonePreview><PhoneScreen onOpenMenu={openOverlay} menuOpen={overlayOpen} menuId={`${id}-overlay`} /></PhonePreview>
+      <PhonePreview><PhoneScreen key={persona.id} persona={persona} onOpenMenu={openOverlay} menuOpen={overlayOpen} menuId={`${id}-overlay`} /></PhonePreview>
     </div>
     <div className="workspace-sidebar">
       <div className="workspace-rail">
@@ -118,9 +89,6 @@ export function HomeWorkspace({ languageCookieName }: { languageCookieName: stri
             if (event.button !== 0) return;
             event.preventDefault(); event.currentTarget.setPointerCapture(event.pointerId); setResizing(true);
           }}
-          onPointerMove={event => {
-            if (event.currentTarget.hasPointerCapture(event.pointerId)) setWidthPercent(Math.max(20, Math.min(80, (1 - event.clientX / window.innerWidth) * 100)));
-          }}
           onPointerUp={event => { if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId); }}
           onPointerCancel={() => setResizing(false)} onLostPointerCapture={() => setResizing(false)}
           onDoubleClick={() => setWidthPercent(50)}
@@ -134,7 +102,7 @@ export function HomeWorkspace({ languageCookieName }: { languageCookieName: stri
             setExpanded(false); requestAnimationFrame(() => rail.current?.focus());
           }}><ChevronBarRight aria-hidden="true" /></Button>
         </header>
-        {panelContent(false)}
+        <WorkspacePanelContent persona={persona} onSelectPersona={setPersonaId} active={desktop && expanded} showControls={false} languageCookieName={languageCookieName} onNavigate={closeOverlay} />
       </aside>
     </div>
     <dialog ref={overlay} id={`${id}-overlay`} className="workspace-overlay" aria-labelledby={`${id}-overlay-title`}
@@ -156,7 +124,7 @@ export function HomeWorkspace({ languageCookieName }: { languageCookieName: stri
         <Phone aria-hidden="true" className="size-4" /><h2 id={`${id}-overlay-title`}>{t("title")}</h2>
         <Button size="sm" className="size-8 p-0" aria-label={t("close")} title={t("close")} onClick={closeOverlay}><X aria-hidden="true" /></Button>
       </header>
-      {panelContent(true)}
+      <WorkspacePanelContent persona={persona} onSelectPersona={setPersonaId} active={overlayOpen} showControls languageCookieName={languageCookieName} onNavigate={closeOverlay} />
     </dialog>
   </div>;
 }

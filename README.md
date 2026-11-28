@@ -4,11 +4,11 @@ Projekt klikalnej aplikacji demonstracyjnej inspirowanej mObywatel Challenge. W 
 
 Uzgodniony kierunek: **Next.js WEB + SERVER → Lightsail + load balancer Lightsail → AgentCore → Qwen3 32B w Amazon Bedrock**, region Frankfurt (`eu-central-1`).
 
-Strona główna pokazuje demonstrację w ramce telefonu w stylu Samsung S25 Ultra. Od 1024 px prawy panel jest rozwinięty, przy 768–1023 px zwinięty, a poniżej 768 px sam ekran aplikacji wypełnia okno. Hamburger udostępnia nawigację i preferencje. Karty i przypomnienia są przykładowe; asystent czeka na integrację API.
+Strona główna pokazuje demonstrację w ramce telefonu w stylu Samsung S25 Ultra. Od 1024 px prawy panel jest rozwinięty, przy 768–1023 px zwinięty, a poniżej 768 px sam ekran aplikacji wypełnia okno. Hamburger udostępnia nawigację i preferencje. Jedyne oznaczenie trybu w UI to czerwone `• DEMO` przy godzinie, z lekko pulsującą kropką i obsługą ograniczonego ruchu. Karty i przypomnienia są przykładowe; asystent czeka na integrację API.
 
-Nowe kierunki do zaprojektowania: [fikcyjne profile i awatary](docs/0105-demo-personas.pl.md) oraz [zgłaszanie zagrożeń z LLM, SOS medyczny i przejazdy kolejowe](docs/0106-danger-reporting-sos.pl.md). Wymagania i propozycje są zapisane w backlogu; funkcje nie są jeszcze zaimplementowane.
+Panel zawiera selektor 18 fikcyjnych osób z wyszukiwaniem oraz podglądem informacji po najechaniu, z klawiatury i przyciskiem informacji na ekranie dotykowym. Wybór aktualizuje imię, nowy portret i przypisane karty telefonu; każda osoba ma mDowód. Karty dokumentów nie mają szewronów. [Opisy osób, prompty i małe portrety WebP](docs/0111-avatar-portraits.pl.md) oraz [struktura komponentów](docs/0206-nextjs-source-structure.pl.md) opisują wykonany zakres.
 
-Przygotowano [katalog fikcyjnych danych 18 awatarów](docs/0107-avatar-catalog.pl.md) i [projekt równoległych sesji oraz wymiany QR](docs/0207-multi-session-qr.pl.md): osoba A na komputerze i osoba B na telefonie zachowują własne profile, udostępniając tylko wybrane dane. To dokumentacja do implementacji.
+Podstawowe dane [18 awatarów](docs/0107-avatar-catalog.pl.md) działają w lokalnym stanie widoku. [Równoległe sesje i wymiana QR](docs/0207-multi-session-qr.pl.md), [zgłaszanie zagrożeń i SOS](docs/0106-danger-reporting-sos.pl.md), [scenariusze i Obywatel Check](docs/0108-scenarios-citizen-check.pl.md) oraz [moduły zdrowotne](docs/0109-health-card-modules.pl.md) pozostają do implementacji. Wybranie osoby nie tworzy sesji serwerowej ani wymiany danych między urządzeniami.
 
 W bazowym demo persony, dokumenty i wyniki symulowanych operacji są stałymi mockami wspólnymi dla urządzeń. LLM generuje odpowiedzi na ich podstawie. Rozmowy, zgody i stan wymiany QR pozostają osobne; dane fikcyjnego obywatela nie zmieniają się przez wypowiedź modelu.
 
@@ -21,15 +21,15 @@ W bazowym demo persony, dokumenty i wyniki symulowanych operacji są stałymi mo
 - `infra/certs/` — lokalny certyfikat `*.mobywatelai.local`, klucz i publiczny CA; Git zachowuje wyłącznie `.gitkeep`.
 - `infra/environments/dev/`, `qa/`, `prod/` — szablony i lokalne pliki env trybów uruchomienia.
 
-Katalog główny jest workspace'em pnpm, wzorowanym na `modulon-poc`: ma `package.json`, `pnpm-workspace.yaml` i jeden `pnpm-lock.yaml`. Polecenia uruchamia się z root, a aplikacja pozostaje w `app/`.
+Katalog główny jest workspace'em pnpm: ma `package.json`, `pnpm-workspace.yaml` i jeden `pnpm-lock.yaml`. Polecenia uruchamia się z root, a aplikacja pozostaje w `app/`.
 
-W `app/src/` obowiązuje podział `ui/{basic,components,layout}`, `schema/`, `i18n/` i `server/`. Strony i główny layout są w `app/[locale]/`, z adresami `/pl`, `/en` i `/de`; `/` przekierowuje na `/pl`. W `i18n/{pl,en,de}/` plik `common.json` zawiera wspólne tłumaczenia, a `home.json` teksty strony głównej; kolejne słowniki odwzorowują URL bez prefiksu języka i wymagają wpisu w `catalogs.ts`. Navbar i footer bazują na publicznym layoucie `modulon-poc`: działają kompaktowe dropdowny PL/EN/DE, motyw, kontrast, menu mobilne i powrót na górę. Przycisk logowania został usunięty. Przykłady i wyniki sprawdzeń opisuje [struktura kodu Next.js](docs/0206-nextjs-source-structure.pl.md).
+W `app/src/` obowiązuje podział `ui/{basic,components,layout}`, `schema/`, `i18n/` i `server/`. Strony i główny layout są w `app/[locale]/`, z adresami `/pl`, `/en` i `/de`; `/` przekierowuje na `/pl`. W `i18n/{pl,en,de}/` plik `common.json` zawiera wspólne tłumaczenia, a `home.json` teksty strony głównej; kolejne słowniki odwzorowują URL bez prefiksu języka i wymagają wpisu w `catalogs.ts`. Navbar i footer udostępniają kompaktowe dropdowny PL/EN/DE, motyw, kontrast, menu mobilne i powrót na górę. Przycisk logowania został usunięty. Przykłady i wyniki sprawdzeń opisuje [struktura kodu Next.js](docs/0206-nextjs-source-structure.pl.md).
 
 **DEV:** Next.js na localhost, opcjonalnie HTTPS z certyfikatem mkcert z WSL2. **QA:** lokalny build i test kontenera Docker. **PROD:** kontener na Lightsail. Wszystkie tryby korzystają z tego samego API Harness, z osobnymi sesjami. Szczegóły: [struktura i środowiska](docs/0202-repository-environments.pl.md).
 
 Certyfikat obejmuje `dev.mobywatelai.local` i `qa.mobywatelai.local`. Sprawdzono zaufanie CA i działanie Next.js przez HTTPS dla nazwy DEV. Mapowanie DNS/hosts i konfiguracja QA pozostają do przygotowania; serwery testowe zatrzymano. [Lokalny TLS](docs/0203-local-tls.pl.md).
 
-Konfiguracja zachowuje styl i nazewnictwo potrzebnych części szablonów `modulon-poc`: `app/.env.example` oraz `infra/environments/{dev,qa,prod}/.env.<tryb>.example`. Lokalne odpowiedniki bez `.example` są ignorowane. API/ARN Harness i domena PROD wymagają uzupełnienia. [Konfiguracja środowiskowa](docs/0204-environment-configuration.pl.md).
+Szablony konfiguracji to `app/.env.example` oraz `infra/environments/{dev,qa,prod}/.env.<tryb>.example`. Lokalne odpowiedniki bez `.example` są ignorowane. API/ARN Harness i domena PROD wymagają uzupełnienia. [Konfiguracja środowiskowa](docs/0204-environment-configuration.pl.md).
 
 ## Uruchomienie
 
@@ -50,7 +50,7 @@ pnpm start
 
 `start` uruchamia zbudowaną aplikację przez HTTP. Nie jest lokalnym QA Docker ani wdrożeniem na AWS. Szczegóły i wyniki sprawdzeń: [szkielet Next.js](docs/0205-nextjs-bootstrap.pl.md).
 
-Jak w `modulon-poc`, dostępne są też polecenia komponentu: `pnpm dev:web`, `pnpm build:web`, `pnpm start:web` i `pnpm dev:check:web`. Obecnie root obsługuje wyłącznie istniejącą aplikację; pełny lifecycle infrastruktury pozostaje do wykonania.
+Dostępne są też polecenia komponentu: `pnpm dev:web`, `pnpm build:web`, `pnpm start:web` i `pnpm dev:check:web`. Obecnie root obsługuje wyłącznie istniejącą aplikację; pełny lifecycle infrastruktury pozostaje do wykonania.
 
 ## Dokumentacja
 
@@ -67,6 +67,6 @@ Jak w `modulon-poc`, dostępne są też polecenia komponentu: `pnpm dev:web`, `p
 - [Next.js: warstwy UI, schematy i tłumaczenia według URL](docs/0206-nextjs-source-structure.pl.md)
 - [Backlog i kryteria odbioru](docs/9999-backlog.pl.md)
 
-Pobrany prototyp źródłowy znajduje się w sąsiednim katalogu `../mobywatel-ai`. Jego analiza nie oznacza migracji do tego repozytorium. Dokumentacja nie jest potwierdzeniem utworzenia zasobów AWS ani działania modelu na koncie użytkownika.
+Dokumentacja nie jest potwierdzeniem utworzenia zasobów AWS ani działania modelu na koncie użytkownika.
 
 Demonstracja ma korzystać z fikcyjnych danych i wyraźnie wskazywać swój charakter. Nie jest oficjalną aplikacją mObywatel ani usługą administracji publicznej.
