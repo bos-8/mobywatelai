@@ -9,6 +9,8 @@ body:has([data-home-workspace]) #main-content { min-height: 0; }
 .workspace-panel-header { display: flex; min-height: 49px; flex-shrink: 0; align-items: center; gap: 10px; border-bottom: 1px solid hsl(var(--border)); padding: 8px 12px 8px 16px; }
 .workspace-panel-header h2 { flex: 1; font-size: 14px; font-weight: 600; }
 .workspace-panel-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 20px; }
+.workspace-lock-toggle { display: flex; width: 100%; min-height: 44px; justify-content: center; gap: 8px; margin-bottom: 20px; }
+.workspace-lock-toggle svg { width: 18px; height: 18px; flex-shrink: 0; }
 .workspace-info + .workspace-info { margin-top: 28px; border-top: 1px solid hsl(var(--border)); padding-top: 24px; }
 .workspace-info h2 { margin: 6px 0 10px; font-size: 18px; font-weight: 600; letter-spacing: -.025em; }
 .workspace-info p { font-size: 14px; line-height: 1.65; color: hsl(var(--muted-foreground)); }

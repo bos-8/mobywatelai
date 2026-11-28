@@ -104,7 +104,7 @@ export function AvatarPicker({ persona, onSelect }: { persona: DemoPersona; onSe
           if (open) { closePicker(); return; }
           closePreview(); setQuery(""); setActiveIndex(DEMO_PERSONAS.findIndex(item => item.id === persona.id)); panel.current?.showPopover();
         }}>
-        <Image src={persona.portrait} width={40} height={52} sizes="40px" alt="" />
+        <Image src={persona.portrait} width={256} height={336} sizes="40px" alt="" />
         <span className="person-picker-name"><strong id={`${id}-value`}>{persona.name}</strong><small>{t("age", { age: persona.age })} · {t(`roles.${persona.role}`)}</small></span>
         <ChevronDown aria-hidden="true" className="person-picker-chevron" />
       </button>
@@ -136,7 +136,7 @@ export function AvatarPicker({ persona, onSelect }: { persona: DemoPersona; onSe
             aria-current={item.id === persona.id ? "true" : undefined} aria-describedby={preview?.persona.id === item.id && !preview.pinned ? previewId : undefined}
             onFocus={event => { setActiveIndex(index); if (event.currentTarget.matches(":focus-visible")) showPreview(item, event.currentTarget, false, true); }}
             onClick={() => choose(item)}>
-            <Image src={item.portrait} width={32} height={42} sizes="32px" alt="" />
+            <Image src={item.portrait} width={256} height={336} sizes="32px" alt="" />
             <span className="person-picker-name"><strong>{item.name}</strong><small>{t("age", { age: item.age })} · {t(`roles.${item.role}`)}</small></span>
             {item.id === persona.id && <Check aria-hidden="true" className="person-picker-check" />}
           </button>

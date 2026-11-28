@@ -165,7 +165,7 @@ Wiek poniżej obliczono dla stałej **daty odniesienia demo: 2026-11-28**. Przys
 ### A18 — Oksana Melnyk
 
 - **Kim jest:** mieszka i pracuje w Polsce; w fixture ma przypisany status ochrony czasowej. Preferuje ukraiński, a w bieżącym zakresie aplikacji korzysta z prostego polskiego.
-- **Dokumenty demo:** Dokument ochrony czasowej `DEMO-A18-TEMP-01`; nie przypisywać automatycznie polskiego mDowodu.
+- **Dokumenty demo:** mDowód zgodnie z późniejszym ustaleniem D-43 oraz dokument ochrony czasowej `DEMO-A18-TEMP-01`. To przypisanie w fikcyjnym katalogu, bez wnioskowania o prawach w rzeczywistych rejestrach.
 - **Co robi:** okazuje dokument i prosi o wyjaśnienie sprawy prostszym językiem. Obsługa ukraińskiego pozostaje propozycją rozszerzenia.
 - **Scenariusz danych:** dobór właściwych pól potwierdzenia dla innego typu dokumentu. Model nie może dopisać obywatelstwa ani uprawnienia, których nie ma w danych.
 

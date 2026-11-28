@@ -1,5 +1,73 @@
 {
   "home": {
+    "qr": {
+      "title": "Kody QR",
+      "back": "Wróć",
+      "mode": "Rodzaj kodu",
+      "modes": {
+        "scan": "Skanuj",
+        "identity": "Mój mDowód",
+        "emergency": "Ratunkowy"
+      },
+      "scanner": "Skaner kodów QR",
+      "cameraPreview": "Podgląd aparatu",
+      "status": {
+        "idle": "Zeskanuj kod QR",
+        "starting": "Uruchamianie aparatu…",
+        "scanning": "Skanowanie…",
+        "processing": "Odczytywanie zdjęcia…"
+      },
+      "aim": "Skieruj aparat na kod QR. Odczyt zatrzyma aparat.",
+      "cameraHint": "Włącz aparat lub wybierz zdjęcie z kodem QR.",
+      "startCamera": "Włącz aparat",
+      "stopCamera": "Zatrzymaj aparat",
+      "fromImage": "Wczytaj ze zdjęcia",
+      "emergencyCard": "Karta ratunkowa",
+      "identityDocument": "mDowód",
+      "qrDescription": "Kod QR osoby: {name}",
+      "identityHint": "Druga osoba może zeskanować kod, aby odczytać imię, nazwisko i wiek.",
+      "emergencyHint": "Kod dla upoważnionej osoby: choroby, leki, grupa krwi i kontakt alarmowy.",
+      "receivedData": "Odczytane dane",
+      "reader": "Odczytujesz jako: {name}",
+      "age": "Wiek: {age}",
+      "fields": {
+        "conditions": "Choroby",
+        "medications": "Przyjmowane leki",
+        "allergies": "Alergie",
+        "bloodGroup": "Grupa krwi (deklarowana)",
+        "contact": "Osoba do powiadomienia"
+      },
+      "conditions": {
+        "epilepsy": "Padaczka",
+        "diabetes": "Cukrzyca"
+      },
+      "medications": {
+        "lamotrigine": "Lamotrygina",
+        "insulin": "Insulina"
+      },
+      "relationships": {
+        "sister": "siostra",
+        "wife": "żona"
+      },
+      "notProvided": "Nie podano",
+      "phoneNotProvided": "Numer telefonu nie został podany",
+      "declaredData": "Źródło: posiadacz karty. Aktualność i dane medyczne niepotwierdzone.",
+      "sharingOff": "Udostępnianie karty ratunkowej jest wyłączone lub karta nie została uzupełniona.",
+      "lock": "Zablokuj telefon",
+      "locked": "Telefon zablokowany",
+      "unlock": "Odblokuj",
+      "errors": {
+        "secureContext": "Aparat wymaga bezpiecznego połączenia HTTPS. Możesz też wczytać zdjęcie kodu.",
+        "cameraDenied": "Brak zgody na aparat. Włącz dostęp w ustawieniach przeglądarki lub wczytaj zdjęcie.",
+        "cameraMissing": "Nie znaleziono aparatu. Wczytaj zdjęcie kodu QR.",
+        "cameraBusy": "Aparat jest zajęty. Zamknij inną aplikację korzystającą z aparatu i spróbuj ponownie.",
+        "cameraFailed": "Nie udało się uruchomić aparatu. Spróbuj ponownie lub wczytaj zdjęcie.",
+        "imageFailed": "Nie znaleziono czytelnego kodu QR na zdjęciu. Wybierz wyraźniejsze zdjęcie.",
+        "imageTooLarge": "Zdjęcie może mieć maksymalnie 10 MB.",
+        "unsupported": "Ten kod nie jest obsługiwany. Zeskanuj kod udostępniony w tej aplikacji.",
+        "denied": "Ten profil nie ma uprawnienia do odczytu cudzej karty ratunkowej."
+      }
+    },
     "eyebrow": "Twoja aplikacja",
     "lead": "Twoje sprawy, prostszym językiem.",
     "description": "Tu powstaje nowy sposób załatwiania spraw urzędowych.",

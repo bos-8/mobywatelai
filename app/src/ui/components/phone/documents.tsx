@@ -25,11 +25,11 @@ const visuals: Record<DemoDocumentKind, DocumentVisual> = {
 
 function DocumentPortrait({ persona }: { persona: DemoPersona }) {
   return <span className="phone-avatar" aria-hidden="true">
-    <Image src={persona.portrait} width={74} height={96} sizes="74px" alt="" />
+    <Image src={persona.portrait} width={256} height={336} sizes="74px" alt="" />
   </span>;
 }
 
-export function PhoneDocuments({ persona, onSelect }: { persona: DemoPersona; onSelect: (title: string) => void }) {
+export function PhoneDocuments({ persona, onSelect }: { persona: DemoPersona; onSelect: (title: string, kind: DemoDocumentKind) => void }) {
   const t = useTranslations("home.phone");
   return <section aria-label={t("documents")} data-phone-persona={persona.id}>
     <div className="phone-heading"><h1>{t("documents")}</h1><span>{t("documentCount", { count: persona.documents.length })}</span></div>
@@ -40,7 +40,7 @@ export function PhoneDocuments({ persona, onSelect }: { persona: DemoPersona; on
         return <Card key={kind} title={title} aria-label={title} icon={<Icon />}
           footer={t("details")} className="phone-document" data-phone-document={kind}
           appearance={{ backgroundColor, backgroundImage: image ? `url("${image}")` : undefined, color: "#fff" }}
-          style={{ "--card-index": index } as CSSProperties} onClick={() => onSelect(title)}>
+          style={{ "--card-index": index } as CSSProperties} onClick={() => onSelect(title, kind)}>
           {kind === "vehicle" ? <span className="phone-vehicle-content"><CarFront aria-hidden="true" /><span>{t("vehicleLabel")}</span></span>
             : <span className="phone-identity-content"><DocumentPortrait persona={persona} />
               <span><strong>{persona.name}</strong><small>{kind === "driving" ? (persona.id === "A08" ? "B / C / CE" : "B") : t("cardHolder")}</small></span>

@@ -8,9 +8,9 @@ Strona główna pokazuje demonstrację w ramce telefonu w stylu Samsung S25 Ultr
 
 Panel zawiera selektor 18 fikcyjnych osób z wyszukiwaniem oraz podglądem informacji po najechaniu, z klawiatury i przyciskiem informacji na ekranie dotykowym. Wybór aktualizuje imię, nowy portret i przypisane karty telefonu; każda osoba ma mDowód. Karty dokumentów nie mają szewronów. [Opisy osób, prompty i małe portrety WebP](docs/0111-avatar-portraits.pl.md) oraz [struktura komponentów](docs/0206-nextjs-source-structure.pl.md) opisują wykonany zakres.
 
-Podstawowe dane [18 awatarów](docs/0107-avatar-catalog.pl.md) działają w lokalnym stanie widoku. [Równoległe sesje i wymiana QR](docs/0207-multi-session-qr.pl.md), [zgłaszanie zagrożeń i SOS](docs/0106-danger-reporting-sos.pl.md), [scenariusze i Obywatel Check](docs/0108-scenarios-citizen-check.pl.md) oraz [moduły zdrowotne](docs/0109-health-card-modules.pl.md) pozostają do implementacji. Wybranie osoby nie tworzy sesji serwerowej ani wymiany danych między urządzeniami.
+Podstawowe dane [18 awatarów](docs/0107-avatar-catalog.pl.md) działają w lokalnym stanie widoku. Dodano skaner QR z aparatu lub zdjęcia, własny QR mDowodu i fikcyjną kartę ratunkową dostępną z blokady aplikacji. Próbę A16 → lekarka A14 oraz wymagania dla Bielika opisuje [QR ratunkowy i asystent z narzędziami](docs/0112-qr-emergency-bielik-tools.pl.md). [Równoległe sesje i bezpieczna wymiana QR](docs/0207-multi-session-qr.pl.md), [zgłaszanie zagrożeń i SOS](docs/0106-danger-reporting-sos.pl.md), pełne [scenariusze i Obywatel Check](docs/0108-scenarios-citizen-check.pl.md) oraz [moduły zdrowotne](docs/0109-health-card-modules.pl.md) pozostają do implementacji. Odczyt QR fixture nie tworzy sesji serwerowej, nie potwierdza zawodu lekarza i nie daje dostępu z systemowej blokady telefonu.
 
-W bazowym demo persony, dokumenty i wyniki symulowanych operacji są stałymi mockami wspólnymi dla urządzeń. LLM generuje odpowiedzi na ich podstawie. Rozmowy, zgody i stan wymiany QR pozostają osobne; dane fikcyjnego obywatela nie zmieniają się przez wypowiedź modelu.
+W bazowym demo persony, dokumenty i wyniki symulowanych operacji są stałymi mockami wspólnymi dla urządzeń. Po integracji LLM będzie generował odpowiedzi na ich podstawie. Rozmowy, zgody i stan bezpiecznej wymiany QR będą osobne; dane fikcyjnego obywatela nie zmieniają się przez wypowiedź modelu.
 
 ## Podział repozytorium
 
@@ -41,6 +41,8 @@ pnpm dev
 ```
 
 DEV: `https://dev.mobywatelai.local:3000`. Nazwa musi wskazywać `127.0.0.1`, a pliki certyfikatu istnieć lokalnie. Wariant bez TLS: `pnpm dev:http`, następnie `http://localhost:3000`.
+
+Telefon w tej samej sieci: zatrzymaj dotychczasowy DEV i uruchom `pnpm dev:http`. Launcher nasłuchuje na `0.0.0.0` i wypisuje adresy `LAN URL`; na telefonie otwórz adres IP komputera z portem 3000. Jeśli zapora Windows wyświetli pytanie, dopuść Node.js w sieci prywatnej. HTTPS na telefonie wymaga dodatkowo zaufania publicznemu CA mkcert i lokalnego DNS kierującego `dev.mobywatelai.local` na komputer; sam certyfikat domenowy nie obejmuje adresu IP.
 
 ```powershell
 pnpm check

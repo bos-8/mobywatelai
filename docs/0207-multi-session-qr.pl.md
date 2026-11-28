@@ -9,7 +9,13 @@ tags: [architecture, sessions, qr, sharing, demo, contracts]
 
 Użytkownik wymaga równoczesnego uruchomienia kilku osób: np. A16 na komputerze i A14 na telefonie. Telefon ma zeskanować kod z ekranu komputera i sprawdzić wybrany dokument lub zakres danych A16, zachowując własną tożsamość A14. Możliwy jest też kierunek odwrotny, jeżeli urządzenie skanujące ma odpowiednie wejście obrazu.
 
-Wymaganie jest uzgodnione; poniższy protokół, nazwy identyfikatorów i endpointy są projektem do implementacji. Aktualna aplikacja ma lokalny przełącznik A01–A18, ale nie ma sesji domenowych ani skanera/wymiany QR. Katalog danych: [awatary](0107-avatar-catalog.pl.md); [portrety i wybór UI](0111-avatar-portraits.pl.md).
+Wymaganie jest uzgodnione; poniższy protokół, nazwy identyfikatorów i endpointy nadal są projektem do implementacji. Aktualna aplikacja ma lokalny przełącznik A01–A18, skaner aparatu/zdjęcia oraz kody tożsamości i ratunkowy wskazujące publiczne fixture. Nie ma jeszcze sesji domenowych, tokenów zgody ani backendowej wymiany. Katalog danych: [awatary](0107-avatar-catalog.pl.md); [portrety i wybór UI](0111-avatar-portraits.pl.md).
+
+## Wykonany skaner fixture
+
+`schema/qr.ts` ogranicza parser do formatu `mobywatelai:1:identity:A16` albo `mobywatelai:1:emergency:A16` i znanych person. `schema/emergency-cards.ts` definiuje fikcyjną kartę A16 z udostępnieniem oraz A17 bez zgody. `phone/qr-panel.tsx`, `qr-capture.tsx` i `qr-result.tsx` odpowiadają za ekran, aparat/plik i odczyt. Skan nie zmienia aktywnej osoby czytającego. Ten wariant działa na różnych urządzeniach dzięki temu samemu katalogowi, bez tworzenia `contextId` czy wymiany serwerowej.
+
+To nie jest realizacja tokenowego protokołu opisanego niżej. Identyfikator osoby jest jawny i stały; nie ma ważności, odwołania, atomowego zużycia ani ochrony prawdziwych danych. A14/A15 są rolami pokazu, a nie zweryfikowanymi lekarzami. Szczegóły zakresu danych, blokady i próby dwóch urządzeń: [QR ratunkowy i Bielik](0112-qr-emergency-bielik-tools.pl.md).
 
 ## Stałe mocki i oddzielne sesje
 

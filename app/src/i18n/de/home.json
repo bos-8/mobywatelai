@@ -1,5 +1,73 @@
 {
   "home": {
+    "qr": {
+      "title": "QR-Codes",
+      "back": "Zurück",
+      "mode": "Art des Codes",
+      "modes": {
+        "scan": "Scannen",
+        "identity": "Mein Ausweis",
+        "emergency": "Notfall"
+      },
+      "scanner": "QR-Code-Scanner",
+      "cameraPreview": "Kameravorschau",
+      "status": {
+        "idle": "QR-Code scannen",
+        "starting": "Kamera wird gestartet…",
+        "scanning": "Scannen…",
+        "processing": "Bild wird gelesen…"
+      },
+      "aim": "Richte die Kamera auf einen QR-Code. Nach dem Lesen wird die Kamera gestoppt.",
+      "cameraHint": "Starte die Kamera oder wähle ein Bild mit einem QR-Code.",
+      "startCamera": "Kamera starten",
+      "stopCamera": "Kamera stoppen",
+      "fromImage": "Aus Bild lesen",
+      "emergencyCard": "Notfallkarte",
+      "identityDocument": "Digitaler Ausweis",
+      "qrDescription": "QR-Code für {name}",
+      "identityHint": "Eine andere Person kann den Code scannen, um Name und Alter zu lesen.",
+      "emergencyHint": "Für berechtigte Personen: Erkrankungen, Medikamente, Blutgruppe und Notfallkontakt.",
+      "receivedData": "Gelesene Daten",
+      "reader": "Lesendes Profil: {name}",
+      "age": "Alter: {age}",
+      "fields": {
+        "conditions": "Erkrankungen",
+        "medications": "Aktuelle Medikamente",
+        "allergies": "Allergien",
+        "bloodGroup": "Blutgruppe (Eigenangabe)",
+        "contact": "Notfallkontakt"
+      },
+      "conditions": {
+        "epilepsy": "Epilepsie",
+        "diabetes": "Diabetes"
+      },
+      "medications": {
+        "lamotrigine": "Lamotrigin",
+        "insulin": "Insulin"
+      },
+      "relationships": {
+        "sister": "Schwester",
+        "wife": "Ehefrau"
+      },
+      "notProvided": "Nicht angegeben",
+      "phoneNotProvided": "Keine Telefonnummer angegeben",
+      "declaredData": "Quelle: Karteninhaber. Aktualität und medizinische Angaben sind nicht bestätigt.",
+      "sharingOff": "Die Freigabe der Notfallkarte ist deaktiviert oder die Karte wurde nicht ausgefüllt.",
+      "lock": "Telefon sperren",
+      "locked": "Telefon gesperrt",
+      "unlock": "Entsperren",
+      "errors": {
+        "secureContext": "Die Kamera benötigt eine sichere HTTPS-Verbindung. Alternativ kannst du ein QR-Bild hochladen.",
+        "cameraDenied": "Kein Kamerazugriff. Erlaube ihn in den Browsereinstellungen oder lade ein Bild hoch.",
+        "cameraMissing": "Keine Kamera gefunden. Lade ein Bild des QR-Codes hoch.",
+        "cameraBusy": "Die Kamera wird verwendet. Schließe die andere Anwendung und versuche es erneut.",
+        "cameraFailed": "Die Kamera konnte nicht gestartet werden. Versuche es erneut oder lade ein Bild hoch.",
+        "imageFailed": "Kein lesbarer QR-Code gefunden. Wähle ein deutlicheres Bild.",
+        "imageTooLarge": "Das Bild darf höchstens 10 MB groß sein.",
+        "unsupported": "Dieser Code wird nicht unterstützt. Scanne einen Code aus dieser Anwendung.",
+        "denied": "Dieses Profil darf die Notfallkarte einer anderen Person nicht lesen."
+      }
+    },
     "eyebrow": "Ihre App",
     "lead": "Ihre Behördengänge, einfach erklärt.",
     "description": "Hier entsteht ein einfacherer Weg, behördliche Angelegenheiten zu erledigen.",

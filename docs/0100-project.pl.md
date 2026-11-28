@@ -20,4 +20,6 @@ tags: [project, requirements, reference]
 Realizację opisują [architektura](0200-architecture.pl.md) i [backlog](9999-backlog.pl.md).
 Portrety i sposób wyboru postaci: [szczegółowe opisy, prompty i selektor osób](0111-avatar-portraits.pl.md).
 
+[Skaner, QR ratunkowy i Bielik z narzędziami](0112-qr-emergency-bielik-tools.pl.md) opisują wykonany odczyt fikcyjnych kart oraz docelowe uprawnienia lekarza, pomoc seniorom, potwierdzanie zmian i zgłaszanie zagrożeń.
+
 [Mapa dokumentacji](0000-overview.md)

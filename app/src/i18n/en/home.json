@@ -1,5 +1,73 @@
 {
   "home": {
+    "qr": {
+      "title": "QR codes",
+      "back": "Back",
+      "mode": "Code type",
+      "modes": {
+        "scan": "Scan",
+        "identity": "My digital ID",
+        "emergency": "Emergency"
+      },
+      "scanner": "QR code scanner",
+      "cameraPreview": "Camera preview",
+      "status": {
+        "idle": "Scan a QR code",
+        "starting": "Starting camera…",
+        "scanning": "Scanning…",
+        "processing": "Reading image…"
+      },
+      "aim": "Point the camera at a QR code. The camera stops after reading it.",
+      "cameraHint": "Start the camera or choose an image containing a QR code.",
+      "startCamera": "Start camera",
+      "stopCamera": "Stop camera",
+      "fromImage": "Read from image",
+      "emergencyCard": "Emergency card",
+      "identityDocument": "Digital ID",
+      "qrDescription": "QR code for {name}",
+      "identityHint": "Another person can scan this code to read the name and age.",
+      "emergencyHint": "For an authorized reader: conditions, medications, blood group and emergency contact.",
+      "receivedData": "Received information",
+      "reader": "Reading as: {name}",
+      "age": "Age: {age}",
+      "fields": {
+        "conditions": "Medical conditions",
+        "medications": "Current medications",
+        "allergies": "Allergies",
+        "bloodGroup": "Blood group (self-reported)",
+        "contact": "Emergency contact"
+      },
+      "conditions": {
+        "epilepsy": "Epilepsy",
+        "diabetes": "Diabetes"
+      },
+      "medications": {
+        "lamotrigine": "Lamotrigine",
+        "insulin": "Insulin"
+      },
+      "relationships": {
+        "sister": "sister",
+        "wife": "wife"
+      },
+      "notProvided": "Not provided",
+      "phoneNotProvided": "No phone number provided",
+      "declaredData": "Source: card holder. Currency and medical information are unverified.",
+      "sharingOff": "Emergency card sharing is disabled or the card has not been completed.",
+      "lock": "Lock phone",
+      "locked": "Phone locked",
+      "unlock": "Unlock",
+      "errors": {
+        "secureContext": "The camera requires a secure HTTPS connection. You can also upload a QR code image.",
+        "cameraDenied": "Camera permission was denied. Enable it in browser settings or upload an image.",
+        "cameraMissing": "No camera found. Upload an image of the QR code.",
+        "cameraBusy": "The camera is in use. Close the other application and try again.",
+        "cameraFailed": "Unable to start the camera. Try again or upload an image.",
+        "imageFailed": "No readable QR code found. Choose a clearer image.",
+        "imageTooLarge": "The image must not exceed 10 MB.",
+        "unsupported": "Unsupported code. Scan a code shared by this application.",
+        "denied": "This profile is not authorized to read another person's emergency card."
+      }
+    },
     "eyebrow": "Your app",
     "lead": "Your public services, in plain language.",
     "description": "A simpler way to handle administrative matters is taking shape here.",

@@ -4,6 +4,9 @@
 .person-picker-trigger { display: flex; flex: 1; min-width: 0; min-height: 76px; align-items: center; gap: 12px; border: 1px solid hsl(var(--border)); border-radius: 14px; background: hsl(var(--card)); padding: 10px 12px; color: hsl(var(--card-foreground)); text-align: left; cursor: pointer; }
 .person-picker-trigger:hover, .person-picker-trigger[aria-expanded="true"] { border-color: hsl(var(--foreground) / .45); }
 .person-picker-trigger img, .person-picker-option img, .persona-preview-heading img { display: block; flex-shrink: 0; border-radius: 7px; object-fit: cover; background: hsl(var(--muted)); }
+.person-picker-trigger img { width: 40px; height: auto; }
+.person-picker-option img { width: 32px; height: auto; }
+.persona-preview-heading img { width: 48px; height: auto; }
 .person-picker-name { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 4px; }
 .person-picker-name strong { overflow-wrap: anywhere; font-size: 14px; line-height: 1.25; font-weight: 600; }
 .person-picker-name small { font-size: 11px; line-height: 1.4; color: hsl(var(--muted-foreground)); }

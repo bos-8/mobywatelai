@@ -38,6 +38,8 @@ Przy dwuznacznym opisie należy dopytać krótko, bez blokowania kontaktu alarmo
 
 ## SOS medyczny, karta i QR
 
+Działa już skaner aparatu/zdjęcia i odczyt fikcyjnej karty A16, z lekami, chorobą, deklarowaną grupą krwi i kontaktem. Blokada jest ekranem wewnątrz WEB. Prawdziwe uprawnienia lekarza, systemowa blokada, alerty i przekazanie zgłoszenia pozostają wymaganiami: [zakres QR oraz narzędzia Bielika](0112-qr-emergency-bielik-tools.pl.md).
+
 Wymagania użytkownika:
 
 - Role poszkodowanego, świadka i pomagającego; przypadek zasłabnięcia oraz wypadku konkretnej osoby.

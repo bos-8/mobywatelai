@@ -9,7 +9,7 @@ This repository contains a Next.js application bootstrap in `app/`, documentatio
 
 The homepage includes a responsive phone preview and a right-hand panel. On desktop, the panel defaults to half the viewport, resizes with a handle, and pushes the navbar, main content and footer together. The preview has a local clock, a fixed red DEMO label and a touch-style mouse cursor. Administrative actions and AI replies remain unimplemented; the backlog distinguishes completed UI from pending integration and acceptance checks.
 
-The panel includes a searchable person picker with 18 newly generated compact portraits and rich hover, keyboard and touch previews. Explicit selection updates the phone's name, portrait and assigned cards; every persona has a mock digital ID. Document cards have no chevrons. Domain sessions and QR exchange remain pending. The project chapter links the detailed appearance descriptions and generation prompts.
+The panel includes a searchable person picker with 18 newly generated compact portraits and rich hover, keyboard and touch previews. Explicit selection updates the phone's name, portrait and assigned cards; every persona has a mock digital ID. Document cards have no chevrons. The app now scans camera/image QR codes referencing fixed identity or emergency fixtures and provides an app-level lock screen. Secure domain sessions, verified medical roles and server-mediated QR exchange remain pending. The project chapter links detailed QR/Bielik requirements as well as portrait prompts.
 
 The agreed target is Next.js for web and server, hosted on Amazon Lightsail behind a Lightsail load balancer in Frankfurt (`eu-central-1`). The AI integration uses Amazon Bedrock AgentCore and Qwen3 32B (`qwen.qwen3-32b-v1:0`) from Amazon Bedrock.
 
@@ -27,7 +27,7 @@ The root pnpm workspace follows the `modulon-poc` command convention: `pnpm dev`
 
 ## Status and evidence
 
-- Next.js lint, type checks, production build and runtime smoke checks passed at the UI milestones. Type/lint, production build and whitespace checks were repeated before publication, including the final card-chevron removal; browser checks were not rerun after that change. Domain workflows and cloud integration are pending.
+- The QR update passed type checks, lint, production build, fixture policy checks and Edge DEV/production smoke checks. Camera processing used a controlled video stream; physical phone-camera acceptance, verified medical roles, domain sessions and cloud integration remain pending.
 - DEV HTTPS was verified with the local certificate and correct hostname. System hostname mapping and container QA remain to be configured.
 - The downloaded reference project is a separate sibling directory, `../mobywatel-ai`, not application source in this repository.
 - Offline checks of that reference project passed as described in the project chapter.

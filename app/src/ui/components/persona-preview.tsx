@@ -65,7 +65,7 @@ export function PersonaPreview({ id, preview, fallback, onClose, onEnter, onLeav
     className="persona-preview" data-persona-preview={preview?.persona.id} style={{ visibility: "hidden" }}
     onPointerEnter={onEnter} onPointerLeave={onLeave}>
     <div className="persona-preview-heading">
-      <Image src={person.portrait} width={48} height={63} sizes="48px" alt="" />
+      <Image src={person.portrait} width={256} height={336} sizes="48px" alt="" />
       <strong>{person.name}</strong>
       {preview?.pinned && <button type="button" className="person-picker-icon" aria-label={t("closeDetails")} onClick={() => onClose(true)}><X aria-hidden="true" /></button>}
     </div>

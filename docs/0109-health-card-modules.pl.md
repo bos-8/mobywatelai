@@ -7,6 +7,8 @@ tags: [health, conditions, sos, modules, consent, demo]
 
 ## Status i zakres
 
+Wykonany podzbiór: skaner QR i fikcyjna karta ratunkowa A16. Dane leków, choroby, deklarowanej grupy krwi i osoby do powiadomienia są stałymi fixture. A17 ma wyłączone udostępnienie. To odczyt w pokazie, bez integracji medycznej, prawdziwego uwierzytelniania lekarza i dostępu z systemowej blokady. [Szczegóły implementacji i celu](0112-qr-emergency-bielik-tools.pl.md).
+
 Użytkownik rozszerzył kartę zdrowia o choroby, np. padaczkę, oraz poprosił o listę i opisy możliwych modułów. Poniższy katalog jest propozycją funkcjonalną do wyboru i implementacji. Nie wykonano formularzy, instrukcji medycznych, integracji zdrowotnych ani prawdziwego SOS. „mPacjent” pozostaje roboczą nazwą naszej karty DEMO.
 
 Katalog rozwija [Obywatel Check](0108-scenarios-citizen-check.pl.md) i [zasady SOS](0106-danger-reporting-sos.pl.md). Moduły należą do uzgodnionej aplikacji Next.js oraz wspólnego API Harness. Dane zdrowotne i rezultaty pozostają stałymi, fikcyjnymi mockami według D-33; model generuje wypowiedź na ich podstawie.

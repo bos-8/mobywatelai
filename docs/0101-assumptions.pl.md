@@ -103,6 +103,14 @@ Przy zagrożeniu na torach kontakt alarmowy nie może czekać na model, zdjęcie
 | D-42 | Najechanie na osobę pokazuje większy podgląd z tabelką: imię, nazwisko, wiek i krótki opis | Podgląd działa także przy fokusie z klawiatury. Osobny przycisk informacji otwiera go dotykiem, bez wyboru osoby; Escape zamyka podgląd |
 | D-43 | Każda z 18 osób musi mieć mDowód | Wspólne przypisanie w mockach, także A01 i A18; inne karty nadal zależą od profilu. To założenie interfejsu demonstracji, bez oceny uprawnień w rzeczywistych rejestrach |
 | D-44 | Karty dokumentów na ekranie telefonu nie pokazują szewronów | Usunięto ikonę z `PhoneDocuments`; karta nadal jest przyciskiem. Wspólny `Card` zachowuje opcjonalny slot `trailing` do innych zastosowań |
+| D-45 | Skaner QR działa z aparatu i zdjęcia; osobne kody tożsamości i karty ratunkowej | Wykonano odczyt lokalnych fixture, bez sesji wymiany i bez obsługi kodów oficjalnego mObywatela |
+| D-46 | QR ratunkowy jest dostępny z blokady; lekarz może szybko odczytać wcześniej udostępnione leki, choroby, grupę krwi i kontakt | W WEB wykonano blokadę aplikacji oraz scenariusz A16 → A14/A15. Systemowa blokada i backendowe potwierdzenie uprawnień lekarza pozostają do implementacji |
+| D-47 | Polski moduł Bielika ma korzystać z szerokiego katalogu wąskich narzędzi; duży model nie jest koniecznym założeniem | Kierunek użytkownika; wystarczalność mniejszego modelu wymaga pomiaru. Bazowy Qwen i API Harness nie są automatycznie zmieniane |
+| D-48 | Senior może zapytać o zastrzeżenie PESEL, utratę dowodu i oszustwa na wnuczka lub policjanta | Wymagania dla rozmowy i kontrolowanych instrukcji; nie są działającą integracją urzędową |
+| D-49 | Bielik może zaproponować zmianę motywu, zapytać o zgodę i zastosować ją w aplikacji | Docelowe narzędzie lokalne z potwierdzeniem; model i wywołanie narzędzia nie są jeszcze podłączone |
+| D-50 | Bielik pomaga zgłosić auto na torach, awarie i inne niebezpieczne sytuacje | Kontakt alarmowy i przygotowane instrukcje są niezależne od LLM. Automatyczne przekazanie wymaga odbiorcy, integracji i potwierdzenia dostarczenia |
+
+Zakres wykonany i docelowy dla D-45–D-50 rozdziela [QR ratunkowy i Bielik z narzędziami](0112-qr-emergency-bielik-tools.pl.md).
 
 [Katalog 16 scenariuszy i 12 checków](0108-scenarios-citizen-check.pl.md) zawiera propozycje przypisań do awatarów, terminy, źródła i kryteria odbioru. Przygotowane dane i wyniki nadal są stałymi mockami według D-33. Rozbudowa katalogu nie oznacza wyboru zakresu P0-01 ani wdrożenia funkcji.
 

@@ -28,6 +28,7 @@ export function HomeWorkspace({ languageCookieName }: { languageCookieName: stri
   const [widthPercent, setWidthPercent] = useState(50);
   const [resizing, setResizing] = useState(false);
   const [personaId, setPersonaId] = useState<DemoPersonaId>(DEFAULT_PERSONA_ID);
+  const [phoneLocked, setPhoneLocked] = useState(false);
   const persona = getDemoPersona(personaId);
   const desktop = useSyncExternalStore(subscribeDesktop, desktopSnapshot, serverDesktop);
 
@@ -68,10 +69,24 @@ export function HomeWorkspace({ languageCookieName }: { languageCookieName: stri
 
   const closeOverlay = () => { overlay.current?.close(); setOverlayOpen(false); };
   const openOverlay = () => { overlay.current?.showModal(); setOverlayOpen(true); };
+  const selectPersona = (next: DemoPersonaId) => {
+    if (next === personaId) return;
+    setPhoneLocked(false); setPersonaId(next);
+  };
+  const togglePhoneLock = () => setPhoneLocked(value => !value);
+  const unlockPhone = () => {
+    setPhoneLocked(false);
+    requestAnimationFrame(() => {
+      const target = desktop ? workspace.current?.querySelector<HTMLButtonElement>(".workspace-panel [data-phone-lock-toggle]")
+        : workspace.current?.querySelector<HTMLButtonElement>("[data-phone-menu]");
+      if (target && !target.closest("[inert]")) target.focus();
+      else rail.current?.focus();
+    });
+  };
 
   return <div ref={workspace} className="home-workspace" data-home-workspace data-expanded={expanded} data-resizing={resizing}>
     <div className="phone-stage">
-      <PhonePreview><PhoneScreen key={persona.id} persona={persona} onOpenMenu={openOverlay} menuOpen={overlayOpen} menuId={`${id}-overlay`} /></PhonePreview>
+      <PhonePreview locked={phoneLocked} onToggleLock={togglePhoneLock}><PhoneScreen key={`${persona.id}:${phoneLocked}`} persona={persona} locked={phoneLocked} onUnlock={unlockPhone} onOpenMenu={openOverlay} menuOpen={overlayOpen} menuId={`${id}-overlay`} /></PhonePreview>
     </div>
     <div className="workspace-sidebar">
       <div className="workspace-rail">
@@ -102,11 +117,17 @@ export function HomeWorkspace({ languageCookieName }: { languageCookieName: stri
             setExpanded(false); requestAnimationFrame(() => rail.current?.focus());
           }}><ChevronBarRight aria-hidden="true" /></Button>
         </header>
-        <WorkspacePanelContent persona={persona} onSelectPersona={setPersonaId} active={desktop && expanded} showControls={false} languageCookieName={languageCookieName} onNavigate={closeOverlay} />
+        <WorkspacePanelContent persona={persona} onSelectPersona={selectPersona} phoneLocked={phoneLocked} onTogglePhoneLock={togglePhoneLock} active={desktop && expanded} showControls={false} languageCookieName={languageCookieName} onNavigate={closeOverlay} />
       </aside>
     </div>
     <dialog ref={overlay} id={`${id}-overlay`} className="workspace-overlay" aria-labelledby={`${id}-overlay-title`}
-      onClose={() => setOverlayOpen(false)}
+      onClose={() => {
+        setOverlayOpen(false);
+        requestAnimationFrame(() => {
+          const controls = workspace.current?.querySelectorAll<HTMLButtonElement>("[data-phone-menu], [data-aside-toggle], [data-phone-lock-toggle]");
+          Array.from(controls || []).find(control => control.getClientRects().length > 0 && !control.closest("[inert]"))?.focus();
+        });
+      }}
       onKeyDown={event => {
         if (event.key !== "Tab" || event.defaultPrevented) return;
         const controls = Array.from(event.currentTarget.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input:not([disabled]), summary, [tabindex="0"]'))
@@ -124,7 +145,7 @@ export function HomeWorkspace({ languageCookieName }: { languageCookieName: stri
         <Phone aria-hidden="true" className="size-4" /><h2 id={`${id}-overlay-title`}>{t("title")}</h2>
         <Button size="sm" className="size-8 p-0" aria-label={t("close")} title={t("close")} onClick={closeOverlay}><X aria-hidden="true" /></Button>
       </header>
-      <WorkspacePanelContent persona={persona} onSelectPersona={setPersonaId} active={overlayOpen} showControls languageCookieName={languageCookieName} onNavigate={closeOverlay} />
+      <WorkspacePanelContent persona={persona} onSelectPersona={selectPersona} phoneLocked={phoneLocked} onTogglePhoneLock={togglePhoneLock} active={overlayOpen} showControls languageCookieName={languageCookieName} onNavigate={closeOverlay} />
     </dialog>
   </div>;
 }

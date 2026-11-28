@@ -46,7 +46,9 @@ Wejście na `/` przekierowuje do `/pl`; dostępne są też `/en` i `/de`. API zd
 
 Launcher ustala katalog aplikacji na podstawie własnego pliku i korzysta z `@next/env`, zachowując kolejność ładowania env Next.js. Port pobiera z `PORT`, a ścieżki TLS rozwiązuje względem `app/`, zgodnie z `CERTS_DIR`, `TLS_CERT_PEM` i `TLS_CERT_KEY`. Brak certyfikatu zatrzymuje start HTTPS; nie generuje nowego CA i nie wyłącza weryfikacji certyfikatów.
 
-DEV słucha tylko na `127.0.0.1`. Nie uruchamia automatycznie usług AWS, Docker ani procesu integracji z Harness.
+DEV słucha na `0.0.0.0`, więc przyjmuje połączenia z localhost i innych urządzeń w sieci lokalnej. `allowedDevOrigins` obejmuje nazwę DEV, jawny loopback `127.0.0.1`/`[::1]` oraz aktualne adresy IPv4 interfejsów komputera, aby zasoby DEV i HMR działały także po wejściu przez IP. Nie używa globalnego wildcardu. Zmiana adresu sieciowego wymaga restartu DEV. Launcher nie uruchamia automatycznie usług AWS, Docker ani procesu integracji z Harness.
+
+Użytkownik potwierdził dostęp HTTPS z telefonu w sieci lokalnej. Po dodaniu loopback sprawdzono rzeczywisty handshake HMR z Origin `127.0.0.1`: odpowiedź 101. Strona i skrypt JS zwróciły 200, podobnie jak nowe `/favicon.ico` i `/icon.svg`. Komunikat launchera wskazuje HTTPS jako działający wariant sieciowy z odpowiednim DNS i CA; HTTP jest opcjonalny.
 
 Jawny wariant bez TLS:
 
@@ -55,6 +57,12 @@ pnpm dev:http
 ```
 
 Otwórz `http://localhost:3000`. Tryb HTTP nie korzysta z certyfikatu i nie zmienia pliku env.
+
+### Telefon w sieci lokalnej
+
+Zatrzymaj poprzedni serwer używający tego portu, uruchom `pnpm dev:http` i otwórz na telefonie adres `LAN URL` wypisany dla fizycznego interfejsu komputera. Telefon i komputer muszą być w tej samej sieci z komunikacją między urządzeniami. Nie wybieraj adresu wirtualnego interfejsu WSL/Hyper-V. Jeżeli Windows pyta o połączenia przychodzące Node.js, zezwól na dostęp w sieci prywatnej. Nie zmienia się automatycznie zapory ani konfiguracji routera.
+
+Przy HTTPS telefon potrzebuje zaufania publicznemu certyfikatowi CA mkcert oraz rozwiązywania `dev.mobywatelai.local` na adres LAN komputera. Certyfikat `*.mobywatelai.local` nie obejmuje surowego adresu IP. Klucz prywatny CA pozostaje na komputerze; do podglądu przez HTTP nie potrzeba instalowania CA ani modyfikowania DNS.
 
 ## Kontrole i tryb produkcyjny aplikacji
 

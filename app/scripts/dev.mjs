@@ -1,6 +1,7 @@
 import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
 import { createRequire } from "node:module";
+import { networkInterfaces } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import nextEnv from "@next/env";
@@ -34,7 +35,7 @@ try {
     require.resolve("next/dist/bin/next"),
     "dev",
     "--hostname",
-    "127.0.0.1",
+    "0.0.0.0",
     "--port",
     port,
   ];
@@ -68,7 +69,19 @@ try {
     );
   }
 
-  console.log(`DEV URL: ${useHttp ? "http" : "https"}://${hostname}:${port}`);
+  console.log(`DEV URL: ${useHttp ? "http://localhost" : `https://${hostname}`}:${port}`);
+  if (useHttp) {
+    for (const [name, addresses] of Object.entries(networkInterfaces())) {
+      for (const address of addresses || []) {
+        if (address.family === "IPv4" && !address.internal) {
+          console.log(`LAN URL (${name}): http://${address.address}:${port}`);
+        }
+      }
+    }
+  } else {
+    console.log(`LAN HTTPS: https://${hostname}:${port} (device DNS must point to this PC; trust the mkcert CA).`);
+    console.log("Optional plain HTTP: pnpm dev:http. The HTTPS certificate covers the DEV hostname, not LAN IP addresses.");
+  }
 
   const child = spawn(process.execPath, nextArguments, {
     cwd: appDirectory,

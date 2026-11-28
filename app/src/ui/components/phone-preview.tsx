@@ -7,7 +7,7 @@ import "./phone-preview.css";
 // The reference mockup's logical screen is 390 × 844; the bezel adds 8px per side.
 const deviceWidth = 406, deviceHeight = 860;
 
-export function PhonePreview({ children }: { children: ReactNode }) {
+export function PhonePreview({ children, locked, onToggleLock }: { children: ReactNode; locked: boolean; onToggleLock: () => void }) {
   const preview = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const element = preview.current, stage = element?.parentElement;
@@ -25,7 +25,7 @@ export function PhonePreview({ children }: { children: ReactNode }) {
   return <div ref={preview} className="phone-preview" data-phone-preview>
     <div className="phone-device" data-phone-device>
       <div className="phone-screen" data-phone-screen>
-        <PhoneStatusBar />
+        <PhoneStatusBar locked={locked} onToggleLock={onToggleLock} />
         <div className="phone-camera" aria-hidden="true" />
         {children}
         <div className="phone-gesture" aria-hidden="true" />

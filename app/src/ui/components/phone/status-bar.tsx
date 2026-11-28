@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { BatteryFull, Reception4, Wifi } from "react-bootstrap-icons";
+import { useTranslations } from "next-intl";
+import { BatteryFull, Lock, Reception4, Unlock, Wifi } from "react-bootstrap-icons";
 
-export function PhoneStatusBar() {
+export function PhoneStatusBar({ locked, onToggleLock }: { locked: boolean; onToggleLock: () => void }) {
+  const t = useTranslations("home.qr");
   const clock = useRef<HTMLTimeElement>(null);
   useEffect(() => {
     const formatter = new Intl.DateTimeFormat("pl-PL", { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
@@ -19,8 +21,14 @@ export function PhoneStatusBar() {
     return () => { window.clearInterval(timer); document.removeEventListener("visibilitychange", update); };
   }, []);
 
-  return <div className="phone-status" aria-hidden="true">
-    <span className="phone-status-time"><time ref={clock}>--:--</time><span className="phone-status-demo"><span className="phone-status-dot">•</span> DEMO</span></span>
-    <span className="phone-status-icons"><Reception4 /><Wifi /><BatteryFull /></span>
+  return <div className="phone-status">
+    <span className="phone-status-time" aria-hidden="true"><time ref={clock}>--:--</time><span className="phone-status-demo"><span className="phone-status-dot">•</span> DEMO</span></span>
+    <span className="phone-status-icons">
+      <button type="button" className="phone-status-lock" data-status-phone-lock data-lock-state={locked ? "locked" : "unlocked"}
+        aria-label={t(locked ? "unlock" : "lock")} title={t(locked ? "unlock" : "lock")} onClick={onToggleLock}>
+        {locked ? <Lock aria-hidden="true" /> : <Unlock aria-hidden="true" />}
+      </button>
+      <span className="phone-status-signals" aria-hidden="true"><Reception4 /><Wifi /><BatteryFull /></span>
+    </span>
   </div>;
 }

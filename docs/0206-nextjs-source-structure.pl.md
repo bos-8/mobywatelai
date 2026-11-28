@@ -306,6 +306,8 @@ Pochodzenie i wyłączenia licencji opisuje [informacja o grafikach](../app/publ
 
 ### Katalog person, selektor i podgląd informacji
 
+Skaner i blokadę aplikacji dodano jako osobne ekrany `phone/qr-panel.tsx`, z dekoderem `qr-capture.tsx` i odczytem `qr-result.tsx`. `schema/qr.ts` waliduje format, a `schema/emergency-cards.ts` zawiera publiczne fikcyjne dane i regułę pokazu. Karta mDowodu otwiera własny QR, karta zdrowia wariant ratunkowy. Zwykłe komunikaty niedostępności pozostają dla pozostałych niewdrożonych akcji. API i pełny protokół bezpiecznej wymiany nadal są zadaniami: [QR ratunkowy oraz Bielik](0112-qr-emergency-bielik-tools.pl.md).
+
 `schema/demo-personas.ts` jest wspólnym katalogiem podstawowych, fikcyjnych danych A01–A18: imię, data urodzenia, wiek na 2026-11-28, miejscowość, klucz opisu, korekcja wzroku, przypisane typy dokumentów i ścieżka nowego portretu. Treść opisów roli i etykiet znajduje się w `home.personas` w PL/EN/DE; prompty obrazu nie trafiają do pakietu klienta.
 
 `AvatarPicker` zastępuje karuzelę. Zamknięty ma wysokość około 76 px, a otwarty korzysta z natywnego `popover="auto"` z rolą dialogu i polem wyszukiwania. Wyniki mają osobne przyciski wyboru i informacji — bez zagnieżdżania interaktywnych kontrolek w opcji listbox. Wyszukiwanie pomija diakrytykę i obsługuje przygotowane słowa kluczowe. Strzałki/Home/End przesuwają fokus po wynikach; Enter lub kliknięcie zatwierdza osobę. Samo wpisywanie, fokus, hover i przewijanie nie zmieniają profilu.

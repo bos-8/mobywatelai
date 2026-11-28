@@ -1,10 +1,14 @@
 ---
 file: .ai/router.md
 brief: "Repository memory router."
-updated: 2026-11-28T17:37:13.1419383+01:00
+updated: 2026-11-28T19:31:45.2291448+01:00
 ---
 
 # Repository memory
+
+- [Aktualny stan: blokada telefonu w menu i pasku, Bootstrap Icons i testy](./memories/2026-11-28/20261128-193145-fdc26542-phone-lock-controls-handoff.md)
+
+- [Aktualny stan: QR ratunkowy, Bielik, HTTPS/HMR i testy](./memories/2026-11-28/20261128-191404-1afe96f4-qr-emergency-bielik-handoff.md)
 
 - [Aktualny stan: selektor, podglądy osób, nowe portrety i mDowód](./memories/2026-11-28/20261128-173713-d339dfde-person-picker-portraits-handoff.md)
 
@@ -19,14 +23,20 @@ updated: 2026-11-28T17:37:13.1419383+01:00
 ## TODO
 
 - Wybrać pierwszy proces, reset i retencję sesji oraz sposób wyboru Qwen/Bielik. Dane bazowe są już uzgodnione jako wspólne, stałe mocki: D-33 w [założeniach](../docs/0101-assumptions.pl.md).
-- Zachować niezatwierdzony refaktor/UI, nowe obrazy i dokumentację. Ostatni lokalny commit: `8db3988`; zapis pamięci nie wykonuje commita ani pusha.
-- Odbiór na fizycznych urządzeniach i pełny audyt dostępności pozostają otwarte; dotychczasowe sprawdzenia Edge używały emulacji rozmiarów i dotyku.
+- Zachować niezatwierdzone poprawki DEV, QR, blokady UI i dokumentacji. HEAD to `8458332`, wypchnięty wcześniej na origin/main; bieżący zapis pamięci nie wykonuje commita ani pusha.
+- Użytkownik potwierdził HTTPS z telefonu. Nadal otwarte są fizyczny aparat Android/iOS, zimny start workera po jednostkowym timeoutcie produkcyjnego smoke oraz pełny audyt dostępności; kamera w Edge była testowym MediaStream z canvas.
+
+- Odróżniać działający skaner publicznych fixture od prawdziwej autoryzacji lekarza, systemowej blokady i bezpiecznej wymiany backendowej: [QR i Bielik](../docs/0112-qr-emergency-bielik-tools.pl.md).
 
 ## Planned
 
 - Niezależny Harness przez Terraform, później integracja i pełny proces aplikacji, lokalne QA Docker oraz deploy na Lightsail — według zależności istniejącego backlogu.
 
+- Bielik z wąskimi narzędziami: pomoc seniorom, PESEL/utrata dowodu, oszustwa, zmiana motywu po zgodzie i przygotowanie zgłoszeń; rzeczywiste wywołania LLM i służb pozostają do wdrożenia. [Zakres D-45–D-50](../docs/0112-qr-emergency-bielik-tools.pl.md).
+
 ## Project direction
+
+- Blokada aplikacji ma wspólny stan w HomeWorkspace: przycisk „Zablokuj telefon”/„Odblokuj” u góry menu i klikalne Lock/Unlock przed ikonami sieci w symulowanym pasku. Ikony UI pochodzą z react-bootstrap-icons; menu mobilne działa także przy blokadzie.
 
 - SOS, dostępność, dokumenty/PESEL, kalendarz, Bielik i MCP pozostają do wyboru zakresu i implementacji; [pomysły](../docs/0103-feature-ideas.pl.md), [scenariusze i Check](../docs/0108-scenarios-citizen-check.pl.md), [choroby i moduły](../docs/0109-health-card-modules.pl.md).
 - Obowiązują: selektor z wyszukiwaniem zamiast karuzeli, podgląd osoby bez jej wyboru, nowe portrety A01–A18 i mDowód dla wszystkich. Jedyne DEMO jest przy godzinie; karty dokumentów są bez szewronów. [Aktualny kontrakt UI](../docs/0206-nextjs-source-structure.pl.md).
