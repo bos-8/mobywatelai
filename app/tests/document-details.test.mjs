@@ -25,7 +25,7 @@ test("every assigned secondary card has stable immutable details and a unique do
 });
 
 test("unassigned and unknown cards never expose another person's details", () => {
-  for (const [person, kind] of [["A01", "driving"], ["A06", "vehicle"], ["A04", "professional"], ["A19", "school"], ["__proto__", "constructor"], [null, "school"], ["A01", null], ["A01", {}]]) {
+  for (const [person, kind] of [["A01", "driving"], ["A06", "vehicle"], ["A04", "professional"], ["A20", "school"], ["__proto__", "constructor"], [null, "school"], ["A01", null], ["A01", {}]]) {
     assert.equal(getDemoDocumentDetails(person, kind), null);
   }
 });

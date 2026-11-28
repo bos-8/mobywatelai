@@ -12,7 +12,8 @@ export const DEMO_PERSONAS = [
     "documents": [
       "identity",
       "school",
-      "family"
+      "family",
+      "medical"
     ],
     "portrait": "/avatars/a01.webp"
   },
@@ -41,7 +42,8 @@ export const DEMO_PERSONAS = [
     "vision": "glasses",
     "documents": [
       "identity",
-      "student"
+      "student",
+      "medical"
     ],
     "portrait": "/avatars/a03.webp"
   },
@@ -56,7 +58,8 @@ export const DEMO_PERSONAS = [
     "documents": [
       "identity",
       "driving",
-      "vehicle"
+      "vehicle",
+      "medical"
     ],
     "portrait": "/avatars/a04.webp"
   },
@@ -70,7 +73,8 @@ export const DEMO_PERSONAS = [
     "vision": "none",
     "documents": [
       "identity",
-      "family"
+      "family",
+      "medical"
     ],
     "portrait": "/avatars/a05.webp"
   },
@@ -96,7 +100,8 @@ export const DEMO_PERSONAS = [
     "role": "singleParent",
     "vision": "none",
     "documents": [
-      "identity"
+      "identity",
+      "medical"
     ],
     "portrait": "/avatars/a07.webp"
   },
@@ -111,7 +116,8 @@ export const DEMO_PERSONAS = [
     "documents": [
       "identity",
       "driving",
-      "vehicle"
+      "vehicle",
+      "medical"
     ],
     "portrait": "/avatars/a08.webp"
   },
@@ -126,7 +132,8 @@ export const DEMO_PERSONAS = [
     "documents": [
       "identity",
       "driving",
-      "vehicle"
+      "vehicle",
+      "medical"
     ],
     "portrait": "/avatars/a09.webp"
   },
@@ -140,7 +147,8 @@ export const DEMO_PERSONAS = [
     "vision": "glasses",
     "documents": [
       "identity",
-      "pension"
+      "pension",
+      "medical"
     ],
     "portrait": "/avatars/a10.webp"
   },
@@ -155,7 +163,8 @@ export const DEMO_PERSONAS = [
     "documents": [
       "identity",
       "driving",
-      "vehicle"
+      "vehicle",
+      "medical"
     ],
     "portrait": "/avatars/a11.webp"
   },
@@ -169,7 +178,8 @@ export const DEMO_PERSONAS = [
     "vision": "glasses",
     "documents": [
       "identity",
-      "pension"
+      "pension",
+      "medical"
     ],
     "portrait": "/avatars/a12.webp"
   },
@@ -184,7 +194,8 @@ export const DEMO_PERSONAS = [
     "documents": [
       "identity",
       "disability",
-      "pension"
+      "pension",
+      "medical"
     ],
     "portrait": "/avatars/a13.webp"
   },
@@ -198,7 +209,8 @@ export const DEMO_PERSONAS = [
     "vision": "glasses",
     "documents": [
       "identity",
-      "professional"
+      "professional",
+      "medical"
     ],
     "portrait": "/avatars/a14.webp"
   },
@@ -257,6 +269,17 @@ export const DEMO_PERSONAS = [
       "protection"
     ],
     "portrait": "/avatars/a18.webp"
+  },
+  {
+    "id": "A19",
+    "name": "Marta Sokołowska",
+    "birthDate": "1981-07-22",
+    "age": 45,
+    "city": "Warszawa",
+    "role": "surgeon",
+    "vision": "glasses",
+    "documents": ["identity", "professional", "driving", "vehicle", "medical"],
+    "portrait": "/avatars/a19.webp"
   }
 ] as const;
 

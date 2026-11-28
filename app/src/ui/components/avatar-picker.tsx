@@ -7,9 +7,11 @@ import { useTranslations } from "next-intl";
 import { Check, ChevronDown, InfoCircle, Search } from "react-bootstrap-icons";
 import { DEMO_PERSONAS, type DemoPersona, type DemoPersonaId } from "@/schema/demo-personas";
 import { PersonaPreview, type PersonaPreviewState } from "./persona-preview";
+import { PersonaDescription } from "./persona-description";
 import "./avatar-picker.css";
 
 const normalize = (text: string) => text.toLocaleLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "").replaceAll("ł", "l").replaceAll("ß", "ss");
+const personasByAge = [...DEMO_PERSONAS].sort((a, b) => a.age - b.age || a.birthDate.localeCompare(b.birthDate) || a.id.localeCompare(b.id));
 
 export function AvatarPicker({ persona, onSelect }: { persona: DemoPersona; onSelect: (id: DemoPersonaId) => void }) {
   const t = useTranslations("home.personas");
@@ -19,7 +21,7 @@ export function AvatarPicker({ persona, onSelect }: { persona: DemoPersona; onSe
   const [open, setOpen] = useState(false), [query, setQuery] = useState(""), [activeIndex, setActiveIndex] = useState(0);
   const [preview, setPreview] = useState<PersonaPreviewState | null>(null);
   const terms = normalize(query).trim().split(/\s+/).filter(Boolean);
-  const results = DEMO_PERSONAS.filter(item => {
+  const results = personasByAge.filter(item => {
     const text = normalize(`${item.name} ${item.age} ${item.city} ${t(`roles.${item.role}`)} ${t(`summaries.${item.id}`)} ${t(`keywords.${item.role}`)}`);
     return terms.every(term => text.includes(term));
   });
@@ -102,7 +104,7 @@ export function AvatarPicker({ persona, onSelect }: { persona: DemoPersona; onSe
         onFocus={event => { if (!open && event.currentTarget.matches(":focus-visible")) showPreview(persona, event.currentTarget, false, true); }}
         onClick={() => {
           if (open) { closePicker(); return; }
-          closePreview(); setQuery(""); setActiveIndex(DEMO_PERSONAS.findIndex(item => item.id === persona.id)); panel.current?.showPopover();
+          closePreview(); setQuery(""); setActiveIndex(personasByAge.findIndex(item => item.id === persona.id)); panel.current?.showPopover();
         }}>
         <Image src={persona.portrait} width={256} height={336} sizes="40px" alt="" />
         <span className="person-picker-name"><strong id={`${id}-value`}>{persona.name}</strong><small>{t("age", { age: persona.age })} · {t(`roles.${persona.role}`)}</small></span>
@@ -112,6 +114,7 @@ export function AvatarPicker({ persona, onSelect }: { persona: DemoPersona; onSe
         aria-expanded={Boolean(preview?.pinned && preview.persona.id === persona.id)} aria-controls={previewId}
         onClick={event => showPreview(persona, event.currentTarget, true)}><InfoCircle aria-hidden="true" /></button>
     </div>
+    <PersonaDescription persona={persona} />
     <div ref={panel} id={panelId} popover="auto" role="dialog" aria-labelledby={`${id}-label`} className="person-picker-panel" data-persona-panel
       style={{ visibility: "hidden" }} onKeyDown={onKeyDown} onToggle={event => {
         const nextOpen = event.currentTarget.matches(":popover-open"); setOpen(nextOpen);

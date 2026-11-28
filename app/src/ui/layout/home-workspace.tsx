@@ -22,6 +22,7 @@ export function HomeWorkspace({ languageCookieName }: { languageCookieName: stri
   const id = useId();
   const workspace = useRef<HTMLDivElement>(null);
   const overlay = useRef<HTMLDialogElement>(null);
+  const overlayOpener = useRef<HTMLElement | null>(null);
   const rail = useRef<HTMLButtonElement>(null);
   const [expanded, setExpanded] = useState(true);
   const [overlayOpen, setOverlayOpen] = useState(false);
@@ -29,6 +30,7 @@ export function HomeWorkspace({ languageCookieName }: { languageCookieName: stri
   const [resizing, setResizing] = useState(false);
   const [personaId, setPersonaId] = useState<DemoPersonaId>(DEFAULT_PERSONA_ID);
   const [phoneLocked, setPhoneLocked] = useState(false);
+  const [homeRevision, setHomeRevision] = useState(0);
   const persona = getDemoPersona(personaId);
   const desktop = useSyncExternalStore(subscribeDesktop, desktopSnapshot, serverDesktop);
 
@@ -68,7 +70,10 @@ export function HomeWorkspace({ languageCookieName }: { languageCookieName: stri
   }, []);
 
   const closeOverlay = () => { overlay.current?.close(); setOverlayOpen(false); };
-  const openOverlay = () => { overlay.current?.showModal(); setOverlayOpen(true); };
+  const openOverlay = () => {
+    overlayOpener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    overlay.current?.showModal(); setOverlayOpen(true);
+  };
   const selectPersona = (next: DemoPersonaId) => {
     if (next === personaId) return;
     setPhoneLocked(false); setPersonaId(next);
@@ -86,7 +91,10 @@ export function HomeWorkspace({ languageCookieName }: { languageCookieName: stri
 
   return <div ref={workspace} className="home-workspace" data-home-workspace data-expanded={expanded} data-resizing={resizing}>
     <div className="phone-stage">
-      <PhonePreview locked={phoneLocked} onToggleLock={togglePhoneLock}><PhoneScreen key={`${persona.id}:${phoneLocked}`} persona={persona} locked={phoneLocked} onUnlock={unlockPhone} onOpenMenu={openOverlay} menuOpen={overlayOpen} menuId={`${id}-overlay`} /></PhonePreview>
+      <PhonePreview locked={phoneLocked} onToggleLock={togglePhoneLock} onHome={() => {
+        setHomeRevision(value => value + 1);
+        requestAnimationFrame(() => workspace.current?.querySelector<HTMLElement>("[data-phone-document=identity], [data-lock-emergency]")?.focus({ preventScroll: true }));
+      }}><PhoneScreen key={`${persona.id}:${phoneLocked}:${homeRevision}`} persona={persona} locked={phoneLocked} onUnlock={unlockPhone} onOpenMenu={openOverlay} menuOpen={overlayOpen} menuId={`${id}-overlay`} /></PhonePreview>
     </div>
     <div className="workspace-sidebar">
       <div className="workspace-rail">
@@ -124,6 +132,10 @@ export function HomeWorkspace({ languageCookieName }: { languageCookieName: stri
       onClose={() => {
         setOverlayOpen(false);
         requestAnimationFrame(() => {
+          const opener = overlayOpener.current;
+          if (opener?.isConnected && opener.getClientRects().length && !opener.closest("[inert]")) { opener.focus(); return; }
+          const more = workspace.current?.querySelector<HTMLButtonElement>("[data-phone-tab=more]");
+          if (more?.getClientRects().length) { more.focus(); return; }
           const controls = workspace.current?.querySelectorAll<HTMLButtonElement>("[data-phone-menu], [data-aside-toggle], [data-phone-lock-toggle]");
           Array.from(controls || []).find(control => control.getClientRects().length > 0 && !control.closest("[inert]"))?.focus();
         });

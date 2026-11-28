@@ -35,24 +35,36 @@
         "medications": "Aktuelle Medikamente",
         "allergies": "Allergien",
         "bloodGroup": "Blutgruppe (Eigenangabe)",
-        "contact": "Notfallkontakt"
+        "contact": "Notfallkontakt",
+        "contactPhone": "Telefonnummer des Notfallkontakts"
       },
       "conditions": {
         "epilepsy": "Epilepsie",
-        "diabetes": "Diabetes"
+        "diabetes": "Diabetes",
+        "hypertension": "Bluthochdruck",
+        "hypothyroidism": "Schilddrüsenunterfunktion",
+        "dementia": "Demenz"
       },
       "medications": {
         "lamotrigine": "Lamotrigin",
-        "insulin": "Insulin"
+        "insulin": "Insulin",
+        "amlodipine": "Amlodipin",
+        "levothyroxine": "Levothyroxin",
+        "metformin": "Metformin"
       },
       "relationships": {
         "sister": "Schwester",
-        "wife": "Ehefrau"
+        "wife": "Ehefrau",
+        "mother": "Mutter",
+        "father": "Vater",
+        "partner": "Partner",
+        "daughter": "Tochter",
+        "brother": "Bruder"
       },
       "notProvided": "Nicht angegeben",
       "phoneNotProvided": "Keine Telefonnummer angegeben",
       "declaredData": "Quelle: Karteninhaber. Aktualität und medizinische Angaben sind nicht bestätigt.",
-      "sharingOff": "Die Freigabe der Notfallkarte ist deaktiviert oder die Karte wurde nicht ausgefüllt.",
+      "sharingOff": "Die Freigabe medizinischer Angaben ist deaktiviert oder diese Person hat keine Gesundheitskarte.",
       "lock": "Telefon sperren",
       "locked": "Telefon gesperrt",
       "unlock": "Entsperren",
@@ -66,6 +78,15 @@
         "imageTooLarge": "Das Bild darf höchstens 10 MB groß sein.",
         "unsupported": "Dieser Code wird nicht unterstützt. Scanne einen Code aus dieser Anwendung.",
         "denied": "Dieses Profil darf die Notfallkarte einer anderen Person nicht lesen."
+      },
+      "publicContactTitle": "Vertraute Kontaktperson",
+      "publicContactHint": "Diese Person hat eine Kontaktperson freigegeben. Wenn sie Hilfe benötigt, kontaktieren Sie die unten genannte Person.",
+      "publicContactOwnHint": "Jeder kann nach dem Scannen Ihre Kontaktperson sehen. Berechtigte Personen können zusätzlich freigegebene medizinische Angaben lesen.",
+      "noneDeclared": "Keine gemeldet",
+      "allergies": {
+        "pollen": "Pollen",
+        "penicillin": "Penicillin",
+        "latex": "Latex"
       }
     },
     "eyebrow": "Ihre App",
@@ -157,7 +178,8 @@
           "temporaryProtection": "Vorübergehender Schutz",
           "poland": "Polen",
           "enabled": "Aktiviert",
-          "disabled": "Deaktiviert"
+          "disabled": "Deaktiviert",
+          "generalSurgery": "Allgemeinchirurgie"
         }
       },
       "documents": "Dokumente",
@@ -215,6 +237,18 @@
           "unknown": "Keine Daten"
         },
         "asOf": "Stand vom {date}"
+      },
+      "bottomNav": {
+        "label": "App-Navigation",
+        "documents": "Dokumente",
+        "services": "Dienste",
+        "qr": "QR-Code",
+        "ai": "AI",
+        "more": "Mehr"
+      },
+      "services": {
+        "pesel": "PESEL sperren",
+        "report": "Gefährliche Situation melden"
       }
     },
     "personas": {
@@ -242,7 +276,8 @@
         "paramedic": "Notfallsanitäter",
         "office": "Büroangestellte",
         "shopWorker": "Verkäufer",
-        "resident": "Einwohnerin von Rzeszów"
+        "resident": "Einwohnerin von Rzeszów",
+        "surgeon": "Chirurgin"
       },
       "searchLabel": "Person suchen",
       "searchPlaceholder": "Name, Alter oder Rolle…",
@@ -266,15 +301,16 @@
         "A07": "Erzieht ihren Sohn allein und arbeitet in Teilzeit. Ergänzt Familienunterlagen.",
         "A08": "Berufskraftfahrer mit den Klassen B/C/CE. Achtet auf Untersuchungstermine und Berechtigungen.",
         "A09": "Technischer Mitarbeiter, der mit dem Auto pendelt. Prüft Verkehrspunkte und hilft seinen Eltern.",
-        "A10": "Rentnerin mit eingeschränktem Sehvermögen. Bevorzugt größere Schrift und hohen Kontrast.",
+        "A10": "Rentnerin mit eingeschränktem Sehvermögen und Bluthochdruck. Ihre Gesundheitskarte benötigt weitere Angaben, darunter die Telefonnummer ihrer Tochter. Bevorzugt größere Schrift und hohen Kontrast.",
         "A11": "Führt einen Hof und nutzt ein Auto. Erledigt Anliegen auch bei schwacher Verbindung.",
-        "A12": "Lebt allein und nutzt einfache Anleitungen. Hat eine benannte Notfallkontaktperson.",
+        "A12": "Seniorin mit Demenz. Jeder kann ihren QR-Code scannen und die Kontaktdaten ihrer Tochter Magdalena sehen; medizinische Angaben sind berechtigten Personen vorbehalten. Ihre Medikamente müssen noch ergänzt werden.",
         "A13": "Nutzt einen Rollstuhl und bedient die App mit einer Hand oder Tastatur. Hat zugeordnete Ausweise.",
         "A14": "Ärztin. Kann bei Verfügbarkeit freiwillig SOS-Meldungen empfangen.",
         "A15": "Notfallsanitäter. Hilft Zeugen und kann eine Meldung annehmen oder ablehnen.",
         "A16": "Büroangestellte mit Kontaktlinsen. Hat eine freiwillige SOS-Karte mit Angaben zu Epilepsie.",
         "A17": "Arbeitet im Verkauf. Nutzt eine SOS-Karte mit Angaben zu insulinbehandeltem Diabetes.",
-        "A18": "Lebt und arbeitet in Rzeszów. Nutzt ein Dokument zum vorübergehenden Schutz."
+        "A18": "Lebt und arbeitet in Rzeszów. Nutzt ein Dokument zum vorübergehenden Schutz.",
+        "A19": "45-jährige Allgemeinchirurgin aus Warschau mit Berufszulassung und Zugriff auf freigegebene Notfallkarten. Sie fährt einen dunkelgrünen BMW der 5er-Reihe und besitzt einen Führerschein der Klasse B. Ihre Gesundheitskarte ist vollständig; ihr Notfallkontakt ist ihr Partner Adam."
       },
       "keywords": {
         "student": "minderjährig kind schülerin schüler schule",
@@ -294,8 +330,16 @@
         "paramedic": "sanitäter notfallsanitäter sos hilfe",
         "office": "büro kontaktlinsen epilepsie sos",
         "shopWorker": "verkauf diabetes insulin sos",
-        "resident": "vorübergehender schutz dokument"
+        "resident": "vorübergehender schutz dokument",
+        "surgeon": "Chirurgin Chirurgie Ärztin Krankenhaus BMW Premium Auto"
       }
+    },
+    "health": {
+      "completeTitle": "Gesundheitskarte ergänzen",
+      "missingIntro": "Fehlende Angaben:",
+      "missingCount": "Fehlende Angaben: {count}",
+      "seniorHint": "Sie können eine vertraute Person bitten, Ihnen beim Ergänzen der Angaben zu helfen.",
+      "publicContactNotice": "Wer den Code scannt, kann Ihre Kontaktperson sehen. Medizinische Angaben bleiben berechtigten Personen vorbehalten."
     }
   }
 }

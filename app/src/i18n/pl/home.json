@@ -35,24 +35,36 @@
         "medications": "Przyjmowane leki",
         "allergies": "Alergie",
         "bloodGroup": "Grupa krwi (deklarowana)",
-        "contact": "Osoba do powiadomienia"
+        "contact": "Osoba do powiadomienia",
+        "contactPhone": "Telefon osoby do powiadomienia"
       },
       "conditions": {
         "epilepsy": "Padaczka",
-        "diabetes": "Cukrzyca"
+        "diabetes": "Cukrzyca",
+        "hypertension": "Nadciśnienie tętnicze",
+        "hypothyroidism": "Niedoczynność tarczycy",
+        "dementia": "Demencja"
       },
       "medications": {
         "lamotrigine": "Lamotrygina",
-        "insulin": "Insulina"
+        "insulin": "Insulina",
+        "amlodipine": "Amlodypina",
+        "levothyroxine": "Lewotyroksyna",
+        "metformin": "Metformina"
       },
       "relationships": {
         "sister": "siostra",
-        "wife": "żona"
+        "wife": "żona",
+        "mother": "mama",
+        "father": "tata",
+        "partner": "partner",
+        "daughter": "córka",
+        "brother": "brat"
       },
       "notProvided": "Nie podano",
       "phoneNotProvided": "Numer telefonu nie został podany",
       "declaredData": "Źródło: posiadacz karty. Aktualność i dane medyczne niepotwierdzone.",
-      "sharingOff": "Udostępnianie karty ratunkowej jest wyłączone lub karta nie została uzupełniona.",
+      "sharingOff": "Udostępnianie danych medycznych jest wyłączone albo ta osoba nie ma karty zdrowia.",
       "lock": "Zablokuj telefon",
       "locked": "Telefon zablokowany",
       "unlock": "Odblokuj",
@@ -66,6 +78,15 @@
         "imageTooLarge": "Zdjęcie może mieć maksymalnie 10 MB.",
         "unsupported": "Ten kod nie jest obsługiwany. Zeskanuj kod udostępniony w tej aplikacji.",
         "denied": "Ten profil nie ma uprawnienia do odczytu cudzej karty ratunkowej."
+      },
+      "publicContactTitle": "Kontakt do bliskiej osoby",
+      "publicContactHint": "Ta osoba udostępniła kontakt do bliskiej osoby. Jeśli potrzebuje pomocy, skontaktuj się z podaną osobą.",
+      "publicContactOwnHint": "Każdy po zeskanowaniu zobaczy kontakt do bliskiej osoby. Upoważnione osoby mogą odczytać także udostępnione dane medyczne.",
+      "noneDeclared": "Nie zgłoszono",
+      "allergies": {
+        "pollen": "Pyłki roślin",
+        "penicillin": "Penicylina",
+        "latex": "Lateks"
       }
     },
     "eyebrow": "Twoja aplikacja",
@@ -157,7 +178,8 @@
           "temporaryProtection": "Ochrona czasowa",
           "poland": "Polska",
           "enabled": "Włączone",
-          "disabled": "Wyłączone"
+          "disabled": "Wyłączone",
+          "generalSurgery": "Chirurgia ogólna"
         }
       },
       "documents": "Dokumenty",
@@ -215,6 +237,18 @@
           "unknown": "Brak danych"
         },
         "asOf": "Stan na {date}"
+      },
+      "bottomNav": {
+        "label": "Menu aplikacji",
+        "documents": "Dokumenty",
+        "services": "Usługi",
+        "qr": "Kod QR",
+        "ai": "AI",
+        "more": "Więcej"
+      },
+      "services": {
+        "pesel": "Zastrzeż PESEL",
+        "report": "Zgłoś niebezpieczną sytuację"
       }
     },
     "personas": {
@@ -242,7 +276,8 @@
         "paramedic": "Ratownik medyczny",
         "office": "Pracowniczka biurowa",
         "shopWorker": "Pracownik sklepu",
-        "resident": "Mieszkanka Rzeszowa"
+        "resident": "Mieszkanka Rzeszowa",
+        "surgeon": "Chirurżka"
       },
       "searchLabel": "Szukaj osoby",
       "searchPlaceholder": "Imię, wiek lub rola…",
@@ -266,15 +301,16 @@
         "A07": "Samodzielnie wychowuje syna i pracuje w niepełnym wymiarze. Uzupełnia dokumenty rodzinne.",
         "A08": "Kierowca zawodowy z kategoriami B/C/CE. Pilnuje terminu badania i uprawnień.",
         "A09": "Pracownik techniczny, dojeżdża autem. Sprawdza punkty karne i pomaga rodzicom w sprawach.",
-        "A10": "Emerytka ze słabszym widzeniem. Preferuje większy tekst i wysoki kontrast.",
+        "A10": "Emerytka ze słabszym widzeniem i nadciśnieniem. Jej karta zdrowia wymaga uzupełnienia, m.in. telefonu do córki. Preferuje większy tekst i wysoki kontrast.",
         "A11": "Prowadzi gospodarstwo i korzysta z auta. Załatwia sprawy także przy słabej łączności.",
-        "A12": "Mieszka sama i korzysta z prostych instrukcji. Ma wskazaną osobę kontaktową ICE.",
+        "A12": "Seniorka z demencją. Jej QR udostępnia każdemu kontakt do córki Magdaleny; dane medyczne widzą tylko upoważnione osoby. Karta wymaga uzupełnienia przyjmowanych leków.",
         "A13": "Korzysta z wózka i obsługuje aplikację jedną ręką lub klawiaturą. Ma przypisane legitymacje.",
         "A14": "Lekarka. Może dobrowolnie przyjmować alerty SOS, gdy jest dostępna.",
         "A15": "Ratownik medyczny. Pomaga świadkom zdarzeń i może przyjąć lub odrzucić alert.",
         "A16": "Pracuje w biurze i nosi soczewki. Ma dobrowolną kartę SOS z informacją o padaczce.",
         "A17": "Pracuje w sklepie. Korzysta z karty SOS z informacją o cukrzycy leczonej insuliną.",
-        "A18": "Mieszka i pracuje w Rzeszowie. Korzysta z dokumentu ochrony czasowej."
+        "A18": "Mieszka i pracuje w Rzeszowie. Korzysta z dokumentu ochrony czasowej.",
+        "A19": "Chirurżka ogólna z Warszawy, 45 lat. Ma prawo wykonywania zawodu i może odczytywać udostępnione karty ratunkowe. Jeździ ciemnozielonym BMW Serii 5; korzysta z prawa jazdy kategorii B. Jej karta zdrowia jest uzupełniona, a kontakt alarmowy prowadzi do partnera Adama."
       },
       "keywords": {
         "student": "niepełnoletnia niepełnoletni dziecko uczeń uczennica szkoła",
@@ -294,8 +330,16 @@
         "paramedic": "ratownik medyczny pomoc sos",
         "office": "biuro soczewki padaczka epilepsja sos",
         "shopWorker": "sklep cukrzyca insulina sos",
-        "resident": "ochrona czasowa dokument mieszkanka"
+        "resident": "ochrona czasowa dokument mieszkanka",
+        "surgeon": "chirurg chirurgia lekarz lekarka operacja szpital BMW auto premium"
       }
+    },
+    "health": {
+      "completeTitle": "Uzupełnij kartę zdrowia",
+      "missingIntro": "Brakujące informacje:",
+      "missingCount": "Brakujące informacje: {count}",
+      "seniorHint": "Możesz poprosić bliską osobę o pomoc w uzupełnieniu danych.",
+      "publicContactNotice": "Kontakt do bliskiej osoby jest dostępny każdemu po zeskanowaniu kodu. Dane medyczne pozostają dostępne tylko upoważnionym osobom."
     }
   }
 }

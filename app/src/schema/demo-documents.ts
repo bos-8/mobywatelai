@@ -28,6 +28,7 @@ const documents: Readonly<Record<DemoPersonaId, DemoIdentityDocument>> = Object.
   A16: identity("DEMO-A16-ID-01", "2030-04-26"),
   A17: identity("DEMO-A17-ID-01", "2032-08-13"),
   A18: identity("DEMO-A18-ID-01", "2029-05-11"),
+  A19: identity("DEMO-A19-ID-01", "2032-07-22"),
 });
 
 /** Returns the same read-only fixture on every device; unknown people have no document. */
