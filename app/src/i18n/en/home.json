@@ -232,6 +232,29 @@
       "checkDocuments": "Check your documents",
       "allDocuments": "All documents",
       "checkDate": "Check the date",
+      "calendar": {
+        "add": "Add to calendar",
+        "addForTask": "Add to calendar: {task}",
+        "title": "Add to Google Calendar",
+        "instructions": "Review the event. Google opens in a new tab — confirm saving using the account selected there.",
+        "chooseDeadline": "Choose a deadline",
+        "taskLabel": "{document} — {deadline}",
+        "eventTitle": "{task} — {name}",
+        "eventDescription": "Profile: {name}. Deadline recorded in the document data: {date}. This event is a reminder and does not extend the deadline or document validity.",
+        "eventLabel": "Event",
+        "profileLabel": "Profile",
+        "dateLabel": "Date — all day",
+        "deadlineNote": "Adding an event does not change the deadline. Set notifications in Google. The app does not receive confirmation that the event was saved.",
+        "openGoogle": "Open in Google Calendar",
+        "cancel": "Cancel",
+        "noDate": "No date is recorded for this task. An event cannot be prepared.",
+        "noDateShort": "No date",
+        "deadlines": {
+          "validUntil": "expiry date",
+          "inspectionUntil": "vehicle inspection",
+          "insuranceUntil": "insurance expiry"
+        }
+      },
       "identityDetails": {
         "back": "Back to documents",
         "fullName": "Full name",

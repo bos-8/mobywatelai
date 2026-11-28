@@ -7,6 +7,7 @@ import path from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { DEMO_PERSONAS, DEMO_REFERENCE_DATE, DEFAULT_PERSONA_ID } from "../src/schema/demo-personas.ts";
 import { getDemoIdentityDocument, getDocumentValidity } from "../src/schema/demo-documents.ts";
+import { getCalendarTasks } from "../src/schema/calendar-tasks.ts";
 
 // Run against an already running local app; no browser package or external service is required.
 const base = new URL(process.env.TEST_BASE_URL || "http://localhost:3000");
@@ -97,6 +98,44 @@ async function back() {
   await until(() => evaluate("document.activeElement?.matches('[data-phone-document=identity]')"), "restored document focus");
 }
 
+async function calendar(persona, category, labels) {
+  const tasks = getCalendarTasks(persona.id, category);
+  const trigger = `[data-calendar-add=${category}]`;
+  await click(trigger);
+  await until(() => evaluate("Boolean(document.querySelector('[data-calendar-dialog]'))"), "calendar preview");
+  assert.equal(await evaluate("document.querySelector('[data-calendar-dialog]').dataset.calendarPersona"), persona.id);
+  assert.equal(await evaluate("document.querySelector('.phone-app-content').inert"), true);
+  assert.equal(await evaluate("document.activeElement?.matches('[data-calendar-close]')"), true);
+  assert.equal(await evaluate("document.querySelector('[data-calendar-dialog]').scrollWidth > document.querySelector('[data-calendar-dialog]').clientWidth"), false);
+  assert.deepEqual(await evaluate("[...document.querySelector('[data-calendar-select]').options].map(option => option.value)"), tasks.map(task => task.id));
+  for (const task of tasks) {
+    await evaluate(`(() => { const select = document.querySelector('[data-calendar-select]'); select.value = ${JSON.stringify(task.id)}; select.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+    await until(() => evaluate(`document.querySelector('[data-calendar-select]').value === ${JSON.stringify(task.id)}`), "selected calendar deadline");
+    const actual = await evaluate(`(() => {
+      const link = document.querySelector('[data-calendar-open]');
+      return { href: link.href, target: link.target, rel: link.rel, policy: link.referrerPolicy, label: link.textContent,
+        title: document.querySelector('[data-calendar-event-title]').textContent, html: document.querySelector('[data-calendar-dialog]').textContent };
+    })()`);
+    const url = new URL(actual.href);
+    assert.equal(url.origin + url.pathname, "https://calendar.google.com/calendar/r/eventedit");
+    assert.equal(url.searchParams.get("text"), actual.title);
+    assert.ok(actual.title.includes(persona.name));
+    assert.equal(url.searchParams.get("dates").split("/")[0], task.date.replaceAll("-", ""));
+    assert.equal(actual.target, "_blank");
+    assert.ok(actual.rel.includes("noopener") && actual.rel.includes("noreferrer"));
+    assert.equal(actual.policy, "no-referrer");
+    assert.equal(actual.label, labels.openGoogle);
+    assert.ok(actual.html.includes(labels.deadlineNote));
+    assert.doesNotMatch(url.href, /lamotrigine|epilepsy|insulin|ICE-|DEMO-A\d+-ID-/);
+  }
+  const before = await evaluate("window.__calendarTargets.length");
+  await click("[data-calendar-open]");
+  assert.equal(await evaluate("window.__calendarTargets.length"), before + 1);
+  // The test intercepts navigation; no Google account or event is accessed.
+  await key("Escape", "Escape");
+  await until(() => evaluate(`!document.querySelector('[data-calendar-dialog]') && document.activeElement?.matches(${JSON.stringify(trigger)})`), "calendar cancel and focus restoration");
+}
+
 try {
   let port;
   await until(async () => {
@@ -117,6 +156,13 @@ try {
   });
   await send("Page.enable");
   await send("Runtime.enable");
+  await send("Page.addScriptToEvaluateOnNewDocument", { source: `
+    window.__calendarTargets = [];
+    document.addEventListener('click', event => {
+      const link = event.target instanceof Element ? event.target.closest('[data-calendar-open]') : null;
+      if (link) { event.preventDefault(); window.__calendarTargets.push(link.href); }
+    }, true);
+  ` });
   await send("Emulation.setTimezoneOverride", { timezoneId: "America/Los_Angeles" });
   for (const locale of ["pl", "en", "de"]) {
     const { home } = JSON.parse(await readFile(new URL(`../src/i18n/${locale}/home.json`, import.meta.url), "utf8"));
@@ -125,6 +171,8 @@ try {
       await send("Page.navigate", { url: new URL(`/${locale}`, base).href });
       await until(() => evaluate("document.readyState === 'complete' && Boolean(document.querySelector('[data-phone-document=identity]'))"), "loaded app");
       await openDetails(DEMO_PERSONAS.find(persona => persona.id === DEFAULT_PERSONA_ID), locale, home.phone.identityDetails);
+      await key("Tab", "Tab", 8);
+      // The emblem is now a Home button between the heading and Back.
       await key("Tab", "Tab", 8);
       assert.equal(await evaluate("document.activeElement?.hasAttribute('data-identity-back')"), true);
       await key("Enter", "Enter");
@@ -144,24 +192,38 @@ try {
       await until(() => evaluate("Boolean(document.querySelector('[data-phone-notice-description]'))"), "unchanged unavailable action");
       assert.equal(await evaluate("document.querySelector('[data-phone-notice-description]').textContent"), home.phone.featureUnavailable);
       await click(".phone-notice button");
+      const defaultPersona = DEMO_PERSONAS.find(persona => persona.id === DEFAULT_PERSONA_ID);
+      await calendar(defaultPersona, "document", home.phone.calendar);
+      await calendar(defaultPersona, "vehicle", home.phone.calendar);
     }
     console.log(`PASS: ${locale} identity numbers, expiry, status, keyboard, time zone, contrast and regression at 1280/768/390/320 px.`);
   }
 
   await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 1000, deviceScaleFactor: 1, mobile: false });
   await send("Page.navigate", { url: new URL("/pl", base).href });
-  await until(() => evaluate("document.readyState === 'complete' && Boolean(document.querySelector('[data-persona-trigger]'))"), "persona picker");
+  await until(() => evaluate("document.readyState === 'complete' && Boolean(document.querySelector('.workspace-panel [data-persona-trigger]'))"), "persona picker");
   const { home } = JSON.parse(await readFile(new URL("../src/i18n/pl/home.json", import.meta.url), "utf8"));
   for (const persona of DEMO_PERSONAS) {
-    await click("[data-persona-trigger]");
+    await click(".workspace-panel [data-persona-trigger]");
     await until(() => evaluate("Boolean(document.querySelector('[data-persona-panel]:popover-open'))"), "open person picker");
-    await click(`[data-persona-pick="${persona.id}"]`);
+    await click(`[data-persona-panel]:popover-open [data-persona-pick="${persona.id}"]`);
     await until(() => evaluate(`document.querySelector('[data-phone-persona]')?.dataset.phonePersona === ${JSON.stringify(persona.id)}`), "selected persona");
     assert.equal(await evaluate("Boolean(document.querySelector('[data-identity-details]'))"), false);
+    await calendar(persona, "document", home.phone.calendar);
+    if (persona.documents.includes("vehicle")) await calendar(persona, "vehicle", home.phone.calendar);
+    assert.equal(await evaluate("document.querySelectorAll('.phone-reminder button button').length"), 0);
     await openDetails(persona, "pl", home.phone.identityDetails);
     // Change the next persona while details are open: stale data must not survive the change.
   }
-  console.log("PASS: all 18 personas and reset of open details when changing persona.");
+  console.log(`PASS: all ${DEMO_PERSONAS.length} personas and reset of open details when changing persona.`);
+  await back();
+  await click("[data-calendar-add=document]");
+  await until(() => evaluate("Boolean(document.querySelector('[data-calendar-dialog]'))"), "calendar before persona switch");
+  await click(".workspace-panel [data-persona-trigger]");
+  await until(() => evaluate("Boolean(document.querySelector('[data-persona-panel]:popover-open'))"), "persona picker while calendar is open");
+  await click('[data-persona-panel]:popover-open [data-persona-pick="A01"]');
+  await until(() => evaluate("!document.querySelector('[data-calendar-dialog]') && document.querySelector('[data-phone-persona]')?.dataset.phonePersona === 'A01'"), "calendar reset on persona switch");
+  console.log(`PASS: Google event previews for all ${DEMO_PERSONAS.length} personas, separate vehicle deadlines, PL/EN/DE, cancellation, focus and persona isolation; no real Google navigation.`);
   const screenshot = path.join(tempRoot, `mobywatelai-identity-${Date.now()}.png`);
   await writeFile(screenshot, Buffer.from((await send("Page.captureScreenshot", { format: "png" })).data, "base64"));
   console.log(`Screenshot: ${screenshot}`);

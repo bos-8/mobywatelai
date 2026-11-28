@@ -232,6 +232,29 @@
       "checkDocuments": "Sprawdź swoje dokumenty",
       "allDocuments": "Wszystkie dokumenty",
       "checkDate": "Sprawdź termin",
+      "calendar": {
+        "add": "Dodaj do kalendarza",
+        "addForTask": "Dodaj do kalendarza: {task}",
+        "title": "Dodaj do kalendarza Google",
+        "instructions": "Sprawdź wydarzenie. Otworzymy formularz Google w nowej karcie — zapis zatwierdzisz na wybranym tam koncie.",
+        "chooseDeadline": "Wybierz termin sprawy",
+        "taskLabel": "{document} — {deadline}",
+        "eventTitle": "{task} — {name}",
+        "eventDescription": "Profil: {name}. Termin zapisany w danych dokumentu: {date}. Wydarzenie jest przypomnieniem i nie przedłuża terminu ani ważności dokumentu.",
+        "eventLabel": "Wydarzenie",
+        "profileLabel": "Profil",
+        "dateLabel": "Data — cały dzień",
+        "deadlineNote": "Dodanie wydarzenia nie zmienia terminu sprawy. Powiadomienia ustawisz w Google. Aplikacja nie otrzyma potwierdzenia zapisu.",
+        "openGoogle": "Otwórz w Kalendarzu Google",
+        "cancel": "Anuluj",
+        "noDate": "Brak zapisanej daty dla tej sprawy. Nie można przygotować wydarzenia.",
+        "noDateShort": "Brak daty",
+        "deadlines": {
+          "validUntil": "koniec ważności",
+          "inspectionUntil": "badanie techniczne",
+          "insuranceUntil": "koniec OC"
+        }
+      },
       "identityDetails": {
         "back": "Wróć do dokumentów",
         "fullName": "Imię i nazwisko",

@@ -6,6 +6,7 @@ import { ChatDots } from "react-bootstrap-icons";
 import type { DemoDocumentKind, DemoPersona, DemoPersonaId } from "@/schema/demo-personas";
 import type { DocumentLayout } from "@/schema/document-layout";
 import type { QrMode } from "@/schema/qr";
+import type { CalendarTaskCategory } from "@/schema/calendar-tasks";
 import { PhoneHeader, type PhoneMenuProps } from "./phone/header";
 import { PhoneDocuments } from "./phone/documents";
 import { PhoneDocumentDetails } from "./phone/document-details";
@@ -16,11 +17,13 @@ import { PhoneQrPanel } from "./phone/qr-panel";
 import { PhoneLockScreen } from "./phone/lock-screen";
 import { PhoneBottomNav, type PhoneTab } from "./phone/bottom-nav";
 import { PhoneAssistant, PhoneServices } from "./phone/sections";
+import { PhoneCalendarDialog } from "./phone/calendar-dialog";
 import "./phone/phone-screen.css";
 
 export function PhoneScreen({ persona, locked, onUnlock, onSelectPersona, layout, onLayout, ...menu }: PhoneMenuProps & { persona: DemoPersona; locked: boolean; onUnlock: () => void; onSelectPersona: (id: DemoPersonaId) => void; layout: DocumentLayout; onLayout: (layout: DocumentLayout) => void }) {
   const t = useTranslations("home.phone");
   const [notice, setNotice] = useState<PhoneNoticeData | null>(null);
+  const [calendarCategory, setCalendarCategory] = useState<CalendarTaskCategory | null>(null);
   const [qrMode, setQrMode] = useState<QrMode | null>(null);
   const [qrCardKind, setQrCardKind] = useState<DemoDocumentKind | null>(null);
   const [documentKind, setDocumentKind] = useState<DemoDocumentKind | null>(null);
@@ -71,7 +74,7 @@ export function PhoneScreen({ persona, locked, onUnlock, onSelectPersona, layout
     if (event.key === "Escape" && !event.defaultPrevented && documentKind && !qrMode && !notice && !locked) { event.preventDefault(); closeDocument(); }
   }}>
     {locked ? <PhoneLockScreen {...menu} persona={persona} onUnlock={onUnlock} />
-      : <div className="phone-app-content" inert={notice !== null}>
+      : <div className="phone-app-content" inert={notice !== null || calendarCategory !== null}>
       {qrMode ? <PhoneQrPanel persona={persona} initialMode={qrMode} documentKind={qrCardKind || undefined} onClose={closeQr} /> : <>
       <PhoneHeader {...menu} onAction={show}
         persona={persona} onPersona={onSelectPersona} layout={layout} onLayout={onLayout} onHome={() => selectTab("documents")}
@@ -86,7 +89,10 @@ export function PhoneScreen({ persona, locked, onUnlock, onSelectPersona, layout
             qrOrigin.current = "card"; setQrCardKind(kind);
             setQrMode(kind === "identity" ? "identity" : kind === "medical" ? "emergency" : "document");
           }} />
-          <PhoneReminders persona={persona} onSelect={show} onOpenHealth={() => openDocument("medical", "healthReminder")} />
+          <PhoneReminders persona={persona} onSelect={show} onOpenHealth={() => openDocument("medical", "healthReminder")} onAddToCalendar={kind => {
+            previousFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+            setCalendarCategory(kind);
+          }} />
           <p className="phone-hint"><ChatDots aria-hidden="true" />{t("hint")}</p>
         </>}
       </div>
@@ -95,5 +101,10 @@ export function PhoneScreen({ persona, locked, onUnlock, onSelectPersona, layout
       <PhoneBottomNav active={menu.menuOpen ? "more" : qrMode === "scan" ? "qr" : section} onSelect={selectTab} />
     </div>}
     {notice && <PhoneNotice notice={notice} onClose={close} />}
+    {calendarCategory && <PhoneCalendarDialog persona={persona} category={calendarCategory} onClose={() => {
+      const target = previousFocus.current;
+      setCalendarCategory(null);
+      requestAnimationFrame(() => target?.focus());
+    }} />}
   </div>;
 }
