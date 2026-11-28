@@ -35,7 +35,7 @@ test("vehicle inspection and insurance retain their distinct actual fixture dead
 });
 
 test("unknown profiles never fall back and medical, issue and completion data are excluded", () => {
-  for (const id of [undefined, null, {}, 1, "A00", "A19", "__proto__", "constructor"]) {
+  for (const id of [undefined, null, {}, 1, "A00", "A20", "__proto__", "constructor"]) {
     assert.deepEqual(getCalendarTasks(id, "document"), []);
   }
   assert.deepEqual(getCalendarTasks("A04", "unknown"), []);

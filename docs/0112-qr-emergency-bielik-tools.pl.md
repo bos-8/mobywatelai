@@ -11,8 +11,10 @@ tags: [qr, emergency, bielik, tools, consent, accessibility, reporting]
 | --- | --- |
 | Skan QR aparatem | Zaimplementowany w WEB; żądanie zgody dopiero po naciśnięciu „Włącz aparat”, preferowana kamera tylna |
 | QR ze zdjęcia | Zaimplementowany, lokalne dekodowanie pliku do 10 MB; alternatywa przy braku aparatu lub zgody |
-| Własny QR mDowodu | Zaimplementowany dla A01–A18; odczyt fikcyjnego imienia, nazwiska i wieku |
-| Ratunkowy QR A16 | Zaimplementowany; odczyt przez A14, A15 lub właścicielkę, bez podmiany profilu czytającego |
+| Własny QR mDowodu | Zaimplementowany dla A01–A19; odczyt fikcyjnego imienia, nazwiska i wieku |
+| Ratunkowy QR A16 | Zaimplementowany; odczyt przez A14, A15, A19 lub właścicielkę, bez podmiany profilu czytającego |
+| Karty zdrowia większości osób | 15 z 19 profili, z danymi pełnymi, częściowymi i pustymi; komunikat i skrót do brakujących pól |
+| Publiczny kontakt A12 | QR seniorki z demencją pokazuje każdemu kontakt do córki; odczyt medyczny pozostaje ograniczony |
 | Brak zgody A17 | Zaimplementowana odmowa, również dla profilu lekarza |
 | Blokada wewnątrz aplikacji | Zaimplementowany ekran z wejściem do QR ratunkowego; powrót nadal prowadzi do blokady |
 | Systemowa blokada Android/iOS, prawdziwe uprawnienia lekarza | Docelowe wymaganie; nie jest funkcją tego WEB |
@@ -23,15 +25,15 @@ tags: [qr, emergency, bielik, tools, consent, accessibility, reporting]
 
 1. Na komputerze wybrać **A16 — Aleksandra Zając**. U góry panelu/menu telefonu nacisnąć „Zablokuj telefon”, a następnie na ekranie blokady „Karta ratunkowa”. Przycisk menu zmienia się na „Odblokuj”; menu mobilne pozostaje dostępne także na ekranie blokady. Nie trzeba odblokowywać pozostałej części aplikacji, aby pokazać ratunkowy QR.
 2. Na telefonie otworzyć aplikację przez działające HTTPS w tej samej sieci. W panelu wybrać **A14 — Ewa Piotrowska** albo **A15 — Piotr Grabowski**.
-3. Otworzyć ikonę skanera w nagłówku, wybrać „Włącz aparat” i zeskanować kod z komputera. Alternatywnie wczytać zdjęcie kodu.
+3. Wybrać „Kod QR” w dolnym pasku, a następnie „Włącz aparat” i zeskanować kod z komputera. Alternatywnie wczytać zdjęcie kodu.
 4. Podgląd pokazuje kartę A16, a czytający pozostaje A14/A15. Wybór innej persony czy zamknięcie ekranu usuwa bieżący wynik i zatrzymuje aparat.
-5. Powtórzyć ze zwykłym profilem A04: odczyt karty innej osoby jest odrzucony. Kod A17 jest odrzucany niezależnie od czytającego, ponieważ udostępnienie jest wyłączone.
+5. Powtórzyć ze zwykłym profilem A04: odczyt danych medycznych A16 jest odrzucony. Kod A17 jest odrzucany niezależnie od czytającego, ponieważ udostępnienie jest wyłączone. Osobny przypadek A12 udostępnia zwykłej osobie wyłącznie kontakt opisany niżej.
 
-Kliknięcie każdej karty otwiera jej szczegóły wysuwane od dołu, z polami właściwymi dla rodzaju dokumentu i profilu. W mDowodzie są numer, termin i status według daty scenariusza; pozostałe karty pokazują m.in. dane pojazdu, kategorii, szkoły, rodziny, świadczenia lub zdrowia. Własny QR jest dostępny przyciskiem „Pokaż kod QR” w szczegółach mDowodu albo przez skaner i „Mój mDowód”. Karta zdrowia ma przycisk „Pokaż kod ratunkowy”. Powrót z QR zachowuje otwarty dokument. Tryb blokady udostępnia wyłącznie ratunkowy wariant własnej karty. Preferencja ograniczonego ruchu wyłącza animację.
+Kliknięcie każdej karty otwiera jej szczegóły wysuwane od dołu, z polami właściwymi dla rodzaju dokumentu i profilu. W mDowodzie są numer, termin i status według daty scenariusza; pozostałe karty pokazują m.in. dane pojazdu, kategorii, szkoły, rodziny, świadczenia lub zdrowia. Własny QR jest dostępny ikoną „Pokaż kod QR” w prawym górnym rogu szczegółów mDowodu. Skaner służy wyłącznie odczytowi aparatem lub ze zdjęcia; nie ma przełącznika trybów ani własnych kodów. Karta zdrowia ma przycisk „Pokaż kod ratunkowy”. Powrót z QR zachowuje otwarty dokument. Tryb blokady udostępnia wyłącznie ratunkowy wariant własnej karty. Preferencja ograniczonego ruchu wyłącza animację.
 
 ## Zakres danych ratunkowych
 
-Nowy fixture A16 jest całkowicie fikcyjny, podobnie jak pozostałe dane postaci:
+Karty są całkowicie fikcyjne, podobnie jak pozostałe dane postaci. Przykład A16:
 
 | Pole | Przykład A16 | Znaczenie |
 | --- | --- | --- |
@@ -39,11 +41,21 @@ Nowy fixture A16 jest całkowicie fikcyjny, podobnie jak pozostałe dane postaci
 | Choroba | Padaczka | Stały wpis, bez diagnozy aktualnego zdarzenia |
 | Przyjmowany lek | Lamotrygina | Przykład danych profilu, bez dawki, zalecenia leczenia lub zmiany leku |
 | Grupa krwi | 0 Rh+ | Deklarowana, bez potwierdzenia medycznego |
-| Alergie | Nie podano | Nie oznacza braku alergii |
-| Osoba do powiadomienia | Joanna Zając, siostra, `ICE-A16` | Numer telefonu pozostaje nieuzupełniony; nie wykonuje się połączenia |
+| Alergie | Nie zgłoszono | Jawny pusty wpis; brak wpisu jest oddzielnym stanem „Nie podano” |
+| Osoba do powiadomienia | Joanna Zając, siostra, fikcyjny numer `+48 000 000 016` | Dane scenariusza, bez rzeczywistych numerów i integracji połączeń |
 | Pochodzenie i aktualność | Posiadacz karty; niepotwierdzone | Brak pozornego potwierdzenia przez lekarza lub rejestr |
 
-A17 zawiera przykład cukrzycy i insuliny, lecz wyłączone udostępnienie uniemożliwia pokazanie danych przez QR. Pozostałe profile nie otrzymują automatycznie wymyślonych chorób ani leków. Karta nie generuje instrukcji leczenia, nie wyznacza dawek i nie interpretuje grupy krwi jako wyniku badania. Docelowe pola obejmują także istotne alergie, urządzenia medyczne, potrzeby komunikacyjne i datę aktualizacji; katalog: [zdrowie i moduły](0109-health-card-modules.pl.md).
+A17 zawiera przykład cukrzycy i insuliny, lecz wyłączone udostępnienie uniemożliwia pokazanie danych przez QR. Pozostałe przypisane karty mają jawne, stałe dane, m.in. nadciśnienie, niedoczynność tarczycy, alergie lub deklarację braku zgłoszonych chorób. Brak uzupełnienia jest reprezentowany przez null, a jawny pusty wykaz przez pustą listę. A04 ma pustą kartę; A10 m.in. brak leków, alergii, grupy krwi i telefonu córki. „Do załatwienia” otwiera szczegóły z listą brakujących pól i, dla seniorów, informacją o pomocy osoby bliskiej. To nadal stałe mocki, bez formularza edycji. Karta nie generuje instrukcji leczenia, nie wyznacza dawek i nie interpretuje grupy krwi jako wyniku badania. Dalsze pola, m.in. urządzenia medyczne i potrzeby komunikacyjne, opisuje [katalog zdrowia i modułów](0109-health-card-modules.pl.md).
+
+## Nowy profil chirurżki
+
+**A19 — Marta Sokołowska, 45 lat**, chirurg ogólna z Warszawy, ma mDowód, prawo wykonywania zawodu, prawo jazdy B, kartę zdrowia i BMW Serii 5 z fikcyjną rejestracją WA 0A019. Własny portret i tło pojazdu są nowo wygenerowane. W scenariuszu może odczytać udostępnioną kartę ratunkową, ale wyłączone udostępnienie A17 nadal blokuje odczyt. Nowa osoba trafia do selektora zgodnie z sortowaniem według wieku; dane i uprawnienia pozostają fikcyjne.
+
+## Publiczny kontakt seniorki z demencją
+
+**A12 — Irena Krawczyk, 82 lata** ma wpisaną demencję i osobną, włączoną zgodę scenariusza na publiczny kontakt do córki Magdaleny Krawczyk. Ten sam ratunkowy QR działa także z blokady aplikacji. Zwykła osoba, np. A04, po skanowaniu widzi dane pozwalające rozpoznać właścicielkę karty oraz imię, relację i fikcyjny telefon córki `+48 000 000 012`. Wynik publiczny nie pokazuje diagnozy, leków, alergii ani grupy krwi. Właścicielka, A14, A15 i A19 otrzymują udostępnioną kartę medyczną; brak informacji o lekach pozostaje widoczny jako brak danych.
+
+`publicContactEnabled` jest oddzielny od udostępniania danych medycznych. Funkcja `getPublicEmergencyContact` zwraca tylko nazwę kontaktu, relację i telefon, wyłącznie przy jawnie włączonym udostępnieniu i uzupełnionym telefonie. Pozostałe profile domyślnie nie mają publicznego kontaktu. Ten wyjątek nie znosi dotychczasowych ograniczeń medycznych ani wyłączonego udostępnienia A17. Publiczność i role pozostają regułami fikcyjnego pokazu, a docelowe zgody i autoryzacja wymagają backendu.
 
 ## Format i granice obecnej implementacji
 
@@ -54,9 +66,9 @@ mobywatelai:1:identity:A16
 mobywatelai:1:emergency:A16
 ```
 
-To jawne referencje do wspólnych, publicznych fikcyjnych danych aplikacji. Nie są tokenami zgody, dowodem tożsamości ani potwierdzeniem zawodu. Parser przyjmuje wyłącznie znaną wersję, dwa rodzaje i istniejący identyfikator A01–A18. Nie otwiera znalezionych URL, nie uruchamia poleceń i nie pobiera danych ze wskazanej przez kod zewnętrznej strony. Nie obsługuje rzeczywistych kodów oficjalnego mObywatela. W QR nie ma diagnozy, leków, PESEL, rozmowy ani sekretów.
+To jawne referencje do wspólnych, publicznych fikcyjnych danych aplikacji. Nie są tokenami zgody, dowodem tożsamości ani potwierdzeniem zawodu. Parser przyjmuje wyłącznie znaną wersję, dwa rodzaje i istniejący identyfikator A01–A19. Nie otwiera znalezionych URL, nie uruchamia poleceń i nie pobiera danych ze wskazanej przez kod zewnętrznej strony. Nie obsługuje rzeczywistych kodów oficjalnego mObywatela. W QR nie ma diagnozy, leków, PESEL, rozmowy ani sekretów.
 
-Ograniczenie A14/A15 jest **regułą scenariusza po stronie klienta**. Wszystkie fixture są publiczne w pakiecie; ta reguła nie zabezpiecza rzeczywistych danych. Nie wolno zastąpić fixture danymi prawdziwych pacjentów bez wdrożenia odpowiedniej architektury. Docelowa tożsamość, zgody, ważność kodu, audyt i odwołanie należą do backendu opisanego w [architekturze wymiany QR](0207-multi-session-qr.pl.md).
+Ograniczenie A14/A15/A19 jest **regułą scenariusza po stronie klienta**. Wszystkie fixture są publiczne w pakiecie; ta reguła nie zabezpiecza rzeczywistych danych. Nie wolno zastąpić fixture danymi prawdziwych pacjentów bez wdrożenia odpowiedniej architektury. Docelowa tożsamość, zgody, ważność kodu, audyt i odwołanie należą do backendu opisanego w [architekturze wymiany QR](0207-multi-session-qr.pl.md).
 
 Dekoder `qr-scanner` jest ładowany po rozpoczęciu odczytu; generowanie SVG korzysta z `qrcode.react`. Pliki i klatki wideo są przetwarzane w przeglądarce. Aparat zatrzymuje się po wyniku, ręcznym zatrzymaniu, ukryciu karty przeglądarki, zmianie trybu, wyjściu lub zmianie persony; spóźnione wyniki nie zmieniają nowego widoku. Nowa próba czyści poprzedni wynik. Obsługiwane są brak zgody/aparatu, zajęty aparat, brak bezpiecznego kontekstu, błędne zdjęcie i nieobsługiwany kod. Źródła API: [qr-scanner](https://github.com/nimiq/qr-scanner), [qrcode.react](https://github.com/zpao/qrcode.react).
 

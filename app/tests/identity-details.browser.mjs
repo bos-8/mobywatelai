@@ -213,7 +213,7 @@ try {
     await openDetails(persona, "pl", home.phone.identityDetails);
     // Change the next persona while details are open: stale data must not survive the change.
   }
-  console.log("PASS: all 18 personas and reset of open details when changing persona.");
+  console.log(`PASS: all ${DEMO_PERSONAS.length} personas and reset of open details when changing persona.`);
   await back();
   await click("[data-calendar-add=document]");
   await until(() => evaluate("Boolean(document.querySelector('[data-calendar-dialog]'))"), "calendar before persona switch");
@@ -221,7 +221,7 @@ try {
   await until(() => evaluate("Boolean(document.querySelector('[data-persona-panel]:popover-open'))"), "persona picker while calendar is open");
   await click('[data-persona-pick="A01"]');
   await until(() => evaluate("!document.querySelector('[data-calendar-dialog]') && document.querySelector('[data-phone-persona]')?.dataset.phonePersona === 'A01'"), "calendar reset on persona switch");
-  console.log("PASS: Google event previews for all 18 personas, separate vehicle deadlines, PL/EN/DE, cancellation, focus and persona isolation; no real Google navigation.");
+  console.log(`PASS: Google event previews for all ${DEMO_PERSONAS.length} personas, separate vehicle deadlines, PL/EN/DE, cancellation, focus and persona isolation; no real Google navigation.`);
   const screenshot = path.join(tempRoot, `mobywatelai-identity-${Date.now()}.png`);
   await writeFile(screenshot, Buffer.from((await send("Page.captureScreenshot", { format: "png" })).data, "base64"));
   console.log(`Screenshot: ${screenshot}`);

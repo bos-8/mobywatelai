@@ -35,24 +35,36 @@
         "medications": "Current medications",
         "allergies": "Allergies",
         "bloodGroup": "Blood group (self-reported)",
-        "contact": "Emergency contact"
+        "contact": "Emergency contact",
+        "contactPhone": "Emergency contact phone number"
       },
       "conditions": {
         "epilepsy": "Epilepsy",
-        "diabetes": "Diabetes"
+        "diabetes": "Diabetes",
+        "hypertension": "Hypertension",
+        "hypothyroidism": "Hypothyroidism",
+        "dementia": "Dementia"
       },
       "medications": {
         "lamotrigine": "Lamotrigine",
-        "insulin": "Insulin"
+        "insulin": "Insulin",
+        "amlodipine": "Amlodipine",
+        "levothyroxine": "Levothyroxine",
+        "metformin": "Metformin"
       },
       "relationships": {
         "sister": "sister",
-        "wife": "wife"
+        "wife": "wife",
+        "mother": "mother",
+        "father": "father",
+        "partner": "partner",
+        "daughter": "daughter",
+        "brother": "brother"
       },
       "notProvided": "Not provided",
       "phoneNotProvided": "No phone number provided",
       "declaredData": "Source: card holder. Currency and medical information are unverified.",
-      "sharingOff": "Emergency card sharing is disabled or the card has not been completed.",
+      "sharingOff": "Medical information sharing is disabled or this person has no health card.",
       "lock": "Lock phone",
       "locked": "Phone locked",
       "unlock": "Unlock",
@@ -66,6 +78,15 @@
         "imageTooLarge": "The image must not exceed 10 MB.",
         "unsupported": "Unsupported code. Scan a code shared by this application.",
         "denied": "This profile is not authorized to read another person's emergency card."
+      },
+      "publicContactTitle": "Trusted contact",
+      "publicContactHint": "This person has made a trusted contact available. If they need help, contact the person listed below.",
+      "publicContactOwnHint": "Anyone scanning this code can see your trusted contact. Authorized readers can also read shared medical information.",
+      "noneDeclared": "None reported",
+      "allergies": {
+        "pollen": "Pollen",
+        "penicillin": "Penicillin",
+        "latex": "Latex"
       }
     },
     "eyebrow": "Your app",
@@ -157,7 +178,8 @@
           "temporaryProtection": "Temporary protection",
           "poland": "Poland",
           "enabled": "Enabled",
-          "disabled": "Disabled"
+          "disabled": "Disabled",
+          "generalSurgery": "General surgery"
         }
       },
       "documents": "Documents",
@@ -238,6 +260,18 @@
           "unknown": "No data"
         },
         "asOf": "Status as of {date}"
+      },
+      "bottomNav": {
+        "label": "App navigation",
+        "documents": "Documents",
+        "services": "Services",
+        "qr": "QR code",
+        "ai": "AI",
+        "more": "More"
+      },
+      "services": {
+        "pesel": "Protect your PESEL",
+        "report": "Report a dangerous situation"
       }
     },
     "personas": {
@@ -265,7 +299,8 @@
         "paramedic": "Paramedic",
         "office": "Office worker",
         "shopWorker": "Shop worker",
-        "resident": "Rzeszów resident"
+        "resident": "Rzeszów resident",
+        "surgeon": "Surgeon"
       },
       "searchLabel": "Search people",
       "searchPlaceholder": "Name, age or role…",
@@ -289,15 +324,16 @@
         "A07": "Raises her son on her own and works part-time. Completes family paperwork.",
         "A08": "Professional driver with B/C/CE categories. Keeps track of medical checks and qualifications.",
         "A09": "Technical worker who commutes by car. Checks penalty points and helps his parents with paperwork.",
-        "A10": "Retired, with reduced vision. Prefers larger text and high contrast.",
+        "A10": "Retired with reduced vision and hypertension. Her health card needs more information, including her daughter's phone number. Prefers larger text and high contrast.",
         "A11": "Runs a farm and uses a car. Handles paperwork even with a weak connection.",
-        "A12": "Lives alone and uses simple instructions. Has a designated emergency contact.",
+        "A12": "An older person with dementia. Anyone can scan her QR code to see her daughter Magdalena's contact details; medical information is limited to authorized readers. Her medications still need to be entered.",
         "A13": "Uses a wheelchair and operates the app with one hand or a keyboard. Has assigned entitlement cards.",
         "A14": "Doctor. Can voluntarily receive SOS alerts when available.",
         "A15": "Paramedic. Helps witnesses and can accept or decline an alert.",
         "A16": "Office worker who wears contact lenses. Has an optional SOS card with epilepsy information.",
         "A17": "Shop worker. Uses an SOS card with information about insulin-treated diabetes.",
-        "A18": "Lives and works in Rzeszów. Uses a temporary protection document."
+        "A18": "Lives and works in Rzeszów. Uses a temporary protection document.",
+        "A19": "A 45-year-old general surgeon from Warsaw with a medical licence and access to shared emergency cards. Drives a dark green BMW 5 Series and holds a category B driving licence. Her health card is complete; her emergency contact is her partner Adam."
       },
       "keywords": {
         "student": "minor child pupil school",
@@ -317,8 +353,16 @@
         "paramedic": "paramedic medic sos help",
         "office": "office contacts contact lenses epilepsy sos",
         "shopWorker": "shop diabetes insulin sos",
-        "resident": "temporary protection resident document"
+        "resident": "temporary protection resident document",
+        "surgeon": "surgeon surgery doctor hospital BMW premium car"
       }
+    },
+    "health": {
+      "completeTitle": "Complete your health card",
+      "missingIntro": "Missing information:",
+      "missingCount": "Missing entries: {count}",
+      "seniorHint": "You can ask someone close to you to help complete this information.",
+      "publicContactNotice": "Anyone scanning the code can see your trusted contact. Medical information remains available only to authorized readers."
     }
   }
 }

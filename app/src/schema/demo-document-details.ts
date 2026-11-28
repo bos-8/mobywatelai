@@ -1,4 +1,5 @@
 import { DEMO_PERSONAS, type DemoDocumentKind, type DemoPersona } from "./demo-personas.ts";
+import { getDemoVehicle } from "./demo-vehicles.ts";
 
 type SecondaryKind = Exclude<DemoDocumentKind, "identity" | "medical">;
 export type DemoDetailField = Readonly<{ label: string; value: string; format: "text" | "date" | "message" }>;
@@ -10,14 +11,14 @@ function fieldsFor(person: DemoPersona, kind: SecondaryKind): DemoDetailField[] 
   const id = person.id;
   switch (kind) {
     case "driving": return [
-      field("categories", id === "A08" ? "B / C / CE" : "B"),
+      field("categories", id === "A02" ? "B2" : id === "A08" ? "B / C / CE" : "B"),
       field("documentType", id === "A02" ? "temporary" : "driving", "message"),
       field("issuedOn", id === "A02" ? "2026-11-20" : "2021-06-15", "date"),
       field("validUntil", id === "A02" ? "2026-12-20" : id === "A04" ? "2026-12-12" : id === "A09" ? "2026-12-05" : "2028-06-30", "date"),
     ];
     case "vehicle": return [
-      field("registration", `POJ-${id}`),
-      field("model", id === "A08" ? "MAN TGX" : id === "A09" ? "Toyota Corolla" : id === "A11" ? "Opel Astra" : "Škoda Octavia"),
+      field("registration", getDemoVehicle(id)!.registration),
+      field("model", getDemoVehicle(id)!.model),
       field("vehicleType", id === "A08" ? "truck" : "passengerCar", "message"),
       field("fuel", id === "A08" ? "diesel" : "petrol", "message"),
       field("inspectionUntil", id === "A04" ? "2026-12-05" : "2027-05-20", "date"),
@@ -57,7 +58,7 @@ function fieldsFor(person: DemoPersona, kind: SecondaryKind): DemoDetailField[] 
     case "professional": return [
       field("licenceNumber", `PWZ-${id}-01`),
       field("profession", "doctor", "message"),
-      field("specialty", "familyMedicine", "message"),
+      field("specialty", id === "A19" ? "generalSurgery" : "familyMedicine", "message"),
       field("issuer", "medicalChamber", "message"),
     ];
     case "qualification": return [

@@ -2,9 +2,6 @@
 .phone-qr-header { display: flex; flex-shrink: 0; align-items: center; gap: 8px; min-height: 52px; padding: 0 8px; border-bottom: 1px solid var(--phone-line); }
 .phone-qr-header h1 { margin: 0; font-size: 18px; font-weight: 650; }
 .phone-qr-scroll { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 16px; }
-.phone-qr-tabs { display: flex; gap: 4px; margin-bottom: 18px; padding: 4px; border: 1px solid var(--phone-line); border-radius: 12px; }
-.phone-qr-tabs button { flex: 1; min-width: 0; min-height: 44px; padding: 6px 4px; border: 0; border-radius: 8px; background: transparent; color: inherit; font-size: 12px; font-weight: 600; cursor: pointer; overflow-wrap: anywhere; }
-.phone-qr-tabs button[aria-pressed="true"] { background: var(--phone-ink); color: var(--phone-bg); }
 .phone-qr-camera { position: relative; overflow: hidden; aspect-ratio: 1; border-radius: 16px; background: #15191d; color: white; }
 .phone-qr-camera video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .phone-qr-video { width: 100%; height: 100%; }
@@ -16,7 +13,7 @@
 .phone-qr-button:disabled { opacity: .55; cursor: wait; }
 .phone-qr-upload, .phone-qr-secondary { background: transparent; color: inherit; }
 .phone-qr-upload input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
-.phone-qr-button:focus-visible, .phone-qr-upload:focus-within, .phone-qr-tabs button:focus-visible { outline: 2px solid var(--phone-red); outline-offset: 3px; }
+.phone-qr-button:focus-visible, .phone-qr-upload:focus-within { outline: 2px solid var(--phone-red); outline-offset: 3px; }
 .phone-qr-error { padding: 14px; margin: 14px 0; border: 1px solid var(--phone-red); border-radius: 12px; font-size: 13px; line-height: 1.5; }
 .phone-qr-own { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
 .phone-qr-own h2 { margin: 0; font-size: 20px; font-weight: 650; }
@@ -32,9 +29,6 @@
 .phone-qr-fields dt { margin-bottom: 3px; font-size: 12px; opacity: .8; }
 .phone-qr-fields dd { margin: 0; overflow-wrap: anywhere; }
 .phone-qr-fields small { display: block; margin-top: 4px; opacity: .8; }
-.phone-lock-screen { position: relative; display: flex; height: 100%; overflow-y: auto; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; color: var(--phone-ink); background: var(--phone-bg); text-align: center; }
-.phone-lock-menu { position: absolute; top: 6px; right: 12px; }
-.phone-lock-screen>svg { width: 48px; height: 48px; color: var(--phone-red); }
-.phone-lock-screen h1 { margin: 0; font-size: 24px; font-weight: 650; }
-.phone-lock-screen p { margin: 0 0 12px; }
-.phone-lock-screen .phone-qr-button { width: 100%; }
+.phone-qr-result .ui-card-fields { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 16px; }
+.phone-qr-result .ui-card-fields small { opacity: .8; }
+.phone-qr-result .ui-card-fields strong { font-size: 13px; font-weight: 500; overflow-wrap: anywhere; }

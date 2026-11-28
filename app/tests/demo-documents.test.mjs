@@ -6,9 +6,9 @@ import test from "node:test";
 import { DEMO_PERSONAS, DEMO_REFERENCE_DATE } from "../src/schema/demo-personas.ts";
 import { DEMO_IDENTITY_DOCUMENTS_VERSION, getDemoIdentityDocument, getDocumentValidity } from "../src/schema/demo-documents.ts";
 
-test("all 18 people have a unique, clearly fictional identity number and explicit expiry", () => {
+test("all 19 people have a unique, clearly fictional identity number and explicit expiry", () => {
   const numbers = new Set();
-  assert.equal(DEMO_PERSONAS.length, 18);
+  assert.equal(DEMO_PERSONAS.length, 19);
   assert.ok(DEMO_IDENTITY_DOCUMENTS_VERSION);
   for (const persona of DEMO_PERSONAS) {
     const document = getDemoIdentityDocument(persona.id);
@@ -32,7 +32,7 @@ test("document data is stable and immutable across repeated reads", () => {
 });
 
 test("unknown or prototype-property identities never fall back to someone else's document", () => {
-  for (const id of [null, undefined, 1, {}, "", "A00", "A19", "a01", "__proto__", "constructor", "toString"]) {
+  for (const id of [null, undefined, 1, {}, "", "A00", "A20", "a01", "__proto__", "constructor", "toString"]) {
     assert.equal(getDemoIdentityDocument(id), null);
   }
 });

@@ -2,12 +2,13 @@
 
 import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { PhoneStatusBar } from "./phone/status-bar";
+import { PhoneHomeGesture } from "./phone/home-gesture";
 import "./phone-preview.css";
 
 // The reference mockup's logical screen is 390 × 844; the bezel adds 8px per side.
 const deviceWidth = 406, deviceHeight = 860;
 
-export function PhonePreview({ children, locked, onToggleLock }: { children: ReactNode; locked: boolean; onToggleLock: () => void }) {
+export function PhonePreview({ children, locked, onToggleLock, onHome }: { children: ReactNode; locked: boolean; onToggleLock: () => void; onHome: () => void }) {
   const preview = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const element = preview.current, stage = element?.parentElement;
@@ -28,7 +29,7 @@ export function PhonePreview({ children, locked, onToggleLock }: { children: Rea
         <PhoneStatusBar locked={locked} onToggleLock={onToggleLock} />
         <div className="phone-camera" aria-hidden="true" />
         {children}
-        <div className="phone-gesture" aria-hidden="true" />
+        <PhoneHomeGesture onHome={onHome} />
       </div>
     </div>
   </div>;

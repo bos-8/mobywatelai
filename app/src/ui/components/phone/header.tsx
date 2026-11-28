@@ -3,7 +3,7 @@
 import { useLayoutEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
-import { ArrowLeft, Bell, Envelope, List, QrCodeScan } from "react-bootstrap-icons";
+import { ArrowLeft, Bell, Envelope, List, QrCode } from "react-bootstrap-icons";
 import type { DemoDocumentKind } from "@/schema/demo-personas";
 import { PhoneIconButton } from "./icon-button";
 
@@ -11,7 +11,7 @@ export type PhoneMenuProps = { onOpenMenu: () => void; menuOpen: boolean; menuId
 
 type DocumentHeader = { kind: DemoDocumentKind; title: string; titleId: string; onBack: () => void };
 
-export function PhoneHeader({ onOpenMenu, menuOpen, menuId, onAction, onScan, documentView }: PhoneMenuProps & { onAction: (title: string) => void; onScan: () => void; documentView?: DocumentHeader }) {
+export function PhoneHeader({ onOpenMenu, menuOpen, menuId, onAction, onIdentityQr, documentView }: PhoneMenuProps & { onAction: (title: string) => void; onIdentityQr: () => void; documentView?: DocumentHeader }) {
   const t = useTranslations("home.phone");
   const navigation = useTranslations("common.navigation");
   const heading = useRef<HTMLHeadingElement>(null);
@@ -23,8 +23,8 @@ export function PhoneHeader({ onOpenMenu, menuOpen, menuId, onAction, onScan, do
     <span className="phone-app-mark" aria-hidden="true"><Image src="/demo/icon-mobywatel.svg" width={30} height={30} alt="" /></span>
     {documentView && <h1 ref={heading} id={documentView.titleId} className="phone-app-document-title" data-phone-document-title tabIndex={-1} title={documentView.title}>{documentView.title}</h1>}
     <div className="phone-app-actions">
+      {documentView?.kind === "identity" && <PhoneIconButton label={t("documentDetails.showQr")} onClick={onIdentityQr} data-document-identity-qr><QrCode aria-hidden="true" /></PhoneIconButton>}
       {!documentView && <>
-      <PhoneIconButton label={t("scan")} onClick={onScan} data-phone-scan><QrCodeScan aria-hidden="true" /></PhoneIconButton>
       <PhoneIconButton label={t("inbox")} notification onClick={() => onAction(t("inbox"))}><Envelope aria-hidden="true" /></PhoneIconButton>
       <PhoneIconButton label={t("notifications")} onClick={() => onAction(t("notifications"))}><Bell aria-hidden="true" /></PhoneIconButton>
       </>}

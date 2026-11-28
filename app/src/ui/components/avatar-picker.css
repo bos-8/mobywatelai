@@ -1,6 +1,13 @@
 .person-picker { margin-bottom: 28px; }
 .person-picker-label { display: block; margin-bottom: 10px; font-size: 16px; font-weight: 650; }
 .person-picker-current { display: flex; align-items: center; gap: 6px; }
+.person-description { margin-top: 16px; padding: 0 2px; font-size: 13px; line-height: 1.65; overflow-wrap: anywhere; }
+.person-description p { margin: 0 0 12px; color: hsl(var(--muted-foreground)); }
+.person-description strong { color: hsl(var(--foreground)); font-weight: 650; }
+.person-description dl { display: grid; gap: 10px; margin: 0; }
+.person-description dt { font-size: 11px; color: hsl(var(--muted-foreground)); }
+.person-description dd { margin: 2px 0 0; }
+.person-description .person-description-public { margin: 14px 0 0; border-top: 1px solid hsl(var(--border)); padding-top: 12px; }
 .person-picker-trigger { display: flex; flex: 1; min-width: 0; min-height: 76px; align-items: center; gap: 12px; border: 1px solid hsl(var(--border)); border-radius: 14px; background: hsl(var(--card)); padding: 10px 12px; color: hsl(var(--card-foreground)); text-align: left; cursor: pointer; }
 .person-picker-trigger:hover, .person-picker-trigger[aria-expanded="true"] { border-color: hsl(var(--foreground) / .45); }
 .person-picker-trigger img, .person-picker-option img, .persona-preview-heading img { display: block; flex-shrink: 0; border-radius: 7px; object-fit: cover; background: hsl(var(--muted)); }
