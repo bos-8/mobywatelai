@@ -1,0 +1,50 @@
+{
+  "home": {
+    "eyebrow": "Demonstration",
+    "lead": "Your public services, in plain language.",
+    "description": "A simpler way to handle administrative matters is taking shape here.",
+    "workspace": {
+      "resize": "Resize side panel",
+      "title": "Project panel",
+      "expand": "Expand side panel",
+      "collapse": "Collapse side panel",
+      "close": "Close side panel",
+      "preferences": "Display preferences",
+      "preview": "Application preview",
+      "device": "Samsung S25 Ultra",
+      "screenSize": "A 390 × 844 px demonstration screen, scaled to fit the available space.",
+      "viewLabel": "View",
+      "viewValue": "Interactive preview",
+      "dataLabel": "Data",
+      "dataValue": "Demonstration",
+      "aboutTitle": "Your public services, simplified",
+      "description": "On a computer or tablet, explore the app inside a phone frame. On a phone, the same screen fills the window. Open the menu for navigation and preferences.",
+      "sourceLicense": "Reference material information"
+    },
+    "phone": {
+      "demo": "DEMO",
+      "documents": "Documents",
+      "documentCount": "3 documents",
+      "cards": { "identity": "Digital ID", "driving": "Driving licence", "vehicle": "My vehicles" },
+      "holder": "Demo user",
+      "sampleData": "DEMONSTRATION DATA",
+      "vehicleLabel": "DEMO VEHICLE",
+      "scan": "Scan code",
+      "inbox": "Inbox",
+      "notifications": "Notifications",
+      "reminders": "To do",
+      "reminderOne": "Renew your document",
+      "reminderOneDate": "Sample reminder",
+      "reminderTwo": "Vehicle inspection",
+      "reminderTwoDate": "Sample due date",
+      "hint": "Your documents and services in one place",
+      "message": "Message to the assistant",
+      "placeholder": "How can I help?",
+      "send": "Send message",
+      "assistant": "mObywatel.ai assistant",
+      "assistantUnavailable": "This is an interface preview. Conversations will be available once the model API is connected.",
+      "demoDescription": "This is a preview. Documents and services use demonstration data; no administrative action is performed.",
+      "close": "Close preview"
+    }
+  }
+}

@@ -27,9 +27,19 @@ Termin konkursu jest ograniczeniem planowania. Gotowość aplikacji oraz samo wy
 | D-08 | Dwie niezależne warstwy: Harness przez Terraform oraz build/deploy kontenera na Lightsail | Uzgodnione z użytkownikiem |
 | D-09 | DEV na localhost; QA jako lokalny build i test kontenera Docker; PROD jako kontener na AWS | Uzgodnione z użytkownikiem |
 | D-10 | To samo API Harness dla DEV, QA i PROD | Uzgodnione z użytkownikiem |
-| D-11 | Na obecnym etapie katalogi, dokumentacja, certyfikaty, `.gitignore` oraz env i env.example | Kod aplikacji i Terraform nadal poza bieżącym zakresem |
+| D-11 | Po przygotowaniu katalogów użytkownik zlecił inicjalizację Next.js wewnątrz `app/` | Wykonano szkielet aplikacji; Terraform i deploy pozostają osobnym etapem |
 | D-12 | Certyfikat `*.mobywatelai.local` wspólny dla DEV i QA, poza Git | Wygenerowany zgodnie z prośbą użytkownika |
 | D-13 | Potrzebne części env zachowują styl, nazwy i komentarze projektu `modulon-poc` | Przygotowano dostosowane szablony i prywatne kopie |
+| D-14 | Polecenia pnpm uruchamiane z root delegują do aplikacji, zgodnie z konwencją `modulon-poc` | Wykonano workspace, wspólny lockfile i aliasy `:web` |
+| D-15 | Kod Next.js ma `src/ui/{basic,components,layout}`, `src/schema/` i `src/i18n/` | Uzgodnione z użytkownikiem; katalogi zawierają już komponenty i moduły |
+| D-16 | `common.json` zawiera wspólne tłumaczenia, m.in. navbar i footer; `/` używa `home.json`, pozostałe słowniki odwzorowują URL | Działają słowniki i wybór PL/EN/DE |
+| D-17 | Navbar i footer mają odwzorować publiczny layout `modulon-poc`, wraz z przyciskami i zmianą języka | Przeniesiono style i kontrolki; późniejsze zmiany wyboru języka i usunięcie logowania opisuje D-18 |
+| D-18 | Wybór PL/EN/DE przez małe dropdowny w stylu Modulonu, wyśrodkowane względem przycisku; navbar w dół, footer w górę, animowane szewrony i tooltipy; bez przycisku logowania | Wykonano i sprawdzono w przeglądarce |
+| D-19 | Routing językowy jak w `modulon-poc`: główny layout i strony pod `app/[locale]/`, zawsze prefiks `/pl`, `/en` lub `/de`; źródłem języka jest URL | Skorygowano wcześniejsze uproszczenie oparte wyłącznie na cookie; `/` przekierowuje na `/pl` |
+| D-20 | Główny navbar: ikona obok tekstu, separatory między pozycjami, całkowicie usunięty subnavbar | Wykonano; etykiety pozostają widoczne po przewinięciu, a nagłówek mobilny ma jeden wiersz |
+| D-21 | „Zespół” jako kolejna strona `/team` i trzecia pozycja głównej nawigacji | Działa w PL/EN/DE; stary adres `/about/team` przekierowuje na `/team` w tym samym języku |
+| D-22 | Navbar bez logo i nazwy projektu; footer z podpisem „for mObywatel.ai project” | Wykonano; nazwa projektu w podpisie nadal pochodzi z `APP_NAME` |
+| D-23 | Strona główna z ekranem telefonu w stylu Samsung S25 Ultra i prawym zwijanym asidem; na telefonie sam ekran z hamburgerem zawierającym nawigację i preferencje | Wykonano; przyjęte progi implementacji: od 1024 px panel rozwinięty, 768–1023 px zwinięty, poniżej 768 px widok pełnoekranowy |
 
 Wcześniejsza propozycja ECS Fargate została zastąpiona wyborem Lightsail. Bielik nie jest modelem bazowym w uzgodnionym wariancie. Wcześniejsze określenie „Qwen 3.8 32B” zostało wyjaśnione jako Qwen3 32B.
 
@@ -37,9 +47,31 @@ AgentCore uruchamia warstwę agenta i orkiestrację narzędzi. Model jest wywoł
 
 Wybór zarządzanego Harness zamyka wcześniejsze pytanie O-02 o wariant bazowy. Próba obsługi narzędzi i potwierdzania nadal jest wymagana; ewentualna zmiana na własny Runtime wymaga nowej decyzji. Szczegóły podziału opisuje [struktura i środowiska](0202-repository-environments.pl.md).
 
-Wygenerowano w WSL2 certyfikat mkcert dla `*.mobywatelai.local` i `mobywatelai.local`, do wspólnego użycia w DEV i QA. Sprawdzono dopasowanie klucza, nazwy DEV/QA i zaufanie Windows do istniejącego CA. Nie instalowano CA ponownie. Sam serwer HTTPS i mapowanie nazw lokalnych pozostają do skonfigurowania; szczegóły opisuje [lokalny TLS](0203-local-tls.pl.md).
+Wygenerowano w WSL2 certyfikat mkcert dla `*.mobywatelai.local` i `mobywatelai.local`, do wspólnego użycia w DEV i QA. Sprawdzono dopasowanie klucza, nazwy DEV/QA i zaufanie Windows do istniejącego CA. Nie instalowano CA ponownie. Launcher DEV podłącza certyfikat do Next.js; mapowanie nazw lokalnych i QA pozostają do konfiguracji. Szczegóły opisuje [lokalny TLS](0203-local-tls.pl.md).
 
-Szablony env proponują startowo DEV na `https://dev.mobywatelai.local:3000` oraz QA na `https://qa.mobywatelai.local:8443`. Są to wartości konfiguracji do przyszłych launcherów, nie działające adresy. Pozostałe parametry oraz sposób ich mapowania opisuje [konfiguracja środowiskowa](0204-environment-configuration.pl.md).
+DEV ma launcher dla `https://dev.mobywatelai.local:3000`; QA na `https://qa.mobywatelai.local:8443` pozostaje kontraktem env do implementacji. Po testach nie pozostawiono działającego serwera. Pozostałe parametry oraz sposób ich mapowania opisuje [konfiguracja środowiskowa](0204-environment-configuration.pl.md).
+
+Szczegóły D-15–D-21 są w [strukturze kodu Next.js](0206-nextjs-source-structure.pl.md): odpowiedzialności warstw UI, routing `[locale]`, navbar i footer, preferencje, wzorce tras dynamicznych i rejestr słowników. Działają języki polski, angielski i niemiecki; dalszy zakres językowy pozostaje w O-07.
+
+## Założenia widoku demonstracyjnego
+
+Poniższe wymagania uzupełniają D-23 i opisują obecny interfejs strony głównej, bez rozszerzania zakresu integracji urzędowych.
+
+| ID | Założenie | Stan i granice |
+| --- | --- | --- |
+| D-24 | Aside wysuwa się płynnie z prawej, przesuwając całą powłokę: navbar, main i footer; domyślnie zajmuje połowę szerokości ekranu | Wykonano od 1024 px, pełna wysokość, animacja 200 ms; po zwinięciu pozostaje szyna 48 px |
+| D-25 | Szerokość aside zmienia się uchwytem z trzema wyśrodkowanymi kropkami; panel ma lekko przyciemnione tło | Wykonano przeciąganie i klawiaturę; dwuklik przywraca 50%; szerokość i rozwinięcie nie są utrwalane po przeładowaniu |
+| D-26 | W symulowanym pasku Androida po lewej jest aktualna lokalna godzina urządzenia, następnie czerwone `• DEMO` | Wykonano format HH:mm, aktualizację co sekundę i po zmianie widoczności karty; `DEMO` jest tekstem stałym, poza tłumaczeniami |
+| D-27 | Nad obszarem telefonu kursor myszy wygląda jak okrągły wskaźnik dotyku w DevTools | Wykonano także dla przycisków i pola tekstowego, tylko przy hover/fine pointer; nie emuluje zdarzeń dotykowych |
+
+- Logiczny ekran ma 390 × 844 px z referencji. Ramka i okrągła kamerka nawiązują do Samsung S25 Ultra; nie są deklaracją parametrów sprzętowych urządzenia.
+- Od 1024 px aside zajmuje początkowo 50% okna. Zmiana szerokości zachowuje minimum 280 px panelu i 320 px powłoki; podczas przeciągania nie ma opóźniającej animacji szerokości. Strzałki zmieniają szerokość, Shift zwiększa krok, Home/End wybierają granice.
+- Przy 768–1023 px panel startuje zwinięty i otwiera się jako nakładka. Poniżej 768 px ekran aplikacji wypełnia okno, a zewnętrzny navbar, footer, ramka, kamerka i symulowany pasek Androida są ukryte. Hamburger udostępnia wspólną nawigację i preferencje.
+- Zachowanie pełnoekranowe dotyczy strony głównej. `/about` i `/team` zachowują zwykłą powłokę, również na telefonie.
+- Karty, przypomnienia i komunikaty używają danych demonstracyjnych. Pole wiadomości nie jest jeszcze rozmową z modelem; informuje o niepodłączonym API.
+- Pasek godziny i `DEMO` nie potwierdzają aktualności danych dokumentów ani działania modelu. Ikony sieci i baterii są dekoracją podglądu, bez odczytu stanu urządzenia.
+
+Implementację i granice sprawdzeń opisuje [widok telefonu i aside](0206-nextjs-source-structure.pl.md). Brak osobnego testu przeglądarkowego zegara i kursora pozostaje zadaniem odbioru; nie należy utożsamiać udanego buildu z takim testem.
 
 ## Zalecenia projektowe do realizacji
 
@@ -82,7 +114,7 @@ Nie zakładamy automatycznie odtworzenia wszystkich 66 narzędzi prototypu przed
 | O-04 | Gdzie trwale przechowujemy sesje, sprawy i oczekujące akcje? | Przed pierwszym procesem ze zmianą stanu |
 | O-05 | Jedna czy dwie instancje Lightsail, jaki pakiet i budżet? | Przed utworzeniem zasobów |
 | O-06 | Jaka domena i kto zarządza DNS? | Przed podłączeniem HTTPS |
-| O-07 | Czy głos, OCR i dodatkowe języki należą do pierwszego zakresu? | Po uruchomieniu bazowego procesu tekstowego |
+| O-07 | Czy głos, OCR i języki poza działającymi PL/EN/DE należą do pierwszego zakresu? | Po uruchomieniu bazowego procesu tekstowego |
 | O-08 | Jak długo przechowujemy rozmowy, pliki i logi? | Przed publicznym udostępnieniem |
 
 Rozważany DynamoDB jest propozycją magazynu stanu, nie uzgodnioną usługą. API Gateway i Lambda również nie zostały zamówione jako obowiązkowe komponenty.
@@ -100,6 +132,6 @@ Rozważany DynamoDB jest propozycją magazynu stanu, nie uzgodnioną usługą. A
 
 ## Stan realizacji
 
-W tym repozytorium przygotowano dokumentację, strukturę katalogów, `.gitignore` i szablony env. Lokalnie utworzono ignorowane pliki env oraz certyfikat DEV/QA i klucz. Nie utworzono kodu aplikacji Next.js, konfiguracji Terraform, Dockerfile, Compose, zasobów Lightsail, load balancera ani agenta w AgentCore. Dostęp do modelu na konkretnym koncie AWS pozostaje niezweryfikowany.
+W `app/` działa Next.js z TypeScript, App Router, routingiem PL/EN/DE, responsywnym ekranem telefonu, wysuwanym i skalowalnym asidem, preferencjami, `/api/health` i launcherem DEV HTTPS. Działają dekoracyjny pasek z bieżącą godziną i `• DEMO` oraz kursor dotyku. Lokalnie istnieją ignorowane env i certyfikaty. Nie zaimplementowano pełnych scenariuszy, sesji, integracji Harness, Terraform, Dockerfile, Compose ani wdrożenia AWS. Dostęp do modelu na konkretnym koncie AWS pozostaje niezweryfikowany.
 
 [Projekt](0100-project.pl.md) · [Architektura](0201-target-architecture.pl.md) · [Backlog](9999-backlog.pl.md)

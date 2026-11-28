@@ -1,0 +1,50 @@
+{
+  "home": {
+    "eyebrow": "Demonstration",
+    "lead": "Ihre Behördengänge, einfach erklärt.",
+    "description": "Hier entsteht ein einfacherer Weg, behördliche Angelegenheiten zu erledigen.",
+    "workspace": {
+      "resize": "Breite der Seitenleiste ändern",
+      "title": "Projektübersicht",
+      "expand": "Seitenleiste öffnen",
+      "collapse": "Seitenleiste einklappen",
+      "close": "Seitenleiste schließen",
+      "preferences": "Anzeigeeinstellungen",
+      "preview": "App-Vorschau",
+      "device": "Samsung S25 Ultra",
+      "screenSize": "Ein Demonstrationsbildschirm mit 390 × 844 px, an den verfügbaren Platz angepasst.",
+      "viewLabel": "Ansicht",
+      "viewValue": "Interaktive Vorschau",
+      "dataLabel": "Daten",
+      "dataValue": "Demonstration",
+      "aboutTitle": "Behördengänge, einfacher",
+      "description": "Auf dem Computer oder Tablet sehen Sie die App in einem Telefonrahmen. Auf dem Smartphone füllt derselbe Bildschirm das Fenster. Navigation und Einstellungen finden Sie im Menü.",
+      "sourceLicense": "Informationen zum Referenzmaterial"
+    },
+    "phone": {
+      "demo": "DEMO",
+      "documents": "Dokumente",
+      "documentCount": "3 Dokumente",
+      "cards": { "identity": "Digitaler Ausweis", "driving": "Führerschein", "vehicle": "Meine Fahrzeuge" },
+      "holder": "Demo-Nutzer",
+      "sampleData": "DEMONSTRATIONSDATEN",
+      "vehicleLabel": "DEMO-FAHRZEUG",
+      "scan": "Code scannen",
+      "inbox": "Posteingang",
+      "notifications": "Benachrichtigungen",
+      "reminders": "Zu erledigen",
+      "reminderOne": "Dokument verlängern",
+      "reminderOneDate": "Beispielerinnerung",
+      "reminderTwo": "Fahrzeuguntersuchung",
+      "reminderTwoDate": "Beispieltermin",
+      "hint": "Ihre Dokumente und Anliegen an einem Ort",
+      "message": "Nachricht an den Assistenten",
+      "placeholder": "Wie kann ich helfen?",
+      "send": "Nachricht senden",
+      "assistant": "mObywatel.ai-Assistent",
+      "assistantUnavailable": "Dies ist eine Vorschau der Oberfläche. Gespräche sind verfügbar, sobald die Modell-API verbunden ist.",
+      "demoDescription": "Dies ist eine Vorschau. Dokumente und Vorgänge verwenden Demonstrationsdaten; es werden keine behördlichen Aktionen ausgeführt.",
+      "close": "Vorschau schließen"
+    }
+  }
+}

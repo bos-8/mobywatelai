@@ -1,0 +1,48 @@
+{
+  "common": {
+    "language": "Język",
+    "languageSwitchTo": {
+      "pl": "Zmień na polski",
+      "en": "Zmień na angielski",
+      "de": "Zmień na niemiecki"
+    },
+    "theme": "Motyw",
+    "contrast": "Wysoki kontrast",
+    "contrasts": {
+      "normal": "Normalny",
+      "high": "Wysoki"
+    },
+    "themeSwitchTo": "Zmień motyw na: {theme}",
+    "themes": {
+      "system": "Systemowy",
+      "light": "Jasny",
+      "dark": "Ciemny"
+    },
+    "footer": {
+      "projectAttribution": "for {project} project",
+      "description": "Wspólny fundament aplikacji biznesowych.",
+      "license": "Licencja",
+      "backToTop": "Wróć na początek strony",
+      "version": "Wersja {version}",
+      "status": {
+        "checking": "Web: sprawdzanie dostępności",
+        "available": "Web: dostępny",
+        "unavailable": "Web: niedostępny"
+      },
+      "disclaimer": "Demonstracja koncepcji. Serwis nie jest usługą administracji publicznej.",
+      "referenceLicense": "Licencja interfejsu z projektu modulon-poc"
+    },
+    "navigation": {
+      "home": "Strona główna",
+      "about": "O projekcie",
+      "primary": "Nawigacja główna",
+      "menu": "Otwórz menu nawigacji",
+      "skipContent": "Przejdź do treści",
+      "loadingPreferences": "Ładowanie preferencji…",
+      "team": "Zespół"
+    },
+    "metadata": {
+      "description": "Demonstracja prostszego załatwiania spraw urzędowych."
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "home": {
+    "eyebrow": "Wersja demonstracyjna",
+    "lead": "Twoje sprawy, prostszym językiem.",
+    "description": "Tu powstaje nowy sposób załatwiania spraw urzędowych.",
+    "workspace": {
+      "resize": "Zmień szerokość panelu bocznego",
+      "title": "Panel projektu",
+      "expand": "Rozwiń panel boczny",
+      "collapse": "Zwiń panel boczny",
+      "close": "Zamknij panel boczny",
+      "preferences": "Ustawienia widoku",
+      "preview": "Podgląd aplikacji",
+      "device": "Samsung S25 Ultra",
+      "screenSize": "Ekran demonstracyjny 390 × 844 px, skalowany do dostępnego miejsca.",
+      "viewLabel": "Widok",
+      "viewValue": "Interaktywny podgląd",
+      "dataLabel": "Dane",
+      "dataValue": "Demonstracyjne",
+      "aboutTitle": "Twoje sprawy, prościej",
+      "description": "Na komputerze i tablecie poznasz aplikację w ramce telefonu. Na telefonie ten sam ekran wypełnia całe okno. Nawigację i ustawienia znajdziesz pod przyciskiem menu.",
+      "sourceLicense": "Informacje o materiale referencyjnym"
+    },
+    "phone": {
+      "demo": "DEMO",
+      "documents": "Dokumenty",
+      "documentCount": "3 dokumenty",
+      "cards": { "identity": "mDowód", "driving": "Prawo jazdy", "vehicle": "Moje pojazdy" },
+      "holder": "Użytkownik demo",
+      "sampleData": "DANE DEMONSTRACYJNE",
+      "vehicleLabel": "POJAZD DEMO",
+      "scan": "Skanuj kod",
+      "inbox": "Skrzynka odbiorcza",
+      "notifications": "Powiadomienia",
+      "reminders": "Do załatwienia",
+      "reminderOne": "Przedłuż ważność dokumentu",
+      "reminderOneDate": "Przykładowe przypomnienie",
+      "reminderTwo": "Przegląd pojazdu",
+      "reminderTwoDate": "Przykładowy termin",
+      "hint": "Twoje dokumenty i sprawy w jednym miejscu",
+      "message": "Wiadomość do asystenta",
+      "placeholder": "Co chcesz załatwić?",
+      "send": "Wyślij wiadomość",
+      "assistant": "Asystent mObywatel.ai",
+      "assistantUnavailable": "To podgląd interfejsu. Rozmowa z asystentem będzie dostępna po podłączeniu API modelu.",
+      "demoDescription": "To element podglądu. Dokumenty i sprawy są demonstracyjne; żadna operacja urzędowa nie jest wykonywana.",
+      "close": "Zamknij podgląd"
+    }
+  }
+}

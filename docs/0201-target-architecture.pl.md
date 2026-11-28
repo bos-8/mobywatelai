@@ -7,9 +7,9 @@ tags: [architecture, nextjs, lightsail, agentcore, qwen]
 
 ## Status projektu
 
-Poniższy opis jest planem realizacji. Uzgodniono technologie bazowe, lecz aplikacja i infrastruktura nie zostały wdrożone. Elementy wymagające wyboru są oznaczone jako propozycje lub decyzje otwarte.
+Poniższy opis określa architekturę docelową. Lokalnie działa szkielet Next.js i endpoint zdrowia; integracje domenowe oraz infrastruktura AWS pozostają do wykonania. Elementy wymagające wyboru są oznaczone jako propozycje lub decyzje otwarte.
 
-Repozytorium ma już katalogi z pustymi `.gitkeep`. Next.js będzie w `app/`, a `infra/` obejmuje niezależną warstwę Harness/Terraform oraz warstwę kontenera i Lightsail. DEV, QA i PROD używają tego samego API Harness; QA jest lokalnym testem obrazu, a nie osobnym wdrożeniem AWS. Kanoniczny podział: [struktura i środowiska](0202-repository-environments.pl.md).
+Next.js znajduje się w `app/`, a `infra/` obejmuje miejsca na niezależną warstwę Harness/Terraform oraz warstwę kontenera i Lightsail. DEV, QA i PROD mają docelowo używać tego samego API Harness; QA jest lokalnym testem obrazu, a nie osobnym wdrożeniem AWS. Kanoniczny podział: [struktura i środowiska](0202-repository-environments.pl.md).
 
 ## Topologia
 
@@ -70,7 +70,7 @@ Poświadczenia i tokeny pozostają po stronie serwera, poza repozytorium i zmien
 
 ## Proponowany kontrakt aplikacji
 
-Poniższe ścieżki nie są jeszcze zaimplementowane:
+Endpoint zdrowia już istnieje; pozostałe ścieżki pozostają planem:
 
 | Ścieżka | Cel | Główna reguła |
 | --- | --- | --- |

@@ -1,0 +1,9 @@
+packages:
+  - app
+
+# Explicit build-script policy for the dependencies used by Web.
+allowBuilds:
+  '@parcel/watcher': true
+  '@swc/core': true
+  sharp: false
+  unrs-resolver: false

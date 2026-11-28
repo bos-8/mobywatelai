@@ -1,0 +1,48 @@
+{
+  "common": {
+    "language": "Sprache",
+    "languageSwitchTo": {
+      "pl": "Zu Polnisch wechseln",
+      "en": "Zu Englisch wechseln",
+      "de": "Zu Deutsch wechseln"
+    },
+    "theme": "Darstellung",
+    "contrast": "Hoher Kontrast",
+    "contrasts": {
+      "normal": "Normal",
+      "high": "Hoch"
+    },
+    "themeSwitchTo": "Darstellung ändern: {theme}",
+    "themes": {
+      "system": "System",
+      "light": "Hell",
+      "dark": "Dunkel"
+    },
+    "footer": {
+      "projectAttribution": "for {project} project",
+      "description": "Eine gemeinsame Grundlage für Geschäftsanwendungen.",
+      "license": "Lizenz",
+      "backToTop": "Zurück zum Seitenanfang",
+      "version": "Version {version}",
+      "status": {
+        "checking": "Web: Verfügbarkeit wird geprüft",
+        "available": "Web: verfügbar",
+        "unavailable": "Web: nicht verfügbar"
+      },
+      "disclaimer": "Konzeptdemonstration. Diese Website ist kein Angebot der öffentlichen Verwaltung.",
+      "referenceLicense": "Lizenz der Benutzeroberfläche aus modulon-poc"
+    },
+    "navigation": {
+      "home": "Startseite",
+      "about": "Über das Projekt",
+      "primary": "Hauptnavigation",
+      "menu": "Navigationsmenü öffnen",
+      "skipContent": "Zum Inhalt springen",
+      "loadingPreferences": "Einstellungen werden geladen…",
+      "team": "Team"
+    },
+    "metadata": {
+      "description": "Eine Demonstration einfacherer Behördengänge."
+    }
+  }
+}

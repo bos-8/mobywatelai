@@ -35,13 +35,13 @@ Po sklonowaniu repozytorium plików certyfikatu nie będzie. Należy wygenerowa�
 - Nie zmieniano magazynu zaufania Windows. Nie potwierdzano osobnego magazynu Firefox ani konfiguracji zaufania procesów Node.js lub kontenerów.
 - `git check-ignore` potwierdza ignorowanie materiałów TLS; klucze i certyfikaty nie są śledzone.
 
-Te wyniki dotyczą certyfikatu na obecnym komputerze. Nie są testem działającej aplikacji HTTPS, ponieważ aplikacja i jej proxy jeszcze nie istnieją.
+Dodatkowo po inicjalizacji Next.js sprawdzono stronę i `/api/health` przez rzeczywisty launcher DEV HTTPS, z weryfikacją CA i nazwy `dev.mobywatelai.local`. Wyniki dotyczą obecnego komputera; proxy kontenera QA nadal nie istnieje. Szczegóły: [szkielet Next.js](0205-nextjs-bootstrap.pl.md).
 
 ## Co pozostaje do podłączenia
 
 1. Zastosować i zweryfikować startowe porty z env: DEV 3000, proxy QA HTTPS 8443 i HTTP 8080.
 2. Skierować nazwy DEV/QA na lokalny adres. Przy użyciu pliku hosts wymagane są konkretne nazwy, nie wpis wildcard. Nie zmieniono hosts w ramach generowania certyfikatu.
-3. W przyszłym Next.js DEV wskazać plik certyfikatu i klucza.
+3. Z katalogu głównego uruchomić `pnpm dev`; launcher wskazuje certyfikat i klucz z env aplikacji.
 4. W przyszłym QA zamontować je tylko do odczytu do komponentu kończącego TLS; nie kopiować do obrazu.
 5. Sprawdzić połączenie przez przeglądarkę i właściwe nazwy. Jeżeli klient działa w Node.js lub kontenerze, osobno sprawdzić jego zaufanie do CA.
 

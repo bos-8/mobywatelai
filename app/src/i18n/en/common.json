@@ -1,0 +1,48 @@
+{
+  "common": {
+    "language": "Language",
+    "languageSwitchTo": {
+      "pl": "Switch to Polish",
+      "en": "Switch to English",
+      "de": "Switch to German"
+    },
+    "theme": "Theme",
+    "contrast": "High contrast",
+    "contrasts": {
+      "normal": "Normal",
+      "high": "High"
+    },
+    "themeSwitchTo": "Switch theme to: {theme}",
+    "themes": {
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "footer": {
+      "projectAttribution": "for {project} project",
+      "description": "A shared foundation for business applications.",
+      "license": "License",
+      "backToTop": "Back to top",
+      "version": "Version {version}",
+      "status": {
+        "checking": "Web: checking availability",
+        "available": "Web: available",
+        "unavailable": "Web: unavailable"
+      },
+      "disclaimer": "A concept demonstration. This website is not a public administration service.",
+      "referenceLicense": "License of the interface from modulon-poc"
+    },
+    "navigation": {
+      "home": "Home",
+      "about": "About",
+      "primary": "Main navigation",
+      "menu": "Open navigation menu",
+      "skipContent": "Skip to content",
+      "loadingPreferences": "Loading preferences…",
+      "team": "Team"
+    },
+    "metadata": {
+      "description": "A demonstration of simpler administrative services."
+    }
+  }
+}

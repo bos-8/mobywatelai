@@ -13,7 +13,7 @@ tags: [backlog, delivery, acceptance, priorities]
 - **P1**: kolejne rozszerzenia; wchodzą do P0 tylko po wyborze do zakresu pierwszego pokazu.
 - **P2**: dalszy rozwój poza bazową demonstracją.
 
-Repozytorium zawiera dokumentację, katalogi, `.gitignore` i szablony env; lokalnie utworzono certyfikat DEV/QA i prywatne kopie env poza Git. Brak kodu aplikacji Next.js, konfiguracji Terraform i wdrożenia AWS. Użytkownik rozszerzył etap folderów o certyfikat, reguły ignorowania i wymagane env w stylu `modulon-poc`. Pobrany prototyp w sąsiednim katalogu jest materiałem referencyjnym. Nie wykonywano płatnych wywołań modelu.
+Repozytorium zawiera szkielet Next.js w `app/`, dokumentację, szablony env i lokalny certyfikat DEV/QA. Działają responsywny podgląd telefonu, wysuwany aside obejmujący całą powłokę, języki i preferencje, endpoint zdrowia oraz launcher DEV HTTPS. Procesy urzędowe, sesje, integracja Harness, Terraform, Docker i deploy AWS pozostają do wykonania. Pobrany prototyp w sąsiednim katalogu jest materiałem referencyjnym. Nie wykonywano płatnych wywołań modelu.
 
 ## Wykonane
 
@@ -25,6 +25,22 @@ Repozytorium zawiera dokumentację, katalogi, `.gitignore` i szablony env; lokal
 - [x] **DONE-06 — Struktura i podział środowisk.** Utworzono `app/`, dwie warstwy `infra/aws/`, `infra/docker/` i katalogi DEV/QA/PROD z pustymi `.gitkeep`. Zapisano wspólne API Harness i oddzielne sesje. Dowód: [struktura i środowiska](0202-repository-environments.pl.md). Nie utworzono kodu ani konfiguracji uruchomieniowej.
 - [x] **DONE-07 — Certyfikat DEV/QA i ignorowanie plików lokalnych.** WSL2 mkcert wygenerował `*.mobywatelai.local` oraz domenę bazową. Sprawdzono zgodność klucza, nazwy DEV/QA i istniejące zaufanie Windows do CA. `.gitignore` wyklucza TLS, lokalne sekrety i artefakty; żaden prywatny klucz nie jest śledzony. Dowód: [lokalny TLS](0203-local-tls.pl.md). Konfiguracja serwerów HTTPS i hosts pozostaje do wykonania.
 - [x] **DONE-08 — Env i env.example w stylu źródłowym.** Przygotowano cztery szablony i cztery ignorowane kopie: Web DEV w `app/` oraz DEV/QA/PROD w `infra/environments/`. Zachowano sekcje, angielskie komentarze i istotne nazwy `modulon-poc`; dostosowano hosty, cookies, certyfikaty i kontrakt Harness. Brakujące endpointy i poświadczenia są puste. Dowód: [konfiguracja środowiskowa](0204-environment-configuration.pl.md). Nie zaimplementowano loaderów ani launcherów.
+- [x] **DONE-09 — Szkielet Next.js w app.** Next.js 16.4.6, React 19.3.1, TypeScript 6.0.3, App Router, server-only branding, `/api/health` i DEV HTTPS z istniejącym certyfikatem. Lint, typy, build i smoke runtime przeszły. Prywatny env zachowano bez zmian. Dowód: [szkielet Next.js](0205-nextjs-bootstrap.pl.md). Nie oznacza to działania klienta Harness, sesji, Docker lub AWS.
+- [x] **DONE-10 — Rootowy workspace i polecenia pnpm.** Na wzór `modulon-poc` dodano `package.json`, workspace z `app/`, wspólny lockfile i `pnpm dev`, `check`, `build`, `start` oraz aliasy komponentu `:web`. Obsługują obecny Web; lifecycle infrastruktury pozostaje osobnym zadaniem. Env i certyfikaty zachowują swoje dotychczasowe ścieżki.
+- [x] **DONE-11 — Struktura UI, schema i i18n.** Na wzór `modulon-poc` rozdzielono `src/ui/{basic,components,layout}`, `src/schema/` i `src/i18n/`. Wspólne teksty są w `common.json`, a `/` korzysta z `home.json`; kolejne pliki mają odwzorowywać URL. Dowód: [struktura kodu Next.js](0206-nextjs-source-structure.pl.md). Późniejszy navbar, footer i PL/EN opisuje DONE-12; kontrakty domenowe pozostają do wykonania.
+- [x] **DONE-12 — Navbar, footer i preferencje z Modulonu.** Przeniesiono publiczny układ, style, logo i kontrolki. Przeszły lint, typy, build i test Edge dla szerokości 320/390/768/1280 px, zapisu preferencji, nawigacji i Escape. Późniejsze zmiany języków i usunięcie przycisku logowania opisuje DONE-13. Nie dodano sesji ani backendu logowania. Dowód: [layout i sprawdzenia](0206-nextjs-source-structure.pl.md).
+- [x] **DONE-13 — Kompaktowe dropdowny PL/EN/DE i tooltipy.** Dodano niemiecki, zastąpiono cykliczną zmianę języka dropdownem na wzór `TablePageSize` Modulonu, wyśrodkowano menu 128 px i ustawiono otwieranie w dół/górę. Szewrony respektują stan otwarcia i ograniczenie ruchu; tooltipy działają myszą i klawiaturą i chowają się przy otwartym menu. Usunięto przycisk logowania i jego okno. Build, lint, typy oraz test Edge wymiarów, pozycjonowania, wyboru języka, trwałości cookies, klawiatury i tooltipów przeszły. Dowód: [struktura kodu](0206-nextjs-source-structure.pl.md).
+- [x] **DONE-14 — Routing `[locale]` jak w Modulonie.** Przeniesiono główny layout i strony do `src/app/[locale]/`, dodano proxy i konfigurację routingu `next-intl`. Działają `/pl`, `/en`, `/de`, lokalizowane linki oraz zmiana prefiksu z zachowaniem dalszej ścieżki, query i hash. URL rozstrzyga język przed cookie; wejścia bez prefiksu przekierowują do polskiej wersji. Health i zasoby publiczne zachowały adresy. Lint, typy, build, test HTTP przekierowań/404/zasobów i test Edge dropdownów przeszły. Dowód: [routing i struktura kodu](0206-nextjs-source-structure.pl.md).
+- [x] **DONE-15 — Jednowierszowy navbar bez subnavbaru.** Ikony i tekst są obok siebie, między pozycjami dodano separatory. Usunięto komponent, konfigurację, CSS i tłumaczenia subnavbaru oraz chowanie etykiet przy przewijaniu. Menu mobilne i routing językowy działają. Lint, typy, build oraz test Edge wyrównania, separatorów, przewijania, trzech języków i widoków mobilnych przeszły. Dowód: [navbar i sprawdzenia](0206-nextjs-source-structure.pl.md).
+- [x] **DONE-16 — Strona Zespół `/team`.** Dodano trzecią pozycję głównego menu z ikoną osób i separatorami. Strona działa jako `/pl/team`, `/en/team` i `/de/team`, ze słownikami `team.json`. Poprzednie adresy `/[locale]/about/team` przekierowują na nową stronę. Treść opisu pozostaje do uzupełnienia. Lint, typy, build i testy Edge/HTTP tras, przekierowań, aktywnej nawigacji, zmiany języka i menu mobilnego przeszły. Dowód: [struktura kodu](0206-nextjs-source-structure.pl.md).
+
+- [x] **DONE-17 — Branding powłoki.** Usunięto logo, nazwę i link marki z navbaru oraz ich nieużywane style. Footer pokazuje `for mObywatel.ai project` w PL/EN/DE. Dowód: [layout i sprawdzenia](0206-nextjs-source-structure.pl.md).
+- [x] **DONE-18 — Telefon i responsywny aside na stronie głównej.** Dodano ekran 390 × 844 px z okrągłą kamerką i ramką w stylu S25 Ultra, skalowany do wolnego miejsca. Od 1024 px panel jest domyślnie rozwinięty; przy 768–1023 px zwinięty z możliwością otwarcia nakładki. Poniżej 768 px sam ekran wypełnia okno, a hamburger otwiera nawigację i ustawienia. Przeszły typy, lint, build oraz test Edge trzech trybów, zwijania, fokusu, Escape, języków i przejścia na `/team`. Karty, przypomnienia i komunikaty są demonstracyjne; API asystenta i rzeczywiste operacje pozostają do implementacji. Dowód: [widok telefonu i aside](0206-nextjs-source-structure.pl.md).
+
+- [x] **DONE-19 — Wysuwany aside obejmujący całą powłokę.** Panel desktopowy zajmuje domyślnie 50% okna i pełną wysokość; wysuwa się z prawej, rezerwując miejsce także dla navbaru i footera. Zwijanie pozostawia szynę 48 px. Uchwyt obsługuje przeciąganie, strzałki, Shift, Home/End i dwuklik przywracający 50%. Build, typy i lint przeszły; Edge potwierdził wspólną zmianę szerokości powłoki, przeciąganie, strzałki, zwijanie i ponowne otwarcie oraz działanie menu tabletowego/mobilnego. Nie sprawdzano osobno każdej kombinacji klawiszy. Dowód: [aside i sprawdzenia](0206-nextjs-source-structure.pl.md).
+- [x] **DONE-20 — Wykończenie panelu i uchwytu.** Wyśrodkowano kropki wewnątrz uchwytu i lekko przyciemniono powierzchnie panelu, szyny oraz nakładki. Edge potwierdził zerowe przesunięcie środka ikony w obu osiach; sprawdzono jasny i ciemny motyw oraz build. Dowód: [wygląd aside](0206-nextjs-source-structure.pl.md).
+- [x] **DONE-21 — Godzina i oznaczenie DEMO.** Pasek Androida pokazuje lokalną godzinę HH:mm po lewej, odświeżaną co sekundę i po zmianie widoczności karty. Zaraz po niej czerwone, nietłumaczone `• DEMO`. Typy i lint przeszły, późniejszy build również; osobny test czasu w przeglądarce pozostaje do wykonania.
+- [x] **DONE-22 — Kursor dotyku w podglądzie telefonu.** Dodano własny okrągły kursor nad ramką i jej zawartością, również przyciskami i inputem. Reguła ograniczona do myszy z hover/fine pointer; nie zmienia obsługi zdarzeń. Build przeszedł; wizualny odbiór kursora pozostaje do wykonania.
 
 ## P0 — decyzje i próba integracji
 
@@ -68,10 +84,13 @@ Repozytorium zawiera dokumentację, katalogi, `.gitignore` i szablony env; lokal
 
 ### P0-05 — Utworzyć aplikację Next.js
 
-- [ ] Zainicjalizować Next.js, TypeScript, App Router i ustalone narzędzia projektu w `app/`.
-- [ ] Rozdzielić kod klienta, logikę serwera, kontrakty zdarzeń i dostęp do modelu.
+- [x] Zainicjalizować Next.js, TypeScript, App Router i ustalone narzędzia projektu w `app/`.
+- [x] Utworzyć podstawowy podział `src/app/` i `src/server/` oraz niezależny endpoint zdrowia.
+- [x] Ustalić i udokumentować `ui/{basic,components,layout}`, `schema/` oraz `i18n/` ze wspólnym `common.json`, `home.json` dla `/` i konwencją pozostałych URL. Zasady: D-15 i D-16; wykonanie: DONE-11.
+- [ ] Dodać kontrakty zdarzeń rozmowy i warstwę dostępu do modelu.
 - [x] Przygotować potrzebne szablony konfiguracji bez sekretów oraz prywatne kopie startowe.
-- [ ] Zaimplementować odczyt i walidację własnego env aplikacji oraz instrukcję faktycznego uruchomienia.
+- [x] Zaimplementować odczyt env aplikacji, walidację portu i dostępności plików DEV TLS oraz instrukcję uruchomienia.
+- [ ] Dodać pełną walidację konfiguracji modelu i funkcji domenowych przy implementacji tych integracji.
 - [x] Dodać reguły ignorowania lokalnych certyfikatów, dotenv i artefaktów Next.js/Terraform; `.gitkeep` sam nie jest zabezpieczeniem.
 - [ ] Przy implementacji Docker dodać `.dockerignore` i sprawdzić, że kontekst build nie zawiera kluczy ani sekretów.
 
@@ -116,10 +135,15 @@ Repozytorium zawiera dokumentację, katalogi, `.gitignore` i szablony env; lokal
 
 ### P0-10 — Zbudować pełny interfejs procesu
 
-- [ ] Ekran startowy, wybór profilu demo i rozmowa tekstowa.
+- [x] Przenieść publiczny navbar i footer z `modulon-poc`, z PL/EN i działającymi preferencjami; zakres wykonany w DONE-12.
+- [x] Responsywny ekran demonstracyjny telefonu, nawigacja i preferencje PL/EN/DE oraz wysuwany aside; DONE-18–DONE-22 opisują zakres i wykonane sprawdzenia.
+- [ ] Wybór profilu demo i rzeczywista rozmowa tekstowa po integracji API; obecny composer wyświetla tylko komunikat o braku integracji.
 - [ ] Karty danych, potwierdzenia i wyniku oraz możliwość anulowania.
 - [ ] Stany oczekiwania, braku danych, błędu i ponowienia.
-- [ ] Responsywność telefonu, obsługa klawiatury, etykiety, fokus i czytelny kontrast.
+- [ ] Odebrać pełny proces na fizycznym telefonie i tablecie: przewijanie, safe area, otwarta klawiatura ekranowa, etykiety, fokus i kontrast. Dotychczasowe sprawdzenia Edge dotyczą powłoki i demonstracyjnych kontrolek, nie całego procesu domenowego.
+- [ ] Sprawdzić zegar przy zmianie minuty, powrocie do karty i innej strefie urządzenia; brak błędów hydratacji, format 24-godzinny oraz stałe czerwone `• DEMO` we wszystkich językach.
+- [ ] Odebrać kursor na jasnym i ciemnym ekranie, także nad inputem i przyciskami; poza telefonem pozostaje zwykły kursor, a na urządzeniach dotykowych nie pojawia się sztuczny wskaźnik.
+- [ ] Uzupełnić treść `/team` zatwierdzonym opisem zespołu.
 
 **Odbiór:** proces da się przejść bez instrukcji programisty w prywatnym oknie; błąd i anulowanie nie są prezentowane jako sukces. Zależności: P0-01, P0-05; pełny odbiór wymaga P0-08 i P0-09.
 
@@ -127,9 +151,10 @@ Repozytorium zawiera dokumentację, katalogi, `.gitignore` i szablony env; lokal
 
 ### P0-15 — Przygotować DEV i lokalne QA kontenera
 
-- [ ] Dodać uruchamianie Next.js na localhost i konfigurację DEV.
+- [x] Dodać uruchamianie Next.js na localhost i konfigurację DEV.
 - [x] Wygenerować wspólny certyfikat `*.mobywatelai.local` przez mkcert w WSL2 i sprawdzić istniejące zaufanie Windows do CA.
-- [ ] Skonfigurować lokalizację procesu Next.js, porty i mapowanie nazw DEV/QA oraz podłączyć przygotowane pliki do serwerów HTTPS.
+- [x] Podłączyć pliki TLS do Next.js DEV i zweryfikować stronę oraz health z prawidłową nazwą certyfikatu.
+- [ ] Przygotować mapowanie nazw DEV/QA oraz HTTPS kontenera QA; nie zmieniono hosts automatycznie.
 - [ ] Zaimplementować jedną definicję obrazu w `infra/docker/` oraz konfigurację QA w `infra/environments/qa/`.
 - [ ] Budować i uruchamiać obraz lokalnie, sprawdzając start, health check, konfigurację runtime i brak sekretów w obrazie.
 - [ ] Sprawdzić ten sam adres i kontrakt API Harness w DEV oraz QA, z osobnymi sesjami.
@@ -203,6 +228,18 @@ Szczegóły, scenariusze, proponowane MVP i otwarte pytania zapisano w [pomysła
 - [ ] **IDEA-05 — Kalendarz i terminy.** Wybrać integrację, przypomnienia oraz znaczenie „przedłuż sprawę”.
 - [ ] **IDEA-06 — Bielik / „polski AWS”.** Doprecyzować oczekiwanie i kryteria porównania z Qwen; powiązać z P2-01.
 - [ ] **IDEA-07 — MCP i dokumenty urzędowe.** Ustalić źródła, narzędzia odczytu, wersjonowanie i uprawnienia do pism użytkownika.
+
+## Wnioski do rozważenia z pakietu mObywatel NEXT
+
+Dowody, ograniczenia, różnice względem naszej architektury i rozbieżności danych opisuje [analiza pakietu](0104-mobywatel-next-review.pl.md). To notatki do adaptacji, nie nowa lista zatwierdzonych P0 ani potwierdzenie gotowych komponentów.
+
+- [ ] **NEXT-01 — Nawigacja poza czatem.** Rozważyć pięć głównych sekcji i bezpośrednie wejście w proces SOS; dopracować Wstecz i zachowanie kontekstu. Powiązania: P0-01, P0-10, IDEA-01.
+- [ ] **NEXT-02 — Centrum spraw.** Zdefiniować status, następny krok, szkic, wznowienie i dowód wyniku dla wybranego procesu. Powiązania: P0-06, P0-07, P0-10, IDEA-05.
+- [ ] **NEXT-03 — Pismo i pochodzenie informacji.** Dodać do kontraktu dokumentu metadane źródła/cytatu i datę doręczenia; oddzielić ustalenie terminu od streszczenia AI. Powiązania: P0-09, P1-02, IDEA-05, IDEA-07.
+- [ ] **NEXT-04 — Historia dostępu do danych.** Ocenić demonstracyjny rejestr kto/po co/kiedy, szczegóły i zgłoszenie wątpliwości. Nie przedstawiać fixture jako audytu prawdziwego rejestru. Powiązania: P0-06, IDEA-03, IDEA-07.
+- [ ] **NEXT-05 — Tokeny i tryb prosty.** Rozważyć paletę i skalę odstępów, uzupełnić role light/dark, sprawdzić kontrast i zbudować semantyczne komponenty. Powiązania: P0-10, P1-05, IDEA-02.
+- [ ] **NEXT-06 — Pełny przebieg i spójne fixtures.** Wybrać jedną ścieżkę od wejścia do wyniku, wyrównać dane JSON z ekranami i dopiero wtedy rozbudowywać katalog. Powiązania: P0-01, P0-10, P0-13.
+- [ ] **NEXT-07 — Odporność i macierz odbioru.** Dodać testy powrotu, szkicu, resetu, przerwania, braku źródła i błędu; określić badane motywy, rozmiary i technologie asystujące. Powiązania: P0-07, P0-13, P1-05.
 
 ## Kolejność realizacji
 

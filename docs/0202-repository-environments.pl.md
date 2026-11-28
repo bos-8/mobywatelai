@@ -7,16 +7,28 @@ tags: [repository, environments, terraform, docker, lightsail, harness]
 
 ## Zakres obecnego etapu
 
-Utworzono katalogi z `.gitkeep`, dokumentację, `.gitignore` oraz szablony env i lokalne ignorowane kopie. Wygenerowano lokalny certyfikat DEV/QA w ignorowanym `infra/certs/`. Nie ma jeszcze kodu Next.js, Terraform, Dockerfile, Compose ani skryptów build/deploy. Nie uruchomiono zasobów AWS.
+Utworzono szkielet Next.js w `app/`, dokumentację, szablony env i lokalne ignorowane kopie. Certyfikat w `infra/certs/` obsługuje launcher DEV HTTPS. Infrastruktura nadal ma katalogi `.gitkeep`; Terraform, Dockerfile, Compose i deploy AWS nie są wykonane.
 
-Poniższe nazwy katalogów i ścieżki env są ustalone. Same pliki env są kontraktem przygotowanym do przyszłej implementacji i nie tworzą jeszcze interfejsu uruchomieniowego.
+Nazwy katalogów i ścieżki env są ustalone. Next.js i launcher DEV odczytują część env aplikacji; kontrakty infrastruktury QA/PROD nie mają jeszcze swoich launcherów.
 
 ## Katalogi
 
 ```text
 .
 ├── app/
-│   └── .gitkeep
+│   ├── package.json
+│   ├── scripts/dev.mjs
+│   └── src/
+│       ├── app/
+│       ├── ui/
+│       │   ├── basic/
+│       │   ├── components/
+│       │   └── layout/
+│       ├── schema/
+│       ├── i18n/
+│       ├── config/
+│       ├── cookies/
+│       └── server/
 ├── infra/
 │   ├── aws/
 │   │   ├── harness/
@@ -36,10 +48,15 @@ Poniższe nazwy katalogów i ścieżki env są ustalone. Same pliki env są kont
 │           └── .gitkeep
 ├── docs/
 ├── .gitignore
+├── package.json
+├── pnpm-workspace.yaml
+├── pnpm-lock.yaml
 └── README.md
 ```
 
 Drzewo pokazuje katalogi i znaczniki. Pliki `app/.env.example` oraz `infra/environments/{dev,qa,prod}/.env.<tryb>.example` także istnieją. Ich lokalne odpowiedniki bez `.example` są ignorowane; pełną mapę zawiera [konfiguracja środowiskowa](0204-environment-configuration.pl.md).
+
+Szczegółowy podział `app/src/`, granice trzech warstw UI oraz mapowanie URL na pliki tłumaczeń opisuje [struktura kodu Next.js](0206-nextjs-source-structure.pl.md).
 
 | Katalog | Docelowa odpowiedzialność | Czego nie obejmuje |
 | --- | --- | --- |
@@ -98,13 +115,13 @@ Wybrany hosting oznacza kontener na instancji Lightsail za load balancerem Light
 
 QA nie jest dodatkową warstwą AWS. Budowanie obrazu samo nie musi wywoływać Harness. Test integracyjny korzystający ze wspólnego API jest osobnym, płatnym wywołaniem do sprawdzenia przy implementacji.
 
-Na tym etapie nie ma poleceń DEV/QA/PROD. Uruchamianie aplikacji, budowa obrazu i wdrażanie pozostają zadaniami backlogu.
+DEV ma już `pnpm dev` z katalogu głównego i wariant `pnpm dev:http`. Root jest workspace'em obejmującym `app/`, z jednym wspólnym lockfile. Dostępne są też `pnpm build` i `pnpm start` oraz warianty `:web`, zgodnie z konwencją `modulon-poc`. Nie są to jeszcze QA Docker ani deploy PROD. Instrukcja: [szkielet Next.js](0205-nextjs-bootstrap.pl.md).
 
 ## Wspólne API, oddzielny kontekst
 
 Wszystkie tryby mają korzystać z jednego adresu API, kontraktu, Harness i modelu w tym samym regionie. Konfigurację dostępu odczytuje wyłącznie backend Next.js. Frontend komunikuje się z własnym backendem aplikacji.
 
-Przygotowane ustawienia env; konsumujące je aplikacja i konfiguracja kontenerów nadal nie istnieją:
+Ustawienia env: część aplikacyjna i DEV TLS jest już odczytywana; sesje, Harness oraz konfiguracja kontenerów pozostają do implementacji:
 
 | Ustawienie | DEV | QA | PROD |
 | --- | --- | --- | --- |
@@ -131,7 +148,7 @@ Certyfikat wygenerowano mkcert w dystrybucji Ubuntu WSL2 z istniejącego CA. Obe
 
 Pliki znajdują się w `infra/certs/`, poza Git. Zweryfikowano zgodność klucza i certyfikatu, dopasowanie nazw DEV/QA oraz zaufanie Windows do istniejącego CA w magazynie bieżącego użytkownika. Początkowy odczyt w sandboxie nie potwierdził zaufania; właściwy odczyt poza sandboxem potwierdził je bez zmian w magazynie.
 
-Do wykonania pozostają mapowanie nazw na adres lokalny oraz konfiguracja HTTPS Next.js i kontenera QA. Domyślne porty zapisano w env; trzeba je zweryfikować przy uruchomieniu. Nie zmieniono pliku hosts ani nie uruchomiono aplikacji. Instrukcję plików, odnowienia i pozostałych kroków zawiera [lokalny TLS](0203-local-tls.pl.md).
+Launcher DEV przekazuje certyfikat i klucz do Next.js. Sprawdzono HTTPS i hostname DEV podczas testu; serwery testowe zatrzymano. Mapowanie nazw na adres lokalny i HTTPS kontenera QA pozostają do przygotowania. Nie zmieniono pliku hosts. Instrukcję materiałów TLS zawiera [lokalny TLS](0203-local-tls.pl.md).
 
 ## Kolejne kroki i źródła
 

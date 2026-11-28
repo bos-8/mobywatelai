@@ -13,7 +13,7 @@ Zachowano układ sekcji `# ===[GENERAL]...`, podsekcji `# ---[RUNTIME]...`, angi
 
 Przeniesiono potrzebne części GENERAL, UI PREFERENCES, TLS/SSL, APPLICATION, LOGGING, PROXY, WEB - NEXT.JS i LIMITS. Dodano HARNESS / AGENTCORE oraz SESSION ISOLATION. Konfiguracja PostgreSQL, Keycloak, S3, kolejek i workerów pozostaje poza zakresem tej aplikacji, dopóki nie zostaną wybrane jako jej rzeczywiste zależności.
 
-To szablony kontraktu konfiguracji. Nie ma jeszcze kodu Next.js, Compose ani launcherów, które je odczytują. Dodanie zmiennej nie uruchamia HTTPS, limitów proxy, cookies ani klienta Harness.
+Next.js i launcher DEV już istnieją: odczytują nazwę aplikacji oraz port i ścieżki TLS. Pozostałe pola są kontraktem do przyszłej implementacji. Nie istnieje jeszcze Compose, sesje, limity proxy ani klient Harness. Stan i polecenia opisuje [szkielet Next.js](0205-nextjs-bootstrap.pl.md).
 
 ## Pliki i właściciele
 
@@ -26,7 +26,7 @@ To szablony kontraktu konfiguracji. Nie ma jeszcze kodu Next.js, Compose ani lau
 
 Utworzono wszystkie cztery szablony oraz cztery prywatne kopie. Nie było wcześniejszych docelowych env do nadpisania. Kopie mają własne poprawne nagłówki `@file`, a początkowe wartości odpowiadają szablonom. Sekrety i brakujące dane dostępu pozostają puste.
 
-Nie ma rootowego pliku zbierającego wszystkie środowiska. DEV Web ma odczytywać własny `app/.env`. QA i PROD otrzymują wybrane wartości z własnego pliku środowiska w czasie uruchomienia, bez montowania `app/.env` z DEV.
+Nie ma rootowego pliku zbierającego wszystkie środowiska. DEV Web odczytuje własny `app/.env`. QA i PROD mają otrzymywać wybrane wartości z własnego pliku środowiska w czasie uruchomienia, bez montowania `app/.env` z DEV.
 
 ## Nazwy i mapowanie
 
@@ -54,13 +54,13 @@ Parametry obrazu Node i Nginx zachowują wersje z odczytanego źródła. Ich dos
 
 | Tryb | Origin w szablonie | Runtime |
 | --- | --- | --- |
-| DEV | `https://dev.mobywatelai.local:3000` | Hostowy Next.js na porcie 3000, z certyfikatem przekazanym przez przyszły launcher |
+| DEV | `https://dev.mobywatelai.local:3000` | Hostowy Next.js na porcie 3000, certyfikat podłączany przez gotowy launcher DEV |
 | QA | `https://qa.mobywatelai.local:8443` | Lokalny proxy HTTPS 8443 i HTTP 8080; Web wewnętrznie `web:3000` |
 | PROD | Wymaga ustawienia prawdziwego origin HTTPS | Publiczny TLS na load balancerze Lightsail; proxy HTTP za nim |
 
 Ścieżkę `CERTS_DIR` rozwiązywać względem pliku właściciela: `../infra/certs` z `app/` i `../../certs` z `infra/environments/dev/` lub `qa/`. Oba warianty prowadzą do tego samego `infra/certs/`. Nie uzależniać ścieżki od aktualnego katalogu powłoki.
 
-Sam env nie zmienia protokołu serwera Next.js. Launcher DEV musi przekazać właściwe opcje HTTPS i ścieżki certyfikatu/klucza. QA musi zamontować pliki tylko do odczytu do proxy. PROD nie otrzymuje lokalnego certyfikatu ani CA. Mapowanie DNS/hosts pozostaje do wykonania.
+Sam env nie zmienia protokołu serwera Next.js. Gotowy launcher DEV przekazuje opcje HTTPS i ścieżki certyfikatu/klucza. QA będzie musiało zamontować pliki tylko do odczytu do proxy. PROD nie otrzymuje lokalnego certyfikatu ani CA. Mapowanie DNS/hosts pozostaje do wykonania.
 
 ## Wspólny Harness
 
@@ -90,7 +90,7 @@ Puste wartości są celowe. Pliki nie oznaczają gotowości do połączenia z AW
 
 `.gitignore` zachowuje szablony, a ignoruje ich cztery prywatne odpowiedniki. Przed budową kontenera trzeba również dodać `.dockerignore`; samo ignorowanie przez Git nie kontroluje kontekstu Docker.
 
-Kolejne kopiowanie brakujących szablonów nie powinno nadpisywać istniejących wartości użytkownika. Konfiguracja po zmianie schematu wymaga jawnego uzupełnienia zamiast automatycznego resetu. Nie dodano jeszcze narzędzia kopiującego env ani loadera aplikacji.
+Kolejne kopiowanie brakujących szablonów nie powinno nadpisywać istniejących wartości użytkownika. Konfiguracja po zmianie schematu wymaga jawnego uzupełnienia zamiast automatycznego resetu. Nie dodano jeszcze narzędzia kopiującego env. Aplikacja odczytuje env przez Next.js, a launcher przez `@next/env`; walidowane są parametry startu DEV i nazwy cookies preferencji. Nazwy języka, motywu i kontrastu oraz opcjonalny zakres domeny są już obsługiwane przez layout. Pełna walidacja Harness i ustawień domenowych pozostaje do implementacji.
 
 ## Wykonana walidacja
 

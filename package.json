@@ -1,0 +1,22 @@
+{
+  "name": "mobywatelai",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@12.15.0",
+  "engines": {
+    "node": ">=26.0.0 <27"
+  },
+  "scripts": {
+    "dev": "pnpm dev:web",
+    "dev:web": "pnpm --filter @mobywatelai/app run dev",
+    "dev:http": "pnpm --filter @mobywatelai/app run dev:http",
+    "dev:check:web": "pnpm typecheck && pnpm lint",
+    "build": "pnpm build:web",
+    "build:web": "pnpm --filter @mobywatelai/app run build",
+    "start": "pnpm start:web",
+    "start:web": "pnpm --filter @mobywatelai/app run start",
+    "lint": "pnpm --filter @mobywatelai/app run lint",
+    "typecheck": "pnpm --filter @mobywatelai/app run typecheck",
+    "check": "pnpm typecheck && pnpm lint"
+  }
+}
