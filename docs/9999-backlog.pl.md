@@ -44,6 +44,8 @@ Repozytorium zawiera szkielet Next.js w `app/`, dokumentację, szablony env i lo
 
 ## P0 — decyzje i próba integracji
 
+Katalogi [danych awatarów](0107-avatar-catalog.pl.md) i [sesji z wymianą QR](0207-multi-session-qr.pl.md) są przygotowaną specyfikacją. Nie oznaczają wykonania przełącznika profili, sesji domenowych, skanera ani endpointów wymiany.
+
 ### P0-01 — Wybrać zakres pierwszego pokazu
 
 - [ ] Wskazać główny proces, profil demonstracyjny i minimalną liczbę ekranów.
@@ -54,7 +56,7 @@ Repozytorium zawiera szkielet Next.js w `app/`, dokumentację, szablony env i lo
 
 ### P0-02 — Wybrać dane, hosting i uwierzytelnianie
 
-- [ ] Wybrać magazyn trwałego stanu sesji, spraw i potwierdzeń; rozstrzygnąć kandydaturę DynamoDB.
+- [ ] Ustalić trwałość rozmów, zgód i wymian QR oraz dobrać ich magazyn; rozstrzygnąć kandydaturę DynamoDB tylko dla potrzebnego stanu runtime. Stałe mocki person i dokumentów nie wymagają bazy danych.
 - [ ] Ustalić jedną lub dwie instancje Lightsail, pakiet, budżet i domenę.
 - [ ] Zaprojektować uwierzytelnianie backendu do AgentCore i retencję danych.
 - [ ] Ustalić niezależne stany Terraform dla Harness i hostingu aplikacji oraz podział danych i sesji DEV/QA/PROD.
@@ -99,12 +101,15 @@ Repozytorium zawiera szkielet Next.js w `app/`, dokumentację, szablony env i lo
 ### P0-06 — Zaimplementować sesje i stan kontrolowany przez serwer
 
 - [ ] Tworzyć izolowaną sesję odwiedzającego i mapowanie do sesji AgentCore.
+- [ ] Rozdzielić wzorzec persony od konkretnego kontekstu karty/urządzenia. Kilka osób działa równocześnie, także w kartach jednej przeglądarki i przy wspólnych cookies technicznych.
+- [ ] Obsłużyć odświeżenie, zduplikowanie karty i zmianę persony bez mieszania danych, zgód, zaproszeń QR ani odpowiedzi modelu. Zamknięcie kontekstu nie zamyka pozostałych urządzeń.
 - [ ] Oddzielić kontekst DEV/QA/PROD mimo wspólnego API, również w pamięci długoterminowej agenta, jeżeli będzie włączona.
-- [ ] Przechowywać historię, profil demo i stan spraw w wybranym magazynie.
+- [ ] Udostępniać wspólne, wersjonowane mocki person, dokumentów i wyników scenariuszy tylko do odczytu. Ta sama persona ma te same dane na wszystkich urządzeniach.
+- [ ] Przechowywać osobno historię rozmowy oraz zgody i stan procesu/QR; odpowiedź LLM nie zmienia danych źródłowych ani nie generuje nowego dokumentu osoby.
 - [ ] Odrzucać obcy identyfikator sesji oraz podstawione wyniki narzędzi.
 - [ ] Zdefiniować wygasanie i reset demonstracji.
 
-**Odbiór:** dwa prywatne okna nie widzą cudzych danych; restart procesu nie gubi potwierdzonych wyników w sposób sprzeczny z przyjętą polityką. Zależności: P0-02, P0-05.
+**Odbiór:** dwa prywatne okna widzą ten sam katalog mocków, ale nie widzą cudzej rozmowy, zgód ani prywatnego wyniku wymiany. Restart zachowuje albo jawnie resetuje stan runtime zgodnie z ustaloną polityką; nie zmienia stałych mocków. Zależności: P0-02, P0-05.
 
 ### P0-07 — Zaimplementować bezpieczne potwierdzanie akcji
 
@@ -121,6 +126,7 @@ Repozytorium zawiera szkielet Next.js w `app/`, dokumentację, szablony env i lo
 - [ ] Udostępniać modelowi narzędzia potrzebne w wybranym procesie.
 - [ ] Ustawić limity iteracji, tokenów, czasu i rozmiaru historii.
 - [ ] Przekazywać zdarzenia tekstu, kart, potwierdzeń, wyniku i błędów do interfejsu.
+- [ ] Zasilać narzędzia wspólnymi mockami i ustalonymi wynikami DEMO. Model generuje wypowiedzi na podstawie tych danych; testy nie porównują dosłownego brzmienia, lecz zgodność faktów, dozwolone akcje i izolację kontekstu.
 
 **Odbiór:** rzeczywisty Qwen3 32B przechodzi wybrany proces przez AgentCore; błędny argument narzędzia i limit czasu mają obsłużony wynik. Nie ma automatycznej zmiany regionu ani modelu. Zależności: P0-04, P0-05, P0-07.
 
@@ -206,7 +212,7 @@ Repozytorium zawiera szkielet Next.js w `app/`, dokumentację, szablony env i lo
 - [ ] **P1-01 — Głos.** Wybrać STT/TTS, dostawcę i języki; sprawdzić mikrofon, odmowę uprawnienia, transkrypcję, przerwanie oraz koszty. Odbiór: rzeczywiste nagranie i odpowiedź głosowa na urządzeniu docelowym. Zależności: P0-08, P0-10.
 - [ ] **P1-02 — OCR i pliki.** Dodać walidowany upload, rzeczywisty odczyt, podgląd do poprawienia i usuwanie plików. Odbiór: wynik pochodzi z dostarczonego dokumentu, a nie stałego tekstu. Jeżeli scenariusz wymaga uploadu, zadanie przechodzi do P0. Zależności: P0-02, P0-06, P0-10.
 - [ ] **P1-03 — Kolejne scenariusze i profile.** Rozszerzać zakres narzędzi po odbiorze pierwszego procesu. Odbiór: każdy scenariusz ma osobne kryteria i test błędu. Zależności: P0-13.
-- [ ] **P1-04 — Wymiana danych między urządzeniami.** Zaprojektować protokół, zakres udostępnienia, identyfikatory, wygaśnięcie i izolację odbiorców. Odbiór: dwa urządzenia działają przez wspólny backend również przy wielu instancjach. Zależności: P0-06, P0-07.
+- [ ] **P1-04 — Wymiana danych między urządzeniami.** Zaimplementować proponowany przepływ: A wybiera zakres i pokazuje QR, B skanuje, A zatwierdza konkretnego odbiorcę, B widzi ograniczony wynik i zachowuje własną personę. Dodać tokeny z wygaśnięciem, atomowe zajęcie zaproszenia, bezpieczne ponowienia, statusy i aktualizację UI. **Odbiór:** fizyczny komputer i telefon działają przez wspólny backend; trzecia sesja nie otrzymuje danych, równoczesne skany mają jedno rozstrzygnięcie, a zmiana persony i wygasły/cofnięty kod nie mieszają danych. Test obejmuje również dwa procesy backendu oraz przygotowanie dostępnego HTTPS dla telefonu. Minimalna karta ratunkowa i offline mają osobny odbiór IDEA-08. Zależności: P0-06, P0-07. [Projekt protokołu i testy](0207-multi-session-qr.pl.md).
 - [ ] **P1-05 — Rozszerzona dostępność i języki.** Ocenić uproszczony tryb, czytnik ekranu i tłumaczenia. Odbiór: kontrola kluczowego procesu w wybranym wariancie bez utraty znaczenia potwierdzenia. Zależności: P0-10.
 - [ ] **P1-06 — Odporność na awarię instancji.** Jeśli start jest na jednej instancji, rozważyć drugą w innej strefie i wspólny stan. Odbiór: wyłączenie jednej kopii nie miesza sesji i nie powtarza operacji. Zależności: P0-06, P0-12.
 
@@ -228,6 +234,10 @@ Szczegóły, scenariusze, proponowane MVP i otwarte pytania zapisano w [pomysła
 - [ ] **IDEA-05 — Kalendarz i terminy.** Wybrać integrację, przypomnienia oraz znaczenie „przedłuż sprawę”.
 - [ ] **IDEA-06 — Bielik / „polski AWS”.** Doprecyzować oczekiwanie i kryteria porównania z Qwen; powiązać z P2-01.
 - [ ] **IDEA-07 — MCP i dokumenty urzędowe.** Ustalić źródła, narzędzia odczytu, wersjonowanie i uprawnienia do pism użytkownika.
+- [ ] **IDEA-08 — SOS medyczny i karta ratunkowa.** Przygotować scenariusze zasłabnięcia, wypadku, padaczki oraz innej karty zdrowia. Zaprojektować dobrowolne minimalne dane/QR, widok bez odblokowania i role poszkodowanego, świadka oraz pomagającego. Wymóg hold 15 sekund dotyczy rozsyłania alarmu, z anulowaniem i dostępną alternatywą; karta i kontakt 112 są dostępne od razu. **Odbiór:** instrukcje zatwierdzone merytorycznie, rozdzielenie zgód i ról, brak ujawnienia pełnej historii, widoczne brak sieci/odbiorcy/błąd i brak duplikatów. Osobna próba dwóch urządzeń musi poprzedzić deklarację prawdziwego offline, blokady ekranu i powiadomień w tle; w WEB dopuszczalna jawna symulacja. Zależności: P0-06, P0-07, P1-04, P1-05. [Szczegóły](0106-danger-reporting-sos.pl.md).
+- [ ] **IDEA-09 — Przejazd kolejowy i Żółta Naklejka PLK.** Obsłużyć rozróżnienie auta/przeszkody na torach oraz awarii infrastruktury bez bezpośredniego zagrożenia. Przygotować ręczne podanie numeru przejazdu, opis i właściwy kontakt; OCR zdjęcia jest osobnym rozszerzeniem P1-02. **Odbiór:** kontakt 112 bez oczekiwania na model lub hold; błędny/nieznany numer nie jest zgadywany, numer techniczny pochodzi z właściwego źródła, a demo nie ogłasza zatrzymania pociągów ani odebrania zgłoszenia przez PLK. Zależności: IDEA-10, P0-09. [Scenariusz i oficjalne źródła](0106-danger-reporting-sos.pl.md).
+- [ ] **IDEA-10 — „Zgłoś sytuację niebezpieczną” z LLM.** Zbudować wspólne wejście tekstowe, ręczny wybór awaryjny, klasyfikację i dobór zatwierdzonych narzędzi przez Harness. Backend waliduje dane i kontroluje akcje zewnętrzne; model nie tworzy dowolnych odbiorców. **Odbiór:** scenariusz medyczny, kolejowy, niejasny opis i awaria modelu mają kontrolowany przebieg; 112 dostępny niezależnie od AI; przygotowanie, wysłanie, przyjęcie, brak sieci i błąd mają oddzielne statusy. Rzeczywista integracja dopiero po ustaleniu kontraktu z odbiorcą, do tego jawne DEMO. Zależności: P0-04, P0-06–P0-10. [Proponowany przepływ i kontrakt](0106-danger-reporting-sos.pl.md).
+- [ ] **IDEA-11 — Profile, warianty i grafiki awatarów.** Wybrać zestaw z proponowanych 18 postaci; przygotować fikcyjne dane, datę odniesienia wieku, relacje rodzinne, dokumenty i warianty kierowcy/świadczeń/zdrowia/dostępności. Potem wykonać grafiki i przełącznik profilu. **Odbiór:** wszystkie sześć grup wieku ma pokrycie, 18-latek jest osobnym przypadkiem; dostępność dokumentów nie wynika automatycznie z etykiety; zmiana profilu nie miesza sesji ani prywatnych kart, a grafiki nie używają prawdziwych danych i zdjęć. Zależności: P0-01, P0-06, P0-10; powiązanie: P1-03. [Propozycja i macierz](0105-demo-personas.pl.md).
 
 ## Wnioski do rozważenia z pakietu mObywatel NEXT
 

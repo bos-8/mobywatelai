@@ -97,6 +97,12 @@ Obowiązuje uzgodniona architektura Next.js, Lightsail, wspólne API AgentCore H
 
 **Proponowany odbiór:** odpowiedź pozwala wskazać źródło, brak dokumentu daje jawny brak informacji, a pytanie o cudze pismo nie ujawnia jego treści. Zmiana dokumentu jest rozpoznawalna w metadanych lub wersji.
 
+## Rozwinięcia: profile, SOS medyczny i zgłaszanie zagrożeń
+
+Użytkownik rozszerzył kierunek o zróżnicowane profile wieku i sytuacji życiowej, rolę lekarza/pomagającego, minimalną kartę medyczną i QR, przytrzymanie SOS przez 15 sekund oraz zgłoszenia awarii rogatek lub auta/przeszkody na torach. Wspólne wejście „Zgłoś sytuację niebezpieczną” ma dobierać scenariusz i dozwolone działania z użyciem LLM.
+
+Te wymagania pozostają do implementacji. Nie zmieniają wcześniejszego IDEA-01 w gotowy system ratunkowy. [Profile i warianty](0105-demo-personas.pl.md) zawierają proponowane 18 postaci, a [zgłoszenia zagrożeń i SOS](0106-danger-reporting-sos.pl.md) opisują przepływ, źródła, ograniczenia offline i warunki odbioru. Zadania zapisano jako IDEA-08–IDEA-11 w backlogu, bez samodzielnego nadania priorytetu P0.
+
 ## Decyzje przed wyborem implementacji
 
 1. Wybrać główny scenariusz demonstracji, np. SOS po utracie portfela, i sprawdzić go w wariancie dostępności.

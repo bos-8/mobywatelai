@@ -1,10 +1,12 @@
 ---
 file: .ai/router.md
 brief: "Repository memory router."
-updated: 2026-11-28T01:21:14.4177024+01:00
+updated: 2026-11-28T02:04:52.0177655+01:00
 ---
 
 # Repository memory
+
+- [Aktualne ustalenia: wspólne mocki, persony, QR i LLM](./memories/2026-11-28/20261128-020452-2a05eb30-shared-mocks-personas-qr.md)
 
 - [Aktualny UI: telefon, wysuwany aside i dalsze kroki](./memories/2026-11-28/20261128-012114-e0e78dde-phone-workspace-handoff.md)
 
@@ -14,8 +16,8 @@ updated: 2026-11-28T01:21:14.4177024+01:00
 
 ## TODO
 
-- Wybrać pierwszy proces i rozstrzygnąć dane, uwierzytelnianie, domenę oraz budżet: P0-01/P0-02 w [backlogu](../docs/9999-backlog.pl.md).
-- Zachować niezatwierdzone zmiany aplikacji i dokumentacji; zapis pamięci nie wykonuje commita ani pusha.
+- Wybrać pierwszy proces, reset i retencję sesji oraz sposób wyboru Qwen/Bielik. Dane bazowe są już uzgodnione jako wspólne, stałe mocki: D-33 w [założeniach](../docs/0101-assumptions.pl.md).
+- Zachować niezatwierdzone zmiany dokumentacji. Ostatni commit aplikacji: `56daf55`; zapis pamięci nie wykonuje commita ani pusha.
 
 ## Planned
 

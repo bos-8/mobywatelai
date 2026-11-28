@@ -6,6 +6,12 @@ Uzgodniony kierunek: **Next.js WEB + SERVER → Lightsail + load balancer Lights
 
 Strona główna pokazuje demonstrację w ramce telefonu w stylu Samsung S25 Ultra. Od 1024 px prawy panel jest rozwinięty, przy 768–1023 px zwinięty, a poniżej 768 px sam ekran aplikacji wypełnia okno. Hamburger udostępnia nawigację i preferencje. Karty i przypomnienia są przykładowe; asystent czeka na integrację API.
 
+Nowe kierunki do zaprojektowania: [fikcyjne profile i awatary](docs/0105-demo-personas.pl.md) oraz [zgłaszanie zagrożeń z LLM, SOS medyczny i przejazdy kolejowe](docs/0106-danger-reporting-sos.pl.md). Wymagania i propozycje są zapisane w backlogu; funkcje nie są jeszcze zaimplementowane.
+
+Przygotowano [katalog fikcyjnych danych 18 awatarów](docs/0107-avatar-catalog.pl.md) i [projekt równoległych sesji oraz wymiany QR](docs/0207-multi-session-qr.pl.md): osoba A na komputerze i osoba B na telefonie zachowują własne profile, udostępniając tylko wybrane dane. To dokumentacja do implementacji.
+
+W bazowym demo persony, dokumenty i wyniki symulowanych operacji są stałymi mockami wspólnymi dla urządzeń. LLM generuje odpowiedzi na ich podstawie. Rozmowy, zgody i stan wymiany QR pozostają osobne; dane fikcyjnego obywatela nie zmieniają się przez wypowiedź modelu.
+
 ## Podział repozytorium
 
 - `app/` — Next.js 16.4.6, React 19.3.1, TypeScript 6.0.3, App Router; WEB i SERVER w jednej aplikacji.

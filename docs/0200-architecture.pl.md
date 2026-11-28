@@ -17,6 +17,8 @@ tags: [architecture, aws, integration]
 
 [Struktura kodu Next.js](0206-nextjs-source-structure.pl.md) opisuje podział UI, katalog `schema/` oraz wspólne i przypisane do URL słowniki `i18n/` na wzór `modulon-poc`.
 
+[Równoległe sesje i QR](0207-multi-session-qr.pl.md) opisują wiele aktywnych person na komputerze i telefonie, niezależne konteksty kart, zakres udostępnienia, zgodę oraz proponowane endpointy wymiany danych.
+
 Wiążące decyzje technologiczne oraz elementy pozostawione do wyboru znajdują się w [założeniach](0101-assumptions.pl.md). Kolejność realizacji określa [backlog](9999-backlog.pl.md).
 
 [Mapa dokumentacji](0000-overview.md)

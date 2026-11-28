@@ -49,6 +49,8 @@ Pamięć agenta nie zastępuje rejestru potwierdzonych operacji aplikacji. LLM p
 
 ## AgentCore i model
 
+W bazowym demo wspólne dane person, dokumentów i przykładowych spraw oraz wyniki symulowanych operacji pochodzą ze stałych, wersjonowanych mocków. Rzeczywisty model generuje wypowiedzi i dobiera narzędzia w granicach scenariusza; nie tworzy faktów o obywatelu i nie zmienia źródłowego katalogu. Stany rozmów, zgód i wymian QR pozostają oddzielne. Dane statyczne mogą być plikami repozytorium, a trwałość stanu sesji jest osobną decyzją. Doprecyzowanie D-33: [sesje i wspólne mocki](0207-multi-session-qr.pl.md).
+
 - Model bazowy: **Qwen3 32B**, identyfikator **`qwen.qwen3-32b-v1:0`**.
 - Docelowy region wywołań: **`eu-central-1`**.
 - Preferować inferencję w regionie, zgodnie z uzgodnieniem Frankfurt; nie włączać automatycznie routingu globalnego lub do innych regionów.
@@ -69,6 +71,8 @@ Sposób uwierzytelnienia Lightsail → AgentCore jest otwarty. Do oceny pozostaj
 Poświadczenia i tokeny pozostają po stronie serwera, poza repozytorium i zmiennymi `NEXT_PUBLIC_*`. Limity muszą obejmować również bezpośrednie żądania HTTP omijające interfejs.
 
 ## Proponowany kontrakt aplikacji
+
+Równoległe persony mają odrębne konteksty, również w kartach jednej przeglądarki. Identyfikator wzorca awatara nie identyfikuje rozmowy ani sesji AgentCore. Skan QR tworzy kontrolowaną wymianę ograniczonych danych między A i B, z zachowaniem ich własnych tożsamości i stanów. Nie łączy całych sesji. Proponowane kontrakty i kryteria odbioru: [równoległe sesje i QR](0207-multi-session-qr.pl.md).
 
 Endpoint zdrowia już istnieje; pozostałe ścieżki pozostają planem:
 

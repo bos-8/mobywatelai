@@ -73,6 +73,21 @@ Poniższe wymagania uzupełniają D-23 i opisują obecny interfejs strony głów
 
 Implementację i granice sprawdzeń opisuje [widok telefonu i aside](0206-nextjs-source-structure.pl.md). Brak osobnego testu przeglądarkowego zegara i kursora pozostaje zadaniem odbioru; nie należy utożsamiać udanego buildu z takim testem.
 
+## Zgłoszone wymagania profili i bezpieczeństwa
+
+| ID | Kierunek wskazany przez użytkownika | Status |
+| --- | --- | --- |
+| D-28 | Zróżnicowane profile: osoba niepełnoletnia, 18-latek, młody dorosły, dorosły, osoba przed emeryturą i emeryt; rodzina, świadczenia, bezrobocie, JDG i różne stany kierowcy | Wymagania zapisane; proponowany zestaw 18 profili i ich dane pozostają do zatwierdzenia, grafiki i przełącznik nie są wykonane |
+| D-29 | SOS medyczny po zasłabnięciu lub wypadku, minimalne informacje bez odblokowania, karta/QR m.in. dla padaczki i powiadomienie pobliskich pomagających, także bez internetu | Wymaganie koncepcyjne; rzeczywiste blokada ekranu i łączność lokalna wymagają osobnej próby mobilnej oraz projektu zgód i weryfikacji pomagających |
+| D-30 | Przytrzymanie przycisku przez 15 sekund aktywuje rozsyłanie SOS | Wymaganie użytkownika zapisane do testu dostępności i użycia alarmowego; odczyt karty i kontakt 112 mają oddzielną natychmiastową ścieżkę |
+| D-31 | Jedno wejście „Zgłoś sytuację niebezpieczną”; LLM dobiera scenariusz i działania, także awarię rogatek lub przeszkodę na torach | Funkcja do implementacji; proponowana granica: zamknięty katalog narzędzi, walidacja backendu, świadoma aktywacja działań zewnętrznych i wynik oparty na potwierdzeniu odbiorcy |
+| D-32 | Kilka person może działać równocześnie w osobnych kartach lub urządzeniach; osoba B na telefonie skanuje QR osoby A na komputerze, aby sprawdzić udostępniony dokument lub dane | Wymaganie użytkownika; opisano osobne konteksty i propozycję protokołu zgody. Skan nie przełącza persony B ani nie otwiera całej sesji A; implementacja pozostaje do wykonania |
+| D-33 | Dane demonstracyjne są mockowane i wspólne na urządzeniach; generowane odpowiedzi pochodzą z LLM — Qwen albo Bielik | Przygotowane persony, dokumenty i wyniki symulowanych operacji pozostają stałe. Rozmowy, zgody i techniczny stan QR są odrębne. Dotychczasowy wariant bazowy to Qwen3 32B; konkretny endpoint Bielika i sposób przełączenia wymagają ustalenia, bez deklaracji wdrożenia |
+
+Scenariusz i dane nie są tym samym co awatar: mandat, punkty, termin ważności lub choroba mogą być z góry przygotowanymi wariantami jednego profilu. Model nie zmienia tych danych. Nie zakładać świadczeń i uprawnień na podstawie samego wieku czy wyglądu. [Macierz profili](0105-demo-personas.pl.md), [fikcyjne dane awatarów](0107-avatar-catalog.pl.md). Szczegóły D-32 i D-33: [równoległe sesje i QR](0207-multi-session-qr.pl.md).
+
+Przy zagrożeniu na torach kontakt alarmowy nie może czekać na model, zdjęcie ani 15-sekundowy hold. Usterka bez bezpośredniego zagrożenia ma osobną ścieżkę techniczną według Żółtej Naklejki PLK. Dokument zawiera źródła, warunki odbioru i propozycję kontraktów: [zgłoszenia zagrożeń i SOS](0106-danger-reporting-sos.pl.md).
+
 ## Zalecenia projektowe do realizacji
 
 Poniższe punkty są rekomendowanym zakresem pierwszej wersji, a nie dodatkowymi decyzjami użytkownika o zakupie usług:
