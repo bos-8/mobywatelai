@@ -1,7 +1,7 @@
 {
   "home": {
     "qr": {
-      "title": "Kody QR",
+      "title": "Kod QR",
       "back": "Wróć",
       "mode": "Rodzaj kodu",
       "modes": {
@@ -76,8 +76,9 @@
         "cameraFailed": "Nie udało się uruchomić aparatu. Spróbuj ponownie lub wczytaj zdjęcie.",
         "imageFailed": "Nie znaleziono czytelnego kodu QR na zdjęciu. Wybierz wyraźniejsze zdjęcie.",
         "imageTooLarge": "Zdjęcie może mieć maksymalnie 10 MB.",
-        "unsupported": "Ten kod nie jest obsługiwany. Zeskanuj kod udostępniony w tej aplikacji.",
-        "denied": "Ten profil nie ma uprawnienia do odczytu cudzej karty ratunkowej."
+        "unsupported": "Kod jest nieprawidłowy lub wygasł. Zeskanuj aktualny kod z aplikacji.",
+        "denied": "Ten profil nie ma uprawnienia do odczytu cudzej karty ratunkowej.",
+        "manualInvalid": "Kod jest nieprawidłowy lub wygasł. Wpisz aktualne 8 cyfr spod kodu QR."
       },
       "publicContactTitle": "Kontakt do bliskiej osoby",
       "publicContactHint": "Ta osoba udostępniła kontakt do bliskiej osoby. Jeśli potrzebuje pomocy, skontaktuj się z podaną osobą.",
@@ -87,7 +88,17 @@
         "pollen": "Pyłki roślin",
         "penicillin": "Penicylina",
         "latex": "Lateks"
-      }
+      },
+      "documentHint": "Druga osoba może zeskanować kod, aby odczytać udostępnione dane tego dokumentu.",
+      "fallbackCode": "Kod do wpisania ręcznie",
+      "manualEntry": "Wpisz kod",
+      "manualRead": "Odczytaj kod",
+      "digitLabel": "Cyfra {number} z 8",
+      "startDescription": "Dzięki tej funkcji zalogujesz się do usług w internecie i potwierdzisz cyfrowe dokumenty oraz dane karty zdrowia.",
+      "scanCode": "Zeskanuj kod",
+      "showCode": "Pokaż kod QR",
+      "generating": "Generowanie kodu…",
+      "validFor": "Kod ważny jeszcze:"
     },
     "eyebrow": "Twoja aplikacja",
     "lead": "Twoje sprawy, prostszym językiem.",
@@ -249,6 +260,30 @@
       "services": {
         "pesel": "Zastrzeż PESEL",
         "report": "Zgłoś niebezpieczną sytuację"
+      },
+      "layouts": {
+        "title": "Układ dokumentów",
+        "person": "Osoba w pokazie",
+        "stack": {
+          "description": "Karty ułożone jedna pod drugą",
+          "title": "Stos"
+        },
+        "carousel": {
+          "description": "Przewijaj karty w bok",
+          "title": "Karuzela"
+        },
+        "vertical": {
+          "description": "Przewijaj karty w górę i w dół",
+          "title": "Pionowa karuzela"
+        },
+        "list": {
+          "description": "Wszystkie dokumenty w wierszach",
+          "title": "Lista"
+        },
+        "grid": {
+          "description": "Dokumenty obok siebie",
+          "title": "Siatka"
+        }
       }
     },
     "personas": {
@@ -332,6 +367,27 @@
         "shopWorker": "sklep cukrzyca insulina sos",
         "resident": "ochrona czasowa dokument mieszkanka",
         "surgeon": "chirurg chirurgia lekarz lekarka operacja szpital BMW auto premium"
+      },
+      "briefs": {
+        "A01": "Uczennica liceum",
+        "A02": "Początkujący kierowca",
+        "A03": "Pracująca studentka",
+        "A04": "Własna działalność",
+        "A05": "Rodzina wielodzietna",
+        "A06": "Szuka pracy",
+        "A07": "Samodzielna mama",
+        "A08": "Kierowca zawodowy",
+        "A09": "Pracownik techniczny",
+        "A10": "Na emeryturze",
+        "A11": "Prowadzi gospodarstwo",
+        "A12": "Wsparcie bliskich",
+        "A13": "Dostępna obsługa",
+        "A14": "Pomoc lekarska",
+        "A15": "Ratownik medyczny",
+        "A16": "Pracowniczka biurowa",
+        "A17": "Pracownik sklepu",
+        "A18": "Ochrona czasowa",
+        "A19": "Chirurżka ogólna"
       }
     },
     "health": {

@@ -6,6 +6,10 @@
 }
 .phone-device::after { content: ""; position: absolute; right: -12px; top: 150px; width: 3px; height: 62px; border-radius: 0 2px 2px 0; background: #68696a; box-shadow: 0 86px #68696a; }
 .phone-screen { --phone-home-area: 24px; position: relative; width: 390px; height: 844px; overflow: hidden; border-radius: 28px; background: var(--phone-bg); --phone-bg: #f2f3f7; --phone-surface: #fff; --phone-ink: #111216; --phone-muted: #606473; --phone-line: #e0e2e9; --phone-red: #c91439; --phone-red-wash: #fdecef; --phone-on-red: #fff; color: var(--phone-ink); font-family: Arial, Helvetica, sans-serif; }
+.phone-screen::before { content: ""; position: absolute; inset: 0; z-index: 15; opacity: 0; pointer-events: none; background: color-mix(in srgb, var(--phone-bg) 25%, transparent); backdrop-filter: blur(5px); transition: opacity 220ms ease; }
+.phone-screen:has(.phone-layout-menu:popover-open)::before { opacity: 1; pointer-events: auto; }
+.phone-screen:has(.phone-layout-menu:popover-open) .phone-app-header { position: relative; z-index: 16; }
+@media (prefers-reduced-motion: reduce) { .phone-screen::before { transition: none; } }
 .phone-status { position: absolute; inset: 0 0 auto; z-index: 4; display: flex; height: 42px; align-items: center; justify-content: space-between; padding: 0 22px; font-size: 14px; font-weight: 600; pointer-events: none; }
 .phone-status-time { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .phone-status-demo { color: #dc143c; font-size: 11px; font-weight: 700; }
@@ -28,8 +32,8 @@
 :root[data-contrast="high"] .phone-gesture { color: var(--phone-ink); }
 @media (prefers-reduced-motion: reduce) { .phone-gesture::after { transition: none; } }
 :root[data-theme="dark"] .phone-screen { --phone-bg: #16171b; --phone-surface: #24262d; --phone-ink: #f5f6f8; --phone-muted: #b0b4c1; --phone-line: #363944; --phone-red: #f04a6e; --phone-red-wash: #3e242c; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]):not([data-theme="dark"]) .phone-screen { --phone-bg: #16171b; --phone-surface: #24262d; --phone-ink: #f5f6f8; --phone-muted: #b0b4c1; --phone-line: #363944; --phone-red: #f04a6e; --phone-red-wash: #3e242c; } }
-:root[data-contrast="high"] .phone-screen { --phone-bg: hsl(var(--background)); --phone-surface: hsl(var(--card)); --phone-ink: hsl(var(--foreground)); --phone-muted: hsl(var(--foreground)); --phone-red: hsl(var(--foreground)); --phone-line: hsl(var(--border)); --phone-on-red: hsl(var(--background)); }
+@media (prefers-color-scheme: dark) { :where(:root:not([data-theme="light"]):not([data-theme="dark"])) .phone-screen { --phone-bg: #16171b; --phone-surface: #24262d; --phone-ink: #f5f6f8; --phone-muted: #b0b4c1; --phone-line: #363944; --phone-red: #f04a6e; --phone-red-wash: #3e242c; } }
+:root[data-contrast="high"] .phone-screen { --phone-bg: hsl(var(--background)); --phone-surface: hsl(var(--card)); --phone-ink: hsl(var(--foreground)); --phone-muted: hsl(var(--foreground)); --phone-red: hsl(var(--foreground)); --phone-red-wash: hsl(var(--muted)); --phone-line: hsl(var(--border)); --phone-on-red: hsl(var(--background)); }
 
 @media (width < 768px) {
   .phone-preview, .phone-device, .phone-screen { width: 100%; height: 100%; }

@@ -4,13 +4,12 @@ import { useEffect, useId, useState } from "react";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { ChevronDown, Fingerprint, List, Lock } from "react-bootstrap-icons";
-import { QRCodeSVG } from "qrcode.react";
 import type { DemoPersona } from "@/schema/demo-personas";
 import { getEmergencyCard, getPublicEmergencyContact } from "@/schema/emergency-cards";
-import { createPersonQr } from "@/schema/qr";
 import { getDemoWallpaper } from "@/schema/demo-wallpapers";
 import type { PhoneMenuProps } from "./header";
 import { PhoneIconButton } from "./icon-button";
+import { RotatingQrCode } from "./rotating-qr-code";
 import "./lock-screen.css";
 
 export function PhoneLockScreen({ persona, onUnlock, onOpenMenu, menuOpen, menuId }: PhoneMenuProps & { persona: DemoPersona; onUnlock: () => void }) {
@@ -42,8 +41,7 @@ export function PhoneLockScreen({ persona, onUnlock, onOpenMenu, menuOpen, menuI
       <div className="phone-lock-notification-reveal" id={contentId} inert={!expanded} aria-hidden={!expanded}>
         <div><div className="phone-lock-notification-body">
           <p className="phone-lock-name" data-lock-name>{shortName}</p>
-          {available ? <QRCodeSVG value={createPersonQr("emergency", persona.id)} size={192} marginSize={4} level="M"
-            role="img" title={t("qrDescription", { name: shortName })} aria-label={t("qrDescription", { name: shortName })} data-lock-qr />
+          {available ? <RotatingQrCode kind="medical" personaId={persona.id} size={192} description={t("qrDescription", { name: shortName })} locked />
             : <p className="phone-lock-sharing-off" data-qr-sharing-off>{t("sharingOff")}</p>}
         </div></div>
       </div>

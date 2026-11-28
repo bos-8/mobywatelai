@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type ChangeEvent } from "react";
 import { useTranslations } from "next-intl";
-import { CameraVideo, CameraVideoOff, Image as ImageIcon } from "react-bootstrap-icons";
+import { CameraVideo, CameraVideoOff, Image as ImageIcon, Keyboard } from "react-bootstrap-icons";
 import type QrScanner from "qr-scanner";
 
 type Status = "idle" | "starting" | "scanning" | "processing";
@@ -15,7 +15,7 @@ function release(scanner: QrScanner | null, video: HTMLVideoElement | null) {
   video?.remove();
 }
 
-export function QrCapture({ onDecoded, onBegin }: { onDecoded: (value: string) => void; onBegin: () => void }) {
+export function QrCapture({ onDecoded, onBegin, onManual }: { onDecoded: (value: string) => void; onBegin: () => void; onManual: () => void }) {
   const t = useTranslations("home.qr");
   const host = useRef<HTMLDivElement>(null), generation = useRef(0);
   const capture = useRef<{ scanner: QrScanner | null; video: HTMLVideoElement | null }>({ scanner: null, video: null });
@@ -100,6 +100,7 @@ export function QrCapture({ onDecoded, onBegin }: { onDecoded: (value: string) =
       <label className="phone-qr-upload"><ImageIcon aria-hidden="true" />{t("fromImage")}
         <input type="file" accept="image/*" aria-label={t("fromImage")} disabled={busy} onChange={readImage} data-qr-image />
       </label>
+      <button type="button" className="phone-qr-button phone-qr-secondary" onClick={onManual} data-qr-manual-open><Keyboard aria-hidden="true" />{t("manualEntry")}</button>
     </div>
     {error && <p role="alert" className="phone-qr-error">{t(`errors.${error}`)}</p>}
   </section>;

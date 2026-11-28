@@ -7,6 +7,7 @@ import { getDemoPersona } from "@/schema/demo-personas";
 import { canReadEmergencyCard, getEmergencyCard, getPublicEmergencyContact } from "@/schema/emergency-cards";
 import { parsePersonQr } from "@/schema/qr";
 import { EmergencyContactDetails, HealthFields } from "./health-card";
+import { DocumentQrFields } from "./document-qr-fields";
 
 export function QrResult({ value, reader }: { value: string; reader: DemoPersona }) {
   const t = useTranslations("home.qr");
@@ -22,7 +23,7 @@ export function QrResult({ value, reader }: { value: string; reader: DemoPersona
   return <section className="phone-qr-result" aria-label={t("receivedData")} data-qr-result={publicOnly ? "publicContact" : parsed.kind} data-qr-subject={subject.id}>
     <p className="phone-qr-hint">{t("reader", { name: reader.name })}</p>
     <div className="phone-qr-person"><Image src={subject.portrait} width={256} height={336} sizes="48px" alt="" /><div><h2>{subject.name}</h2><p>{t("age", { age: subject.age })}</p></div></div>
-    {parsed.kind === "identity" ? <p>{t("identityDocument")}</p> : publicOnly ? <div data-qr-public-contact>
+    {parsed.kind === "identity" ? <p>{t("identityDocument")}</p> : parsed.kind === "document" ? <DocumentQrFields personaId={subject.id} kind={parsed.documentKind} /> : publicOnly ? <div data-qr-public-contact>
       <h3>{t("publicContactTitle")}</h3><p className="phone-qr-hint">{t("publicContactHint")}</p>
       <dl className="phone-qr-fields"><div><dt>{t("fields.contact")}</dt><dd><EmergencyContactDetails contact={publicContact} /></dd></div></dl>
     </div> : card && <>

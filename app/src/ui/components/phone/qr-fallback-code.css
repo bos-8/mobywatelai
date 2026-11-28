@@ -1,0 +1,5 @@
+.phone-qr-fallback { display: grid; gap: 4px; text-align: center; }
+.phone-qr-fallback > span { font-size: 12px; }
+.phone-qr-fallback > strong { font-size: 22px; font-variant-numeric: tabular-nums; letter-spacing: .12em; user-select: text; }
+.phone-qr-expiry { margin: 0; font-size: 12px; text-align: center; }
+.phone-qr-expiry time { font-weight: 700; font-variant-numeric: tabular-nums; }

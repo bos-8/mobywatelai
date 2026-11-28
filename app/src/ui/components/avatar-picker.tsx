@@ -13,7 +13,7 @@ import "./avatar-picker.css";
 const normalize = (text: string) => text.toLocaleLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "").replaceAll("ł", "l").replaceAll("ß", "ss");
 const personasByAge = [...DEMO_PERSONAS].sort((a, b) => a.age - b.age || a.birthDate.localeCompare(b.birthDate) || a.id.localeCompare(b.id));
 
-export function AvatarPicker({ persona, onSelect }: { persona: DemoPersona; onSelect: (id: DemoPersonaId) => void }) {
+export function AvatarPicker({ persona, onSelect, compact = false }: { persona: DemoPersona; onSelect: (id: DemoPersonaId) => void; compact?: boolean }) {
   const t = useTranslations("home.personas");
   const id = useId(), panelId = `${id}-panel`, previewId = `${id}-preview`;
   const root = useRef<HTMLDivElement>(null), trigger = useRef<HTMLButtonElement>(null), panel = useRef<HTMLDivElement>(null), search = useRef<HTMLInputElement>(null);
@@ -22,7 +22,7 @@ export function AvatarPicker({ persona, onSelect }: { persona: DemoPersona; onSe
   const [preview, setPreview] = useState<PersonaPreviewState | null>(null);
   const terms = normalize(query).trim().split(/\s+/).filter(Boolean);
   const results = personasByAge.filter(item => {
-    const text = normalize(`${item.name} ${item.age} ${item.city} ${t(`roles.${item.role}`)} ${t(`summaries.${item.id}`)} ${t(`keywords.${item.role}`)}`);
+    const text = normalize(`${item.name} ${item.age} ${item.city} ${t(`roles.${item.role}`)} ${t(`summaries.${item.id}`)} ${t(`keywords.${item.role}`)} ${compact ? t(`briefs.${item.id}`) : ""}`);
     return terms.every(term => text.includes(term));
   });
   const active = Math.min(activeIndex, Math.max(0, results.length - 1));
@@ -44,6 +44,7 @@ export function AvatarPicker({ persona, onSelect }: { persona: DemoPersona; onSe
     hideTimer.current = setTimeout(() => setPreview(current => current?.pinned ? current : null), 160);
   };
   const showPreview = (person: DemoPersona, anchor: HTMLElement, pinned = false, immediate = false) => {
+    if (compact) return;
     cancelTimers();
     const host = panel.current?.contains(anchor) ? panel.current : null;
     const show = () => setPreview(current => pinned && current?.pinned && current.persona.id === person.id && current.anchor === anchor ? null : { persona: person, anchor, pinned, host });
@@ -93,10 +94,10 @@ export function AvatarPicker({ persona, onSelect }: { persona: DemoPersona; onSe
 
   const details = <PersonaPreview id={previewId} preview={preview} fallback={persona} onClose={closePreview} onEnter={enterPreview} onLeave={leavePreview} />;
 
-  return <div ref={root} className="person-picker" data-avatar-picker onBlur={event => {
+  return <div ref={root} className="person-picker" data-avatar-picker data-picker-compact={compact || undefined} onBlur={event => {
     if (event.relatedTarget instanceof Node && !event.currentTarget.contains(event.relatedTarget)) closePicker();
   }}>
-    <span id={`${id}-label`} className="person-picker-label">{t("title")}</span>
+    <span id={`${id}-label`} className={compact ? "sr-only" : "person-picker-label"}>{t("title")}</span>
     <div className="person-picker-current">
       <button ref={trigger} type="button" className="person-picker-trigger" data-persona-trigger aria-haspopup="dialog" aria-expanded={open}
         aria-controls={panelId} aria-labelledby={`${id}-label ${id}-value`} aria-describedby={!open && preview?.persona.id === persona.id && !preview.pinned ? previewId : undefined}
@@ -107,14 +108,14 @@ export function AvatarPicker({ persona, onSelect }: { persona: DemoPersona; onSe
           closePreview(); setQuery(""); setActiveIndex(personasByAge.findIndex(item => item.id === persona.id)); panel.current?.showPopover();
         }}>
         <Image src={persona.portrait} width={256} height={336} sizes="40px" alt="" />
-        <span className="person-picker-name"><strong id={`${id}-value`}>{persona.name}</strong><small>{t("age", { age: persona.age })} · {t(`roles.${persona.role}`)}</small></span>
+        <span className="person-picker-name"><strong id={`${id}-value`}>{persona.name}</strong><small data-persona-summary>{t("age", { age: persona.age })} · {compact ? t(`briefs.${persona.id}`) : t(`roles.${persona.role}`)}</small></span>
         <ChevronDown aria-hidden="true" className="person-picker-chevron" />
       </button>
-      <button type="button" className="person-picker-icon" data-persona-current-info aria-label={t("personDetails", { name: persona.name })}
+      {!compact && <button type="button" className="person-picker-icon" data-persona-current-info aria-label={t("personDetails", { name: persona.name })}
         aria-expanded={Boolean(preview?.pinned && preview.persona.id === persona.id)} aria-controls={previewId}
-        onClick={event => showPreview(persona, event.currentTarget, true)}><InfoCircle aria-hidden="true" /></button>
+        onClick={event => showPreview(persona, event.currentTarget, true)}><InfoCircle aria-hidden="true" /></button>}
     </div>
-    <PersonaDescription persona={persona} />
+    {!compact && <PersonaDescription persona={persona} />}
     <div ref={panel} id={panelId} popover="auto" role="dialog" aria-labelledby={`${id}-label`} className="person-picker-panel" data-persona-panel
       style={{ visibility: "hidden" }} onKeyDown={onKeyDown} onToggle={event => {
         const nextOpen = event.currentTarget.matches(":popover-open"); setOpen(nextOpen);
@@ -140,16 +141,16 @@ export function AvatarPicker({ persona, onSelect }: { persona: DemoPersona; onSe
             onFocus={event => { setActiveIndex(index); if (event.currentTarget.matches(":focus-visible")) showPreview(item, event.currentTarget, false, true); }}
             onClick={() => choose(item)}>
             <Image src={item.portrait} width={256} height={336} sizes="32px" alt="" />
-            <span className="person-picker-name"><strong>{item.name}</strong><small>{t("age", { age: item.age })} · {t(`roles.${item.role}`)}</small></span>
+            <span className="person-picker-name"><strong>{item.name}</strong><small data-persona-summary>{t("age", { age: item.age })} · {compact ? t(`briefs.${item.id}`) : t(`roles.${item.role}`)}</small></span>
             {item.id === persona.id && <Check aria-hidden="true" className="person-picker-check" />}
           </button>
-          <button type="button" className="person-picker-icon" tabIndex={index === active ? 0 : -1} data-persona-info={item.id}
+          {!compact && <button type="button" className="person-picker-icon" tabIndex={index === active ? 0 : -1} data-persona-info={item.id}
             aria-label={t("personDetails", { name: item.name })} aria-expanded={Boolean(preview?.pinned && preview.persona.id === item.id)} aria-controls={previewId}
-            onFocus={() => setActiveIndex(index)} onClick={event => showPreview(item, event.currentTarget, true)}><InfoCircle aria-hidden="true" /></button>
+            onFocus={() => setActiveIndex(index)} onClick={event => showPreview(item, event.currentTarget, true)}><InfoCircle aria-hidden="true" /></button>}
         </li>)}
       </ul>
       {results.length === 0 && <p className="person-picker-empty">{t("noResults")}</p>}
     </div>
-    {preview?.host ? createPortal(details, preview.host) : details}
+    {!compact && (preview?.host ? createPortal(details, preview.host) : details)}
   </div>;
 }

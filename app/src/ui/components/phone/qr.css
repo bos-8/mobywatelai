@@ -2,19 +2,40 @@
 .phone-qr-header { display: flex; flex-shrink: 0; align-items: center; gap: 8px; min-height: 52px; padding: 0 8px; border-bottom: 1px solid var(--phone-line); }
 .phone-qr-header h1 { margin: 0; font-size: 18px; font-weight: 650; }
 .phone-qr-scroll { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 16px; }
+.phone-qr-scroll-scanner { display: flex; flex: 1; flex-direction: column; }
+.phone-qr-scroll-manual { display: flex; flex: 1; flex-direction: column; }
+.phone-qr-scroll-manual > .phone-qr-manual { flex-shrink: 0; margin-top: auto; border: 1px solid var(--phone-line); border-radius: 20px; padding: 20px 12px; background: var(--phone-surface); }
+.phone-qr-scroll-manual > .phone-qr-result { order: -1; min-height: 0; flex-shrink: 1; overflow-y: auto; overscroll-behavior: contain; margin: 0 0 20px; border-top: 0; }
+.phone-qr-start > p { margin: 0 0 24px; font-size: 15px; line-height: 1.6; }
+.phone-qr-start-actions { display: grid; gap: 12px; }
+.phone-qr-start-actions button { display: flex; align-items: center; gap: 14px; min-height: 72px; width: 100%; border: 1px solid var(--phone-line); border-radius: 16px; padding: 16px; background: var(--phone-surface); color: var(--phone-ink); font: inherit; font-size: 16px; font-weight: 600; text-align: left; cursor: pointer; }
+.phone-qr-start-actions button > svg { width: 26px; height: 26px; flex-shrink: 0; }
+.phone-qr-start-actions button > span { flex: 1; min-width: 0; }
+.phone-qr-start-actions button > svg:last-child { width: 18px; height: 18px; }
+.phone-qr-start-actions button:hover { border-color: var(--phone-ink); }
+.phone-qr-capture { display: flex; flex: 1; flex-direction: column; }
 .phone-qr-camera { position: relative; overflow: hidden; aspect-ratio: 1; border-radius: 16px; background: #15191d; color: white; }
 .phone-qr-camera video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .phone-qr-video { width: 100%; height: 100%; }
 .phone-qr-camera-caption { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 20px; text-align: center; }
 .phone-qr-camera-caption svg { width: 24px; height: 24px; flex-shrink: 0; }
 .phone-qr-hint { margin: 12px 0; font-size: 12px; line-height: 1.5; opacity: .8; }
-.phone-qr-actions { display: flex; flex-direction: column; gap: 8px; }
+:root[data-contrast="high"] :is(.phone-qr-hint, .phone-qr-fields dt, .phone-qr-fields small, .phone-qr-result .ui-card-fields small) { opacity: 1; }
+.phone-qr-actions { display: flex; flex-direction: column; gap: 8px; margin-top: auto; padding-top: 16px; }
+.phone-qr-actions [data-qr-manual-open] { margin-top: 24px; }
 .phone-qr-button, .phone-qr-upload { display: flex; position: relative; align-items: center; justify-content: center; gap: 8px; min-height: 44px; border: 1px solid var(--phone-line); border-radius: 12px; background: var(--phone-ink); color: var(--phone-bg); padding: 10px 12px; text-align: center; font-size: 14px; font-weight: 600; cursor: pointer; }
 .phone-qr-button:disabled { opacity: .55; cursor: wait; }
 .phone-qr-upload, .phone-qr-secondary { background: transparent; color: inherit; }
 .phone-qr-upload input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 .phone-qr-button:focus-visible, .phone-qr-upload:focus-within { outline: 2px solid var(--phone-red); outline-offset: 3px; }
 .phone-qr-error { padding: 14px; margin: 14px 0; border: 1px solid var(--phone-red); border-radius: 12px; font-size: 13px; line-height: 1.5; }
+.phone-qr-manual { display: grid; gap: 12px; padding-top: 16px; font-size: 14px; }
+.phone-qr-digits { min-width: 0; margin: 0; padding: 0; border: 0; }
+.phone-qr-digits legend { margin-bottom: 12px; padding: 0; }
+.phone-qr-digits > div { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; }
+.phone-qr-manual input { min-width: 0; width: 100%; min-height: 44px; border: 1px solid var(--phone-line); border-radius: 8px; padding: 10px 0; background: var(--phone-surface); color: var(--phone-ink); font: inherit; font-size: 20px; font-variant-numeric: tabular-nums; text-align: center; }
+.phone-qr-manual [data-qr-manual-submit] { margin-top: 24px; }
+.phone-qr-manual input:focus-visible { outline: 2px solid var(--phone-red); outline-offset: 3px; }
 .phone-qr-own { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
 .phone-qr-own h2 { margin: 0; font-size: 20px; font-weight: 650; }
 .phone-qr-own p { margin: 0; }

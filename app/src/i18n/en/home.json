@@ -1,7 +1,7 @@
 {
   "home": {
     "qr": {
-      "title": "QR codes",
+      "title": "QR code",
       "back": "Back",
       "mode": "Code type",
       "modes": {
@@ -76,8 +76,9 @@
         "cameraFailed": "Unable to start the camera. Try again or upload an image.",
         "imageFailed": "No readable QR code found. Choose a clearer image.",
         "imageTooLarge": "The image must not exceed 10 MB.",
-        "unsupported": "Unsupported code. Scan a code shared by this application.",
-        "denied": "This profile is not authorized to read another person's emergency card."
+        "unsupported": "The code is invalid or expired. Scan the current code from the app.",
+        "denied": "This profile is not authorized to read another person's emergency card.",
+        "manualInvalid": "The code is invalid or expired. Enter the current 8 digits below the QR code."
       },
       "publicContactTitle": "Trusted contact",
       "publicContactHint": "This person has made a trusted contact available. If they need help, contact the person listed below.",
@@ -87,7 +88,17 @@
         "pollen": "Pollen",
         "penicillin": "Penicillin",
         "latex": "Latex"
-      }
+      },
+      "documentHint": "Another person can scan this code to read the shared document information.",
+      "fallbackCode": "Manual entry code",
+      "manualEntry": "Enter code",
+      "manualRead": "Read code",
+      "digitLabel": "Digit {number} of 8",
+      "startDescription": "Use this feature to sign in to online services and confirm digital documents and health card details.",
+      "scanCode": "Scan code",
+      "showCode": "Show QR code",
+      "generating": "Generating code…",
+      "validFor": "Code valid for:"
     },
     "eyebrow": "Your app",
     "lead": "Your public services, in plain language.",
@@ -249,6 +260,30 @@
       "services": {
         "pesel": "Protect your PESEL",
         "report": "Report a dangerous situation"
+      },
+      "layouts": {
+        "title": "Document layout",
+        "person": "Demo person",
+        "stack": {
+          "description": "Overlapping document cards",
+          "title": "Stack"
+        },
+        "carousel": {
+          "description": "Swipe cards sideways",
+          "title": "Carousel"
+        },
+        "vertical": {
+          "description": "Swipe cards up and down",
+          "title": "Vertical carousel"
+        },
+        "list": {
+          "description": "All documents in rows",
+          "title": "List"
+        },
+        "grid": {
+          "description": "Documents side by side",
+          "title": "Grid"
+        }
       }
     },
     "personas": {
@@ -332,6 +367,27 @@
         "shopWorker": "shop diabetes insulin sos",
         "resident": "temporary protection resident document",
         "surgeon": "surgeon surgery doctor hospital BMW premium car"
+      },
+      "briefs": {
+        "A01": "School student",
+        "A02": "New driver",
+        "A03": "Working student",
+        "A04": "Business owner",
+        "A05": "Large family",
+        "A06": "Seeking work",
+        "A07": "Single mother",
+        "A08": "Professional driver",
+        "A09": "Technical worker",
+        "A10": "Retired citizen",
+        "A11": "Farm owner",
+        "A12": "Family support",
+        "A13": "Accessible controls",
+        "A14": "Medical doctor",
+        "A15": "Emergency responder",
+        "A16": "Office worker",
+        "A17": "Shop worker",
+        "A18": "Temporary protection",
+        "A19": "General surgeon"
       }
     },
     "health": {

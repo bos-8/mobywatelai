@@ -4,7 +4,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { DEMO_REFERENCE_DATE, type DemoPersona } from "@/schema/demo-personas";
 import { getDemoIdentityDocument, getDocumentValidity } from "@/schema/demo-documents";
 import { CardFields } from "@/ui/basic/card";
-import { DocumentPortrait } from "./documents";
+import { DocumentPortrait } from "./document-face";
 
 /** Read-only identity data and validity for the shared, versioned demo fixtures. */
 export function PhoneIdentityDetails({ persona, labelledBy }: { persona: DemoPersona; labelledBy: string }) {

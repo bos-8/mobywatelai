@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { ChevronBarRight, LayoutSidebarReverse, Phone, ThreeDotsVertical, X } from "react-bootstrap-icons";
 import { Button } from "@/ui/basic/button";
 import { DEFAULT_PERSONA_ID, getDemoPersona, type DemoPersonaId } from "@/schema/demo-personas";
+import type { DocumentLayout } from "@/schema/document-layout";
 import { PhonePreview } from "@/ui/components/phone-preview";
 import { PhoneScreen } from "@/ui/components/phone-screen";
 import { WorkspacePanelContent } from "./workspace-panel-content";
@@ -31,6 +32,7 @@ export function HomeWorkspace({ languageCookieName }: { languageCookieName: stri
   const [personaId, setPersonaId] = useState<DemoPersonaId>(DEFAULT_PERSONA_ID);
   const [phoneLocked, setPhoneLocked] = useState(false);
   const [homeRevision, setHomeRevision] = useState(0);
+  const [documentLayout, setDocumentLayout] = useState<DocumentLayout>("stack");
   const persona = getDemoPersona(personaId);
   const desktop = useSyncExternalStore(subscribeDesktop, desktopSnapshot, serverDesktop);
 
@@ -94,7 +96,7 @@ export function HomeWorkspace({ languageCookieName }: { languageCookieName: stri
       <PhonePreview locked={phoneLocked} onToggleLock={togglePhoneLock} onHome={() => {
         setHomeRevision(value => value + 1);
         requestAnimationFrame(() => workspace.current?.querySelector<HTMLElement>("[data-phone-document=identity], [data-lock-emergency]")?.focus({ preventScroll: true }));
-      }}><PhoneScreen key={`${persona.id}:${phoneLocked}:${homeRevision}`} persona={persona} locked={phoneLocked} onUnlock={unlockPhone} onOpenMenu={openOverlay} menuOpen={overlayOpen} menuId={`${id}-overlay`} /></PhonePreview>
+      }}><PhoneScreen key={`${persona.id}:${phoneLocked}:${homeRevision}`} persona={persona} locked={phoneLocked} onUnlock={unlockPhone} onSelectPersona={selectPersona} layout={documentLayout} onLayout={setDocumentLayout} onOpenMenu={openOverlay} menuOpen={overlayOpen} menuId={`${id}-overlay`} /></PhonePreview>
     </div>
     <div className="workspace-sidebar">
       <div className="workspace-rail">

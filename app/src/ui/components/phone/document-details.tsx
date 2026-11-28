@@ -7,9 +7,8 @@ import { DEMO_REFERENCE_DATE, type DemoDocumentKind, type DemoPersona } from "@/
 import { getDemoDocumentDetails } from "@/schema/demo-document-details";
 import { getEmergencyCard } from "@/schema/emergency-cards";
 import { getDemoVehicle } from "@/schema/demo-vehicles";
-import type { QrKind } from "@/schema/qr";
 import { CardFields } from "@/ui/basic/card";
-import { DocumentPortrait } from "./documents";
+import { DocumentHero, DocumentPortrait } from "./document-face";
 import { PhoneIdentityDetails } from "./identity-details";
 import { HealthCompletionNotice, HealthFields, PublicContactNotice } from "./health-card";
 
@@ -36,12 +35,13 @@ function DocumentInformation({ persona, kind, labelledBy }: { persona: DemoPerso
   </section>;
 }
 
-export function PhoneDocumentDetails({ persona, kind, labelledBy, onShowQr }: { persona: DemoPersona; kind: DemoDocumentKind; labelledBy: string; onShowQr: (kind: QrKind) => void }) {
+export function PhoneDocumentDetails({ persona, kind, labelledBy, onShowQr }: { persona: DemoPersona; kind: DemoDocumentKind; labelledBy: string; onShowQr: (kind: DemoDocumentKind) => void }) {
   const t = useTranslations("home.phone.documentDetails");
   return <div className="phone-document-sheet" data-document-details={kind}>
+    <DocumentHero persona={persona} kind={kind} onShowQr={onShowQr} />
     {kind === "identity" ? <PhoneIdentityDetails persona={persona} labelledBy={labelledBy} /> : <DocumentInformation persona={persona} kind={kind} labelledBy={labelledBy} />}
     {kind === "medical" && <div className="phone-document-actions">
-      <button type="button" className="phone-qr-button" data-document-show-qr onClick={() => onShowQr("emergency")}><QrCode aria-hidden="true" />{t("showEmergencyQr")}</button>
+      <button type="button" className="phone-qr-button" data-document-show-qr onClick={() => onShowQr("medical")}><QrCode aria-hidden="true" />{t("showEmergencyQr")}</button>
     </div>}
   </div>;
 }

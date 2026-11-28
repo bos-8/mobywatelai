@@ -3,34 +3,51 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { ArrowLeft } from "react-bootstrap-icons";
-import { QRCodeSVG } from "qrcode.react";
-import type { DemoPersona } from "@/schema/demo-personas";
+import type { DemoDocumentKind, DemoPersona } from "@/schema/demo-personas";
+import { getDemoDocumentDetails } from "@/schema/demo-document-details";
 import { getEmergencyCard, getPublicEmergencyContact } from "@/schema/emergency-cards";
-import { createPersonQr, type QrMode } from "@/schema/qr";
+import type { QrMode } from "@/schema/qr";
 import { PhoneIconButton } from "./icon-button";
 import { QrCapture } from "./qr-capture";
 import { QrResult } from "./qr-result";
+import { RotatingQrCode } from "./rotating-qr-code";
+import { QrManualEntry } from "./qr-manual-entry";
+import { QrStart } from "./qr-start";
 import "./qr.css";
 
-export function PhoneQrPanel({ persona, initialMode: mode, onClose }: { persona: DemoPersona; initialMode: QrMode; onClose: () => void }) {
+export function PhoneQrPanel({ persona, initialMode: mode, documentKind, onClose }: { persona: DemoPersona; initialMode: QrMode; documentKind?: DemoDocumentKind; onClose: () => void }) {
   const t = useTranslations("home.qr");
+  const phone = useTranslations("home.phone");
   const title = useId(), back = useRef<HTMLButtonElement>(null);
   const [value, setValue] = useState<string | null>(null);
+  const [view, setView] = useState<"start" | "scanner" | "manual" | "own">("start");
+  const manual = view === "manual";
+  const activeMode = mode === "scan" && view === "own" ? "identity" : mode;
   const receive = useCallback((decoded: string) => setValue(decoded), []);
   const clear = useCallback(() => setValue(null), []);
-  useEffect(() => { back.current?.focus(); }, []);
+  useEffect(() => { if (!manual) back.current?.focus(); }, [view, manual]);
+  const goBack = () => {
+    clear();
+    if (mode === "scan" && view !== "start") setView(manual ? "scanner" : "start");
+    else onClose();
+  };
   const sharingEnabled = getEmergencyCard(persona.id)?.sharingEnabled;
   const publicContact = getPublicEmergencyContact(persona.id);
-  return <section className="phone-qr-screen" aria-labelledby={title} data-phone-qr onKeyDown={event => { if (event.key === "Escape") { event.preventDefault(); onClose(); } }}>
-    <header className="phone-qr-header"><PhoneIconButton ref={back} label={t("back")} onClick={onClose}><ArrowLeft aria-hidden="true" /></PhoneIconButton><h1 id={title}>{t(mode === "scan" ? "scanner" : mode === "identity" ? "identityDocument" : "emergencyCard")}</h1></header>
-    <div className="phone-qr-scroll">
-      {mode === "scan" ? <>
-        <QrCapture onDecoded={receive} onBegin={clear} />
+  const documentLabel = activeMode === "document" && documentKind ? phone(documentKind === "driving" && persona.id === "A02" ? "temporaryDriving" : `cards.${documentKind}`) : t(activeMode === "scan" ? view === "scanner" ? "scanCode" : "title" : activeMode === "identity" ? "identityDocument" : "emergencyCard");
+  const ownKind = activeMode === "scan" ? null : activeMode === "document"
+    ? documentKind && getDemoDocumentDetails(persona.id, documentKind) ? documentKind : null
+    : activeMode === "emergency" ? "medical" : "identity";
+  return <section className="phone-qr-screen" aria-labelledby={title} data-phone-qr onKeyDown={event => { if (event.key === "Escape") { event.preventDefault(); goBack(); } }}>
+    <header className="phone-qr-header"><PhoneIconButton ref={back} label={t("back")} onClick={goBack}><ArrowLeft aria-hidden="true" /></PhoneIconButton><h1 id={title}>{manual ? t("manualEntry") : documentLabel}</h1></header>
+    <div className={`phone-qr-scroll${activeMode === "scan" && view === "scanner" ? " phone-qr-scroll-scanner" : manual ? " phone-qr-scroll-manual" : ""}`}>
+      {activeMode === "scan" ? view === "start" ? <QrStart onScan={() => setView("scanner")} onShow={() => setView("own")} /> : <>
+        {manual ? <QrManualEntry onDecoded={receive} onBegin={clear} />
+          : <QrCapture onDecoded={receive} onBegin={clear} onManual={() => { clear(); setView("manual"); }} />}
         {value !== null && <QrResult value={value} reader={persona} />}
-      </> : mode === "emergency" && !sharingEnabled && !publicContact ? <p role="status" className="phone-qr-hint" data-qr-sharing-off>{t("sharingOff")}</p> : <div className="phone-qr-own" data-qr-own={mode}>
-        <h2>{t(mode === "emergency" ? "emergencyCard" : "identityDocument")}</h2><p>{persona.name}</p>
-        <QRCodeSVG value={createPersonQr(mode, persona.id)} size={208} marginSize={4} level="M" role="img" title={t("qrDescription", { name: persona.name })} aria-label={t("qrDescription", { name: persona.name })} />
-        <p className="phone-qr-hint">{t(mode === "emergency" ? publicContact ? "publicContactOwnHint" : "emergencyHint" : "identityHint")}</p>
+      </> : activeMode === "emergency" && !sharingEnabled && !publicContact ? <p role="status" className="phone-qr-hint" data-qr-sharing-off>{t("sharingOff")}</p> : !ownKind ? <p role="alert">{t("errors.unsupported")}</p> : <div className="phone-qr-own" data-qr-own={activeMode} data-qr-document-kind={activeMode === "document" ? documentKind : undefined}>
+        <h2>{documentLabel}</h2><p>{persona.name}</p>
+        <RotatingQrCode kind={ownKind} personaId={persona.id} description={t("qrDescription", { name: persona.name })} />
+        <p className="phone-qr-hint">{t(activeMode === "document" ? "documentHint" : activeMode === "emergency" ? publicContact ? "publicContactOwnHint" : "emergencyHint" : "identityHint")}</p>
       </div>}
     </div>
   </section>;

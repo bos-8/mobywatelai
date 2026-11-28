@@ -1,7 +1,7 @@
 {
   "home": {
     "qr": {
-      "title": "QR-Codes",
+      "title": "QR-Code",
       "back": "Zurück",
       "mode": "Art des Codes",
       "modes": {
@@ -76,8 +76,9 @@
         "cameraFailed": "Die Kamera konnte nicht gestartet werden. Versuche es erneut oder lade ein Bild hoch.",
         "imageFailed": "Kein lesbarer QR-Code gefunden. Wähle ein deutlicheres Bild.",
         "imageTooLarge": "Das Bild darf höchstens 10 MB groß sein.",
-        "unsupported": "Dieser Code wird nicht unterstützt. Scanne einen Code aus dieser Anwendung.",
-        "denied": "Dieses Profil darf die Notfallkarte einer anderen Person nicht lesen."
+        "unsupported": "Der Code ist ungültig oder abgelaufen. Scanne den aktuellen Code aus der App.",
+        "denied": "Dieses Profil darf die Notfallkarte einer anderen Person nicht lesen.",
+        "manualInvalid": "Der Code ist ungültig oder abgelaufen. Gib die aktuellen 8 Ziffern unter dem QR-Code ein."
       },
       "publicContactTitle": "Vertraute Kontaktperson",
       "publicContactHint": "Diese Person hat eine Kontaktperson freigegeben. Wenn sie Hilfe benötigt, kontaktieren Sie die unten genannte Person.",
@@ -87,7 +88,17 @@
         "pollen": "Pollen",
         "penicillin": "Penicillin",
         "latex": "Latex"
-      }
+      },
+      "documentHint": "Eine andere Person kann den Code scannen und die freigegebenen Dokumentangaben lesen.",
+      "fallbackCode": "Code zur manuellen Eingabe",
+      "manualEntry": "Code eingeben",
+      "manualRead": "Code lesen",
+      "digitLabel": "Ziffer {number} von 8",
+      "startDescription": "Mit dieser Funktion meldest du dich bei Online-Diensten an und bestätigst digitale Dokumente sowie Angaben der Gesundheitskarte.",
+      "scanCode": "Code scannen",
+      "showCode": "QR-Code anzeigen",
+      "generating": "Code wird erstellt…",
+      "validFor": "Code noch gültig:"
     },
     "eyebrow": "Ihre App",
     "lead": "Ihre Behördengänge, einfach erklärt.",
@@ -249,6 +260,30 @@
       "services": {
         "pesel": "PESEL sperren",
         "report": "Gefährliche Situation melden"
+      },
+      "layouts": {
+        "title": "Dokumentenansicht",
+        "person": "Person in der Vorführung",
+        "stack": {
+          "description": "Übereinanderliegende Dokumente",
+          "title": "Stapel"
+        },
+        "carousel": {
+          "description": "Karten seitlich durchblättern",
+          "title": "Karussell"
+        },
+        "vertical": {
+          "description": "Karten nach oben und unten durchblättern",
+          "title": "Vertikales Karussell"
+        },
+        "list": {
+          "description": "Alle Dokumente in Zeilen",
+          "title": "Liste"
+        },
+        "grid": {
+          "description": "Dokumente nebeneinander",
+          "title": "Raster"
+        }
       }
     },
     "personas": {
@@ -332,6 +367,27 @@
         "shopWorker": "verkauf diabetes insulin sos",
         "resident": "vorübergehender schutz dokument",
         "surgeon": "Chirurgin Chirurgie Ärztin Krankenhaus BMW Premium Auto"
+      },
+      "briefs": {
+        "A01": "Junge Schülerin",
+        "A02": "Junger Fahranfänger",
+        "A03": "Berufstätige Studentin",
+        "A04": "Selbstständiger Unternehmer",
+        "A05": "Kinderreiche Familie",
+        "A06": "Sucht Arbeit",
+        "A07": "Alleinerziehende Mutter",
+        "A08": "Erfahrener Berufskraftfahrer",
+        "A09": "Technischer Mitarbeiter",
+        "A10": "Im Ruhestand",
+        "A11": "Betreibt Landwirtschaft",
+        "A12": "Familiäre Unterstützung",
+        "A13": "Barrierefreie Bedienung",
+        "A14": "Ärztliche Hilfe",
+        "A15": "Medizinischer Notfallsanitäter",
+        "A16": "Im Büro",
+        "A17": "Im Einzelhandel",
+        "A18": "Vorübergehender Schutz",
+        "A19": "Allgemeine Chirurgin"
       }
     },
     "health": {

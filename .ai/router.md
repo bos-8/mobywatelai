@@ -1,10 +1,12 @@
 ---
 file: .ai/router.md
 brief: "Repository memory router."
-updated: 2026-11-28T22:40:32.7803698+01:00
+updated: 2026-11-29T00:03:24.0792487+01:00
 ---
 
 # Repository memory
+
+- [Aktualny stan: rotacja QR, układy kart, animowane menu, blur i krótkie opisy osób](./memories/2026-11-29/20261129-000324-969a0ec3-qr-layout-dropdown-handoff.md)
 
 - [Aktualny stan: dolna nawigacja, 19 person, zdrowie, blokada, tapety i gesty](./memories/2026-11-28/20261128-224032-e39569c2-phone-navigation-personas-handoff.md)
 
@@ -27,7 +29,7 @@ updated: 2026-11-28T22:40:32.7803698+01:00
 ## TODO
 
 - Wybrać pierwszy proces, reset i retencję sesji oraz sposób wyboru Qwen/Bielik. Dane bazowe są już uzgodnione jako wspólne, stałe mocki: D-33 w [założeniach](../docs/0101-assumptions.pl.md).
-- Zachować niezatwierdzone zmiany person, zdrowia/QR, blokady, tapet, gestów, grafik i dolnej nawigacji. Aktualny HEAD to `2c88b00`, opublikowany wcześniej na origin/main; bieżący zapis pamięci nie wykonuje commita ani pusha.
+- Zachować niezatwierdzone zmiany QR, rotacji kodów, nagłówka, układów kart i menu. Przy tym zapisie main/HEAD to `3d25f42`; lokalny origin/main ma 2 commity więcej (bez świeżego fetch). Nie wykonano synchronizacji, commita ani pusha.
 - Użytkownik potwierdził HTTPS z telefonu. Nadal otwarte są fizyczny aparat Android/iOS, zimny start workera po jednostkowym timeoutcie produkcyjnego smoke oraz pełny audyt dostępności; kamera w Edge była testowym MediaStream z canvas.
 
 - Odróżniać działający skaner publicznych fixture od prawdziwej autoryzacji lekarza, systemowej blokady i bezpiecznej wymiany backendowej: [QR i Bielik](../docs/0112-qr-emergency-bielik-tools.pl.md).
@@ -40,14 +42,14 @@ updated: 2026-11-28T22:40:32.7803698+01:00
 
 ## Project direction
 
-- Obowiązuje dolny pasek Dokumenty / Usługi / Kod QR / AI / Więcej. Skaner nie ma przełącznika trybów. Własny QR mDowodu otwiera ikona w szczegółach, ratunkowy karta zdrowia lub powiadomienie blokady. Obszar Home pod paskiem ma obecnie 24 px plus mobilne safe area.
+- Obowiązuje dolny pasek Dokumenty / Usługi / Kod QR / AI / Więcej. Kod QR otwiera ekran startowy Zeskanuj kod / Pokaż kod QR; skaner ma aparat, zdjęcie i przejście do dolnego panelu 8 cyfr. Własny QR otwiera też róg karty, a ratunkowy karta zdrowia lub blokada. QR i cyfry rotują w dwuminutowych oknach publicznego demo, z ograniczeniami opisanymi w najnowszej notatce. Obszar Home pod paskiem ma obecnie 24 px plus mobilne safe area.
 - Blokada ma zegar, rozwijane powiadomienie z QR i skróconym nazwiskiem oraz odcisk palca jako przycisk makiety. Wszystkie 19 osób mają tapetę, także w wysokim kontraście. Hover odsłania większy fragment karty, przytrzymanie całą kartę; gest Home zachowuje blokadę.
 - Karty zdrowia ma 15 osób. A12 udostępnia każdemu kontakt do córki, a pełny odczyt medyczny jest ograniczony do właściciela oraz A14/A15/A19 przy włączonym udostępnianiu. Dodana A19 to chirurżka z BMW. [Szczegółowy kontrakt i dowody](./memories/2026-11-28/20261128-224032-e39569c2-phone-navigation-personas-handoff.md).
 
-- Wszystkie przypisane karty otwierają szczegóły wysuwane od dołu, z własnymi polami; sam stos kart nie dostaje animacji wejścia. W szczegółach nazwa dokumentu jest obok godła, z powrotem i mobilnym menu w jednym nagłówku, bez powtórzonego tytułu nad danymi. [Implementacja i sprawdzenia](./memories/2026-11-28/20261128-204327-5e3345e6-document-sheets-header-handoff.md).
+- Tytuł głównej strony jest obok godła. Dropdown Dokumenty ma pięć układów z ikonami i compact picker osoby (wiek + dwuwyrazowy opis, bez pełnych danych); animuje się, ponowne kliknięcie zamyka go, a blur obejmuje tylko telefon. Pionowa karuzela ma limit 50dvh. Szczegóły wszystkich kart zawierają ich pełny podgląd nad własnymi polami; sam stos kart nie dostaje animacji wejścia. W szczegółach nazwa dokumentu jest obok godła, z powrotem i mobilnym menu w jednym nagłówku, bez powtórzonego tytułu nad danymi. [Implementacja i sprawdzenia](./memories/2026-11-28/20261128-204327-5e3345e6-document-sheets-header-handoff.md).
 
 - Blokada aplikacji ma wspólny stan w HomeWorkspace: przycisk „Zablokuj telefon”/„Odblokuj” u góry menu i klikalne Lock/Unlock przed ikonami sieci w symulowanym pasku. Ikony UI pochodzą z react-bootstrap-icons; menu mobilne działa także przy blokadzie.
 
 - SOS, dostępność, dokumenty/PESEL, kalendarz, Bielik i MCP pozostają do wyboru zakresu i implementacji; [pomysły](../docs/0103-feature-ideas.pl.md), [scenariusze i Check](../docs/0108-scenarios-citizen-check.pl.md), [choroby i moduły](../docs/0109-health-card-modules.pl.md).
-- Obowiązują: selektor z wyszukiwaniem i sortowaniem po wieku zamiast karuzeli, szczegółowy opis pod wyborem oraz podgląd bez zmiany osoby, portrety A01–A19 i mDowód dla wszystkich. Jedyne DEMO jest przy godzinie; karty dokumentów są bez szewronów i mają wspólne pozycjonowanie emblematów. [Aktualny kontrakt UI](../docs/0206-nextjs-source-structure.pl.md).
+- W aside obowiązują: selektor osób z wyszukiwaniem i sortowaniem po wieku zamiast karuzeli, szczegółowy opis pod wyborem oraz podgląd bez zmiany osoby, portrety A01–A19 i mDowód dla wszystkich. Jedyne DEMO jest przy godzinie; karty dokumentów są bez szewronów i mają wspólne pozycjonowanie emblematów. [Aktualny kontrakt UI](../docs/0206-nextjs-source-structure.pl.md).
 - Zasady folderów i tłumaczeń: [struktura kodu Next.js](../docs/0206-nextjs-source-structure.pl.md).
