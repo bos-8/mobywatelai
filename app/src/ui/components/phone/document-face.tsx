@@ -8,20 +8,20 @@ import type { DemoDocumentKind, DemoPersona } from "@/schema/demo-personas";
 import { getDemoVehicle } from "@/schema/demo-vehicles";
 import { getEmergencyCard, getPublicEmergencyContact } from "@/schema/emergency-cards";
 
-type DocumentVisual = { icon: typeof CreditCard2Front; backgroundColor: string; image?: string };
+type DocumentVisual = { icon: typeof CreditCard2Front; backgroundColor: string; image?: string; cornerColor?: string };
 export const documentVisuals: Record<DemoDocumentKind, DocumentVisual> = {
-  identity: { icon: CreditCard2Front, backgroundColor: "#006eb7", image: "/demo/card-mdowod-bez.png" },
-  driving: { icon: CreditCard2Front, backgroundColor: "#804d98", image: "/demo/card-prawo-jazdy-bez.png" },
+  identity: { icon: CreditCard2Front, backgroundColor: "#006eb7", image: "/demo/card-mdowod-bez.png", cornerColor: "#0088e9" },
+  driving: { icon: CreditCard2Front, backgroundColor: "#804d98", image: "/demo/card-prawo-jazdy-bez.png", cornerColor: "#b54755" },
   vehicle: { icon: CarFront, backgroundColor: "#db842c", image: "/demo/card-vehicle-pattern.webp" },
-  school: { icon: PersonBadge, backgroundColor: "#963d6d", image: "/demo/card-legitymacja-bez.png" },
-  student: { icon: Mortarboard, backgroundColor: "#963d6d", image: "/demo/card-legitymacja-bez.png" },
-  family: { icon: People, backgroundColor: "#176348", image: "/demo/card-kdr-bez.png" },
-  pension: { icon: PersonBadge, backgroundColor: "#386a72" },
-  disability: { icon: PersonBadge, backgroundColor: "#514f8e" },
-  professional: { icon: ShieldCheck, backgroundColor: "#285d8e" },
-  qualification: { icon: PersonBadge, backgroundColor: "#276c63" },
+  school: { icon: PersonBadge, backgroundColor: "#963d6d", image: "/demo/card-legitymacja-bez.png", cornerColor: "#2aa488" },
+  student: { icon: Mortarboard, backgroundColor: "#963d6d", image: "/demo/card-legitymacja-bez.png", cornerColor: "#2aa488" },
+  family: { icon: People, backgroundColor: "#176348", image: "/demo/card-kdr-bez.png", cornerColor: "#703fb3" },
+  pension: { icon: PersonBadge, backgroundColor: "#386a72", image: "/demo/card-linework.svg" },
+  disability: { icon: PersonBadge, backgroundColor: "#514f8e", image: "/demo/card-linework.svg" },
+  professional: { icon: ShieldCheck, backgroundColor: "#285d8e", image: "/demo/card-linework.svg" },
+  qualification: { icon: PersonBadge, backgroundColor: "#276c63", image: "/demo/card-linework.svg" },
   medical: { icon: HeartPulse, backgroundColor: "#a33355", image: "/demo/card-health-pattern.webp" },
-  protection: { icon: ShieldCheck, backgroundColor: "#386e81" },
+  protection: { icon: ShieldCheck, backgroundColor: "#386e81", image: "/demo/card-linework.svg" },
 };
 
 /** Decorative portrait shared by document cards and their read-only details. */
@@ -56,9 +56,9 @@ export function DocumentQrCorner({ persona, kind, onShowQr }: { persona: DemoPer
 }
 
 export function DocumentHero({ persona, kind, onShowQr }: { persona: DemoPersona; kind: DemoDocumentKind; onShowQr: (kind: DemoDocumentKind) => void }) {
-  const t = useTranslations("home.phone"), { icon: Icon, backgroundColor } = documentVisuals[kind];
+  const t = useTranslations("home.phone"), { icon: Icon, backgroundColor, cornerColor } = documentVisuals[kind];
   const title = kind === "driving" && persona.id === "A02" ? t("temporaryDriving") : t(`cards.${kind}`);
-  return <div className="phone-document phone-document-hero ui-card" data-document-hero={kind} style={{ ...getDocumentAppearance(persona, kind), "--document-color": backgroundColor } as CSSProperties}>
+  return <div className="phone-document phone-document-hero ui-card" data-document-hero={kind} style={{ ...getDocumentAppearance(persona, kind), "--document-color": cornerColor || backgroundColor } as CSSProperties}>
     <span className="ui-card-header"><span className="ui-card-icon" aria-hidden="true"><Icon /></span><span className="ui-card-title">{title}</span></span>
     <DocumentContents persona={persona} kind={kind} />
     <DocumentQrCorner persona={persona} kind={kind} onShowQr={onShowQr} />

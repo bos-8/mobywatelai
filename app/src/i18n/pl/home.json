@@ -98,7 +98,8 @@
       "scanCode": "Zeskanuj kod",
       "showCode": "Pokaż kod QR",
       "generating": "Generowanie kodu…",
-      "validFor": "Kod ważny jeszcze:"
+      "validFor": "Kod ważny jeszcze:",
+      "chooseDocument": "Wybierz dokument"
     },
     "eyebrow": "Twoja aplikacja",
     "lead": "Twoje sprawy, prostszym językiem.",
@@ -306,6 +307,61 @@
         "grid": {
           "description": "Dokumenty obok siebie",
           "title": "Siatka"
+        }
+      },
+      "addDocument": "Dodaj dokument",
+      "todoTitle": "Sprawy do załatwienia",
+      "attentionCount": "{count, plural, one {# sprawa wymaga uwagi} few {# sprawy wymagają uwagi} other {# spraw wymaga uwagi}}",
+      "serviceCatalog": {
+        "items": {
+          "reservePesel": "Zastrzeż PESEL",
+          "reserveDocument": "Zastrzeż dokument",
+          "onlineSafety": "Bezpiecznie w sieci",
+          "checkIdentity": "Sprawdź dowód",
+          "checkPesel": "Sprawdź PESEL",
+          "defenceTraining": "Szkolenie obronne",
+          "safetyGuide": "Poradnik bezpieczeństwa",
+          "publicHealth": "Zagrożenie zdrowia publicznego",
+          "prescriptions": "Recepty",
+          "patientAccount": "Moje IKP",
+          "landRegister": "Księgi wieczyste",
+          "passportCollection": "Odbiór paszportu",
+          "qualifiedSignature": "Podpis kwalifikowany",
+          "handleCase": "Załatw sprawę",
+          "yourCases": "Twoje sprawy",
+          "identityCollection": "Odbiór dowodu",
+          "zusVisit": "e-Wizyta w ZUS",
+          "elections": "Wybory",
+          "personalSignature": "Podpis osobisty",
+          "collision": "mStłuczka",
+          "checkInsurance": "Sprawdź OC",
+          "penaltyPoints": "Punkty karne",
+          "drivingEntitlements": "Uprawnienia kierowcy",
+          "vehicleHistory": "Historia pojazdu",
+          "ePayments": "ePłatności",
+          "fines": "Mandaty",
+          "companyRegister": "Dane w KRS",
+          "company": "Firma",
+          "environmentViolation": "Naruszenie środowiska",
+          "airQuality": "Jakość powietrza",
+          "floodAlert": "Alert powodziowy",
+          "odysseus": "Odyseusz",
+          "safeBus": "Bezpieczny autobus",
+          "bilkom": "Bilkom",
+          "mkaCard": "Karta MKA",
+          "internetAccess": "Dostęp do internetu"
+        },
+        "sections": {
+          "dataProtection": "Ochrona danych",
+          "safety": "Bezpieczeństwo",
+          "health": "Zdrowie",
+          "official": "Sprawy urzędowe",
+          "driver": "Kierowca i pojazd",
+          "payments": "Płatności i podatki",
+          "business": "Przedsiębiorstwo",
+          "environment": "Środowisko",
+          "travel": "Podróż",
+          "other": "Inne"
         }
       }
     },

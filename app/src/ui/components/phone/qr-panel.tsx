@@ -13,6 +13,7 @@ import { QrResult } from "./qr-result";
 import { RotatingQrCode } from "./rotating-qr-code";
 import { QrManualEntry } from "./qr-manual-entry";
 import { QrStart } from "./qr-start";
+import { QrDocumentSelector } from "./qr-document-selector";
 import "./qr.css";
 
 export function PhoneQrPanel({ persona, initialMode: mode, documentKind, onClose }: { persona: DemoPersona; initialMode: QrMode; documentKind?: DemoDocumentKind; onClose: () => void }) {
@@ -21,8 +22,11 @@ export function PhoneQrPanel({ persona, initialMode: mode, documentKind, onClose
   const title = useId(), back = useRef<HTMLButtonElement>(null);
   const [value, setValue] = useState<string | null>(null);
   const [view, setView] = useState<"start" | "scanner" | "manual" | "own">("start");
+  const [selectedOwnKind, setSelectedOwnKind] = useState<DemoDocumentKind>("identity");
   const manual = view === "manual";
-  const activeMode = mode === "scan" && view === "own" ? "identity" : mode;
+  const ownView = mode === "scan" && view === "own";
+  const effectiveDocumentKind = ownView ? selectedOwnKind : documentKind;
+  const activeMode = ownView ? selectedOwnKind === "identity" ? "identity" : selectedOwnKind === "medical" ? "emergency" : "document" : mode;
   const receive = useCallback((decoded: string) => setValue(decoded), []);
   const clear = useCallback(() => setValue(null), []);
   useEffect(() => { if (!manual) back.current?.focus(); }, [view, manual]);
@@ -33,20 +37,22 @@ export function PhoneQrPanel({ persona, initialMode: mode, documentKind, onClose
   };
   const sharingEnabled = getEmergencyCard(persona.id)?.sharingEnabled;
   const publicContact = getPublicEmergencyContact(persona.id);
-  const documentLabel = activeMode === "document" && documentKind ? phone(documentKind === "driving" && persona.id === "A02" ? "temporaryDriving" : `cards.${documentKind}`) : t(activeMode === "scan" ? view === "scanner" ? "scanCode" : "title" : activeMode === "identity" ? "identityDocument" : "emergencyCard");
+  const availableDocuments = persona.documents.filter(kind => kind !== "medical" || sharingEnabled || publicContact);
+  const documentLabel = activeMode === "document" && effectiveDocumentKind ? phone(effectiveDocumentKind === "driving" && persona.id === "A02" ? "temporaryDriving" : `cards.${effectiveDocumentKind}`) : t(activeMode === "scan" ? view === "scanner" ? "scanCode" : "title" : activeMode === "identity" ? "identityDocument" : "emergencyCard");
   const ownKind = activeMode === "scan" ? null : activeMode === "document"
-    ? documentKind && getDemoDocumentDetails(persona.id, documentKind) ? documentKind : null
+    ? effectiveDocumentKind && getDemoDocumentDetails(persona.id, effectiveDocumentKind) ? effectiveDocumentKind : null
     : activeMode === "emergency" ? "medical" : "identity";
   return <section className="phone-qr-screen" aria-labelledby={title} data-phone-qr onKeyDown={event => { if (event.key === "Escape") { event.preventDefault(); goBack(); } }}>
     <header className="phone-qr-header"><PhoneIconButton ref={back} label={t("back")} onClick={goBack}><ArrowLeft aria-hidden="true" /></PhoneIconButton><h1 id={title}>{manual ? t("manualEntry") : documentLabel}</h1></header>
     <div className={`phone-qr-scroll${activeMode === "scan" && view === "scanner" ? " phone-qr-scroll-scanner" : manual ? " phone-qr-scroll-manual" : ""}`}>
-      {activeMode === "scan" ? view === "start" ? <QrStart onScan={() => setView("scanner")} onShow={() => setView("own")} /> : <>
+      {activeMode === "scan" ? view === "start" ? <QrStart onScan={() => setView("scanner")} onShow={() => { setSelectedOwnKind("identity"); setView("own"); }} /> : <>
         {manual ? <QrManualEntry onDecoded={receive} onBegin={clear} />
           : <QrCapture onDecoded={receive} onBegin={clear} onManual={() => { clear(); setView("manual"); }} />}
         {value !== null && <QrResult value={value} reader={persona} />}
-      </> : activeMode === "emergency" && !sharingEnabled && !publicContact ? <p role="status" className="phone-qr-hint" data-qr-sharing-off>{t("sharingOff")}</p> : !ownKind ? <p role="alert">{t("errors.unsupported")}</p> : <div className="phone-qr-own" data-qr-own={activeMode} data-qr-document-kind={activeMode === "document" ? documentKind : undefined}>
+      </> : activeMode === "emergency" && !sharingEnabled && !publicContact ? <p role="status" className="phone-qr-hint" data-qr-sharing-off>{t("sharingOff")}</p> : !ownKind ? <p role="alert">{t("errors.unsupported")}</p> : <div className="phone-qr-own" data-qr-own={activeMode} data-qr-document-kind={activeMode === "document" ? effectiveDocumentKind : undefined}>
         <h2>{documentLabel}</h2><p>{persona.name}</p>
         <RotatingQrCode kind={ownKind} personaId={persona.id} description={t("qrDescription", { name: persona.name })} />
+        {ownView && <QrDocumentSelector persona={persona} available={availableDocuments} selected={selectedOwnKind} onSelect={kind => { if (availableDocuments.includes(kind)) setSelectedOwnKind(kind); }} />}
         <p className="phone-qr-hint">{t(activeMode === "document" ? "documentHint" : activeMode === "emergency" ? publicContact ? "publicContactOwnHint" : "emergencyHint" : "identityHint")}</p>
       </div>}
     </div>

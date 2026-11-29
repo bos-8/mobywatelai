@@ -2,6 +2,7 @@
 
 import type { CSSProperties } from "react";
 import { useTranslations } from "next-intl";
+import { PlusLg } from "react-bootstrap-icons";
 import type { DemoDocumentKind, DemoPersona } from "@/schema/demo-personas";
 import { PhoneDocumentCard } from "./document-card";
 import { DocumentContents, DocumentQrCorner, documentVisuals, getDocumentAppearance } from "./document-face";
@@ -22,9 +23,9 @@ export function PhoneDocuments({ persona, layout, onSelect, onShowQr }: { person
       slots.forEach((slot, index) => { slot.dataset.active = String(index === closest); });
     }}>
       {(layout === "stack" ? [...persona.documents].reverse() : persona.documents).map((kind, index) => {
-        const { icon: Icon, backgroundColor } = documentVisuals[kind];
+        const { icon: Icon, backgroundColor, cornerColor } = documentVisuals[kind];
         const title = kind === "driving" && persona.id === "A02" ? t("temporaryDriving") : t(`cards.${kind}`);
-        return <div key={kind} className="phone-document-slot" data-active={index === 0} style={{ "--card-index": index, "--document-color": backgroundColor } as CSSProperties}>
+        return <div key={kind} className="phone-document-slot" data-active={index === 0} style={{ "--card-index": index, "--document-color": cornerColor || backgroundColor } as CSSProperties}>
           <PhoneDocumentCard title={title} aria-label={title} icon={<Icon />}
           footer={t("details")} className="phone-document" data-phone-document={kind}
           style={getDocumentAppearance(persona, kind)} onClick={event => {
@@ -40,5 +41,6 @@ export function PhoneDocuments({ persona, layout, onSelect, onShowQr }: { person
         </div>;
       })}
     </div>
+    <div className="phone-documents-actions"><button type="button" className="phone-add-document" disabled data-add-document><PlusLg aria-hidden="true" />{t("addDocument")}</button></div>
   </section>;
 }

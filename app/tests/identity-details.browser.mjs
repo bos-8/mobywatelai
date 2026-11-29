@@ -99,6 +99,8 @@ async function back() {
 }
 
 async function calendar(persona, category, labels) {
+  await click("[data-phone-todo]");
+  await until(() => evaluate("Boolean(document.querySelector('[data-phone-tasks]'))"), "tasks page");
   const tasks = getCalendarTasks(persona.id, category);
   const trigger = `[data-calendar-add=${category}]`;
   await click(trigger);
@@ -134,6 +136,8 @@ async function calendar(persona, category, labels) {
   // The test intercepts navigation; no Google account or event is accessed.
   await key("Escape", "Escape");
   await until(() => evaluate(`!document.querySelector('[data-calendar-dialog]') && document.activeElement?.matches(${JSON.stringify(trigger)})`), "calendar cancel and focus restoration");
+  await click("[data-phone-page-back]");
+  await until(() => evaluate("document.activeElement?.matches('[data-phone-todo]')"), "tasks page back and focus");
 }
 
 try {
@@ -217,6 +221,8 @@ try {
   }
   console.log(`PASS: all ${DEMO_PERSONAS.length} personas and reset of open details when changing persona.`);
   await back();
+  await click("[data-phone-todo]");
+  await until(() => evaluate("Boolean(document.querySelector('[data-phone-tasks]'))"), "tasks before calendar");
   await click("[data-calendar-add=document]");
   await until(() => evaluate("Boolean(document.querySelector('[data-calendar-dialog]'))"), "calendar before persona switch");
   await click(".workspace-panel [data-persona-trigger]");

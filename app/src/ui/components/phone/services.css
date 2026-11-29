@@ -1,0 +1,20 @@
+.phone-section-page.phone-services { padding-inline: 16px; }
+.phone-service-group + .phone-service-group { margin-top: 28px; }
+.phone-service-group { --service-color: #7141b0; --service-accent: var(--service-color); --action-icon-bg: color-mix(in srgb, var(--service-accent) 14%, var(--phone-surface)); --action-icon-ink: var(--service-accent); }
+.phone-service-group[data-tone="red"] { --service-color: #be123c; }
+.phone-service-group[data-tone="orange"] { --service-color: #c2410c; }
+.phone-service-group[data-tone="white"] { --service-color: #fff; --action-icon-bg: #171717; }
+.phone-service-group[data-tone="blue"] { --service-color: #1d4ed8; }
+.phone-service-group[data-tone="cyan"] { --service-color: #0e7490; }
+.phone-service-group[data-tone="brown"] { --service-color: #854d0e; }
+.phone-service-group[data-tone="green"] { --service-color: #15803d; }
+.phone-service-group[data-tone="yellow"] { --service-color: #eab308; --action-icon-bg: #44360f; }
+.phone-service-group[data-tone="sky"] { --service-color: #0284c7; }
+.phone-service-group h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; color: var(--phone-ink); font-size: 16px; line-height: 1.4; font-weight: 700; }
+.phone-service-group h2::before { content: ""; width: 8px; height: 20px; flex-shrink: 0; border-radius: 4px; background: var(--service-accent); }
+.phone-service-group[data-tone="white"] h2::before { border: 1px solid var(--phone-line); }
+.phone-service-list { display: grid; gap: 10px; }
+:root[data-theme="dark"] .phone-service-group { --service-accent: color-mix(in srgb, var(--service-color) 55%, #fff); }
+@media (prefers-color-scheme: dark) { :where(:root:not([data-theme="light"]):not([data-theme="dark"])) .phone-service-group { --service-accent: color-mix(in srgb, var(--service-color) 55%, #fff); } }
+:root[data-contrast="high"] .phone-service-group { --service-accent: var(--phone-ink); --action-icon-bg: var(--phone-bg); --action-icon-ink: var(--phone-ink); }
+:root[data-contrast="high"] .phone-service-group .phone-action-icon { border: 1px solid var(--phone-line); }

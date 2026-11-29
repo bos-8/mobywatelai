@@ -98,7 +98,8 @@
       "scanCode": "Scan code",
       "showCode": "Show QR code",
       "generating": "Generating code…",
-      "validFor": "Code valid for:"
+      "validFor": "Code valid for:",
+      "chooseDocument": "Choose a document"
     },
     "eyebrow": "Your app",
     "lead": "Your public services, in plain language.",
@@ -306,6 +307,61 @@
         "grid": {
           "description": "Documents side by side",
           "title": "Grid"
+        }
+      },
+      "addDocument": "Add document",
+      "todoTitle": "Things to do",
+      "attentionCount": "{count, plural, one {# item needs attention} other {# items need attention}}",
+      "serviceCatalog": {
+        "items": {
+          "reservePesel": "Reserve PESEL",
+          "reserveDocument": "Report document loss",
+          "onlineSafety": "Online safety",
+          "checkIdentity": "Check identity card",
+          "checkPesel": "Check PESEL",
+          "defenceTraining": "Defence training",
+          "safetyGuide": "Safety guide",
+          "publicHealth": "Public health threat",
+          "prescriptions": "Prescriptions",
+          "patientAccount": "My IKP",
+          "landRegister": "Land registers",
+          "passportCollection": "Passport collection",
+          "qualifiedSignature": "Qualified signature",
+          "handleCase": "Handle a case",
+          "yourCases": "Your cases",
+          "identityCollection": "Identity card collection",
+          "zusVisit": "ZUS e-visit",
+          "elections": "Elections",
+          "personalSignature": "Personal signature",
+          "collision": "mStłuczka",
+          "checkInsurance": "Check liability insurance",
+          "penaltyPoints": "Penalty points",
+          "drivingEntitlements": "Driving entitlements",
+          "vehicleHistory": "Vehicle history",
+          "ePayments": "ePayments",
+          "fines": "Fines",
+          "companyRegister": "KRS register data",
+          "company": "Company",
+          "environmentViolation": "Environmental violation",
+          "airQuality": "Air quality",
+          "floodAlert": "Flood alert",
+          "odysseus": "Odyseusz",
+          "safeBus": "Safe bus",
+          "bilkom": "Bilkom",
+          "mkaCard": "MKA card",
+          "internetAccess": "Internet access"
+        },
+        "sections": {
+          "dataProtection": "Data protection",
+          "safety": "Safety",
+          "health": "Health",
+          "official": "Official matters",
+          "driver": "Driver and vehicle",
+          "payments": "Payments and taxes",
+          "business": "Business",
+          "environment": "Environment",
+          "travel": "Travel",
+          "other": "Other"
         }
       }
     },

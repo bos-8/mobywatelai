@@ -98,7 +98,8 @@
       "scanCode": "Code scannen",
       "showCode": "QR-Code anzeigen",
       "generating": "Code wird erstellt…",
-      "validFor": "Code noch gültig:"
+      "validFor": "Code noch gültig:",
+      "chooseDocument": "Dokument auswählen"
     },
     "eyebrow": "Ihre App",
     "lead": "Ihre Behördengänge, einfach erklärt.",
@@ -306,6 +307,61 @@
         "grid": {
           "description": "Dokumente nebeneinander",
           "title": "Raster"
+        }
+      },
+      "addDocument": "Dokument hinzufügen",
+      "todoTitle": "Anstehende Aufgaben",
+      "attentionCount": "{count, plural, one {# Aufgabe benötigt Aufmerksamkeit} other {# Aufgaben benötigen Aufmerksamkeit}}",
+      "serviceCatalog": {
+        "items": {
+          "reservePesel": "PESEL sperren",
+          "reserveDocument": "Dokument sperren",
+          "onlineSafety": "Sicherheit im Internet",
+          "checkIdentity": "Ausweis prüfen",
+          "checkPesel": "PESEL prüfen",
+          "defenceTraining": "Verteidigungsschulung",
+          "safetyGuide": "Sicherheitsratgeber",
+          "publicHealth": "Gefahr für die öffentliche Gesundheit",
+          "prescriptions": "Rezepte",
+          "patientAccount": "Mein IKP",
+          "landRegister": "Grundbücher",
+          "passportCollection": "Reisepass abholen",
+          "qualifiedSignature": "Qualifizierte Signatur",
+          "handleCase": "Angelegenheit erledigen",
+          "yourCases": "Deine Angelegenheiten",
+          "identityCollection": "Personalausweis abholen",
+          "zusVisit": "ZUS-Videotermin",
+          "elections": "Wahlen",
+          "personalSignature": "Persönliche Signatur",
+          "collision": "mStłuczka",
+          "checkInsurance": "Haftpflichtversicherung prüfen",
+          "penaltyPoints": "Strafpunkte",
+          "drivingEntitlements": "Fahrberechtigungen",
+          "vehicleHistory": "Fahrzeughistorie",
+          "ePayments": "eZahlungen",
+          "fines": "Bußgelder",
+          "companyRegister": "KRS-Registerdaten",
+          "company": "Firma",
+          "environmentViolation": "Umweltverstoß",
+          "airQuality": "Luftqualität",
+          "floodAlert": "Hochwasserwarnung",
+          "odysseus": "Odyseusz",
+          "safeBus": "Sicherer Bus",
+          "bilkom": "Bilkom",
+          "mkaCard": "MKA-Karte",
+          "internetAccess": "Internetzugang"
+        },
+        "sections": {
+          "dataProtection": "Datenschutz",
+          "safety": "Sicherheit",
+          "health": "Gesundheit",
+          "official": "Behördliche Angelegenheiten",
+          "driver": "Fahrer und Fahrzeug",
+          "payments": "Zahlungen und Steuern",
+          "business": "Unternehmen",
+          "environment": "Umwelt",
+          "travel": "Reisen",
+          "other": "Sonstiges"
         }
       }
     },

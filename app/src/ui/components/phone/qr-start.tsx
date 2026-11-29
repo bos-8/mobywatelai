@@ -1,15 +1,16 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { ChevronRight, QrCode, QrCodeScan } from "react-bootstrap-icons";
+import { QrCode, QrCodeScan } from "react-bootstrap-icons";
+import { PhoneActionRow } from "./action-row";
 
 export function QrStart({ onScan, onShow }: { onScan: () => void; onShow: () => void }) {
   const t = useTranslations("home.qr");
   return <div className="phone-qr-start" data-qr-start>
     <p>{t("startDescription")}</p>
     <div className="phone-qr-start-actions">
-      <button type="button" onClick={onScan} data-qr-start-scan><QrCodeScan aria-hidden="true" /><span>{t("scanCode")}</span><ChevronRight aria-hidden="true" /></button>
-      <button type="button" onClick={onShow} data-qr-start-show><QrCode aria-hidden="true" /><span>{t("showCode")}</span><ChevronRight aria-hidden="true" /></button>
+      <PhoneActionRow onClick={onScan} data-qr-start-scan icon={<QrCodeScan />}>{t("scanCode")}</PhoneActionRow>
+      <PhoneActionRow onClick={onShow} data-qr-start-show icon={<QrCode />}>{t("showCode")}</PhoneActionRow>
     </div>
   </div>;
 }

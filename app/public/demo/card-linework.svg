@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 358 234" fill="none">
+  <defs>
+    <path id="wave" d="M130-24C248 24 114 94 224 148S312 218 256 258"/>
+    <g id="lines" stroke-width=".8">
+      <use href="#wave" transform="translate(-72)"/>
+      <use href="#wave" transform="translate(-60)"/>
+      <use href="#wave" transform="translate(-48)"/>
+      <use href="#wave" transform="translate(-36)"/>
+      <use href="#wave" transform="translate(-24)"/>
+      <use href="#wave" transform="translate(-12)"/>
+      <use href="#wave"/>
+      <use href="#wave" transform="translate(12)"/>
+      <use href="#wave" transform="translate(24)"/>
+      <use href="#wave" transform="translate(36)"/>
+      <use href="#wave" transform="translate(48)"/>
+      <use href="#wave" transform="translate(60)"/>
+      <use href="#wave" transform="translate(72)"/>
+      <use href="#wave" transform="translate(84)"/>
+      <use href="#wave" transform="translate(96)"/>
+      <use href="#wave" transform="translate(108)"/>
+      <use href="#wave" transform="translate(120)"/>
+    </g>
+  </defs>
+  <use href="#lines" stroke="#000" stroke-opacity=".1" transform="translate(0 1)"/>
+  <use href="#lines" stroke="#fff" stroke-opacity=".16"/>
+</svg>
