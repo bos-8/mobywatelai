@@ -1,6 +1,7 @@
 {
   "home": {
     "qr": {
+      "scanAgain": "Zeskanuj ponownie",
       "title": "Kod QR",
       "back": "Wróć",
       "mode": "Rodzaj kodu",
@@ -122,7 +123,59 @@
       "sourceLicense": "Informacje o materiale referencyjnym"
     },
     "phone": {
+      "unifiedSearch": {
+        "aiUnavailable": "Bielik nie jest jeszcze podłączony. Wyszukiwanie dokumentów i usług działa.",
+        "title": "Szukaj i zapytaj",
+        "entry": "Szukaj lub zapytaj Bielika",
+        "placeholder": "Szukaj lub zapytaj…",
+        "intro": "Wpisz nazwę dokumentu, usługi lub pytanie. Wyniki wyszukiwania pojawią się od razu.",
+        "documentExample": "Prawo jazdy",
+        "peselExample": "Jak zastrzec PESEL?",
+        "themeExample": "Zmień motyw",
+        "themeKeyword": "motyw",
+        "darkKeyword": "ciemn",
+        "lightKeyword": "jasn",
+        "results": "Wyniki wyszukiwania",
+        "resultCount": "Liczba wyników: {count}",
+        "themeAction": "Ustawienie aplikacji",
+        "confirmDark": "Czy ustawić ciemny motyw?",
+        "confirmLight": "Czy ustawić jasny motyw?",
+        "confirm": "Tak, zmień",
+        "cancel": "Anuluj",
+        "themeChanged": "Ustawiono motyw.",
+        "cancelled": "Zmiana anulowana.",
+        "ask": "Zapytaj Bielika",
+        "requestPending": "Bielik nie jest podłączony"
+      },
+      "more": {
+        "title": "Więcej",
+        "sections": {
+          "personal": "Twoje dane",
+          "settings": "Ustawienia",
+          "other": "Pozostałe"
+        },
+        "items": {
+          "contact": "Dane kontaktowe",
+          "residence": "Dane zameldowania",
+          "passport": "Dane paszportu",
+          "password": "Zmień hasło",
+          "biometrics": "Logowanie biometryczne",
+          "notifications": "Powiadomienia",
+          "appearance": "Wygląd",
+          "language": "Język aplikacji",
+          "certificates": "Wydane certyfikaty",
+          "activity": "Historia aktywności",
+          "about": "O aplikacji",
+          "support": "Pomoc techniczna",
+          "rating": "Oceń aplikację",
+          "idea": "Zgłoś pomysł",
+          "deactivate": "Dezaktywacja aplikacji"
+        },
+        "logout": "Wyloguj się"
+      },
       "documentDetails": {
+        "showData": "Pokaż dane",
+        "hideData": "Ukryj dane",
         "status": {
           "healthDeclared": "Dane zdrowotne zadeklarowane",
           "noExpiry": "Brak podanej daty ważności",
@@ -229,6 +282,7 @@
       "details": "Szczegóły",
       "vehicleLabel": "Samochód osobowy",
       "scan": "Skanuj kod",
+      "search": "Szukaj",
       "inbox": "Skrzynka odbiorcza",
       "notifications": "Powiadomienia",
       "reminders": "Do załatwienia",

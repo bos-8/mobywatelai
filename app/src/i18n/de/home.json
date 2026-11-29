@@ -1,6 +1,7 @@
 {
   "home": {
     "qr": {
+      "scanAgain": "Erneut scannen",
       "title": "QR-Code",
       "back": "Zurück",
       "mode": "Art des Codes",
@@ -122,7 +123,59 @@
       "sourceLicense": "Informationen zum Referenzmaterial"
     },
     "phone": {
+      "unifiedSearch": {
+        "aiUnavailable": "Bielik ist noch nicht verbunden. Die Suche nach Dokumenten und Diensten ist verfügbar.",
+        "title": "Suchen und fragen",
+        "entry": "Suchen oder Bielik fragen",
+        "placeholder": "Suchen oder fragen…",
+        "intro": "Gib ein Dokument, einen Dienst oder eine Frage ein. Suchergebnisse erscheinen sofort.",
+        "documentExample": "Führerschein",
+        "peselExample": "Wie sperre ich PESEL?",
+        "themeExample": "Design ändern",
+        "themeKeyword": "design",
+        "darkKeyword": "dunkel",
+        "lightKeyword": "hell",
+        "results": "Suchergebnisse",
+        "resultCount": "{count} Treffer",
+        "themeAction": "App-Einstellung",
+        "confirmDark": "Zum dunklen Design wechseln?",
+        "confirmLight": "Zum hellen Design wechseln?",
+        "confirm": "Ja, ändern",
+        "cancel": "Abbrechen",
+        "themeChanged": "Design eingestellt.",
+        "cancelled": "Änderung abgebrochen.",
+        "ask": "Bielik fragen",
+        "requestPending": "Bielik ist nicht verbunden"
+      },
+      "more": {
+        "title": "Mehr",
+        "sections": {
+          "personal": "Deine Daten",
+          "settings": "Einstellungen",
+          "other": "Sonstiges"
+        },
+        "items": {
+          "contact": "Kontaktdaten",
+          "residence": "Meldeadresse",
+          "passport": "Reisepassdaten",
+          "password": "Passwort ändern",
+          "biometrics": "Biometrische Anmeldung",
+          "notifications": "Benachrichtigungen",
+          "appearance": "Darstellung",
+          "language": "App-Sprache",
+          "certificates": "Ausgestellte Zertifikate",
+          "activity": "Aktivitätsverlauf",
+          "about": "Über die App",
+          "support": "Technische Hilfe",
+          "rating": "App bewerten",
+          "idea": "Idee vorschlagen",
+          "deactivate": "App deaktivieren"
+        },
+        "logout": "Abmelden"
+      },
       "documentDetails": {
+        "showData": "Daten anzeigen",
+        "hideData": "Daten ausblenden",
         "status": {
           "healthDeclared": "Selbst angegebene Gesundheitsdaten",
           "noExpiry": "Kein Gültigkeitsdatum angegeben",
@@ -229,6 +282,7 @@
       "details": "Details",
       "vehicleLabel": "Personenkraftwagen",
       "scan": "Code scannen",
+      "search": "Suchen",
       "inbox": "Posteingang",
       "notifications": "Benachrichtigungen",
       "reminders": "Zu erledigen",

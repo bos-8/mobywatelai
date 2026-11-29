@@ -1,6 +1,7 @@
 {
   "home": {
     "qr": {
+      "scanAgain": "Scan again",
       "title": "QR code",
       "back": "Back",
       "mode": "Code type",
@@ -122,7 +123,59 @@
       "sourceLicense": "Reference material information"
     },
     "phone": {
+      "unifiedSearch": {
+        "aiUnavailable": "Bielik is not connected yet. Document and service search is available.",
+        "title": "Search and ask",
+        "entry": "Search or ask Bielik",
+        "placeholder": "Search or ask…",
+        "intro": "Enter a document, service or question. Search results appear immediately.",
+        "documentExample": "Driving licence",
+        "peselExample": "How do I protect PESEL?",
+        "themeExample": "Change theme",
+        "themeKeyword": "theme",
+        "darkKeyword": "dark",
+        "lightKeyword": "light",
+        "results": "Search results",
+        "resultCount": "{count} results",
+        "themeAction": "App setting",
+        "confirmDark": "Switch to dark theme?",
+        "confirmLight": "Switch to light theme?",
+        "confirm": "Yes, change",
+        "cancel": "Cancel",
+        "themeChanged": "Theme set.",
+        "cancelled": "Change cancelled.",
+        "ask": "Ask Bielik",
+        "requestPending": "Bielik is not connected"
+      },
+      "more": {
+        "title": "More",
+        "sections": {
+          "personal": "Your data",
+          "settings": "Settings",
+          "other": "Other"
+        },
+        "items": {
+          "contact": "Contact details",
+          "residence": "Registered address",
+          "passport": "Passport details",
+          "password": "Change password",
+          "biometrics": "Biometric login",
+          "notifications": "Notifications",
+          "appearance": "Appearance",
+          "language": "App language",
+          "certificates": "Issued certificates",
+          "activity": "Activity history",
+          "about": "About the app",
+          "support": "Technical support",
+          "rating": "Rate the app",
+          "idea": "Suggest an idea",
+          "deactivate": "Deactivate the app"
+        },
+        "logout": "Log out"
+      },
       "documentDetails": {
+        "showData": "Show data",
+        "hideData": "Hide data",
         "status": {
           "healthDeclared": "Self-reported health data",
           "noExpiry": "No expiry date provided",
@@ -229,6 +282,7 @@
       "details": "Details",
       "vehicleLabel": "Passenger car",
       "scan": "Scan code",
+      "search": "Search",
       "inbox": "Inbox",
       "notifications": "Notifications",
       "reminders": "To do",

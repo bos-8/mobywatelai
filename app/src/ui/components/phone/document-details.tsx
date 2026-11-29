@@ -54,7 +54,7 @@ export function PhoneDocumentDetails({ persona, kind, labelledBy, onShowQr, onAc
     { key: "ask", Icon: ThreeDots, label: t("actions.ask") },
   ];
   return <div className="phone-document-sheet" data-document-details={kind}>
-    <DocumentHero persona={persona} kind={kind} onShowQr={onShowQr} />
+    <DocumentHero key={`${persona.id}:${kind}`} persona={persona} kind={kind} onShowQr={onShowQr} />
     <div className="phone-document-status" data-document-validity={kind === "medical" ? incomplete ? "incomplete" : "declared" : validity} data-tone={tone}><StatusIcon aria-hidden="true" /><strong>{status}</strong></div>
     <nav className="phone-document-quick" aria-label={t("actionsLabel")}>
       {actions.map(({ key, Icon, label }) => <button key={key} type="button" data-document-action={key} onClick={() => { if (key === "qr") onShowQr(kind); else if (key === "ask") onAsk(); else if (key === "protect") onAction(label); else { details.current?.focus({ preventScroll: true }); details.current?.scrollIntoView({ behavior: "auto", block: "start" }); } }}><span><Icon aria-hidden="true" /></span>{label}</button>)}

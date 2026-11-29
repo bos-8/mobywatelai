@@ -2,17 +2,18 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { Check2, ChevronDown, Grid, ListUl, Stack, ViewList, ViewStacked } from "react-bootstrap-icons";
+import { Check2, ChevronDown, Grid, List, ListUl, Stack, ViewList, ViewStacked } from "react-bootstrap-icons";
 import { DOCUMENT_LAYOUTS, type DocumentLayout } from "@/schema/document-layout";
 import type { DemoPersona, DemoPersonaId } from "@/schema/demo-personas";
 import { AvatarPicker } from "../avatar-picker";
 
 const icons = { stack: Stack, carousel: ViewList, vertical: ViewStacked, list: ListUl, grid: Grid };
 
-export function DocumentLayoutSelector({ layout, onLayout, persona, onPersona }: {
-  layout: DocumentLayout; onLayout: (layout: DocumentLayout) => void; persona: DemoPersona; onPersona: (id: DemoPersonaId) => void;
+export function DocumentLayoutSelector({ layout, onLayout, persona, onPersona, onOpenMenu }: {
+  layout: DocumentLayout; onLayout: (layout: DocumentLayout) => void; persona: DemoPersona; onPersona: (id: DemoPersonaId) => void; onOpenMenu: () => void;
 }) {
   const t = useTranslations("home.phone"), id = useId();
+  const workspace = useTranslations("home.workspace");
   const trigger = useRef<HTMLButtonElement>(null), panel = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   const position = () => {
@@ -49,6 +50,7 @@ export function DocumentLayoutSelector({ layout, onLayout, persona, onPersona }:
           }}><Icon aria-hidden="true" /><span>{t(`layouts.${item}.title`)}</span>{item === layout && <Check2 aria-hidden="true" />}</button>; })}
       </div>
       <h2>{t("layouts.person")}</h2><AvatarPicker compact persona={persona} onSelect={id => { panel.current?.hidePopover(); onPersona(id); }} />
+      <button type="button" className="phone-project-menu" data-phone-menu onClick={() => { panel.current?.hidePopover(); trigger.current?.focus(); onOpenMenu(); }}><List aria-hidden="true" />{workspace("title")}</button>
     </div>
   </>;
 }

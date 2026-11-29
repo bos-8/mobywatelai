@@ -27,6 +27,9 @@
 .phone-gesture { position: absolute; z-index: 12; bottom: env(safe-area-inset-bottom, 0px); left: calc(50% - 70px); display: block; width: 140px; height: var(--phone-home-area); padding: 0; border: 0; background: transparent; color: var(--phone-ink); touch-action: none; user-select: none; cursor: grab; }
 .phone-gesture::after { content: ""; position: absolute; left: 15px; right: 15px; bottom: 7px; height: 4px; border-radius: 4px; background: currentColor; transition: transform 150ms ease; }
 .phone-gesture[data-dragging="true"]::after { transform: translateY(-6px); }
+.phone-home-demo { position: absolute; z-index: 12; bottom: calc(env(safe-area-inset-bottom, 0px) + 2px); color: #ef234b; font-size: 10px; line-height: 14px; font-style: italic; font-weight: 600; pointer-events: none; user-select: none; }
+.phone-home-demo-left { right: calc(50% + 80px); }
+.phone-home-demo-right { left: calc(50% + 80px); }
 .phone-gesture:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; border-radius: 12px; }
 .phone-screen:has([data-phone-locked]) .phone-gesture { color: var(--lock-ink); }
 :root[data-contrast="high"] .phone-gesture { color: var(--phone-ink); }

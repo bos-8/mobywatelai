@@ -8,6 +8,7 @@ import { setTimeout as delay } from "node:timers/promises";
 import { DEMO_PERSONAS, DEMO_REFERENCE_DATE, DEFAULT_PERSONA_ID } from "../src/schema/demo-personas.ts";
 import { getDemoIdentityDocument, getDocumentValidity } from "../src/schema/demo-documents.ts";
 import { getCalendarTasks } from "../src/schema/calendar-tasks.ts";
+import { createPersonQr, createQrFallback } from "../src/schema/qr.ts";
 
 // Run against an already running local app; no browser package or external service is required.
 const base = new URL(process.env.TEST_BASE_URL || "http://localhost:3000");
@@ -92,6 +93,27 @@ async function openDetails(persona, locale, labels) {
   assert.equal(portraitUrl.searchParams.get("url") || portraitUrl.pathname, persona.portrait);
   assert.equal(actual.focused, true);
   assert.equal(actual.overflow, false);
+  assert.equal(await evaluate("(() => { const h=document.querySelector('.phone-app-header');return h.firstElementChild.matches('.phone-app-mark') && h.children[1].matches('.phone-header-title') && !!h.children[1].querySelector('[data-identity-back]') && [...h.querySelector('.phone-app-actions').children].map(e=>e.hasAttribute('data-phone-search')?'search':e.hasAttribute('data-phone-inbox')?'inbox':'notifications').join(',')==='inbox,notifications'; })()"), true);
+  const cardHeight = await evaluate("document.querySelector('[data-document-hero=identity]').getBoundingClientRect().height");
+  await click("[data-document-toggle-data]");
+  const onCard = await evaluate(`(() => {
+    const hero = document.querySelector('[data-document-hero=identity]');
+    const data = hero.querySelector('[data-document-card-data]');
+    return { expanded: hero.querySelector('button[data-document-toggle-data]').getAttribute('aria-expanded'), visible: !data.hidden,
+      values: [...data.querySelectorAll('strong')].map(element => element.textContent), overflow: hero.scrollWidth > hero.clientWidth,
+      height: hero.getBoundingClientRect().height,
+      dataFits: data.getBoundingClientRect().bottom <= hero.querySelector('[data-document-toggle-data]').getBoundingClientRect().top };
+  })()`);
+  assert.equal(onCard.expanded, "true");
+  assert.equal(onCard.visible, true);
+  assert.ok(onCard.values.includes(identity.number));
+  assert.ok(onCard.values.includes(persona.city));
+  assert.equal(onCard.overflow, false);
+  assert.ok(Math.abs(onCard.height - cardHeight) < 0.5, "revealing data must not resize the card");
+  assert.equal(onCard.dataFits, true, "on-card fields must fit above the control");
+  await key("Enter", "Enter");
+  await until(() => evaluate("document.querySelector('[data-document-toggle-data]').getAttribute('aria-expanded') === 'false' && document.querySelector('[data-document-card-data]').hidden"), "keyboard hides on-card data");
+  await evaluate("document.querySelector('[data-phone-document-title]').focus()");
 }
 
 async function back() {
@@ -179,8 +201,7 @@ try {
       await until(() => evaluate(`document.readyState === 'complete' && location.pathname === '/${locale}' && location.search === '?persona=${DEFAULT_PERSONA_ID}' && Boolean(document.querySelector('[data-phone-document=identity]'))`), "loaded and hydrated app");
       await openDetails(DEMO_PERSONAS.find(persona => persona.id === DEFAULT_PERSONA_ID), locale, home.phone.identityDetails);
       await key("Tab", "Tab", 8);
-      // The emblem is now a Home button between the heading and Back.
-      await key("Tab", "Tab", 8);
+      // Back belongs to the title group, immediately before the focused heading.
       assert.equal(await evaluate("document.activeElement?.hasAttribute('data-identity-back')"), true);
       await key("Enter", "Enter");
       await until(() => evaluate("document.activeElement?.matches('[data-phone-document=identity]')"), "keyboard return");
@@ -275,6 +296,19 @@ try {
   await reloadPhone("[data-qr-manual-screen]");
   assert.equal(await evaluate("document.querySelectorAll('.phone-qr-digits input').length"), 8);
   assert.equal(await evaluate("Boolean(document.querySelector('[data-qr-camera]'))"), false);
+  const emergencyDigits = createQrFallback(createPersonQr("emergency", "A16"));
+  await click("[data-qr-digit='0']");
+  await send("Input.insertText", { text: emergencyDigits });
+  await click("[data-qr-manual-submit]");
+  await until(() => evaluate("Boolean(document.querySelector('[data-qr-result=emergency]'))"), "manual code opens scanned person result");
+  assert.equal(await evaluate("document.querySelector('[data-qr-subject]').dataset.qrSubject"), "A16");
+  assert.equal(await evaluate("document.querySelector('[data-phone-app]').dataset.phonePersona"), "A19");
+  assert.equal(await evaluate("Boolean(document.querySelector('[data-qr-manual-screen], [data-qr-camera], [data-qr-image]'))"), false);
+  assert.equal(await evaluate("document.activeElement?.hasAttribute('data-qr-received')"), true);
+  assert.equal(await evaluate("(() => { const footer=document.querySelector('.phone-qr-rescan').getBoundingClientRect();const screen=document.querySelector('[data-phone-qr]').getBoundingClientRect();return Math.abs(footer.bottom-screen.bottom)<1; })()"), true);
+  await click("[data-qr-rescan]");
+  await expectUrl("/de/qr/scan?persona=A19");
+  await until(() => evaluate("Boolean(document.querySelector('[data-qr-image]')) && !document.querySelector('[data-qr-result]')"), "rescan restores capture without old result");
   await navigatePhone("/en/qr/show/medical?persona=A12");
   await until(() => evaluate("Boolean(document.querySelector('[data-qr-own=emergency]'))"), "public contact QR deep link");
   await click('[data-qr-document-choice=identity] input');
@@ -296,6 +330,22 @@ try {
   assert.equal(await evaluate("document.querySelector('[data-phone-app]').dataset.phonePersona"), "A04");
   assert.equal((await fetch(new URL("/pl/unknown-phone-view?persona=A04", base))).status, 404);
   console.log("PASS: persona/view deep links, reload, browser Back/Forward, QR scanner/manual/selection, locale preservation and invalid URL fallbacks.");
+  await navigatePhone("/pl?persona=A04");
+  await click("[data-phone-tab=ai]");
+  await expectUrl("/pl/ai?persona=A04");
+  await until(() => evaluate("document.activeElement?.hasAttribute('data-phone-prompt') && Boolean(document.querySelector('[data-phone-assistant]'))"), "shared search field focus");
+  await click("[data-search-example=documentExample]");
+  await until(() => evaluate("Boolean(document.querySelector('[data-search-document=driving]'))"), "local document search without LLM");
+  await click("[data-search-document=driving]");
+  await until(() => evaluate("Boolean(document.querySelector('[data-document-details=driving]'))"), "open document from shared search");
+  await click("[data-document-back]");
+  await until(() => evaluate("document.activeElement?.matches('[data-search-document=driving]')"), "return to preserved search result");
+  await click(".phone-header-home");
+  await until(() => evaluate("Boolean(document.querySelector('[data-phone-document=identity]'))"), "home after search");
+  await click("[data-phone-tab=ai]");
+  await expectUrl("/pl/ai?persona=A04");
+  await until(() => evaluate("Boolean(document.querySelector('[data-search-document=driving]'))"), "AI tab restores same search");
+  console.log("PASS: AI tab provides unified search and assistant with preserved query, local search opens assigned document and restores result focus.");
   const screenshot = path.join(tempRoot, `mobywatelai-identity-${Date.now()}.png`);
   await writeFile(screenshot, Buffer.from((await send("Page.captureScreenshot", { format: "png" })).data, "base64"));
   console.log(`Screenshot: ${screenshot}`);

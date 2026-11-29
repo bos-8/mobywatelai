@@ -4,7 +4,7 @@ import type { QrMode } from "./qr.ts";
 
 export type QrView = "start" | "scanner" | "manual" | "own";
 export type PhoneRoute = Readonly<{
-  section: "documents" | "services" | "ai";
+  section: "documents" | "services" | "ai" | "more";
   tasksOpen: boolean;
   documentKind: DemoDocumentKind | null;
   qrMode: QrMode | null;
@@ -21,7 +21,7 @@ const qrModeFor = (kind: DemoDocumentKind): QrMode => kind === "identity" ? "ide
 export function parsePhonePath(segments: readonly string[]): PhoneRoute | null {
   const [page, item, kind, extra] = segments;
   if (!segments.length) return HOME_PHONE_ROUTE;
-  if (segments.length === 1 && (page === "services" || page === "ai")) return { ...HOME_PHONE_ROUTE, section: page };
+  if (segments.length === 1 && (page === "services" || page === "ai" || page === "more")) return { ...HOME_PHONE_ROUTE, section: page };
   if (segments.length === 1 && page === "tasks") return { ...HOME_PHONE_ROUTE, tasksOpen: true };
   if (page === "documents" && isKind(item) && (segments.length === 2 || (segments.length === 3 && kind === "qr"))) {
     return { ...HOME_PHONE_ROUTE, documentKind: item, ...(kind === "qr" ? { qrMode: qrModeFor(item), qrCardKind: item } : {}) };

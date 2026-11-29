@@ -1,10 +1,14 @@
 ---
 file: .ai/router.md
 brief: "Repository memory router."
-updated: 2026-11-29T01:40:43+01:00
+updated: 2026-11-29T19:51:52+01:00
 ---
 
 # Repository memory
+
+- [Aktualny stan: godło, tytuł z dropdownem/cofaniem i trzy prawe ikony](./memories/2026-11-29/20261129-195152-8f3a910c-unified-phone-header.md)
+
+- [Aktualny stan: stałe karty, wynik QR, Więcej, lupka i dodatkowe DEMO](./memories/2026-11-29/20261129-193654-b27c6e40-fixed-cards-qr-more-demo.md)
 
 - [Aktualny stan: szczegóły kart oraz URL osoby, ekranów i etapów QR](./memories/2026-11-29/20261129-014043-7c94a6e1-document-details-url-navigation.md)
 
@@ -47,7 +51,9 @@ updated: 2026-11-29T01:40:43+01:00
 ## Project direction
 
 - Routing telefonu jest już oparty o URL: prefiks języka, `?persona=Axx`, szczegóły dokumentów, usługi, sprawy, AI i etapy QR. Wspólny layout `(phone)` zachowuje workspace podczas przejść standardowym routerem Next.js; odświeżanie, historia i zmiana języka odtwarzają osobę i ekran. Ten stan zastępuje wcześniejsze opisy wyłącznie lokalnej nawigacji. [Kontrakt i testy](./memories/2026-11-29/20261129-014043-7c94a6e1-document-details-url-navigation.md).
-- Szczegóły kart mają osobny status, tabelkę pól i cztery okrągłe akcje. Ważność wynika z fixture; zdrowie pokazuje kompletność/deklarację. Niepodłączone akcje nadal są makietą.
+- Szczegóły kart mają osobny status, tabelkę pól i cztery okrągłe akcje. Pokaż/Ukryj dane odsłania kompaktowe pola obok zdjęcia w stałym formacie 358:234; nie wolno powiększać karty. Pełne dane są poniżej. Ważność wynika z fixture; zdrowie pokazuje kompletność/deklarację. Niepodłączone akcje nadal są makietą.
+- Po odczycie QR skaner znika, pojawiają się dane subject i dolny Zeskanuj ponownie. Persona czytającego i ograniczenia zdrowia pozostają bez zmian. Dolne Więcej prowadzi do /more z trzema sekcjami, 15 pozycjami i czerwonym wylogowaniem. Akcje Więcej i trzy prawe ikony nagłówka są makietą. [Szczegóły kart/QR/Więcej](./memories/2026-11-29/20261129-193654-b27c6e40-fixed-cards-qr-more-demo.md).
+- Wiążący nagłówek: godło jako pierwsze → tytuł z dropdownem na głównej lub strzałką Cofnij przy tytule na podstronach → lupka → koperta → dzwonek. Obowiązuje także we wszystkich ekranach QR. Panel projektu otwiera się z dropdownu tytułu, bez dodatkowego hamburgera w nagłówku. [Aktualna implementacja i 99 sprawdzonych wariantów](./memories/2026-11-29/20261129-195152-8f3a910c-unified-phone-header.md).
 
 - Główna: wyszarzone Dodaj dokument po prawej, szerokie Sprawy do załatwienia z jedną czerwoną liczbą; kliknięcie otwiera osobny ekran listy, nie akordeon. Zbędny tekst o dokumentach i sprawach usunięty. Zdrowie/kalendarz wracają na listę.
 - Usługi: 10 kolorowych sekcji/36 wskazanych pozycji, wspólny PhoneActionRow z QR. Ikony mają kolor sekcji; nowe usługi są makietą, karta zdrowia pozostaje czynna przy przypisaniu.
@@ -58,10 +64,10 @@ updated: 2026-11-29T01:40:43+01:00
 - Blokada ma zegar, rozwijane powiadomienie z QR i skróconym nazwiskiem oraz odcisk palca jako przycisk makiety. Odblokuj jest przypięte na dole, a powiadomienie je przykrywa zamiast przesuwać. Wszystkie 19 osób mają tapetę, także w wysokim kontraście. Hover odsłania większy fragment karty, przytrzymanie całą kartę; gest Home zachowuje blokadę.
 - Karty zdrowia ma 15 osób. A12 udostępnia każdemu kontakt do córki, a pełny odczyt medyczny jest ograniczony do właściciela oraz A14/A15/A19 przy włączonym udostępnianiu. Dodana A19 to chirurżka z BMW. [Szczegółowy kontrakt i dowody](./memories/2026-11-28/20261128-224032-e39569c2-phone-navigation-personas-handoff.md).
 
-- Tytuł głównej strony jest obok godła. Dropdown Dokumenty ma pięć układów z ikonami i compact picker osoby (wiek + dwuwyrazowy opis, bez pełnych danych); animuje się, ponowne kliknięcie zamyka go, a blur obejmuje tylko telefon. Pionowa karuzela ma limit 50dvh. Szczegóły wszystkich kart zawierają ich pełny podgląd nad własnymi polami; sam stos kart nie dostaje animacji wejścia. W szczegółach nazwa dokumentu jest obok godła, z powrotem i mobilnym menu w jednym nagłówku, bez powtórzonego tytułu nad danymi. [Implementacja i sprawdzenia](./memories/2026-11-28/20261128-204327-5e3345e6-document-sheets-header-handoff.md).
+- Tytuł głównej strony jest obok godła. Dropdown Dokumenty ma pięć układów z ikonami, compact picker osoby (wiek + dwuwyrazowy opis, bez pełnych danych) i wejście Panel projektu; animuje się, ponowne kliknięcie zamyka go, a blur obejmuje tylko telefon. Pionowa karuzela ma limit 50dvh. Szczegóły wszystkich kart zawierają ich pełny podgląd nad własnymi polami; sam stos kart nie dostaje animacji wejścia. Najnowsza notatka nagłówków zastępuje historyczny układ z oddzielnym menu lub powrotem przed godłem. [Historia szczegółów kart](./memories/2026-11-28/20261128-204327-5e3345e6-document-sheets-header-handoff.md).
 
 - Blokada aplikacji ma wspólny stan w HomeWorkspace: przycisk „Zablokuj telefon”/„Odblokuj” u góry menu i klikalne Lock/Unlock przed ikonami sieci w symulowanym pasku. Ikony UI pochodzą z react-bootstrap-icons; menu mobilne działa także przy blokadzie.
 
 - Pełna synchronizacja/przypomnienia kalendarza, SOS, dostępność, rzeczywiste operacje dokumentów/PESEL, Bielik i MCP pozostają do wyboru zakresu i implementacji; [pomysły](../docs/0103-feature-ideas.pl.md), [scenariusze i Check](../docs/0108-scenarios-citizen-check.pl.md), [choroby i moduły](../docs/0109-health-card-modules.pl.md).
-- W aside obowiązują: selektor osób z wyszukiwaniem i sortowaniem po wieku zamiast karuzeli, szczegółowy opis pod wyborem oraz podgląd bez zmiany osoby, portrety A01–A19 i mDowód dla wszystkich. Jedyne DEMO jest przy godzinie; karty dokumentów są bez szewronów i mają wspólne pozycjonowanie emblematów. [Aktualny kontrakt UI](../docs/0206-nextjs-source-structure.pl.md).
+- W aside obowiązują: selektor osób z wyszukiwaniem i sortowaniem po wieku zamiast karuzeli, szczegółowy opis pod wyborem oraz podgląd bez zmiany osoby, portrety A01–A19 i mDowód dla wszystkich. DEMO jest przy godzinie oraz — według najnowszego polecenia — czerwone kursywą po obu stronach dolnego paska Home. Karty dokumentów są bez szewronów i mają wspólne pozycjonowanie emblematów. [Bazowy kontrakt UI](../docs/0206-nextjs-source-structure.pl.md); późniejsze zmiany opisuje najnowsza notatka pamięci.
 - Zasady folderów i tłumaczeń: [struktura kodu Next.js](../docs/0206-nextjs-source-structure.pl.md).

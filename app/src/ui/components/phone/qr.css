@@ -1,6 +1,8 @@
 .phone-qr-screen { display: flex; height: 100%; min-height: 0; flex-direction: column; color: var(--phone-ink); background: var(--phone-bg); }
-.phone-qr-header { display: flex; flex-shrink: 0; align-items: center; gap: 8px; min-height: 52px; padding: 0 8px; border-bottom: 1px solid var(--phone-line); }
-.phone-qr-header h1 { margin: 0; font-size: 18px; font-weight: 650; }
+.phone-qr-rescan { flex-shrink: 0; border-top: 1px solid var(--phone-line); padding: 12px 16px; background: var(--phone-bg); }
+.phone-qr-rescan .phone-qr-button { width: 100%; }
+.phone-qr-scroll-result { flex: 1; }
+[data-qr-received]:focus { outline: none; }
 .phone-qr-scroll { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 16px; }
 .phone-qr-scroll-scanner { display: flex; flex: 1; flex-direction: column; }
 .phone-qr-scroll-manual { display: flex; flex: 1; flex-direction: column; }

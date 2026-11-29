@@ -1,9 +1,10 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import { useId, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { CarFront, CreditCard2Front, HeartPulse, Mortarboard, People, PersonBadge, QrCodeScan, ShieldCheck } from "react-bootstrap-icons";
+import { CarFront, CreditCard2Front, Eye, EyeSlash, HeartPulse, Mortarboard, People, PersonBadge, QrCodeScan, ShieldCheck } from "react-bootstrap-icons";
+import { DocumentCardData } from "./document-card-data";
 import type { DemoDocumentKind, DemoPersona } from "@/schema/demo-personas";
 import { getDemoVehicle } from "@/schema/demo-vehicles";
 import { getEmergencyCard, getPublicEmergencyContact } from "@/schema/emergency-cards";
@@ -57,10 +58,16 @@ export function DocumentQrCorner({ persona, kind, onShowQr }: { persona: DemoPer
 
 export function DocumentHero({ persona, kind, onShowQr }: { persona: DemoPersona; kind: DemoDocumentKind; onShowQr: (kind: DemoDocumentKind) => void }) {
   const t = useTranslations("home.phone"), { icon: Icon, backgroundColor, cornerColor } = documentVisuals[kind];
+  const [visible, setVisible] = useState(false);
+  const dataId = useId(), VisibilityIcon = visible ? EyeSlash : Eye;
   const title = kind === "driving" && persona.id === "A02" ? t("temporaryDriving") : t(`cards.${kind}`);
-  return <div className="phone-document phone-document-hero ui-card" data-document-hero={kind} style={{ ...getDocumentAppearance(persona, kind), "--document-color": cornerColor || backgroundColor } as CSSProperties}>
+  return <div className="phone-document phone-document-hero ui-card" data-document-hero={kind} data-data-visible={visible} style={{ ...getDocumentAppearance(persona, kind), "--document-color": cornerColor || backgroundColor } as CSSProperties}>
     <span className="ui-card-header"><span className="ui-card-icon" aria-hidden="true"><Icon /></span><span className="ui-card-title">{title}</span></span>
     <DocumentContents persona={persona} kind={kind} />
+    <button type="button" className="phone-document-data-toggle" data-document-toggle-data aria-expanded={visible} aria-controls={dataId} onClick={() => setVisible(value => !value)}><VisibilityIcon aria-hidden="true" />{t(`documentDetails.${visible ? "hideData" : "showData"}`)}</button>
+    <div id={dataId} className="phone-document-on-card" data-document-card-data hidden={!visible}>
+      {visible && <DocumentCardData persona={persona} kind={kind} />}
+    </div>
     <DocumentQrCorner persona={persona} kind={kind} onShowQr={onShowQr} />
   </div>;
 }

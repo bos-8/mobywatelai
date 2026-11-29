@@ -1,6 +1,26 @@
 .phone-document-count { margin: 8px 20px 16px; color: var(--phone-muted); font-size: 12px; }
 .phone-document-hero { position: relative; width: calc(100% - 32px); height: auto; aspect-ratio: 358 / 234; margin: 16px; cursor: default; }
 .phone-document-hero.ui-card:hover { transform: none; }
+.phone-document-hero { container-type: inline-size; flex-shrink: 0; }
+.phone-document-hero > .ui-card-header { padding: 10px 14px; font-size: 15px; }
+.phone-document-hero .phone-identity-content { position: absolute; top: 48px; left: 14px; right: 14px; align-items: flex-start; gap: 12px; padding: 0; }
+.phone-document-hero .phone-avatar { width: clamp(56px, 20cqw, 74px); height: auto; aspect-ratio: 256 / 336; }
+.phone-document-hero .phone-identity-content > span:last-child { min-width: 0; padding-right: 52px; }
+.phone-document-hero .phone-identity-content strong { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: clamp(12px, 4cqw, 15px); line-height: 18px; }
+.phone-document-hero[data-data-visible="true"] .phone-identity-content small { display: none; }
+.phone-document-hero[data-data-visible="true"] .phone-vehicle-content { display: none; }
+.phone-document-hero .phone-vehicle-content { bottom: 70px; }
+.phone-document-data-toggle { position: absolute; left: 14px; bottom: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; border: 1px solid currentColor; border-radius: 24px; padding: 7px 12px; background: #0003; color: inherit; font: inherit; font-size: 11px; font-weight: 600; cursor: pointer; }
+.phone-document-data-toggle > svg { width: 18px; height: 18px; flex-shrink: 0; }
+.phone-document-data-toggle:hover { background: #0005; }
+.phone-document-data-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.phone-document-on-card { position: absolute; top: 68px; left: calc(26px + clamp(56px, 20cqw, 74px)); right: 14px; border-radius: 8px; padding: 4px; background: #0004; }
+.phone-document-hero[data-document-hero="vehicle"] .phone-document-on-card { left: 14px; }
+.phone-document-card-owner { position: absolute; top: -24px; left: 4px; right: 58px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 13px; }
+.phone-document-on-card .ui-card-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px 8px; }
+.phone-document-on-card .ui-card-fields small { margin-bottom: 0; font-size: clamp(8px, 2.7cqw, 9px); line-height: 1.2; opacity: 1; }
+.phone-document-on-card .ui-card-fields strong { font-size: clamp(10px, 3.4cqw, 12px); line-height: 1.2; }
+:root[data-contrast="high"] :is(.phone-document-data-toggle, .phone-document-on-card) { background: var(--phone-surface); color: var(--phone-ink); border: 1px solid var(--phone-line); }
 .phone-documents[data-layout]:not([data-layout="stack"]) { height: auto; aspect-ratio: auto; }
 .phone-documents:where([data-layout]:not([data-layout="stack"])) .phone-document-slot { position: relative; top: auto; left: auto; height: auto; aspect-ratio: 358 / 234; flex-shrink: 0; transform: none; }
 .phone-documents[data-layout="carousel"] { display: flex; gap: 12px; overflow-x: auto; padding: 8px 16px; margin-inline: 0; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; overscroll-behavior-x: contain; }

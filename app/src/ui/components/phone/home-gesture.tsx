@@ -7,7 +7,7 @@ export function PhoneHomeGesture({ onHome }: { onHome: () => void }) {
   const t = useTranslations("common.navigation");
   const start = useRef<{ id: number; x: number; y: number; time: number } | null>(null);
   const [dragging, setDragging] = useState(false);
-  return <button type="button" className="phone-gesture" data-phone-home data-dragging={dragging}
+  return <><span className="phone-home-demo phone-home-demo-left" aria-hidden="true">DEMO</span><button type="button" className="phone-gesture" data-phone-home data-dragging={dragging}
     aria-label={t("home")} title={t("home")}
     onPointerDown={event => {
       if (!event.isPrimary || event.button !== 0) return;
@@ -25,5 +25,5 @@ export function PhoneHomeGesture({ onHome }: { onHome: () => void }) {
     }}
     onPointerCancel={() => { start.current = null; setDragging(false); }}
     onLostPointerCapture={() => { start.current = null; setDragging(false); }}
-    onClick={event => { if (event.detail === 0) onHome(); }} />;
+    onClick={event => { if (event.detail === 0) onHome(); }} /><span className="phone-home-demo phone-home-demo-right" aria-hidden="true">DEMO</span></>;
 }

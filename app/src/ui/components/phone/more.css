@@ -1,0 +1,8 @@
+.phone-section-page.phone-more { padding: 16px; }
+.phone-more-group + .phone-more-group { margin-top: 28px; }
+.phone-more-group h2 { margin: 0 0 12px; color: var(--phone-ink); font-size: 17px; font-weight: 700; line-height: 1.4; }
+.phone-more-list { display: grid; gap: 8px; }
+.phone-more-logout { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 52px; margin-top: 28px; border: 1px solid var(--phone-red); border-radius: 16px; padding: 14px 16px; background: var(--phone-red-wash); color: var(--phone-red); font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+.phone-more-logout > svg:last-child { color: inherit; }
+.phone-more-logout:hover { background: var(--phone-surface); }
+.phone-more-logout:focus-visible { outline: 2px solid var(--phone-red); outline-offset: 3px; }

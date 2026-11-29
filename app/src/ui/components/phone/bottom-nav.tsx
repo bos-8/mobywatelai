@@ -1,12 +1,13 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { ChatDots, CreditCard2Front, Grid, QrCodeScan, ThreeDots } from "react-bootstrap-icons";
+import { CreditCard2Front, Grid, QrCodeScan, ThreeDots } from "react-bootstrap-icons";
+import { SearchAssistantIcon } from "./search-assistant-icon";
 
 export type PhoneTab = "documents" | "services" | "qr" | "ai" | "more";
 const items = [
   { id: "documents", icon: CreditCard2Front }, { id: "services", icon: Grid },
-  { id: "qr", icon: QrCodeScan }, { id: "ai", icon: ChatDots }, { id: "more", icon: ThreeDots },
+  { id: "qr", icon: QrCodeScan }, { id: "ai", icon: SearchAssistantIcon }, { id: "more", icon: ThreeDots },
 ] as const;
 
 export function PhoneBottomNav({ active, onSelect }: { active: PhoneTab; onSelect: (tab: PhoneTab) => void }) {

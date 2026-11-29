@@ -37,9 +37,16 @@
 .phone-layout-menu :focus-visible { outline: 2px solid var(--phone-ink); outline-offset: -2px; }
 @media (prefers-reduced-motion: reduce) { .phone-title-selector > svg, .phone-layout-menu { transition: none; } }
 .phone-app-actions { display: flex; margin-left: auto; }
+.phone-header-title { display: flex; flex: 1; min-width: 0; align-items: center; gap: 2px; }
+.phone-header-title > h1 { min-width: 0; flex: 1; }
+.phone-header-title > h1:not(:has(.phone-title-selector)) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow-wrap: anywhere; }
+.phone-app-header .phone-title-back { width: 32px; height: 44px; flex: 0 0 32px; }
+.phone-app-actions { flex-shrink: 0; }
+.phone-project-menu { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin-top: 12px; border: 1px solid var(--phone-line); border-radius: 12px; padding: 10px 12px; background: var(--phone-bg); color: var(--phone-ink); font: inherit; cursor: pointer; }
+.phone-project-menu svg { width: 20px; height: 20px; }
 .phone-app-header[data-document-header] { height: 56px; padding: 4px 12px; border-bottom: 1px solid var(--phone-line); }
 .phone-app-header[data-document-header] .phone-app-mark, .phone-app-header[data-document-header] .phone-app-mark img { width: 28px; height: 28px; }
-.phone-app-header[data-document-header] .phone-icon { width: 44px; height: 44px; }
+.phone-app-header[data-document-header] .phone-title-back { width: 32px; height: 44px; }
 .phone-app-header[data-document-header] .phone-app-actions { flex-shrink: 0; margin-left: 0; }
 .phone-app-document-title { display: -webkit-box; flex: 1; min-width: 0; margin: 0; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; font-size: 16px; line-height: 20px; font-weight: 650; overflow-wrap: anywhere; }
 .phone-icon { position: relative; display: inline-flex; width: 40px; height: 40px; flex-shrink: 0; align-items: center; justify-content: center; border: 0; border-radius: 10px; background: transparent; color: inherit; cursor: pointer; }
