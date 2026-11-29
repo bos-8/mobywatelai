@@ -4,7 +4,9 @@ import { useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalSto
 import { useTranslations } from "next-intl";
 import { ChevronBarRight, LayoutSidebarReverse, Phone, ThreeDotsVertical, X } from "react-bootstrap-icons";
 import { Button } from "@/ui/basic/button";
-import { DEFAULT_PERSONA_ID, getDemoPersona, type DemoPersonaId } from "@/schema/demo-personas";
+import { type DemoPersonaId } from "@/schema/demo-personas";
+import { HOME_PHONE_ROUTE } from "@/schema/phone-navigation";
+import { usePhoneNavigation } from "@/ui/components/phone/use-phone-navigation";
 import type { DocumentLayout } from "@/schema/document-layout";
 import { PhonePreview } from "@/ui/components/phone-preview";
 import { PhoneScreen } from "@/ui/components/phone-screen";
@@ -29,11 +31,11 @@ export function HomeWorkspace({ languageCookieName }: { languageCookieName: stri
   const [overlayOpen, setOverlayOpen] = useState(false);
   const [widthPercent, setWidthPercent] = useState(50);
   const [resizing, setResizing] = useState(false);
-  const [personaId, setPersonaId] = useState<DemoPersonaId>(DEFAULT_PERSONA_ID);
+  const { persona, route, navigate, back } = usePhoneNavigation();
   const [phoneLocked, setPhoneLocked] = useState(false);
   const [homeRevision, setHomeRevision] = useState(0);
   const [documentLayout, setDocumentLayout] = useState<DocumentLayout>("stack");
-  const persona = getDemoPersona(personaId);
+
   const desktop = useSyncExternalStore(subscribeDesktop, desktopSnapshot, serverDesktop);
 
   useEffect(() => {
@@ -77,8 +79,8 @@ export function HomeWorkspace({ languageCookieName }: { languageCookieName: stri
     overlay.current?.showModal(); setOverlayOpen(true);
   };
   const selectPersona = (next: DemoPersonaId) => {
-    if (next === personaId) return;
-    setPhoneLocked(false); setPersonaId(next);
+    if (next === persona.id) return;
+    setPhoneLocked(false); navigate(route, next);
   };
   const togglePhoneLock = () => setPhoneLocked(value => !value);
   const unlockPhone = () => {
@@ -94,9 +96,9 @@ export function HomeWorkspace({ languageCookieName }: { languageCookieName: stri
   return <div ref={workspace} className="home-workspace" data-home-workspace data-expanded={expanded} data-resizing={resizing}>
     <div className="phone-stage">
       <PhonePreview locked={phoneLocked} onToggleLock={togglePhoneLock} onHome={() => {
-        setHomeRevision(value => value + 1);
+        navigate(HOME_PHONE_ROUTE); setHomeRevision(value => value + 1);
         requestAnimationFrame(() => workspace.current?.querySelector<HTMLElement>("[data-phone-document=identity], [data-lock-emergency]")?.focus({ preventScroll: true }));
-      }}><PhoneScreen key={`${persona.id}:${phoneLocked}:${homeRevision}`} persona={persona} locked={phoneLocked} onUnlock={unlockPhone} onSelectPersona={selectPersona} layout={documentLayout} onLayout={setDocumentLayout} onOpenMenu={openOverlay} menuOpen={overlayOpen} menuId={`${id}-overlay`} /></PhonePreview>
+      }}><PhoneScreen key={`${persona.id}:${phoneLocked}:${homeRevision}`} persona={persona} route={route} onNavigate={navigate} onBack={back} locked={phoneLocked} onUnlock={unlockPhone} onSelectPersona={selectPersona} layout={documentLayout} onLayout={setDocumentLayout} onOpenMenu={openOverlay} menuOpen={overlayOpen} menuId={`${id}-overlay`} /></PhonePreview>
     </div>
     <div className="workspace-sidebar">
       <div className="workspace-rail">

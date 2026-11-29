@@ -123,6 +123,22 @@
     },
     "phone": {
       "documentDetails": {
+        "status": {
+          "healthDeclared": "Self-reported health data",
+          "noExpiry": "No expiry date provided",
+          "healthIncomplete": "Complete your health data"
+        },
+        "actions": {
+          "ask": "Ask the assistant",
+          "confirmData": "Confirm data",
+          "identityData": "Identity document data",
+          "lostWallet": "Lost wallet",
+          "reservePesel": "Protect PESEL",
+          "sharing": "Data sharing",
+          "details": "Details",
+          "confirmIdentity": "Confirm your identity"
+        },
+        "actionsLabel": "Document actions",
         "back": "Back to documents",
         "showQr": "Show QR code",
         "showEmergencyQr": "Show emergency QR",

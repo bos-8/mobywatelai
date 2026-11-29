@@ -25,7 +25,10 @@ app/
     ├── app/
     │   ├── [locale]/
     │   │   ├── layout.tsx
-    │   │   ├── page.tsx
+    │   │   ├── (phone)/
+    │   │   │   ├── layout.tsx
+    │   │   │   ├── page.tsx
+    │   │   │   └── [...phone]/page.tsx
     │   │   ├── about/page.tsx
     │   │   ├── team/page.tsx
     │   │   └── about/team/page.tsx
@@ -49,6 +52,8 @@ app/
     │   │       ├── header.tsx
     │   │       ├── status-bar.tsx
     │   │       ├── documents.tsx
+    │   │       ├── document-details.tsx
+    │   │       ├── use-phone-navigation.ts
     │   │       ├── reminders.tsx
     │   │       ├── composer.tsx
     │   │       ├── notice.tsx
@@ -63,7 +68,8 @@ app/
     ├── config/
     ├── cookies/
     ├── schema/
-    │   └── i18n.ts
+    │   ├── i18n.ts
+    │   └── phone-navigation.ts
     ├── i18n/
     │   ├── catalogs.ts
     │   ├── request.ts
@@ -108,6 +114,8 @@ app/
 Pliki dotyczące wyłącznie jednej strony mogą pozostać przy jej trasie. Do `ui/components/` trafiają elementy faktycznie współdzielone. Nazwy plików mają zapis `kebab-case`, komponenty `PascalCase`, a importy używają istniejącego aliasu `@/` do `src/`.
 
 ## Reguła tłumaczeń
+
+Ekrany telefonu mają wspólny layout `(phone)` i korzystają z `home.json`, także pod `/documents/{kind}`, `/services`, `/tasks`, `/ai` i `/qr/...`. Nie tworzymy dla nich osobnych słowników na podstawie wartości segmentów. [Kontrakt routingu i szczegółów kart](0208-phone-routing-document-details.pl.md) opisuje URL jako źródło osoby i widoku, normalizację, powroty i granice lokalnego stanu.
 
 Każdy język ma własny katalog. Działają `pl`, `en` i `de`; `APP_LOCALES`, typ `AppLocale` i `DEFAULT_LOCALE` są w `schema/i18n.ts`. Strony i główny layout są w `src/app/[locale]/`. Język wynika z prefiksu URL i ma pierwszeństwo przed zapisaną preferencją cookie. Wybór z dropdownu zmienia prefiks języka, zachowując dalszą ścieżkę, query string i fragment.
 
@@ -262,6 +270,8 @@ Tło aside, szyny i dialogu używa wspólnego `--aside-background`: 94% koloru p
 Dla zegara i podpisu przeszły TypeScript i ESLint, a późniejszy build po dodaniu kursora zakończył się poprawnie. Nie przeprowadzono osobnego sprawdzenia czasu ani renderowania kursora w przeglądarce. Ich odbiór jest zapisany w P0-10 backlogu. Dawne skrypty i zrzuty w `.next` mogły zostać usunięte przez kolejne buildy.
 
 ### Komponenty kart i wnętrza telefonu
+
+Szczegóły kart używają wspólnego podglądu, osobnego statusu, wierszy etykieta–wartość oraz czterech okrągłych akcji. Ważność wynika z fixture; zdrowie pokazuje kompletność/deklarację. QR i przejście do AI działają jako nawigacja, a niepodłączone operacje pokazują komunikat. Aktualny podział routingu i wyniki testów opisuje [dokument 0208](0208-phone-routing-document-details.pl.md); poniższe starsze sprawdzenia stanowią historię poszczególnych etapów.
 
 `ui/basic/card.tsx` eksportuje `Card`, `CardFields` i ich typy. Karta przyjmuje `appearance` z `backgroundColor`, `backgroundImage` i `color`, a także `title`, `icon`, `trailing`, `children` oraz `footer`. Kolor lub grafika pochodzą z props; komponent nie zna rodzaju dokumentu, persony ani tłumaczeń. `CardFields` układa dowolne pola etykieta–wartość. `backgroundImage` może zawierać grafikę albo gradient z zaufanej konfiguracji UI.
 

@@ -123,6 +123,22 @@
     },
     "phone": {
       "documentDetails": {
+        "status": {
+          "healthDeclared": "Selbst angegebene Gesundheitsdaten",
+          "noExpiry": "Kein Gültigkeitsdatum angegeben",
+          "healthIncomplete": "Gesundheitsdaten ergänzen"
+        },
+        "actions": {
+          "ask": "Assistenten fragen",
+          "confirmData": "Daten bestätigen",
+          "identityData": "Ausweisdaten",
+          "lostWallet": "Brieftasche verloren",
+          "reservePesel": "PESEL sperren",
+          "sharing": "Datenfreigabe",
+          "details": "Details",
+          "confirmIdentity": "Eigene Daten bestätigen"
+        },
+        "actionsLabel": "Dokumentaktionen",
         "back": "Zurück zu den Dokumenten",
         "showQr": "QR-Code anzeigen",
         "showEmergencyQr": "Notfall-QR anzeigen",

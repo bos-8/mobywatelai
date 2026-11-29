@@ -19,6 +19,8 @@ tags: [architecture, aws, integration]
 
 [Równoległe sesje i QR](0207-multi-session-qr.pl.md) opisują wiele aktywnych person na komputerze i telefonie, niezależne konteksty kart, zakres udostępnienia, zgodę oraz proponowane endpointy wymiany danych.
 
+[Routing telefonu i szczegóły kart](0208-phone-routing-document-details.pl.md) opisują wdrożone adresy osoby, ekranów i etapów QR, wspólny layout Next.js, statusy dokumentów, tabelki danych i akcje kart oraz wyniki testów.
+
 Wiążące decyzje technologiczne oraz elementy pozostawione do wyboru znajdują się w [założeniach](0101-assumptions.pl.md). Kolejność realizacji określa [backlog](9999-backlog.pl.md).
 
 [Mapa dokumentacji](0000-overview.md)

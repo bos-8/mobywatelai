@@ -4,6 +4,8 @@ Projekt klikalnej aplikacji demonstracyjnej inspirowanej mObywatel Challenge. W 
 
 Uzgodniony kierunek: **Next.js WEB + SERVER → Lightsail + load balancer Lightsail → AgentCore → Qwen3 32B w Amazon Bedrock**, region Frankfurt (`eu-central-1`).
 
+Link odtwarza wybraną osobę i ekran telefonu, np. `/pl/documents/medical?persona=A12`. Działają odświeżanie, Wstecz/Dalej i zmiana języka; wspólny layout zachowuje workspace podczas nawigacji. Szczegóły kart pokazują status, dane i przyciski akcji. [Adresy, zakres działania i testy](docs/0208-phone-routing-document-details.pl.md).
+
 Strona główna pokazuje demonstrację w ramce telefonu w stylu Samsung S25 Ultra. Od 1024 px prawy panel jest rozwinięty, przy 768–1023 px zwinięty, a poniżej 768 px sam ekran aplikacji wypełnia okno. Hamburger udostępnia nawigację i preferencje. Jedyne oznaczenie trybu w UI to czerwone `• DEMO` przy godzinie, z lekko pulsującą kropką i obsługą ograniczonego ruchu. Karty i przypomnienia są przykładowe; asystent czeka na integrację API.
 
 Panel zawiera selektor 18 fikcyjnych osób z wyszukiwaniem oraz podglądem informacji po najechaniu, z klawiatury i przyciskiem informacji na ekranie dotykowym. Wybór aktualizuje imię, nowy portret i przypisane karty telefonu; każda osoba ma mDowód. Karty dokumentów nie mają szewronów. [Opisy osób, prompty i małe portrety WebP](docs/0111-avatar-portraits.pl.md) oraz [struktura komponentów](docs/0206-nextjs-source-structure.pl.md) opisują wykonany zakres.

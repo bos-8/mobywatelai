@@ -123,6 +123,22 @@
     },
     "phone": {
       "documentDetails": {
+        "status": {
+          "healthDeclared": "Dane zdrowotne zadeklarowane",
+          "noExpiry": "Brak podanej daty ważności",
+          "healthIncomplete": "Uzupełnij dane zdrowotne"
+        },
+        "actions": {
+          "ask": "Zapytaj asystenta",
+          "confirmData": "Potwierdź dane",
+          "identityData": "Dane dowodu",
+          "lostWallet": "Zgubiony portfel",
+          "reservePesel": "Zastrzeż PESEL",
+          "sharing": "Udostępnianie danych",
+          "details": "Szczegóły",
+          "confirmIdentity": "Potwierdź swoje dane"
+        },
+        "actionsLabel": "Akcje dokumentu",
         "back": "Wróć do dokumentów",
         "showQr": "Pokaż kod QR",
         "showEmergencyQr": "Pokaż kod ratunkowy",

@@ -58,7 +58,21 @@
 .phone-documents { position: relative; height: calc(234px + (var(--card-count, 3) - 1) * 54px); margin: 0 16px 22px; }
 .phone-identity-details, .phone-document-information { padding: 12px 16px; }
 .phone-identity-details-body { display: grid; gap: 20px; border: 1px solid var(--phone-line); border-radius: 18px; background: var(--phone-surface); padding: 20px; }
-.phone-identity-details .ui-card-fields, .phone-document-information .ui-card-fields { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.phone-identity-details .ui-card-fields, .phone-document-information .ui-card-fields { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.phone-document-data .ui-card-fields > span { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: start; gap: 16px; padding: 12px 0; border-top: 1px solid var(--phone-line); }
+.phone-document-data .ui-card-fields small { font-size: 13px; line-height: 1.5; }
+.phone-document-data .ui-card-fields strong { text-align: right; font-size: 14px; line-height: 1.4; }
+.phone-document-status { display: flex; align-items: center; gap: 12px; margin: 12px 16px 0; padding: 14px 16px; border: 1px solid var(--phone-line); border-radius: 18px; background: var(--phone-surface); font-size: 15px; line-height: 1.4; }
+.phone-document-status > svg { width: 26px; height: 26px; flex-shrink: 0; }
+.phone-document-status[data-tone="valid"] > svg { color: #23834b; }
+.phone-document-status[data-tone="warning"] > svg { color: var(--phone-red); }
+.phone-document-quick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin: 16px 12px 4px; }
+.phone-document-quick button { display: flex; flex-direction: column; align-items: center; gap: 8px; border: 0; border-radius: 12px; background: transparent; color: var(--phone-ink); padding: 4px 2px 8px; font-size: 12px; line-height: 1.35; overflow-wrap: anywhere; cursor: pointer; }
+.phone-document-quick button > span { display: grid; place-items: center; width: 52px; height: 52px; border: 1px solid var(--phone-line); border-radius: 50%; background: var(--phone-surface); color: var(--phone-red); }
+.phone-document-quick svg { width: 23px; height: 23px; }
+.phone-document-quick button:hover > span { background: var(--phone-red-wash); }
+.phone-document-quick button:focus-visible, .phone-document-data:focus-visible { outline: 2px solid var(--phone-red); outline-offset: -2px; }
+:root[data-contrast="high"] .phone-document-status > svg { color: inherit; }
 .phone-identity-details .ui-card-fields small, .phone-document-information .ui-card-fields small { color: var(--phone-muted); opacity: 1; }
 .phone-document-holder { display: flex; align-items: center; gap: 14px; }
 .phone-document-holder strong { min-width: 0; overflow-wrap: anywhere; font-size: 16px; }

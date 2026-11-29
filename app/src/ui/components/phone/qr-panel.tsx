@@ -7,6 +7,7 @@ import type { DemoDocumentKind, DemoPersona } from "@/schema/demo-personas";
 import { getDemoDocumentDetails } from "@/schema/demo-document-details";
 import { getEmergencyCard, getPublicEmergencyContact } from "@/schema/emergency-cards";
 import type { QrMode } from "@/schema/qr";
+import type { QrView } from "@/schema/phone-navigation";
 import { PhoneIconButton } from "./icon-button";
 import { QrCapture } from "./qr-capture";
 import { QrResult } from "./qr-result";
@@ -16,13 +17,11 @@ import { QrStart } from "./qr-start";
 import { QrDocumentSelector } from "./qr-document-selector";
 import "./qr.css";
 
-export function PhoneQrPanel({ persona, initialMode: mode, documentKind, onClose }: { persona: DemoPersona; initialMode: QrMode; documentKind?: DemoDocumentKind; onClose: () => void }) {
+export function PhoneQrPanel({ persona, initialMode: mode, documentKind, view, selectedOwnKind, onView: setView, onSelectOwn: setSelectedOwnKind, onClose }: { persona: DemoPersona; initialMode: QrMode; documentKind?: DemoDocumentKind; view: QrView; selectedOwnKind: DemoDocumentKind; onView: (view: QrView) => void; onSelectOwn: (kind: DemoDocumentKind) => void; onClose: () => void }) {
   const t = useTranslations("home.qr");
   const phone = useTranslations("home.phone");
   const title = useId(), back = useRef<HTMLButtonElement>(null);
   const [value, setValue] = useState<string | null>(null);
-  const [view, setView] = useState<"start" | "scanner" | "manual" | "own">("start");
-  const [selectedOwnKind, setSelectedOwnKind] = useState<DemoDocumentKind>("identity");
   const manual = view === "manual";
   const ownView = mode === "scan" && view === "own";
   const effectiveDocumentKind = ownView ? selectedOwnKind : documentKind;
@@ -45,7 +44,7 @@ export function PhoneQrPanel({ persona, initialMode: mode, documentKind, onClose
   return <section className="phone-qr-screen" aria-labelledby={title} data-phone-qr onKeyDown={event => { if (event.key === "Escape") { event.preventDefault(); goBack(); } }}>
     <header className="phone-qr-header"><PhoneIconButton ref={back} label={t("back")} onClick={goBack}><ArrowLeft aria-hidden="true" /></PhoneIconButton><h1 id={title}>{manual ? t("manualEntry") : documentLabel}</h1></header>
     <div className={`phone-qr-scroll${activeMode === "scan" && view === "scanner" ? " phone-qr-scroll-scanner" : manual ? " phone-qr-scroll-manual" : ""}`}>
-      {activeMode === "scan" ? view === "start" ? <QrStart onScan={() => setView("scanner")} onShow={() => { setSelectedOwnKind("identity"); setView("own"); }} /> : <>
+      {activeMode === "scan" ? view === "start" ? <QrStart onScan={() => setView("scanner")} onShow={() => setView("own")} /> : <>
         {manual ? <QrManualEntry onDecoded={receive} onBegin={clear} />
           : <QrCapture onDecoded={receive} onBegin={clear} onManual={() => { clear(); setView("manual"); }} />}
         {value !== null && <QrResult value={value} reader={persona} />}

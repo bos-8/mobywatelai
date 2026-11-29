@@ -38,7 +38,8 @@ async function until(check, description) {
     if (await check()) return;
     await delay(50);
   }
-  throw new Error(`Timed out: ${description}`);
+  const state = await evaluate("JSON.stringify({url: location.href, persona: document.querySelector('[data-phone-app]')?.dataset.phonePersona, focused: document.activeElement?.outerHTML?.slice(0, 250), tasks: !!document.querySelector('[data-phone-tasks]'), details: document.querySelector('[data-document-details]')?.dataset.documentDetails})");
+  throw new Error(`Timed out: ${description}; ${state}`);
 }
 
 function send(method, params = {}) {
@@ -172,8 +173,10 @@ try {
     const { home } = JSON.parse(await readFile(new URL(`../src/i18n/${locale}/home.json`, import.meta.url), "utf8"));
     for (const width of [1280, 768, 390, 320]) {
       await send("Emulation.setDeviceMetricsOverride", { width, height: 1000, deviceScaleFactor: 1, mobile: false });
+      await send("Page.navigate", { url: "about:blank" });
+      await until(() => evaluate("location.href === 'about:blank'"), "previous page detached");
       await send("Page.navigate", { url: new URL(`/${locale}`, base).href });
-      await until(() => evaluate("document.readyState === 'complete' && Boolean(document.querySelector('[data-phone-document=identity]'))"), "loaded app");
+      await until(() => evaluate(`document.readyState === 'complete' && location.pathname === '/${locale}' && location.search === '?persona=${DEFAULT_PERSONA_ID}' && Boolean(document.querySelector('[data-phone-document=identity]'))`), "loaded and hydrated app");
       await openDetails(DEMO_PERSONAS.find(persona => persona.id === DEFAULT_PERSONA_ID), locale, home.phone.identityDetails);
       await key("Tab", "Tab", 8);
       // The emblem is now a Home button between the heading and Back.
@@ -204,22 +207,27 @@ try {
   }
 
   await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 1000, deviceScaleFactor: 1, mobile: false });
+  await send("Page.navigate", { url: "about:blank" });
+  await until(() => evaluate("location.href === 'about:blank'"), "locale tests detached");
   await send("Page.navigate", { url: new URL("/pl", base).href });
-  await until(() => evaluate("document.readyState === 'complete' && Boolean(document.querySelector('.workspace-panel [data-persona-trigger]'))"), "persona picker");
+  await until(() => evaluate("document.readyState === 'complete' && location.search === '?persona=A04' && Boolean(document.querySelector('.workspace-panel [data-persona-trigger]'))"), "persona picker");
   const { home } = JSON.parse(await readFile(new URL("../src/i18n/pl/home.json", import.meta.url), "utf8"));
   for (const persona of DEMO_PERSONAS) {
     await click(".workspace-panel [data-persona-trigger]");
     await until(() => evaluate("Boolean(document.querySelector('[data-persona-panel]:popover-open'))"), "open person picker");
     await click(`[data-persona-panel]:popover-open [data-persona-pick="${persona.id}"]`);
     await until(() => evaluate(`document.querySelector('[data-phone-persona]')?.dataset.phonePersona === ${JSON.stringify(persona.id)}`), "selected persona");
-    assert.equal(await evaluate("Boolean(document.querySelector('[data-identity-details]'))"), false);
+    if (await evaluate("Boolean(document.querySelector('[data-identity-details]'))")) {
+      assert.equal(await evaluate("document.querySelector('[data-identity-details]').dataset.identityPersona"), persona.id);
+      await back();
+    }
     await calendar(persona, "document", home.phone.calendar);
     if (persona.documents.includes("vehicle")) await calendar(persona, "vehicle", home.phone.calendar);
     assert.equal(await evaluate("document.querySelectorAll('.phone-reminder button button').length"), 0);
     await openDetails(persona, "pl", home.phone.identityDetails);
-    // Change the next persona while details are open: stale data must not survive the change.
+    // Keep compatible detail views while replacing all data with the newly selected persona.
   }
-  console.log(`PASS: all ${DEMO_PERSONAS.length} personas and reset of open details when changing persona.`);
+  console.log(`PASS: all ${DEMO_PERSONAS.length} personas and fresh detail data when changing persona.`);
   await back();
   await click("[data-phone-todo]");
   await until(() => evaluate("Boolean(document.querySelector('[data-phone-tasks]'))"), "tasks before calendar");
@@ -230,6 +238,64 @@ try {
   await click('[data-persona-panel]:popover-open [data-persona-pick="A01"]');
   await until(() => evaluate("!document.querySelector('[data-calendar-dialog]') && document.querySelector('[data-phone-persona]')?.dataset.phonePersona === 'A01'"), "calendar reset on persona switch");
   console.log(`PASS: Google event previews for all ${DEMO_PERSONAS.length} personas, separate vehicle deadlines, PL/EN/DE, cancellation, focus and persona isolation; no real Google navigation.`);
+  const navigatePhone = async relative => {
+    await send("Page.navigate", { url: "about:blank" });
+    await until(() => evaluate("location.href === 'about:blank'"), "previous deep link detached");
+    await send("Page.navigate", { url: new URL(relative, base).href });
+    await until(() => evaluate("document.readyState === 'complete' && Boolean(document.querySelector('[data-phone-app]')) && /^\\d{2}:\\d{2}$/.test(document.querySelector('.phone-status time')?.textContent || '')"), `deep link ${relative}`);
+    await delay(200);
+  };
+  const expectUrl = async relative => until(() => evaluate(`location.pathname + location.search === ${JSON.stringify(relative)}`), `URL ${relative}`);
+  const reloadPhone = async selector => {
+    await evaluate("window.__phoneReloadProbe = true");
+    await send("Page.reload");
+    await until(() => evaluate(`!window.__phoneReloadProbe && document.readyState === 'complete' && Boolean(document.querySelector(${JSON.stringify(selector)}))`), "reload restores phone view");
+    await delay(200);
+  };
+  await navigatePhone("/de/documents/professional?persona=A19");
+  await until(() => evaluate("Boolean(document.querySelector('[data-document-details=professional]'))"), "surgeon deep link");
+  assert.equal(await evaluate("document.querySelector('[data-phone-app]').dataset.phonePersona"), "A19");
+  await reloadPhone("[data-document-details=professional]");
+  await evaluate("window.__phoneWorkspace = document.querySelector('[data-home-workspace]'); true");
+  await click("[data-phone-tab=services]");
+  await expectUrl("/de/services?persona=A19");
+  assert.equal(await evaluate("window.__phoneWorkspace === document.querySelector('[data-home-workspace]')"), true);
+  await evaluate("history.back()");
+  await expectUrl("/de/documents/professional?persona=A19");
+  await until(() => evaluate("Boolean(document.querySelector('[data-document-details=professional]'))"), "browser back restores card");
+  assert.equal(await evaluate("window.__phoneWorkspace === document.querySelector('[data-home-workspace]')"), true);
+  await evaluate("history.forward()");
+  await expectUrl("/de/services?persona=A19");
+  await click("[data-phone-tab=qr]");
+  await expectUrl("/de/qr?persona=A19");
+  await click("[data-qr-start-scan]");
+  await expectUrl("/de/qr/scan?persona=A19");
+  await click("[data-qr-manual-open]");
+  await expectUrl("/de/qr/manual?persona=A19");
+  await reloadPhone("[data-qr-manual-screen]");
+  assert.equal(await evaluate("document.querySelectorAll('.phone-qr-digits input').length"), 8);
+  assert.equal(await evaluate("Boolean(document.querySelector('[data-qr-camera]'))"), false);
+  await navigatePhone("/en/qr/show/medical?persona=A12");
+  await until(() => evaluate("Boolean(document.querySelector('[data-qr-own=emergency]'))"), "public contact QR deep link");
+  await click('[data-qr-document-choice=identity] input');
+  await expectUrl("/en/qr/show/identity?persona=A12");
+  await evaluate("history.back()");
+  await expectUrl("/en/qr/show/medical?persona=A12");
+  await until(() => evaluate("Boolean(document.querySelector('[data-qr-own=emergency]'))"), "browser back restores QR kind");
+  await navigatePhone("/pl/documents/medical?persona=A12");
+  await reloadPhone("[data-document-details=medical]");
+  await click("[data-language-trigger]");
+  await click('[data-language-selector][open] [data-language=de]');
+  await expectUrl("/de/documents/medical?persona=A12");
+  await until(() => evaluate("Boolean(document.querySelector('[data-document-details=medical]'))"), "locale preserves view and persona");
+  await navigatePhone("/pl/documents/medical?persona=A02");
+  await expectUrl("/pl?persona=A02");
+  assert.equal(await evaluate("Boolean(document.querySelector('[data-document-details]'))"), false);
+  await navigatePhone("/pl/services?persona=unknown");
+  await expectUrl("/pl/services?persona=A04");
+  assert.equal(await evaluate("document.querySelector('[data-phone-app]').dataset.phonePersona"), "A04");
+  assert.equal((await fetch(new URL("/pl/unknown-phone-view?persona=A04", base))).status, 404);
+  console.log("PASS: persona/view deep links, reload, browser Back/Forward, QR scanner/manual/selection, locale preservation and invalid URL fallbacks.");
   const screenshot = path.join(tempRoot, `mobywatelai-identity-${Date.now()}.png`);
   await writeFile(screenshot, Buffer.from((await send("Page.captureScreenshot", { format: "png" })).data, "base64"));
   console.log(`Screenshot: ${screenshot}`);

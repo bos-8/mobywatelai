@@ -1,10 +1,12 @@
 ---
 file: .ai/router.md
 brief: "Repository memory router."
-updated: 2026-11-29T01:09:31.0421509+01:00
+updated: 2026-11-29T01:40:43+01:00
 ---
 
 # Repository memory
+
+- [Aktualny stan: szczegóły kart oraz URL osoby, ekranów i etapów QR](./memories/2026-11-29/20261129-014043-7c94a6e1-document-details-url-navigation.md)
 
 - [Aktualny stan: ekran spraw, katalog usług, tła kart, blokada i wybór QR](./memories/2026-11-29/20261129-010931-920d6e3e-services-tasks-qr-choice-handoff.md)
 
@@ -43,6 +45,9 @@ updated: 2026-11-29T01:09:31.0421509+01:00
 - Bielik z wąskimi narzędziami: pomoc seniorom, PESEL/utrata dowodu, oszustwa, zmiana motywu po zgodzie i przygotowanie zgłoszeń; rzeczywiste wywołania LLM i służb pozostają do wdrożenia. [Zakres D-45–D-50](../docs/0112-qr-emergency-bielik-tools.pl.md).
 
 ## Project direction
+
+- Routing telefonu jest już oparty o URL: prefiks języka, `?persona=Axx`, szczegóły dokumentów, usługi, sprawy, AI i etapy QR. Wspólny layout `(phone)` zachowuje workspace podczas przejść standardowym routerem Next.js; odświeżanie, historia i zmiana języka odtwarzają osobę i ekran. Ten stan zastępuje wcześniejsze opisy wyłącznie lokalnej nawigacji. [Kontrakt i testy](./memories/2026-11-29/20261129-014043-7c94a6e1-document-details-url-navigation.md).
+- Szczegóły kart mają osobny status, tabelkę pól i cztery okrągłe akcje. Ważność wynika z fixture; zdrowie pokazuje kompletność/deklarację. Niepodłączone akcje nadal są makietą.
 
 - Główna: wyszarzone Dodaj dokument po prawej, szerokie Sprawy do załatwienia z jedną czerwoną liczbą; kliknięcie otwiera osobny ekran listy, nie akordeon. Zbędny tekst o dokumentach i sprawach usunięty. Zdrowie/kalendarz wracają na listę.
 - Usługi: 10 kolorowych sekcji/36 wskazanych pozycji, wspólny PhoneActionRow z QR. Ikony mają kolor sekcji; nowe usługi są makietą, karta zdrowia pozostaje czynna przy przypisaniu.
