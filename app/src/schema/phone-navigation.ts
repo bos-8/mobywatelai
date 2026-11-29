@@ -1,10 +1,13 @@
 import { DEMO_PERSONAS, DEFAULT_PERSONA_ID, type DemoDocumentKind, type DemoPersona, type DemoPersonaId } from "./demo-personas.ts";
 import { getEmergencyCard, getPublicEmergencyContact } from "./emergency-cards.ts";
 import type { QrMode } from "./qr.ts";
+import { isCommunicationItem, type CommunicationView, type CommunicationItemId } from "./phone-communications.ts";
 
 export type QrView = "start" | "scanner" | "manual" | "own";
 export type PhoneRoute = Readonly<{
   section: "documents" | "services" | "ai" | "more";
+  communicationView: CommunicationView | null;
+  communicationItem: CommunicationItemId | null;
   tasksOpen: boolean;
   documentKind: DemoDocumentKind | null;
   qrMode: QrMode | null;
@@ -12,7 +15,7 @@ export type PhoneRoute = Readonly<{
   qrView: QrView;
   qrOwnKind: DemoDocumentKind;
 }>;
-export const HOME_PHONE_ROUTE: PhoneRoute = Object.freeze({ section: "documents", tasksOpen: false, documentKind: null, qrMode: null, qrCardKind: null, qrView: "start", qrOwnKind: "identity" });
+export const HOME_PHONE_ROUTE: PhoneRoute = Object.freeze({ section: "documents", communicationView: null, communicationItem: null, tasksOpen: false, documentKind: null, qrMode: null, qrCardKind: null, qrView: "start", qrOwnKind: "identity" });
 const kinds = new Set<string>(DEMO_PERSONAS.flatMap(person => [...person.documents]));
 const isKind = (value: string | undefined): value is DemoDocumentKind => !!value && kinds.has(value);
 const qrModeFor = (kind: DemoDocumentKind): QrMode => kind === "identity" ? "identity" : kind === "medical" ? "emergency" : "document";
@@ -21,6 +24,9 @@ const qrModeFor = (kind: DemoDocumentKind): QrMode => kind === "identity" ? "ide
 export function parsePhonePath(segments: readonly string[]): PhoneRoute | null {
   const [page, item, kind, extra] = segments;
   if (!segments.length) return HOME_PHONE_ROUTE;
+  if ((page === "inbox" || page === "notifications") && (segments.length === 1 || (segments.length === 2 && isCommunicationItem(page, item)))) {
+    return { ...HOME_PHONE_ROUTE, communicationView: page, communicationItem: (item as CommunicationItemId | undefined) ?? null };
+  }
   if (segments.length === 1 && (page === "services" || page === "ai" || page === "more")) return { ...HOME_PHONE_ROUTE, section: page };
   if (segments.length === 1 && page === "tasks") return { ...HOME_PHONE_ROUTE, tasksOpen: true };
   if (page === "documents" && isKind(item) && (segments.length === 2 || (segments.length === 3 && kind === "qr"))) {
@@ -37,6 +43,7 @@ export function parsePhonePath(segments: readonly string[]): PhoneRoute | null {
 }
 
 export function phonePath(route: PhoneRoute): string {
+  if (route.communicationView) return `/${route.communicationView}${route.communicationItem ? `/${route.communicationItem}` : ""}`;
   if (route.qrMode === "scan") return route.qrView === "own" ? `/qr/show/${route.qrOwnKind}` : route.qrView === "scanner" ? "/qr/scan" : route.qrView === "manual" ? "/qr/manual" : "/qr";
   if (route.qrMode) return route.documentKind ? `/documents/${route.documentKind}/qr` : `/qr/document/${route.qrCardKind || (route.qrMode === "emergency" ? "medical" : "identity")}`;
   if (route.documentKind) return `/documents/${route.documentKind}`;
@@ -49,6 +56,7 @@ export function phonePersona(value: unknown): DemoPersona {
 }
 
 export function routeForPersona(route: PhoneRoute, persona: DemoPersona): PhoneRoute {
+  if (route.communicationView === "notifications" && route.communicationItem === "health" && !persona.documents.some(kind => kind === "medical")) return { ...route, communicationItem: null };
   const assigned = (kind: DemoDocumentKind) => persona.documents.some(item => item === kind);
   if ((route.documentKind && !assigned(route.documentKind)) || (route.qrCardKind && !assigned(route.qrCardKind))) return HOME_PHONE_ROUTE;
   if (route.qrMode === "scan" && route.qrView === "own") {

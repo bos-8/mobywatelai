@@ -3,7 +3,8 @@
 import { useId, useLayoutEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { HOME_PHONE_ROUTE, type PhoneRoute } from "@/schema/phone-navigation";
-import type { DemoDocumentKind, DemoPersona, DemoPersonaId } from "@/schema/demo-personas";
+import { getCommunications, type CommunicationView, type CommunicationItemId } from "@/schema/phone-communications";
+import type { DemoDocumentKind, DemoPersonaId } from "@/schema/demo-personas";
 import type { DocumentLayout } from "@/schema/document-layout";
 import type { CalendarTaskCategory } from "@/schema/calendar-tasks";
 import { PhoneHeader, type PhoneMenuProps } from "./phone/header";
@@ -18,15 +19,20 @@ import { PhoneBottomNav, type PhoneTab } from "./phone/bottom-nav";
 import { PhoneAssistant, PhoneServices } from "./phone/sections";
 import { PhoneCalendarDialog } from "./phone/calendar-dialog";
 import { PhoneMore } from "./phone/more";
+import { usePhoneNavigation } from "./phone/use-phone-navigation";
+import { PhoneCommunications } from "./phone/communications";
 import "./phone/phone-screen.css";
 
-export function PhoneScreen({ persona, route, onNavigate, onBack, locked, onUnlock, onSelectPersona, layout, onLayout, ...menu }: PhoneMenuProps & { persona: DemoPersona; route: PhoneRoute; onNavigate: (route: PhoneRoute) => void; onBack: (fallback: PhoneRoute) => void; locked: boolean; onUnlock: () => void; onSelectPersona: (id: DemoPersonaId) => void; layout: DocumentLayout; onLayout: (layout: DocumentLayout) => void }) {
+export function PhoneScreen({ locked, onUnlock, onSelectPersona, layout, onLayout, ...menu }: PhoneMenuProps & { locked: boolean; onUnlock: () => void; onSelectPersona: (id: DemoPersonaId) => void; layout: DocumentLayout; onLayout: (layout: DocumentLayout) => void }) {
   const t = useTranslations("home.phone");
+  const { persona, route, navigate: onNavigate, back: onBack } = usePhoneNavigation();
+  const [readIds, setReadIds] = useState<string[]>(() => route.communicationView && route.communicationItem ? [`${route.communicationView}:${route.communicationItem}`] : []);
+  const communicationOrigin = useRef<PhoneRoute>(HOME_PHONE_ROUTE);
   const [notice, setNotice] = useState<PhoneNoticeData | null>(null);
   const [calendarCategory, setCalendarCategory] = useState<CalendarTaskCategory | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [assistantSubmitted, setAssistantSubmitted] = useState(false);
-  const { tasksOpen, qrMode, qrCardKind, documentKind, section } = route;
+  const { tasksOpen, qrMode, qrCardKind, documentKind, section, communicationView, communicationItem } = route;
   const documentTitleId = useId();
   const documentTitle = documentKind === "protection" ? t("documentDetails.values.temporaryProtection")
     : documentKind === "driving" && persona.id === "A02" ? t("temporaryDriving") : documentKind ? t(`cards.${documentKind}`) : "";
@@ -42,6 +48,21 @@ export function PhoneScreen({ persona, route, onNavigate, onBack, locked, onUnlo
     if (target && target.getClientRects().length && !target.closest("[hidden], [inert]")) { target.focus({ preventScroll: true }); if (navigationScroll.current) target.scrollIntoView({ block: "center" }); navigationFocus.current = null; navigationScroll.current = false; }
   });
   const documentOrigin = useRef<"card" | "healthReminder" | "service" | "search">("card");
+  const openCommunication = (view: CommunicationView) => {
+    if (!communicationView) communicationOrigin.current = route;
+    scroll.current?.scrollTo({ top: 0 });
+    onNavigate({ ...HOME_PHONE_ROUTE, communicationView: view });
+  };
+  const closeCommunication = () => {
+    onNavigate(communicationItem ? { ...HOME_PHONE_ROUTE, communicationView } : communicationOrigin.current);
+    scroll.current?.scrollTo({ top: 0 });
+    navigationFocus.current = communicationItem ? `[data-communication-item="${communicationItem}"]` : communicationView === "inbox" ? "[data-phone-inbox]" : "[data-phone-notifications]";
+  };
+  const headerActions = {
+    onOpenCommunication: openCommunication,
+    unreadInbox: getCommunications("inbox", persona).some(item => !readIds.includes(`inbox:${item.id}`)),
+    unreadNotifications: getCommunications("notifications", persona).some(item => !readIds.includes(`notifications:${item.id}`)),
+  };
   const openDocument = (kind: DemoDocumentKind, origin: "card" | "healthReminder" | "service" | "search" = "card") => {
     documentOrigin.current = origin;
     scroll.current?.scrollTo({ top: 0 });
@@ -75,7 +96,7 @@ export function PhoneScreen({ persona, route, onNavigate, onBack, locked, onUnlo
   const selectTab = (tab: PhoneTab) => {
     if (tab === "ai") {
       navigationFocus.current = "[data-phone-prompt]";
-      if (section === "ai" && !documentKind && !qrMode && !tasksOpen) {
+      if (section === "ai" && !documentKind && !qrMode && !tasksOpen && !communicationView) {
         app.current?.querySelector<HTMLInputElement>("[data-phone-prompt]")?.focus({ preventScroll: true });
         navigationFocus.current = null;
       }
@@ -92,20 +113,37 @@ export function PhoneScreen({ persona, route, onNavigate, onBack, locked, onUnlo
 
   return <div ref={app} className="phone-app" data-phone-app data-phone-persona={persona.id} onKeyDown={event => {
     if (event.key === "Escape" && !event.defaultPrevented && !qrMode && !notice && !calendarCategory && !locked) {
-      if (documentKind) { event.preventDefault(); closeDocument(); }
+      if (communicationView) { event.preventDefault(); closeCommunication(); }
+      else if (documentKind) { event.preventDefault(); closeDocument(); }
       else if (tasksOpen) { event.preventDefault(); closeTasks(); }
     }
   }}>
     {locked ? <PhoneLockScreen {...menu} persona={persona} onUnlock={onUnlock} />
       : <div className="phone-app-content" inert={notice !== null || calendarCategory !== null}>
-      {qrMode ? <PhoneQrPanel onAction={show} onHome={() => selectTab("documents")} key={`${qrMode}:${route.qrView}:${route.qrOwnKind}:${qrCardKind}`} persona={persona} initialMode={qrMode} documentKind={qrCardKind || undefined} view={route.qrView} selectedOwnKind={route.qrOwnKind} onView={view => onNavigate({ ...route, qrView: view })} onSelectOwn={kind => onNavigate({ ...route, qrOwnKind: kind })} onClose={closeQr} /> : <>
-      <PhoneHeader {...menu} onAction={show}
+      {qrMode ? <PhoneQrPanel headerActions={headerActions} onHome={() => selectTab("documents")} key={`${qrMode}:${route.qrView}:${route.qrOwnKind}:${qrCardKind}`} persona={persona} initialMode={qrMode} documentKind={qrCardKind || undefined} view={route.qrView} selectedOwnKind={route.qrOwnKind} onView={view => onNavigate({ ...route, qrView: view })} onSelectOwn={kind => onNavigate({ ...route, qrOwnKind: kind })} onClose={closeQr} /> : <>
+      <PhoneHeader {...menu} headerActions={headerActions}
         persona={persona} onPersona={onSelectPersona} layout={layout} onLayout={onLayout} onHome={() => selectTab("documents")}
-        pageTitle={tasksOpen ? t("todoTitle") : section === "documents" ? t("documents") : section === "services" ? t("bottomNav.services") : section === "more" ? t("bottomNav.more") : t("unifiedSearch.title")}
-        onBack={!documentKind ? tasksOpen ? closeTasks : section !== "documents" ? () => onBack(HOME_PHONE_ROUTE) : undefined : undefined}
+        pageTitle={communicationView ? t(communicationView) : tasksOpen ? t("todoTitle") : section === "documents" ? t("documents") : section === "services" ? t("bottomNav.services") : section === "more" ? t("bottomNav.more") : t("unifiedSearch.title")}
+        onBack={communicationView ? closeCommunication : !documentKind ? tasksOpen ? closeTasks : section !== "documents" ? () => onBack(HOME_PHONE_ROUTE) : undefined : undefined}
         documentView={documentKind ? { kind: documentKind, title: documentTitle, titleId: documentTitleId, onBack: closeDocument } : undefined} />
       <div ref={scroll} className={`phone-app-scroll${documentKind ? " phone-app-scroll-details" : ""}`}>
-        {documentKind ? <PhoneDocumentDetails persona={persona} kind={documentKind} labelledBy={documentTitleId} onAction={show} onAsk={() => selectTab("ai")} onShowQr={kind => { qrOrigin.current = "details"; onNavigate({ ...route, qrCardKind: kind, qrMode: kind === "identity" ? "identity" : kind === "medical" ? "emergency" : "document" }); }} />
+        {communicationView ? <PhoneCommunications view={communicationView} itemId={communicationItem} persona={persona} readIds={readIds}
+          onOpen={id => {
+            setReadIds(current => [...new Set([...current, `${communicationView}:${id}`])]);
+            navigationFocus.current = "[data-communication-detail] h2";
+            scroll.current?.scrollTo({ top: 0 });
+            onNavigate({ ...HOME_PHONE_ROUTE, communicationView, communicationItem: id });
+          }}
+          onReadAll={() => setReadIds(current => [...new Set([...current, ...getCommunications(communicationView, persona).map(item => `${communicationView}:${item.id}`)])])}
+          onRelated={(id: CommunicationItemId) => {
+            if (id === "identity" || id === "health") openDocument(id === "identity" ? "identity" : "medical");
+            else if (id === "documents") onNavigate({ ...HOME_PHONE_ROUTE, tasksOpen: true });
+            else {
+              if (id !== "welcome") { navigationFocus.current = "[data-phone-service=reservePesel]"; navigationScroll.current = true; }
+              onNavigate({ ...HOME_PHONE_ROUTE, section: "services" });
+            }
+          }} />
+          : documentKind ? <PhoneDocumentDetails persona={persona} kind={documentKind} labelledBy={documentTitleId} onAction={show} onAsk={() => selectTab("ai")} onShowQr={kind => { qrOrigin.current = "details"; onNavigate({ ...route, qrCardKind: kind, qrMode: kind === "identity" ? "identity" : kind === "medical" ? "emergency" : "document" }); }} />
           : tasksOpen ? <PhoneReminders persona={persona} onSelect={show} onOpenHealth={() => openDocument("medical", "healthReminder")} onAddToCalendar={kind => {
             previousFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
             setCalendarCategory(kind);
@@ -122,8 +160,8 @@ export function PhoneScreen({ persona, route, onNavigate, onBack, locked, onUnlo
         </>}
       </div>
       </>}
-      <div hidden={section !== "ai" || documentKind !== null || qrMode !== null} className="phone-composer-slot"><PhoneComposer message={searchQuery} onChange={changeQuery} onSend={askAssistant} /></div>
-      <PhoneBottomNav active={qrMode === "scan" ? "qr" : section} onSelect={selectTab} />
+      <div hidden={section !== "ai" || documentKind !== null || qrMode !== null || communicationView !== null} className="phone-composer-slot"><PhoneComposer message={searchQuery} onChange={changeQuery} onSend={askAssistant} /></div>
+      <PhoneBottomNav active={communicationView ? null : qrMode === "scan" ? "qr" : section} onSelect={selectTab} />
     </div>}
     {notice && <PhoneNotice notice={notice} onClose={close} />}
     {calendarCategory && <PhoneCalendarDialog persona={persona} category={calendarCategory} onClose={() => {

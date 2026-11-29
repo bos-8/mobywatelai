@@ -5,6 +5,8 @@ tags: [qr, emergency, bielik, tools, consent, accessibility, reporting]
 
 # QR ratunkowy i Bielik z narzędziami
 
+[Scenariusze rozmów z LLM](0113-llm-conversation-scenarios.pl.md) rozwijają wymagania w 12 drzew decyzji, w tym stłuczkę, auto na torach, zagrożenia, status PESEL, oszustwa i pomoc z dokumentami. To specyfikacja przyszłego zachowania, nie podłączony model.
+
 ## Stan wykonania
 
 | Obszar | Stan |

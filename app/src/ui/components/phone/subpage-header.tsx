@@ -5,11 +5,11 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { ArrowLeft } from "react-bootstrap-icons";
 import { PhoneIconButton } from "./icon-button";
-import { PhoneHeaderActions } from "./header-actions";
+import { PhoneHeaderActions, type PhoneHeaderActionsProps } from "./header-actions";
 
 /** Uses the same shell and typography as the document and task headers. */
-export function PhoneSubpageHeader({ title, titleId, backLabel, backRef, onBack, onHome, onAction }: {
-  title: string; titleId: string; backLabel: string; backRef?: Ref<HTMLButtonElement>; onBack: () => void; onHome: () => void; onAction: (title: string) => void;
+export function PhoneSubpageHeader({ title, titleId, backLabel, backRef, onBack, onHome, headerActions }: {
+  title: string; titleId: string; backLabel: string; backRef?: Ref<HTMLButtonElement>; onBack: () => void; onHome: () => void; headerActions: PhoneHeaderActionsProps;
 }) {
   const t = useTranslations("home.phone");
   return <header className="phone-app-header phone-qr-header" data-page-header>
@@ -18,6 +18,6 @@ export function PhoneSubpageHeader({ title, titleId, backLabel, backRef, onBack,
     <PhoneIconButton ref={backRef} label={backLabel} className="phone-title-back" onClick={onBack}><ArrowLeft aria-hidden="true" /></PhoneIconButton>
     <h1 id={titleId} className="phone-app-page-title phone-app-document-title" data-phone-page-title>{title}</h1>
     </div>
-    <PhoneHeaderActions onAction={onAction} />
+    <PhoneHeaderActions {...headerActions} />
   </header>;
 }

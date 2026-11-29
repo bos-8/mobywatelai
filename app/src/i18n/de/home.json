@@ -283,6 +283,60 @@
       "vehicleLabel": "Personenkraftwagen",
       "scan": "Code scannen",
       "search": "Suchen",
+      "communications": {
+        "unreadCount": "Ungelesen: {count}",
+        "allRead": "Alle Nachrichten gelesen",
+        "markAllRead": "Alle als gelesen markieren",
+        "new": "Neu",
+        "inbox": {
+          "title": "Posteingang",
+          "welcome": {
+            "sender": "mObywatel",
+            "title": "Willkommen in der App",
+            "preview": "Dokumente und Dienste immer griffbereit.",
+            "body": "{name}, willkommen bei mObywatel.\n\nIn der App findest du deine Dokumente, Dienste und Aufgaben. Unter Dienste kannst du die verfügbaren Funktionen entdecken.",
+            "action": "Dienste öffnen"
+          },
+          "documents": {
+            "sender": "Deine Aufgaben",
+            "title": "Prüfe deine offenen Aufgaben",
+            "preview": "Erinnerungen und Fristen zu deinen Dokumenten ansehen.",
+            "body": "{name}, prüfe deine Aufgabenliste.\n\nDort findest du Erinnerungen zu Dokumenten und weitere Angelegenheiten, die Aufmerksamkeit erfordern. Ausgewählte Fristen kannst du auch zum Kalender hinzufügen.",
+            "action": "Aufgaben ansehen"
+          },
+          "security": {
+            "sender": "Sicherheit",
+            "title": "Schütze deine persönlichen Daten",
+            "preview": "Entdecke die Datenschutzdienste in der App.",
+            "body": "Gib Zugangscodes und Dokumentdaten nicht an Unbekannte weiter.\n\nWenn jemand eine dringende Überweisung verlangt oder sich als Angehöriger ausgibt, beende das Gespräch und kontaktiere die Person über eine dir bekannte Nummer.\n\nVerfügbare Funktionen findest du im Bereich Datenschutz.",
+            "action": "Datenschutz öffnen"
+          }
+        },
+        "notifications": {
+          "title": "Mitteilungen",
+          "identity": {
+            "sender": "Dokumente",
+            "title": "Dein mDowód ist griffbereit",
+            "preview": "Prüfe die Daten und den Status deines Dokuments.",
+            "body": "{name}, du kannst die Daten und den Status deines mDowód prüfen.\n\nÖffne das Dokument, um Details oder einen QR-Code anzuzeigen.",
+            "action": "mDowód öffnen"
+          },
+          "health": {
+            "sender": "Gesundheitskarte",
+            "title": "Prüfe deine Gesundheitskarte",
+            "preview": "Prüfe, ob deine Notfalldaten vollständig sind.",
+            "body": "Prüfe, ob die Angaben in deiner Gesundheitskarte vollständig sind.\n\nAchte auf Medikamente, Allergien, Erkrankungen und deine Kontaktperson für Notfälle. Die Karte zeigt, welche Angaben noch fehlen.",
+            "action": "Gesundheitskarte öffnen"
+          },
+          "safety": {
+            "sender": "Datenschutz",
+            "title": "Entdecke die Datenschutzfunktionen",
+            "preview": "Dienste für deine PESEL-Nummer und Dokumente ansehen.",
+            "body": "Im Bereich Datenschutz findest du Funktionen rund um deine PESEL-Nummer, deine Dokumente und Sicherheit im Internet.",
+            "action": "Datenschutzdienste ansehen"
+          }
+        }
+      },
       "inbox": "Posteingang",
       "notifications": "Benachrichtigungen",
       "reminders": "Zu erledigen",

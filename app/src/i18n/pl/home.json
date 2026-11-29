@@ -283,6 +283,60 @@
       "vehicleLabel": "Samochód osobowy",
       "scan": "Skanuj kod",
       "search": "Szukaj",
+      "communications": {
+        "unreadCount": "Nieprzeczytane: {count}",
+        "allRead": "Wszystkie wiadomości przeczytane",
+        "markAllRead": "Oznacz wszystkie jako przeczytane",
+        "new": "Nowe",
+        "inbox": {
+          "title": "Skrzynka odbiorcza",
+          "welcome": {
+            "sender": "mObywatel",
+            "title": "Witaj w aplikacji",
+            "preview": "Dokumenty i usługi masz zawsze pod ręką.",
+            "body": "{name}, witaj w mObywatelu.\n\nW aplikacji znajdziesz swoje dokumenty, usługi i sprawy do załatwienia. W zakładce Usługi sprawdzisz dostępne funkcje.",
+            "action": "Przejdź do usług"
+          },
+          "documents": {
+            "sender": "Twoje sprawy",
+            "title": "Sprawdź sprawy do załatwienia",
+            "preview": "Zobacz przypomnienia i terminy dotyczące Twoich dokumentów.",
+            "body": "{name}, sprawdź swoją listę spraw.\n\nZnajdziesz tam przypomnienia dotyczące dokumentów oraz inne sprawy wymagające uwagi. Możesz też dodać wybrane terminy do kalendarza.",
+            "action": "Zobacz swoje sprawy"
+          },
+          "security": {
+            "sender": "Bezpieczeństwo",
+            "title": "Zadbaj o bezpieczeństwo swoich danych",
+            "preview": "Poznaj usługi ochrony danych dostępne w aplikacji.",
+            "body": "Nie przekazuj kodów dostępu ani danych dokumentu nieznanym osobom.\n\nJeżeli ktoś prosi Cię o pilny przelew lub podaje się za bliską osobę, przerwij rozmowę i samodzielnie skontaktuj się z nią znanym numerem.\n\nUsługi ochrony danych znajdziesz w sekcji Ochrona danych.",
+            "action": "Przejdź do ochrony danych"
+          }
+        },
+        "notifications": {
+          "title": "Powiadomienia",
+          "identity": {
+            "sender": "Dokumenty",
+            "title": "Twój mDowód jest pod ręką",
+            "preview": "Sprawdź dane i status swojego dokumentu.",
+            "body": "{name}, możesz sprawdzić dane oraz status swojego mDowodu.\n\nOtwórz dokument, aby zobaczyć jego szczegóły lub wyświetlić kod QR.",
+            "action": "Otwórz mDowód"
+          },
+          "health": {
+            "sender": "Karta zdrowia",
+            "title": "Sprawdź swoją kartę zdrowia",
+            "preview": "Zadbaj o kompletność danych ratunkowych.",
+            "body": "Sprawdź, czy dane w Twojej karcie zdrowia są kompletne.\n\nZwróć uwagę na informacje o lekach, alergiach, chorobach i kontakcie do bliskiej osoby. W karcie zobaczysz, które dane wymagają uzupełnienia.",
+            "action": "Otwórz kartę zdrowia"
+          },
+          "safety": {
+            "sender": "Ochrona danych",
+            "title": "Poznaj narzędzia ochrony danych",
+            "preview": "Sprawdź dostępne usługi związane z PESEL-em i dokumentami.",
+            "body": "W sekcji Ochrona danych znajdziesz funkcje związane z ochroną numeru PESEL, dokumentów oraz bezpieczeństwem w sieci.",
+            "action": "Zobacz usługi ochrony danych"
+          }
+        }
+      },
       "inbox": "Skrzynka odbiorcza",
       "notifications": "Powiadomienia",
       "reminders": "Do załatwienia",

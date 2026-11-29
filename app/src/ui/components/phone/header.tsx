@@ -4,7 +4,7 @@ import { useLayoutEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { ArrowLeft } from "react-bootstrap-icons";
-import { PhoneHeaderActions } from "./header-actions";
+import { PhoneHeaderActions, type PhoneHeaderActionsProps } from "./header-actions";
 import type { DemoDocumentKind, DemoPersona, DemoPersonaId } from "@/schema/demo-personas";
 import type { DocumentLayout } from "@/schema/document-layout";
 import { PhoneIconButton } from "./icon-button";
@@ -14,8 +14,8 @@ export type PhoneMenuProps = { onOpenMenu: () => void; menuOpen: boolean; menuId
 
 type DocumentHeader = { kind: DemoDocumentKind; title: string; titleId: string; onBack: () => void };
 
-export function PhoneHeader({ onOpenMenu, onAction, documentView, pageTitle, layout, onLayout, persona, onPersona, onHome, onBack }: PhoneMenuProps & {
-  onAction: (title: string) => void; documentView?: DocumentHeader; pageTitle: string;
+export function PhoneHeader({ onOpenMenu, headerActions, documentView, pageTitle, layout, onLayout, persona, onPersona, onHome, onBack }: PhoneMenuProps & {
+  headerActions: PhoneHeaderActionsProps; documentView?: DocumentHeader; pageTitle: string;
   onBack?: () => void;
   layout: DocumentLayout; onLayout: (layout: DocumentLayout) => void; persona: DemoPersona; onPersona: (id: DemoPersonaId) => void; onHome: () => void;
 }) {
@@ -32,6 +32,6 @@ export function PhoneHeader({ onOpenMenu, onAction, documentView, pageTitle, lay
     {documentView && <h1 ref={heading} id={documentView.titleId} className="phone-app-document-title" data-phone-document-title tabIndex={-1} title={documentView.title}>{documentView.title}</h1>}
     {!documentView && (pageTitle === t("documents") ? <DocumentLayoutSelector layout={layout} onLayout={onLayout} persona={persona} onPersona={onPersona} onOpenMenu={onOpenMenu} /> : <h1 ref={heading} className="phone-app-page-title" data-phone-page-title tabIndex={onBack ? -1 : undefined}>{pageTitle}</h1>)}
     </div>
-    <PhoneHeaderActions onAction={onAction} />
+    <PhoneHeaderActions {...headerActions} />
   </header>;
 }

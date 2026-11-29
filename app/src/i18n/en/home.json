@@ -283,6 +283,60 @@
       "vehicleLabel": "Passenger car",
       "scan": "Scan code",
       "search": "Search",
+      "communications": {
+        "unreadCount": "Unread: {count}",
+        "allRead": "All messages read",
+        "markAllRead": "Mark all as read",
+        "new": "New",
+        "inbox": {
+          "title": "Inbox",
+          "welcome": {
+            "sender": "mObywatel",
+            "title": "Welcome to the app",
+            "preview": "Keep documents and services within reach.",
+            "body": "{name}, welcome to mObywatel.\n\nYour documents, services and things to do are available in the app. Open Services to explore available features.",
+            "action": "Open services"
+          },
+          "documents": {
+            "sender": "Your tasks",
+            "title": "Check your things to do",
+            "preview": "View reminders and deadlines for your documents.",
+            "body": "{name}, check your list of things to do.\n\nIt includes document reminders and other matters requiring attention. You can also add selected deadlines to your calendar.",
+            "action": "View your tasks"
+          },
+          "security": {
+            "sender": "Security",
+            "title": "Keep your personal data safe",
+            "preview": "Explore the data protection services in the app.",
+            "body": "Do not share access codes or document details with strangers.\n\nIf someone requests an urgent transfer or claims to be a relative, end the conversation and contact that person using a number you already know.\n\nFind available tools in the Data protection section.",
+            "action": "Open data protection"
+          }
+        },
+        "notifications": {
+          "title": "Notifications",
+          "identity": {
+            "sender": "Documents",
+            "title": "Your mDowód is within reach",
+            "preview": "Check your document details and status.",
+            "body": "{name}, you can check the details and status of your mDowód.\n\nOpen the document to view its details or display a QR code.",
+            "action": "Open mDowód"
+          },
+          "health": {
+            "sender": "Health card",
+            "title": "Check your health card",
+            "preview": "Review the completeness of emergency information.",
+            "body": "Check that your health card information is complete.\n\nReview medicines, allergies, conditions and your emergency contact. The card shows which details need completing.",
+            "action": "Open health card"
+          },
+          "safety": {
+            "sender": "Data protection",
+            "title": "Explore data protection tools",
+            "preview": "Find services for your PESEL number and documents.",
+            "body": "The Data protection section contains services relating to your PESEL number, documents and online safety.",
+            "action": "View data protection services"
+          }
+        }
+      },
       "inbox": "Inbox",
       "notifications": "Notifications",
       "reminders": "To do",

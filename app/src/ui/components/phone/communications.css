@@ -1,0 +1,22 @@
+.phone-communications { padding: 16px; color: var(--phone-ink); }
+.phone-communications-summary { display: grid; gap: 8px; margin-bottom: 16px; }
+.phone-communications-summary p { margin: 0; color: var(--phone-muted); font-size: 13px; }
+.phone-communications-summary button { display: flex; align-items: center; justify-self: end; gap: 6px; min-height: 44px; border: 0; border-radius: 10px; padding: 8px; background: transparent; color: var(--phone-ink); font: inherit; font-size: 13px; cursor: pointer; }
+.phone-communications-summary button:disabled { color: var(--phone-muted); cursor: default; }
+.phone-communications-summary button:focus-visible { outline: 2px solid var(--phone-ink); }
+.phone-communications-list { display: grid; gap: 10px; }
+.phone-communications .phone-action-row { align-items: flex-start; padding: 14px 12px; gap: 10px; }
+.phone-communications .phone-action-label { display: grid; gap: 6px; }
+.phone-message-meta { display: grid; gap: 2px; color: var(--phone-muted); font-size: 11px; line-height: 1.4; }
+.phone-message-meta > span { font-weight: 600; }
+.phone-communications .phone-action-label > strong { font-size: 14px; line-height: 1.4; }
+.phone-message-preview { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; color: var(--phone-muted); font-size: 12px; line-height: 1.5; }
+.phone-message-unread { display: inline-block; margin-inline-start: 6px; border: 1px solid currentColor; border-radius: 4px; padding: 1px 4px; color: var(--phone-red); font-size: 10px; font-weight: 700; }
+.phone-message-sender { display: flex; gap: 12px; align-items: center; padding-bottom: 16px; border-bottom: 1px solid var(--phone-line); }
+.phone-message-sender > span { display: grid; place-items: center; width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px; background: var(--phone-surface); }
+.phone-message-sender svg { width: 24px; height: 24px; }
+.phone-message-sender > div { display: grid; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
+.phone-message-sender strong { font-size: 14px; }
+.phone-message-sender time { color: var(--phone-muted); font-size: 12px; }
+.phone-message h2 { font-size: 20px; line-height: 1.35; margin: 20px 0 12px; overflow-wrap: anywhere; }
+.phone-message p { margin: 0 0 24px; font-size: 14px; line-height: 1.7; white-space: pre-line; overflow-wrap: anywhere; }

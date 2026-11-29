@@ -18,10 +18,10 @@ test("every assigned card and QR URL round-trips without embedding personal data
 });
 
 test("only known navigation screens and exact path shapes are accepted", () => {
-  for (const path of ["", "/services", "/tasks", "/ai", "/more", "/qr", "/qr/scan", "/qr/manual"]) {
+  for (const path of ["", "/services", "/tasks", "/ai", "/more", "/qr", "/qr/scan", "/qr/manual", "/inbox", "/notifications", "/inbox/welcome", "/inbox/documents", "/inbox/security", "/notifications/identity", "/notifications/health", "/notifications/safety"]) {
     assert.equal(phonePath(parsePhonePath(path.split("/").filter(Boolean))), path);
   }
-  for (const path of ["/unknown", "/documents", "/documents/toString", "/qr/show", "/qr/manual/identity", "/qr/show/identity/extra", "/services/extra", "/documents/identity/qr/extra"]) {
+  for (const path of ["/unknown", "/documents", "/documents/toString", "/qr/show", "/qr/manual/identity", "/qr/show/identity/extra", "/services/extra", "/documents/identity/qr/extra", "/inbox/unknown", "/notifications/welcome", "/inbox/identity", "/notifications/health/extra", "/inbox/__proto__"]) {
     assert.equal(parsePhonePath(path.split("/").filter(Boolean)), null, path);
   }
 });
@@ -29,6 +29,8 @@ test("only known navigation screens and exact path shapes are accepted", () => {
 test("unknown personas fall back safely and incompatible document views reset", () => {
   for (const value of [null, "unknown", "__proto__", "a04", "A04<script>"]) assert.equal(phonePersona(value).id, "A04");
   const person = phonePersona("A02");
+  assert.equal(phonePath(routeForPersona(parsePhonePath(["notifications", "health"]), person)), "/notifications");
+  assert.equal(phonePath(routeForPersona(parsePhonePath(["notifications", "health"]), phonePersona("A04"))), "/notifications/health");
   assert.equal(routeForPersona(parsePhonePath(["documents", "medical"]), person), HOME_PHONE_ROUTE);
   assert.equal(phonePath(routeForPersona(parsePhonePath(["qr", "show", "medical"]), person)), "/qr/show/identity");
   assert.equal(phonePath(routeForPersona(parsePhonePath(["qr", "show", "medical"]), phonePersona("A17"))), "/qr/show/identity");

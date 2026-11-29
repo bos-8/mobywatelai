@@ -10,7 +10,7 @@ const items = [
   { id: "qr", icon: QrCodeScan }, { id: "ai", icon: SearchAssistantIcon }, { id: "more", icon: ThreeDots },
 ] as const;
 
-export function PhoneBottomNav({ active, onSelect }: { active: PhoneTab; onSelect: (tab: PhoneTab) => void }) {
+export function PhoneBottomNav({ active, onSelect }: { active: PhoneTab | null; onSelect: (tab: PhoneTab) => void }) {
   const t = useTranslations("home.phone.bottomNav");
   return <nav className="phone-bottom-nav" aria-label={t("label")} data-phone-bottom-nav>
     {items.map(({ id, icon: Icon }) => <button key={id} type="button" data-phone-tab={id}

@@ -31,7 +31,7 @@ export function HomeWorkspace({ languageCookieName }: { languageCookieName: stri
   const [overlayOpen, setOverlayOpen] = useState(false);
   const [widthPercent, setWidthPercent] = useState(50);
   const [resizing, setResizing] = useState(false);
-  const { persona, route, navigate, back } = usePhoneNavigation();
+  const { persona, route, navigate } = usePhoneNavigation();
   const [phoneLocked, setPhoneLocked] = useState(false);
   const [homeRevision, setHomeRevision] = useState(0);
   const [documentLayout, setDocumentLayout] = useState<DocumentLayout>("stack");
@@ -98,7 +98,7 @@ export function HomeWorkspace({ languageCookieName }: { languageCookieName: stri
       <PhonePreview locked={phoneLocked} onToggleLock={togglePhoneLock} onHome={() => {
         navigate(HOME_PHONE_ROUTE); setHomeRevision(value => value + 1);
         requestAnimationFrame(() => workspace.current?.querySelector<HTMLElement>("[data-phone-document=identity], [data-lock-emergency]")?.focus({ preventScroll: true }));
-      }}><PhoneScreen key={`${persona.id}:${phoneLocked}:${homeRevision}`} persona={persona} route={route} onNavigate={navigate} onBack={back} locked={phoneLocked} onUnlock={unlockPhone} onSelectPersona={selectPersona} layout={documentLayout} onLayout={setDocumentLayout} onOpenMenu={openOverlay} menuOpen={overlayOpen} menuId={`${id}-overlay`} /></PhonePreview>
+      }}><PhoneScreen key={`${persona.id}:${phoneLocked}:${homeRevision}`} locked={phoneLocked} onUnlock={unlockPhone} onSelectPersona={selectPersona} layout={documentLayout} onLayout={setDocumentLayout} onOpenMenu={openOverlay} menuOpen={overlayOpen} menuId={`${id}-overlay`} /></PhonePreview>
     </div>
     <div className="workspace-sidebar">
       <div className="workspace-rail">

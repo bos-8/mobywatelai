@@ -1,10 +1,12 @@
 ---
 file: .ai/router.md
 brief: "Repository memory router."
-updated: 2026-11-29T19:51:52+01:00
+updated: 2026-11-29T21:00:26+01:00
 ---
 
 # Repository memory
+
+- [Aktualny stan: wspólne AI/wyszukiwanie, poczta, powiadomienia i 12 scenariuszy LLM](./memories/2026-11-29/20261129-210026-b9014a2e-inbox-notifications-llm-scenarios.md)
 
 - [Aktualny stan: godło, tytuł z dropdownem/cofaniem i trzy prawe ikony](./memories/2026-11-29/20261129-195152-8f3a910c-unified-phone-header.md)
 
@@ -37,7 +39,7 @@ updated: 2026-11-29T19:51:52+01:00
 ## TODO
 
 - Wybrać pierwszy proces, reset i retencję sesji oraz sposób wyboru Qwen/Bielik. Dane bazowe są już uzgodnione jako wspólne, stałe mocki: D-33 w [założeniach](../docs/0101-assumptions.pl.md).
-- Zachować niezatwierdzone zmiany ekranu spraw, usług, grafik kart, blokady i wyboru dokumentu QR. Ostatnia publikacja to `b79272d` po scaleniu Google Calendar; przy tym zapisie lokalne main/origin/main wskazują ten sam commit (bez nowego fetch). Nie wykonano teraz nowego commita ani pusha.
+- Zachować niezatwierdzone zmiany poprawki route, poczty/powiadomień i dokumentacji scenariuszy LLM. Lokalny HEAD przy ostatnim zapisie: `c8809cc`; nie wykonano teraz commita, fetch ani pusha. Stan zdalny nie był ponownie weryfikowany.
 - Użytkownik potwierdził HTTPS z telefonu. Nadal otwarte są fizyczny aparat Android/iOS, zimny start workera po jednostkowym timeoutcie produkcyjnego smoke oraz pełny audyt dostępności; kamera w Edge była testowym MediaStream z canvas.
 
 - Odróżniać działający skaner publicznych fixture od prawdziwej autoryzacji lekarza, systemowej blokady i bezpiecznej wymiany backendowej: [QR i Bielik](../docs/0112-qr-emergency-bielik-tools.pl.md).
@@ -47,13 +49,14 @@ updated: 2026-11-29T19:51:52+01:00
 - Niezależny Harness przez Terraform, później integracja i pełny proces aplikacji, lokalne QA Docker oraz deploy na Lightsail — według zależności istniejącego backlogu.
 
 - Bielik z wąskimi narzędziami: pomoc seniorom, PESEL/utrata dowodu, oszustwa, zmiana motywu po zgodzie i przygotowanie zgłoszeń; rzeczywiste wywołania LLM i służb pozostają do wdrożenia. [Zakres D-45–D-50](../docs/0112-qr-emergency-bielik-tools.pl.md).
+- Kanoniczne [12 scenariuszy rozmów LLM](../docs/0113-llm-conversation-scenarios.pl.md) zawierają rozgałęzienia, przykłady i odbiór. Wdrożenie dopiero w kolejnym etapie; dokumentacja nie zamyka zadań implementacyjnych. Instrukcje pilnej pomocy i kontakt alarmowy muszą działać bez modelu.
 
 ## Project direction
 
 - Routing telefonu jest już oparty o URL: prefiks języka, `?persona=Axx`, szczegóły dokumentów, usługi, sprawy, AI i etapy QR. Wspólny layout `(phone)` zachowuje workspace podczas przejść standardowym routerem Next.js; odświeżanie, historia i zmiana języka odtwarzają osobę i ekran. Ten stan zastępuje wcześniejsze opisy wyłącznie lokalnej nawigacji. [Kontrakt i testy](./memories/2026-11-29/20261129-014043-7c94a6e1-document-details-url-navigation.md).
 - Szczegóły kart mają osobny status, tabelkę pól i cztery okrągłe akcje. Pokaż/Ukryj dane odsłania kompaktowe pola obok zdjęcia w stałym formacie 358:234; nie wolno powiększać karty. Pełne dane są poniżej. Ważność wynika z fixture; zdrowie pokazuje kompletność/deklarację. Niepodłączone akcje nadal są makietą.
-- Po odczycie QR skaner znika, pojawiają się dane subject i dolny Zeskanuj ponownie. Persona czytającego i ograniczenia zdrowia pozostają bez zmian. Dolne Więcej prowadzi do /more z trzema sekcjami, 15 pozycjami i czerwonym wylogowaniem. Akcje Więcej i trzy prawe ikony nagłówka są makietą. [Szczegóły kart/QR/Więcej](./memories/2026-11-29/20261129-193654-b27c6e40-fixed-cards-qr-more-demo.md).
-- Wiążący nagłówek: godło jako pierwsze → tytuł z dropdownem na głównej lub strzałką Cofnij przy tytule na podstronach → lupka → koperta → dzwonek. Obowiązuje także we wszystkich ekranach QR. Panel projektu otwiera się z dropdownu tytułu, bez dodatkowego hamburgera w nagłówku. [Aktualna implementacja i 99 sprawdzonych wariantów](./memories/2026-11-29/20261129-195152-8f3a910c-unified-phone-header.md).
+- Po odczycie QR skaner znika, pojawiają się dane subject i dolny Zeskanuj ponownie. Persona czytającego i ograniczenia zdrowia pozostają bez zmian. Dolne Więcej prowadzi do /more z trzema sekcjami, 15 pozycjami i czerwonym wylogowaniem. Akcje Więcej nadal są makietą; koperta i dzwonek otwierają już podstrony poczty i powiadomień. [Bieżący kontrakt](./memories/2026-11-29/20261129-210026-b9014a2e-inbox-notifications-llm-scenarios.md).
+- Wiążący nagłówek: godło → tytuł z dropdownem na głównej / Cofnij przy tytule na podstronach → koperta → dzwonek; także w QR. Lupka usunięta z góry. AI/wyszukiwanie współdzielą dolną zakładkę AI ze statyczną ikoną chmurki i lupy. Panel projektu otwiera się z dropdownu tytułu, bez dodatkowego hamburgera. [Aktualna implementacja](./memories/2026-11-29/20261129-210026-b9014a2e-inbox-notifications-llm-scenarios.md).
 
 - Główna: wyszarzone Dodaj dokument po prawej, szerokie Sprawy do załatwienia z jedną czerwoną liczbą; kliknięcie otwiera osobny ekran listy, nie akordeon. Zbędny tekst o dokumentach i sprawach usunięty. Zdrowie/kalendarz wracają na listę.
 - Usługi: 10 kolorowych sekcji/36 wskazanych pozycji, wspólny PhoneActionRow z QR. Ikony mają kolor sekcji; nowe usługi są makietą, karta zdrowia pozostaje czynna przy przypisaniu.
