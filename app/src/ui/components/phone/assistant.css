@@ -13,3 +13,48 @@
 .phone-assistant-tool > div { display: flex; flex-wrap: wrap; gap: 8px; }
 .phone-assistant-tool button { flex: 1; min-height: 44px; border: 1px solid var(--phone-line); border-radius: 10px; padding: 8px 12px; background: var(--phone-bg); color: var(--phone-ink); font: inherit; cursor: pointer; }
 .phone-unified-search button:focus-visible { outline: 2px solid var(--phone-red); outline-offset: 2px; }
+.phone-assistant-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.phone-assistant-reset { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 12px; background: var(--phone-surface); color: var(--phone-ink); cursor: pointer; }
+.phone-assistant-messages { display: grid; gap: 12px; }
+.phone-assistant-message { max-width: 95%; padding: 12px 14px; border: 1px solid var(--phone-line); border-radius: 16px 16px 16px 4px; background: var(--phone-surface); color: var(--phone-ink); overflow-wrap: anywhere; }
+.phone-assistant-message[data-role="user"] { margin-left: auto; border-radius: 16px 16px 4px 16px; background: var(--phone-bg); }
+.phone-assistant-message > span { color: var(--phone-muted); font-size: 11px; font-weight: 600; }
+.phone-assistant-message > p, .phone-assistant-safety p { margin: 5px 0 0; font-size: 14px; line-height: 1.55; white-space: pre-wrap; }
+.phone-assistant-thinking { color: var(--phone-muted); font-size: 13px; }
+.phone-assistant-tool p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.phone-assistant-safety { margin-top: 16px; border: 2px solid var(--phone-red); border-radius: 14px; padding: 14px; background: var(--phone-surface); color: var(--phone-ink); }
+.phone-assistant-safety h3 { margin-top: 0; }
+.phone-assistant-safety a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; margin-top: 12px; border-radius: 10px; background: var(--phone-red); color: white; text-decoration: none; font-weight: 700; }
+.phone-assistant-error { margin-block: 12px; padding: 12px; border: 1px solid var(--phone-red); border-radius: 12px; font-size: 14px; }
+.phone-assistant-error button { min-height: 44px; padding: 8px 12px; border: 1px solid var(--phone-line); border-radius: 10px; color: var(--phone-ink); background: var(--phone-surface); cursor: pointer; }
+.phone-unified-search button:disabled { opacity: .55; cursor: default; }
+/* Compact chat keeps browsing controls above the conversation only on entry. */
+.phone-section-page.phone-unified-search { padding: 10px 12px; }
+.phone-assistant-answer { border-top: 0; margin-top: 4px; }
+.phone-assistant-heading h2 { margin: 4px 0 10px; font-size: 14px; }
+.phone-assistant-messages { gap: 10px; }
+.phone-assistant-entry { max-width: 94%; animation: phone-message-in 180ms ease-out; }
+.phone-assistant-entry[data-role="user"] { margin-left: auto; }
+.phone-assistant-meta { display: flex; gap: 8px; align-items: baseline; margin: 0 4px 4px; color: var(--phone-muted); font-size: 10px; }
+.phone-assistant-entry[data-role="user"] .phone-assistant-meta { justify-content: flex-end; }
+.phone-assistant-message { max-width: none; padding: 9px 11px; }
+.phone-assistant-message > p { margin: 0; line-height: 1.45; }
+.phone-assistant-message > p[data-streaming="true"]::after { content: ""; display: inline-block; width: 2px; height: 1em; margin-left: 3px; vertical-align: -.12em; background: currentColor; animation: phone-stream-caret 1s step-end infinite; }
+@keyframes phone-stream-caret { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .phone-assistant-message > p[data-streaming="true"]::after { animation: none; } }
+.phone-assistant-choices { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.phone-assistant-choices button { min-height: 44px; padding: 8px 14px; border: 1px solid var(--phone-line); border-radius: 20px; color: var(--phone-ink); background: var(--phone-surface); font: inherit; font-size: 13px; cursor: pointer; }
+[data-chat-search] { display: grid; gap: 6px; }
+@keyframes phone-message-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .phone-assistant-entry { animation: none; } }
+.phone-assistant-safety { position: sticky; top: 0; z-index: 3; margin: 6px 0 12px; padding: 8px 10px; border-width: 1px; border-left-width: 4px; box-shadow: 0 3px 12px #0002; }
+.phone-safety-bar { display: flex; align-items: center; gap: 8px; }
+.phone-safety-toggle { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; min-height: 44px; padding: 0; background: none; border: 0; color: var(--phone-ink); font: inherit; font-size: 13px; font-weight: 700; text-align: left; cursor: pointer; }
+.phone-safety-toggle > svg { flex-shrink: 0; width: 17px; height: 17px; }
+.phone-safety-toggle > svg:last-child { margin-left: auto; width: 12px; }
+.phone-assistant-safety .phone-safety-bar a { flex-shrink: 0; min-width: 68px; min-height: 44px; margin: 0; padding: 0 10px; font-size: 14px; }
+.phone-safety-details { display: grid; grid-template-rows: 1fr; opacity: 1; transition: grid-template-rows 220ms ease, opacity 160ms ease; }
+.phone-safety-details > div { overflow: hidden; min-height: 0; }
+.phone-safety-details p { margin: 6px 0 4px; font-size: 12px; line-height: 1.5; }
+.phone-assistant-safety[data-compact="true"] .phone-safety-details { grid-template-rows: 0fr; opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .phone-safety-details { transition: none; } }

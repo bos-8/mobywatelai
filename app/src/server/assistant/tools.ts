@@ -1,0 +1,88 @@
+import "server-only";
+import { randomUUID } from "node:crypto";
+import { isRecord, type AssistantActionKind, type AssistantPreferences } from "../../schema/assistant.ts";
+import { DEMO_REFERENCE_DATE, getDemoPersona } from "../../schema/demo-personas.ts";
+import { getDemoIdentityDocument } from "../../schema/demo-documents.ts";
+import { getDemoDocumentDetails } from "../../schema/demo-document-details.ts";
+import { PESEL_RESERVATIONS } from "../../schema/demo-citizen-check.ts";
+import { getEmergencyCard, getMissingHealthFields } from "../../schema/emergency-cards.ts";
+import { getCalendarTasks } from "../../schema/calendar-tasks.ts";
+import { AssistantError, type Conversation, type PendingAction } from "./store.ts";
+
+export type ToolCall = { name: string; id: string; input: unknown };
+export type ToolOutcome = { result: Record<string, unknown>; pending?: PendingAction };
+const reportCategories = ["crossing_fault", "road_hazard", "environment", "fraud", "collision", "animal", "letter"];
+function proposal(conversation: Conversation, call: ToolCall, kind: AssistantActionKind, summary: string,
+  result: Record<string, unknown>, preferences?: Partial<AssistantPreferences>): ToolOutcome {
+  const action = { id: randomUUID(), kind, summary, expiresAt: Date.now() + 5 * 60_000, ...(preferences ? { preferences } : {}) };
+  const pending = { action, toolUseId: call.id, result };
+  conversation.pending = pending; conversation.state.pending = action;
+  return { result: { status: "awaiting_ui_confirmation" }, pending };
+}
+export function executeTool(conversation: Conversation, call: ToolCall): ToolOutcome {
+  const args = call.input;
+  if (!isRecord(args)) return { result: { error: "invalid_tool_arguments" } };
+  const persona = getDemoPersona(conversation.personaId);
+  const status = PESEL_RESERVATIONS[persona.id];
+  const noArgs = ["read_pesel_reservation_status", "prepare_pesel_reservation", "read_my_documents", "read_citizen_check", "read_health_card", "prepare_document_restriction"];
+  if (noArgs.includes(call.name) && Object.keys(args).length) return { result: { error: "unexpected_tool_arguments" } };
+  switch (call.name) {
+    case "search_app": {
+      if (Object.keys(args).join(',') !== 'query' || typeof args.query !== 'string' || !args.query.trim() || args.query.length > 100) return { result: { error: 'invalid_search' } };
+      conversation.state.messages.push({id: randomUUID(), role: 'assistant', text: '', createdAt: Date.now(), searchQuery: args.query.trim()});
+      return { result: { status: 'results_displayed_in_ui', query: args.query } };
+    }
+    case "offer_choices": {
+      if (Object.keys(args).sort().join(',') !== 'options,question' || typeof args.question !== 'string' || !args.question.trim() || args.question.length > 300 || !Array.isArray(args.options) || args.options.length < 2 || args.options.length > 4 || args.options.some(option => typeof option !== 'string' || !option.trim() || option.length > 100) || new Set(args.options).size !== args.options.length) return { result: { error: 'invalid_choices' } };
+      conversation.state.messages.push({ id: randomUUID(), role: 'assistant', text: args.question, createdAt: Date.now(), choices: args.options as string[] });
+      return { result: { status: 'question_displayed_wait_for_user', question: args.question } };
+    }
+    case "read_pesel_reservation_status":
+      conversation.statusRead = true;
+      return { result: { reserved: status, canPrepare: persona.age >= 18 && status === false, source: "fixture", checkedAt: DEMO_REFERENCE_DATE } };
+    case "read_my_documents": return { result: { source: "fixture", owner: persona.name, referenceDate: DEMO_REFERENCE_DATE,
+      documents: persona.documents.map(kind => ({ kind, ...(kind === "identity" ? getDemoIdentityDocument(persona.id) : kind === "medical" ? { available: true } : getDemoDocumentDetails(persona.id, kind)) })) } };
+    case "read_health_card": return { result: { source: "fixture", card: getEmergencyCard(persona.id), diagnosticAdvice: false } };
+    case "read_citizen_check": return { result: { source: "fixture", reserved: status, referenceDate: DEMO_REFERENCE_DATE,
+      deadlines: [...getCalendarTasks(persona.id, "document"), ...getCalendarTasks(persona.id, "vehicle")],
+      missingHealthFields: getMissingHealthFields(getEmergencyCard(persona.id)) } };
+    case "prepare_pesel_reservation":
+      if (!conversation.statusRead || status !== false || persona.age < 18) return { result: { error: "read_status_first_or_action_unavailable", reserved: status } };
+      return proposal(conversation, call, "reservePesel", persona.name, { operation: "pesel_reservation", source: "fixture", registryChanged: false, externalDelivery: false });
+    case "prepare_document_restriction":
+      if (persona.age < 18) return { result: { error: "guardian_required" } };
+      return proposal(conversation, call, "reserveDocument", `${persona.name} · ${getDemoIdentityDocument(persona.id)?.number}`, { operation: "document_restriction", source: "fixture", registryChanged: false, externalDelivery: false });
+    case "prepare_preferences": {
+      if (!Object.keys(args).length || Object.keys(args).some(key => key !== "theme" && key !== "contrast") ||
+        (args.theme !== undefined && !["dark", "light", "system"].includes(String(args.theme))) ||
+        (args.contrast !== undefined && !["normal", "high"].includes(String(args.contrast)))) return { result: { error: "invalid_preferences" } };
+      const preferences = args as Partial<AssistantPreferences>;
+      return proposal(conversation, call, "preferences", "", { operation: "preferences" }, preferences);
+    }
+    case "prepare_report": {
+      if (Object.keys(args).some(key => !["category", "description", "location", "crossingNumber", "immediateDanger", "injured", "safeLocation"].includes(key)) ||
+        !reportCategories.includes(String(args.category)) || typeof args.description !== "string" || !args.description.trim() || args.description.length > 1000 ||
+        typeof args.immediateDanger !== "boolean" || (args.location !== undefined && (typeof args.location !== "string" || args.location.length > 200)) ||
+        (args.crossingNumber !== undefined && (typeof args.crossingNumber !== "string" || !/^\d{9}$/.test(args.crossingNumber))) ||
+        (args.injured !== undefined && typeof args.injured !== "boolean") || (args.safeLocation !== undefined && typeof args.safeLocation !== "boolean")) return { result: { error: "invalid_report" } };
+      if (args.immediateDanger || args.injured === true) return { result: { error: "emergency_stop_formalities", emergencyNumber: "112", externalDelivery: false } };
+      if (args.category === "collision" && (args.injured !== false || args.safeLocation !== true)) return { result: { error: "check_injuries_and_safety_first" } };
+      return proposal(conversation, call, "reportDraft", [args.description, args.location, args.crossingNumber].filter(Boolean).join("\n"),
+        { operation: "report_draft", category: args.category, description: args.description, location: args.location ?? null,
+          crossingNumber: args.crossingNumber ?? null, externalDelivery: false, signedByOtherParty: false });
+    }
+    default: return { result: { error: "unknown_tool" } };
+  }
+}
+export function confirmAction(conversation: Conversation, operationId: string, accepted: boolean): { callId: string; result: Record<string, unknown> } {
+  const pending = conversation.pending;
+  if (!pending || pending.action.id !== operationId) throw new AssistantError("invalid_confirmation", 409);
+  const expired = pending.action.expiresAt < Date.now();
+  const confirmed = accepted && !expired;
+  const receipt = { id: pending.action.id, kind: pending.action.kind, accepted: confirmed, summary: pending.action.summary,
+    ...(confirmed && pending.action.preferences ? { preferences: pending.action.preferences } : {}) };
+  conversation.state.receipts.push(receipt);
+  if (receipt.preferences) conversation.preferences = { ...conversation.preferences, ...receipt.preferences };
+  conversation.state.pending = null; conversation.pending = null;
+  return { callId: pending.toolUseId, result: { ...pending.result, status: expired ? "expired" : confirmed ? "confirmed" : "cancelled", operationId } };
+}

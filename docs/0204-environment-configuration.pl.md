@@ -13,7 +13,7 @@ Zachowano układ sekcji `# ===[GENERAL]...`, podsekcji `# ---[RUNTIME]...`, angi
 
 Przeniesiono potrzebne części GENERAL, UI PREFERENCES, TLS/SSL, APPLICATION, LOGGING, PROXY, WEB - NEXT.JS i LIMITS. Dodano HARNESS / AGENTCORE oraz SESSION ISOLATION. Konfiguracja PostgreSQL, Keycloak, S3, kolejek i workerów pozostaje poza zakresem tej aplikacji, dopóki nie zostaną wybrane jako jej rzeczywiste zależności.
 
-Next.js i launcher DEV już istnieją: odczytują nazwę aplikacji oraz port i ścieżki TLS. Pozostałe pola są kontraktem do przyszłej implementacji. Nie istnieje jeszcze Compose, sesje, limity proxy ani klient Harness. Stan i polecenia opisuje [szkielet Next.js](0205-nextjs-bootstrap.pl.md).
+Next.js i launcher DEV już istnieją: odczytują nazwę aplikacji oraz port i ścieżki TLS. Pozostałe pola są kontraktem do przyszłej implementacji. Nie istnieje jeszcze Compose ani limity proxy. Klient Harness, sesje rozmów i lokalne limity API są już zaimplementowane: [integracja aplikacji](0212-llm-application-integration.pl.md). Stan i polecenia opisuje [szkielet Next.js](0205-nextjs-bootstrap.pl.md).
 
 ## Pliki i właściciele
 
@@ -67,20 +67,21 @@ Sam env nie zmienia protokołu serwera Next.js. Gotowy launcher DEV przekazuje o
 W `app/.env` i zestawach QA/PROD przygotowano ten sam serwerowy kontrakt:
 
 - `AWS_REGION=eu-central-1`;
-- `HARNESS_API_URL` i `HARNESS_ARN` — puste do czasu utworzenia wspólnej usługi;
+- `HARNESS_API_URL` i `HARNESS_ARN` — w prywatnych plikach uzupełnione z Terraform, w szablonach puste;
 - `HARNESS_ENDPOINT_NAME=DEFAULT`;
-- `HARNESS_MODEL_ID=qwen.qwen3-32b-v1:0`;
-- `HARNESS_API_TOKEN` — opcjonalny, pusty; tylko jeśli wybrany adapter API rzeczywiście go wymaga;
+- `HARNESS_MODEL_ID=qwen.qwen3-next-80b-a3b-instruct`;
+- `HARNESS_AUTH_MODE=oauth` oraz `HARNESS_OAUTH_TOKEN_URL`, `HARNESS_OAUTH_CLIENT_ID`, `HARNESS_OAUTH_CLIENT_SECRET`, `HARNESS_OAUTH_SCOPE=mobywatelai/invoke` — sekret klienta i token JWT są używane wyłącznie przez serwer Next.js;
+- `AWS_PROFILE` — pusty w aplikacji OAuth; SSO jest potrzebne do administracji Terraform, nie do rozmowy z asystentem;
 - `HARNESS_TIMEOUT_SECONDS=120` — startowy timeout klienta do zmierzenia z realnym modelem i narzędziami.
 
 DEV pobiera te ustawienia z env aplikacji, a nie z pliku infrastruktury DEV. Po utworzeniu Harness adres, ARN, endpoint, region i model muszą wskazywać tę samą usługę we wszystkich trzech trybach. Tożsamość sesji pozostaje oddzielna.
 
-Nie skopiowano istniejącego endpointu ani sekretu innego projektu. Pole tokenu nie rozstrzyga jeszcze sposobu uwierzytelniania. Nie dodano prywatnych kluczy AWS ani zmiennych `NEXT_PUBLIC_*` dla API modelu.
+Nie skopiowano endpointu ani sekretu innego projektu. `pnpm infra:agent:env` pobiera bieżące outputy własnego Terraform i uzupełnia prywatne env DEV/QA/PROD, zachowując pozostałe ustawienia. Nie wypisuje sekretu. Ten sam eksport wykonują helpery `deploy` i `update`. Aplikacja używa bezpośredniego OAuth/JWT, bez mostu Lambda, kluczy IAM i zmiennych `NEXT_PUBLIC_*` dla API modelu.
 
 ## Pola wymagające uzupełnienia
 
-- W DEV Web oraz QA/PROD: URL i ARN wspólnego Harness.
-- Jeśli będzie wymagany przez wybrany adapter: właściwy prywatny token.
+- Na innym stanowisku: prywatna konfiguracja OAuth ze stanu wspólnego Harness; SSO jest potrzebne jedynie do zarządzania infrastrukturą.
+- Dla lokalnego kontenera: podać prywatny env przy starcie, np. `--env-file app/.env`. Terraform Lightsail dostarcza te same ustawienia jako środowisko uruchomieniowe.
 - W PROD: `APP_HOST`, `WEB_HOST`, `APP_PUBLIC_URL` oraz `WEB_IMAGE` wskazujący artefakt zaakceptowany w QA.
 - Opcjonalnie: nazwa organizacji i zmierzone ustawienia limitów.
 
@@ -88,9 +89,9 @@ Puste wartości są celowe. Pliki nie oznaczają gotowości do połączenia z AW
 
 ## Ochrona i aktualizacja
 
-`.gitignore` zachowuje szablony, a ignoruje ich cztery prywatne odpowiedniki. Przed budową kontenera trzeba również dodać `.dockerignore`; samo ignorowanie przez Git nie kontroluje kontekstu Docker.
+`.gitignore` zachowuje szablony, a ignoruje prywatne odpowiedniki. `.dockerignore` dodatkowo wyklucza env, certyfikaty, profile AWS, stan Terraform, zależności i wynik lokalnego Next.js z kontekstu budowania. Sekret jest podawany dopiero przy starcie; stan Terraform i dostęp administracyjny do konfiguracji kontenera wymagają ochrony.
 
-Kolejne kopiowanie brakujących szablonów nie powinno nadpisywać istniejących wartości użytkownika. Konfiguracja po zmianie schematu wymaga jawnego uzupełnienia zamiast automatycznego resetu. Nie dodano jeszcze narzędzia kopiującego env. Aplikacja odczytuje env przez Next.js, a launcher przez `@next/env`; walidowane są parametry startu DEV i nazwy cookies preferencji. Nazwy języka, motywu i kontrastu oraz opcjonalny zakres domeny są już obsługiwane przez layout. Pełna walidacja Harness i ustawień domenowych pozostaje do implementacji.
+Eksport env aktualizuje wyłącznie klucze połączenia z Harness, bez resetowania innych wartości użytkownika. Przed zapisem sprawdza ignorowanie docelowego pliku przez Git. Aplikacja odczytuje env przez Next.js, a launcher przez `@next/env`. Klient waliduje ARN, region, endpoint, model, timeout, nazwy sesji oraz endpoint i parametry OAuth. Token jest współdzielony w pamięci i odświeżany przed wygaśnięciem. Walidacja pozostałych ustawień domenowych pozostaje do implementacji.
 
 ## Wykonana walidacja
 

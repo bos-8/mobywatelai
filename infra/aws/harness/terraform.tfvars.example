@@ -1,0 +1,14 @@
+# manage.ps1 pins the first authenticated account in an ignored terraform.tfvars.
+# For direct Terraform usage, copy this file and enter the expected account.
+# Never put credentials here. Existing configuration is never overwritten.
+aws_account_id = "123456789012"
+
+# AWS_PROFILE / AWS SSO supplies credentials outside Terraform configuration.
+# The helper's -Profile option takes precedence and is passed to the provider.
+# Region is fixed to Frankfurt; model uses Bedrock Mantle Chat Completions.
+# model_id = "qwen.qwen3-next-80b-a3b-instruct"
+# max_iterations = 4
+# max_output_tokens_per_call = 1000
+# max_output_tokens_per_turn = 4000
+# timeout_seconds = 30
+# log_retention_days = 7

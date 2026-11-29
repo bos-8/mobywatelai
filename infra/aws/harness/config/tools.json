@@ -1,0 +1,177 @@
+[
+  {
+    "name": "read_pesel_reservation_status",
+    "description": "Odczytaj status zastrzeżenia PESEL aktualnej persony. Nie pobieraj numeru PESEL od użytkownika i nie zgaduj statusu. Narzędzie nie zmienia danych.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "prepare_pesel_reservation",
+    "description": "Przygotuj podgląd zastrzeżenia PESEL bieżącej persony po odczycie statusu i wyrażeniu chęci przez użytkownika. To NIE wykonuje operacji. Wynik zawiera operationId i wymaga potwierdzenia w interfejsie aplikacji.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "read_my_documents",
+    "description": "Odczytaj przypisane dokumenty, ich terminy i dane bieżącej persony. Zwraca wyłącznie istniejące dane aplikacji.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "read_citizen_check",
+    "description": "Odczytaj Obywatel Check: status ochrony PESEL, terminy dokumentów i brakujące dane zdrowotne bieżącej persony.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "read_health_card",
+    "description": "Odczytaj własną kartę zdrowia bieżącej persony. Null to nieuzupełnione dane. Nie udostępnia danych innych osób i nie służy do diagnozy.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "prepare_preferences",
+    "description": "Przygotuj zmianę wyglądu do potwierdzenia przyciskiem. Przekaż co najmniej jedno konkretne ustawienie: theme lub contrast. Nie wykonuje zmiany.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "theme": {
+          "type": "string",
+          "enum": [
+            "light",
+            "dark",
+            "system"
+          ]
+        },
+        "contrast": {
+          "type": "string",
+          "enum": [
+            "normal",
+            "high"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "prepare_document_restriction",
+    "description": "Przygotuj podgląd dyspozycji zastrzeżenia własnego dowodu bieżącej persony. Wymaga oddzielnego potwierdzenia w UI, nie zmienia rejestru.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "prepare_report",
+    "description": "Przygotuj szkic opisu zdarzenia po ustaleniu pilności i bezpieczeństwa. Nigdy nie wysyła do służb ani ubezpieczyciela. Pilne zagrożenie przerywa formalności. Dla kolizji wymagane jawne injured=false i safeLocation=true.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "category": {
+          "type": "string",
+          "enum": [
+            "crossing_fault",
+            "road_hazard",
+            "environment",
+            "fraud",
+            "collision",
+            "animal",
+            "letter"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "crossingNumber": {
+          "type": "string",
+          "pattern": "^[0-9]{9}$"
+        },
+        "immediateDanger": {
+          "type": "boolean"
+        },
+        "injured": {
+          "type": "boolean"
+        },
+        "safeLocation": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "category",
+        "description",
+        "immediateDanger"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "search_app",
+    "description": "Użytkownik mówi szukam/szukaj/znajdź dokument lub usługę: wyświetl wyniki wyszukiwania w rozmowie. Nie zmienia danych.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "offer_choices",
+    "description": "Zadaj jedno pytanie z 2–4 klikalnymi odpowiedziami, np. Tak/Nie/Nie wiem. Używaj przy rozgałęzieniach rozmowy. To nie jest potwierdzenie operacji prepare_*.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "question": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "minItems": 2,
+          "maxItems": 4
+        }
+      },
+      "required": [
+        "question",
+        "options"
+      ],
+      "additionalProperties": false
+    }
+  }
+]

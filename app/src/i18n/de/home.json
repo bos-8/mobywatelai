@@ -124,9 +124,8 @@
     },
     "phone": {
       "unifiedSearch": {
-        "aiUnavailable": "Bielik ist noch nicht verbunden. Die Suche nach Dokumenten und Diensten ist verfügbar.",
         "title": "Suchen und fragen",
-        "entry": "Suchen oder Bielik fragen",
+        "entry": "Suchen oder den Assistenten fragen",
         "placeholder": "Suchen oder fragen…",
         "intro": "Gib ein Dokument, einen Dienst oder eine Frage ein. Suchergebnisse erscheinen sofort.",
         "documentExample": "Führerschein",
@@ -144,8 +143,7 @@
         "cancel": "Abbrechen",
         "themeChanged": "Design eingestellt.",
         "cancelled": "Änderung abgebrochen.",
-        "ask": "Bielik fragen",
-        "requestPending": "Bielik ist nicht verbunden"
+        "ask": "Assistenten fragen"
       },
       "more": {
         "title": "Mehr",
@@ -486,6 +484,46 @@
           "environment": "Umwelt",
           "travel": "Reisen",
           "other": "Sonstiges"
+        }
+      },
+      "chat": {
+        "title": "Assistent",
+        "intro": "Frage nach deinen Dokumenten, Datenschutz oder anstehenden Aufgaben.",
+        "conversation": "Gespräch mit dem Assistenten",
+        "you": "Du",
+        "thinking": "Der Assistent antwortet…",
+        "reset": "Neues Gespräch",
+        "confirm": "Bestätigen",
+        "confirmed": "Bestätigung gespeichert.",
+        "cancelled": "Vorgang abgebrochen.",
+        "collisionExample": "Ich hatte einen Unfall. Was soll ich tun?",
+        "safetyTitle": "Gefahr — anrufen",
+        "safetyText": "Bei Verletzten oder akuter Gefahr nicht auf den Chat warten — 112 anrufen. Steht ein defektes Fahrzeug auf den Gleisen, sollten alle das Fahrzeug und den Bahnübergang verlassen. Nicht für Fotos oder die Übergangsnummer zurückkehren. Die Nummer des gelben Aufklebers nur von einem sicheren Ort ablesen.",
+        "call112": "112 anrufen",
+        "themeValue": "Design: {value}",
+        "contrastValue": "Kontrast: {value}",
+        "themes": {
+          "dark": "dunkel",
+          "light": "hell",
+          "system": "System"
+        },
+        "contrasts": {
+          "normal": "Standard",
+          "high": "hoch"
+        },
+        "actions": {
+          "reservePesel": "Auftrag zur PESEL-Sperrung bestätigen",
+          "reserveDocument": "Auftrag zur Dokumentsperrung bestätigen",
+          "preferences": "Darstellung ändern",
+          "reportDraft": "Entwurf speichern"
+        },
+        "errors": {
+          "generic": "Die Antwort konnte nicht abgeschlossen werden. Starte ein neues Gespräch.",
+          "aws_session": "Der Assistent ist vorübergehend nicht verfügbar. Versuche es später erneut.",
+          "rate_limit": "Zu viele Nachrichten. Versuche es in einer Minute erneut.",
+          "assistant_not_configured": "Der Assistent ist vorübergehend nicht verfügbar. Versuche es später erneut.",
+          "confirmation_pending": "Bestätige oder verwerfe zuerst den ausstehenden Vorgang.",
+          "busy": "Warte auf das Ende der vorherigen Antwort."
         }
       }
     },

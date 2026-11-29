@@ -7,7 +7,9 @@ tags: [repository, environments, terraform, docker, lightsail, harness]
 
 ## Zakres obecnego etapu
 
-Utworzono szkielet Next.js w `app/`, dokumentację, szablony env i lokalne ignorowane kopie. Certyfikat w `infra/certs/` obsługuje launcher DEV HTTPS. Infrastruktura nadal ma katalogi `.gitkeep`; Terraform, Dockerfile, Compose i deploy AWS nie są wykonane.
+Aktualizacja: [Terraform agenta](0211-agent-terraform.pl.md) w `infra/aws/harness/` jest wdrożony, z osobnym stanem, tagami projektu i komendami lifecycle. Aktualny model to Qwen3 Next 80B A3B przez Mantle, a aplikacja korzysta z bezpośredniego OAuth/JWT. [Terraform hostingu](0213-lightsail-container.pl.md) obejmuje Container Service bez osobnego LB, prywatne ECR i wydania obrazu. Wcześniejsze fragmenty o samych placeholderach i Qwen3 32B są historyczne.
+
+Utworzono aplikację Next.js w `app/`, dokumentację, szablony env i lokalne ignorowane kopie. Certyfikat w `infra/certs/` obsługuje launcher DEV HTTPS. Dockerfile Next.js standalone i lokalny QA przeszły testy. Wyniki publicznego wdrożenia opisuje runbook hostingu; Compose nie jest potrzebny do pojedynczego kontenera Container Service.
 
 Nazwy katalogów i ścieżki env są ustalone. Next.js i launcher DEV odczytują część env aplikacji; kontrakty infrastruktury QA/PROD nie mają jeszcze swoich launcherów.
 
@@ -32,7 +34,7 @@ Nazwy katalogów i ścieżki env są ustalone. Next.js i launcher DEV odczytują
 ├── infra/
 │   ├── aws/
 │   │   ├── harness/
-│   │   │   └── .gitkeep
+│   │   │   └── main.tf, iam.tf, config/, tests/, manage.ps1
 │   │   └── lightsail/
 │   │       └── .gitkeep
 │   ├── certs/
@@ -61,8 +63,8 @@ Szczegółowy podział `app/src/`, granice trzech warstw UI oraz mapowanie URL n
 | Katalog | Docelowa odpowiedzialność | Czego nie obejmuje |
 | --- | --- | --- |
 | `app/` | Jedna aplikacja Next.js: WEB, SERVER, kontrakty i integracja serwerowa z API Harness | Definicji zasobów AWS |
-| `infra/aws/harness/` | Warstwa 1: Terraform dla AgentCore Harness, jego konfiguracji i niezbędnych zasobów dostępu | Instancji aplikacji, load balancera i obrazu Next.js |
-| `infra/aws/lightsail/` | Warstwa 2: Lightsail, load balancer, dostarczenie obrazu, deploy i rollback kontenera | Tworzenia lub usuwania wspólnego Harness przy wydaniu aplikacji |
+| `infra/aws/harness/` | Warstwa 1: wykonany Terraform Harness, konfiguracja, rola, logi i osobny lokalny stan | Aplikacji, hostingu i obrazu Next.js |
+| `infra/aws/lightsail/` | Warstwa 2: przyszły Container Service z własnym endpointem, dostarczenie obrazu, deploy i rollback | Osobnego Lightsail LB oraz tworzenia/usuwania wspólnego Harness przy wydaniu aplikacji |
 | `infra/docker/` | Przyszły Dockerfile i wspólna konfiguracja kontenerowa używana w QA i PROD | Osobnej kopii kodu aplikacji dla każdego środowiska |
 | `infra/certs/` | Lokalny certyfikat i klucz wspólne dla DEV/QA, kopia publicznego CA | Klucza prywatnego CA i materiałów TLS w Git lub obrazie |
 | `infra/environments/dev/` | Kontrakt env lokalnego uruchomienia i HTTPS | Lokalnego modelu lub oddzielnego Harness |
@@ -73,16 +75,16 @@ Pozostałe istniejące katalogi nie zostały przeniesione ani zmienione. Kopia r
 
 ## Warstwa 1 — wspólny Harness
 
-Warstwa `infra/aws/harness/` ma samodzielnie zarządzać przez Terraform zasobem AgentCore Harness w `eu-central-1`, z modelem Qwen3 32B `qwen.qwen3-32b-v1:0`. Powinna działać bez budowania aplikacji Next.js i bez tworzenia serwera Lightsail.
+Warstwa `infra/aws/harness/` zarządza przez Terraform zasobem AgentCore Harness w `eu-central-1`, z modelem Qwen3 Next 80B A3B `qwen.qwen3-next-80b-a3b-instruct` przez Mantle. Działa niezależnie od budowania aplikacji Next.js i hostingu Lightsail. Polecenia i ograniczenia opisuje [lifecycle agenta](0211-agent-terraform.pl.md).
 
-Zakres przyszłej implementacji:
+Zakres wykonanego rootu, którego wdrożenie na AWS pozostaje do sprawdzenia:
 
 - Harness, instrukcje, dozwolone narzędzia i limity wykonania.
 - Niezbędne role i uprawnienia oraz wybrany mechanizm dostępu do API.
 - Jawne dane wyjściowe potrzebne aplikacji: identyfikator Harness, adres API, region i wybrany endpoint agenta.
 - Własny stan Terraform i niezależne polecenia inicjalizacji, planowania oraz zastosowania zmian.
 
-Mechanizm uwierzytelnienia i ewentualny adapter API pozostają decyzją otwartą. Samo pojęcie „API Harness” nie zatwierdza dodatkowego API Gateway lub Lambda. Adres zostanie ustalony po implementacji i utworzeniu usługi; nie ma jeszcze działającego URL projektu.
+Terraform konfiguruje uwierzytelnienie OAuth/JWT oraz klienta Cognito M2M. Helper eksportuje ustawienia API i sekret klienta wyłącznie do ignorowanych env DEV/QA/PROD. Next.js wywołuje Harness bezpośrednio, bez adaptera Lambda i bez aktywnej sesji SSO podczas działania aplikacji. Hosting pozostaje niezależny od tej warstwy.
 
 Ta warstwa jest wspólna dla DEV, QA i PROD. Zmiana konfiguracji Harness może wpłynąć na wszystkie tryby i wymaga sprawdzenia zgodności.
 
@@ -96,7 +98,7 @@ Przyszły przebieg wydania:
 2. Uruchomić ten obraz lokalnie w QA i sprawdzić zachowanie kontenera.
 3. Oznaczyć sprawdzony artefakt niezmiennym identyfikatorem.
 4. Dostarczyć ten sam obraz na Lightsail i wstrzyknąć konfigurację PROD w czasie uruchomienia.
-5. Sprawdzić aplikację przez Lightsail Load Balancer i HTTPS.
+5. Sprawdzić aplikację przez endpoint HTTPS Container Service i jego wbudowane równoważenie ruchu.
 6. Zachować możliwość powrotu do poprzedniego obrazu.
 
 „Ten sam obraz” oznacza ten sam artefakt, a nie ponowny build z innego zestawu zależności. Docelowa architektura procesora QA i PROD musi być zgodna albo wymaga zdefiniowanego procesu testu obrazu wieloplatformowego. Sposób transportu obrazu i narzędzia deployu nie zostały jeszcze wybrane.

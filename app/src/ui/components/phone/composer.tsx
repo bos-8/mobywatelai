@@ -1,25 +1,29 @@
 "use client";
 
-import { useId, type FormEvent } from "react";
+import { useEffect, useId, useRef, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 import { ArrowUp } from "react-bootstrap-icons";
-import { SearchAssistantIcon } from "./search-assistant-icon";
 
-export function PhoneComposer({ message, onChange, onSend }: { message: string; onChange: (message: string) => void; onSend: (message: string) => void }) {
+export function PhoneComposer({ message, onChange, onSend, active = true, disabled = false }: { message: string; onChange: (message: string) => void; onSend: (message: string) => void; disabled?: boolean; active?: boolean }) {
   const t = useTranslations("home.phone");
   const inputId = useId();
+  const input = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (!active || disabled) return;
+    const frame = requestAnimationFrame(() => input.current?.focus({preventScroll:true}));
+    return () => cancelAnimationFrame(frame);
+  }, [active, disabled]);
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const text = message.trim();
-    if (text) onSend(text);
+    if (text && !disabled) onSend(text);
   }
   return <form className="phone-composer" onSubmit={submit}>
     <label htmlFor={inputId} className="sr-only">{t("unifiedSearch.entry")}</label>
     <div className="phone-composer-bar">
-      <SearchAssistantIcon />
-      <input id={inputId} data-phone-prompt value={message} onChange={event => onChange(event.target.value)}
+      <input ref={input} id={inputId} data-phone-prompt value={message} disabled={disabled} onChange={event => onChange(event.target.value)}
         placeholder={t("unifiedSearch.placeholder")} enterKeyHint="send" autoComplete="off" maxLength={2000} />
-      <button type="submit" aria-label={t("send")} disabled={!message.trim()}><ArrowUp aria-hidden="true" /></button>
+      <button type="submit" aria-label={t("send")} disabled={disabled || !message.trim()}><ArrowUp aria-hidden="true" /></button>
     </div>
   </form>;
 }

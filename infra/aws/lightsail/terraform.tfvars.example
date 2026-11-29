@@ -1,0 +1,3 @@
+# The helper supplies the authenticated account and profile after its STS preflight.
+# For native Terraform commands, copy to ignored terraform.tfvars and set the account.
+aws_account_id = "123456789012"

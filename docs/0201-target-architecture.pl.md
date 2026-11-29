@@ -1,5 +1,5 @@
 ---
-brief: 'Plan aplikacji Next.js na Lightsail z load balancerem oraz agentem AgentCore korzystającym z Qwen3 32B w Bedrock.'
+brief: 'Plan Next.js na Lightsail Container Service z agentem AgentCore Harness i Qwen3 Next 80B A3B przez Mantle.'
 tags: [architecture, nextjs, lightsail, agentcore, qwen]
 ---
 
@@ -7,7 +7,9 @@ tags: [architecture, nextjs, lightsail, agentcore, qwen]
 
 ## Status projektu
 
-Poniższy opis określa architekturę docelową. Lokalnie działa szkielet Next.js i endpoint zdrowia; integracje domenowe oraz infrastruktura AWS pozostają do wykonania. Elementy wymagające wyboru są oznaczone jako propozycje lub decyzje otwarte.
+Aktualny wybór użytkownika: **Lightsail Container Service bez osobnego load balancera** oraz **Qwen3 Next 80B A3B (MoE) przez Bedrock Mantle Chat Completions we Frankfurcie**. [Pierwszy root Terraform](0211-agent-terraform.pl.md) jest wdrożony; rzeczywista inferencja i narzędzia działają przez bezpośrednie OAuth/JWT. [Drugi root](0213-lightsail-container.pl.md) zarządza hostingiem i wydaniami obrazu. Szczegóły tych implementacji mają pierwszeństwo nad wcześniejszym opisem otwartych decyzji poniżej.
+
+Poniższy opis określa architekturę docelową. Działa Next.js, endpoint zdrowia oraz integracja asystenta z wdrożonym Harness; obraz działa w lokalnym QA. Odczyty i karty akcji używają fixtures. Wyniki odbioru publicznego hostingu są w runbooku, a rzeczywiste integracje domenowe pozostają do wykonania. [Wdrożony zakres](0212-llm-application-integration.pl.md). Elementy wymagające wyboru są oznaczone jako propozycje lub decyzje otwarte.
 
 Next.js znajduje się w `app/`, a `infra/` obejmuje miejsca na niezależną warstwę Harness/Terraform oraz warstwę kontenera i Lightsail. DEV, QA i PROD mają docelowo używać tego samego API Harness; QA jest lokalnym testem obrazu, a nie osobnym wdrożeniem AWS. Kanoniczny podział: [struktura i środowiska](0202-repository-environments.pl.md).
 
@@ -18,10 +20,10 @@ Komponenty regionalne mają być umieszczone we Frankfurcie (`eu-central-1`). Ba
 ```mermaid
 flowchart TD
     browser["Przeglądarka"]
-    lb["Lightsail Load Balancer · HTTPS"]
-    app["Lightsail · Next.js WEB + SERVER"]
+    lb["Container Service · endpoint HTTPS i wbudowany LB"]
+    app["Lightsail Container Service · Next.js WEB + SERVER"]
     agent["AgentCore · agent i narzędzia"]
-    model["Bedrock · Qwen3 32B"]
+    model["Bedrock Mantle · Qwen3 Next 80B A3B"]
     state["Magazyn stanu aplikacji · wybór otwarty"]
 
     browser --> lb
@@ -31,18 +33,18 @@ flowchart TD
     app --> state
 ```
 
-Diagram pokazuje ścieżkę rozmowy i właściciela stanu. Szczegółowy transport wywołań narzędzi AgentCore do logiki domenowej trzeba ustalić i sprawdzić osobno; strzałka API nie oznacza gotowej integracji narzędzi.
+Diagram pokazuje ścieżkę rozmowy i właściciela stanu. Transport narzędzi do Next.js jest już zaimplementowany przez inline handoff/toolResult i strumień SDK; opisuje go [integracja aplikacji](0212-llm-application-integration.pl.md). Współdzielony magazyn stanu wielu instancji pozostaje do wykonania.
 
 ## Odpowiedzialności
 
 | Komponent | Odpowiedzialność |
 | --- | --- |
 | Przeglądarka | Ekrany, formularze, karty, zgoda lub anulowanie, prezentacja postępu |
-| Lightsail Load Balancer | Wejście HTTPS, certyfikat, kierowanie do zdrowych instancji |
+| Endpoint Container Service | Wejście HTTPS i wbudowane kierowanie do zdrowych kontenerów; bez osobnego Lightsail LB |
 | Next.js WEB | Interfejs React, obsługa błędów, dostępność i responsywność |
 | Next.js SERVER | Sesja aplikacji, walidacja wejścia, limity, autoryzacja operacji, stan domenowy, pośrednictwo do AgentCore |
 | AgentCore | Pętla agenta, instrukcje, wybór narzędzi i kontekst sesji agenta |
-| Amazon Bedrock | Wywołanie modelu `qwen.qwen3-32b-v1:0` |
+| Amazon Bedrock Mantle | Wywołanie modelu `qwen.qwen3-next-80b-a3b-instruct` przez Chat Completions |
 | Magazyn stanu | Rozmowy aplikacji, sprawy, oczekujące akcje, wyniki i ochrona przed powtórzeniem |
 
 Pamięć agenta nie zastępuje rejestru potwierdzonych operacji aplikacji. LLM proponuje działanie; reguły serwera decydują, czy i kiedy może ono zostać wykonane.
@@ -51,7 +53,7 @@ Pamięć agenta nie zastępuje rejestru potwierdzonych operacji aplikacji. LLM p
 
 W bazowym demo wspólne dane person, dokumentów i przykładowych spraw oraz wyniki symulowanych operacji pochodzą ze stałych, wersjonowanych mocków. Rzeczywisty model generuje wypowiedzi i dobiera narzędzia w granicach scenariusza; nie tworzy faktów o obywatelu i nie zmienia źródłowego katalogu. Stany rozmów, zgód i wymian QR pozostają oddzielne. Dane statyczne mogą być plikami repozytorium, a trwałość stanu sesji jest osobną decyzją. Doprecyzowanie D-33: [sesje i wspólne mocki](0207-multi-session-qr.pl.md).
 
-- Model bazowy: **Qwen3 32B**, identyfikator **`qwen.qwen3-32b-v1:0`**.
+- Model bazowy: **Qwen3 Next 80B A3B**, identyfikator Mantle **`qwen.qwen3-next-80b-a3b-instruct`**, `api_format=chat_completions`.
 - Docelowy region wywołań: **`eu-central-1`**.
 - Preferować inferencję w regionie, zgodnie z uzgodnieniem Frankfurt; nie włączać automatycznie routingu globalnego lub do innych regionów.
 - Uzgodniony wariant bazowy to zarządzany AgentCore Harness, zarządzany przez Terraform w osobnej warstwie infrastruktury.
@@ -66,7 +68,7 @@ Instrukcja i wszystkie 66 narzędzi referencji zajmują razem około 41,7 tys. z
 
 Proponowany publiczny tryb demonstracyjny nie wymaga konta odwiedzającego. Backend nadal tworzy oddzielną sesję i wiąże ją z dozwoloną sesją AgentCore. Klient nie wybiera dowolnego identyfikatora cudzej sesji.
 
-Sposób uwierzytelnienia Lightsail → AgentCore jest otwarty. Do oceny pozostaje obsługiwany przepływ OAuth/JWT albo pośrednik uwierzytelniający wywołania AWS. Nie zakładać automatycznie identycznego mechanizmu roli instancji jak w EC2. Nie tworzyć dodatkowego API Gateway lub Lambda bez uzasadnienia wybranego kontraktu.
+Next.js wywołuje AgentCore bezpośrednio przez OAuth/JWT. Cognito wydaje token na podstawie sekretu klienta M2M, przechowywanego wyłącznie na serwerze. DEV, QA i PROD używają tego samego kontraktu. Nie ma mostu Lambda, API Gateway ani wymagania roli instancji EC2. Token jest współdzielony i odświeżany w pamięci procesu. [Kontrakt integracji](0212-llm-application-integration.pl.md).
 
 Poświadczenia i tokeny pozostają po stronie serwera, poza repozytorium i zmiennymi `NEXT_PUBLIC_*`. Limity muszą obejmować również bezpośrednie żądania HTTP omijające interfejs.
 
@@ -101,16 +103,13 @@ Transport narzędzi musi zachować tę granicę: automatyczne wywołanie narzęd
 
 ## Hosting Lightsail
 
-Proponowany start to jedna instancja Linux z kontenerem Next.js i reverse proxy oraz load balancer Lightsail przed aplikacją. Pakiet instancji, system, port celu i metoda wdrażania wymagają wyboru po pomiarze pamięci i obciążenia.
+Aktualny wariant to **Lightsail Container Service**, z kontenerem Next.js i publicznym endpointem HTTPS usługi. Nie dodawać osobnego Lightsail Load Balancera; nie może on kierować ruchu do Container Service. Warstwa `infra/aws/lightsail/` pozostaje do wykonania.
 
-- TLS na load balancerze, domena i DNS do ustalenia.
-- Health check `/api/health` ma być szybki i niezależny od dostępności modelu.
-- Sprawdzić przekazywanie informacji o HTTPS i adresie klienta przez proxy; nie ufać dowolnym nagłówkom z internetu.
-- Sprawdzić bezpośrednią ekspozycję instancji, aby nie można było ominąć ochrony i limitów wejścia.
-- Dla streamingu sprawdzić brak buforowania i zachowanie połączenia podczas długiego działania narzędzia; nie deklarować zgodności wyłącznie na podstawie działania lokalnego.
-- Zapewnić restart aplikacji, dostęp do logów, identyfikator wdrożenia i powrót do poprzedniego obrazu.
-- Jedna instancja z load balancerem nie daje odporności na awarię tej instancji.
-- Dla odporności rozważyć dwie instancje w różnych strefach dostępności. Wymaga to wspólnego stanu i zgodności konfiguracji obu kopii aplikacji.
+- Skonfigurować port aplikacji i szybki health check `/api/health`, niezależny od modelu.
+- Zapewnić zmienne serwerowe bez sekretów w obrazie i bez `NEXT_PUBLIC_*` dla poświadczeń.
+- Sprawdzić streaming przez publiczny HTTPS, zachowanie proxy i czasy długich operacji.
+- Zapewnić rollback do wcześniejszego obrazu, logi i identyfikator wydania.
+- Dobrać moc i liczbę węzłów po pomiarach; przy wielu kopiach aplikacji utrzymywać wspólne sesje, potwierdzenia i limiter.
 
 Magazyn stanu pozostaje otwarty. DynamoDB jest kandydatem. Nie opierać trwałości spraw na pamięci procesu lub dysku kontenera. Dane i pliki wymagają polityki retencji i planu odtworzenia dobranego do wybranego magazynu.
 
@@ -146,10 +145,10 @@ STT, TTS, OCR i tłumaczenia to osobne integracje. W pierwszej wersji tekstowej 
 
 | Źródło | Co potwierdza | Czego nie potwierdza |
 | --- | --- | --- |
-| [Qwen3 32B w Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-qwen-qwen3-32b.html) | Model i dostępność w regionie Frankfurt; obsługę narzędzi | Uprawnienia i wydajność na koncie projektu |
+| [Qwen3 Next 80B A3B w Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-qwen-qwen3-next-80b-a3b.html) | MoE i dostęp we Frankfurcie przez Mantle, narzędzia po stronie klienta API | Uprawnienia i wydajność na koncie projektu |
 | [Regiony AgentCore](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-regions.html) | Dostępność AgentCore Harness i Runtime we Frankfurcie | Utworzenie lub gotowość agenta projektu |
 | [AgentCore Harness](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness.html) | Zarządzaną pętlę agenta i integrację modeli | Gotowy przepływ potwierdzania akcji domenowych tej aplikacji |
-| [Load balancery Lightsail](https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-faq-load-balancers.html) | HTTPS, health check i rozdzielanie ruchu między instancje | Poprawność streamingu naszej aplikacji |
+| [Lightsail Container Service](https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-faq-containers.html) | Własny endpoint HTTPS i load balancing, bez możliwości podpięcia osobnego Lightsail LB | Poprawność obrazu i streamingu naszej aplikacji |
 | [Samodzielny hosting Next.js](https://nextjs.org/docs/app/guides/self-hosting) | Hosting serwera i wymagania proxy dla streamingu | Gotowość docelowego obrazu i konfiguracji Lightsail |
 
 Źródła sprawdzono podczas analizy w rozmowie. Przed wdrożeniem ponowić weryfikację zmiennych informacji. Nie sprawdzano bieżących zasobów konta AWS ani nie wykonano płatnej inferencji.

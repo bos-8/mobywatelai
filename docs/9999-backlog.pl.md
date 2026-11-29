@@ -1,5 +1,5 @@
 ---
-brief: 'Backlog realizacji aplikacji Next.js na Lightsail z AgentCore i Qwen3 32B, zależnościami oraz kryteriami odbioru.'
+brief: 'Backlog realizacji aplikacji Next.js na Lightsail z AgentCore i Qwen MoE, zależnościami oraz kryteriami odbioru.'
 tags: [backlog, delivery, acceptance, priorities]
 ---
 
@@ -13,7 +13,7 @@ tags: [backlog, delivery, acceptance, priorities]
 - **P1**: kolejne rozszerzenia; wchodzą do P0 tylko po wyborze do zakresu pierwszego pokazu.
 - **P2**: dalszy rozwój poza bazową demonstracją.
 
-Repozytorium zawiera szkielet Next.js w `app/`, dokumentację, szablony env i lokalny certyfikat DEV/QA. Działają responsywny podgląd telefonu, wysuwany aside obejmujący całą powłokę, języki i preferencje, endpoint zdrowia oraz launcher DEV HTTPS. Procesy urzędowe, sesje, integracja Harness, Terraform, Docker i deploy AWS pozostają do wykonania. Pobrany prototyp w sąsiednim katalogu jest materiałem referencyjnym. Nie wykonywano płatnych wywołań modelu.
+Repozytorium zawiera Next.js w `app/`, dokumentację, szablony env i lokalny certyfikat DEV/QA. Działają responsywny podgląd telefonu, wysuwany aside, języki i preferencje, endpoint zdrowia oraz DEV HTTPS. Wdrożone są osobne warstwy Terraform agenta i hostingu Lightsail. Rozmowy Qwen, dziesięć narzędzi i potwierdzanie akcji na mockach korzystają z bezpośredniego OAuth/JWT. Rzeczywisty streaming sprawdzono w DEV, lokalnym Docker QA i na publicznym HTTPS. Historia i zgody pozostają w pamięci jednego procesu. Rzeczywiste procesy urzędowe, współdzielony magazyn wielu instancji i pełny odbiór eksploatacyjny pozostają do wykonania. [Integracja](0212-llm-application-integration.pl.md), [hosting](0213-lightsail-container.pl.md).
 
 ## Wykonane
 
@@ -76,28 +76,30 @@ Katalog [awatarów](0107-avatar-catalog.pl.md) ma nowe portrety i selektor z wys
 ### P0-02 — Wybrać dane, hosting i uwierzytelnianie
 
 - [ ] Ustalić trwałość rozmów, zgód i wymian QR oraz dobrać ich magazyn; rozstrzygnąć kandydaturę DynamoDB tylko dla potrzebnego stanu runtime. Stałe mocki person i dokumentów nie wymagają bazy danych.
-- [ ] Ustalić jedną lub dwie instancje Lightsail, pakiet, budżet i domenę.
-- [ ] Zaprojektować uwierzytelnianie backendu do AgentCore i retencję danych.
-- [ ] Ustalić niezależne stany Terraform dla Harness i hostingu aplikacji oraz podział danych i sesji DEV/QA/PROD.
+- [x] Ustalić pojemność i skalę Lightsail Container Service: Micro 1 GB, jedna instancja, bazowo 10 USD/mies. i wygenerowany endpoint HTTPS; bez osobnego Lightsail LB. Własna domena pozostaje opcjonalna.
+- [x] Wdrożyć uwierzytelnianie backendu do AgentCore: Cognito M2M OAuth/JWT, sekret serwerowy i wspólny cache tokenu, bez mostu Lambda.
+- [ ] Domknąć politykę retencji telemetrii i przyszłych plików; bieżące rozmowy procesu mają TTL 30 minut, a własna grupa logów Runtime 7 dni.
+- [x] Ustalić niezależne lokalne stany Terraform dla Harness i hostingu; osobne namespace/cookies DEV/QA/PROD, wspólny agent i tymczasowe rozmowy procesu.
 
 **Odbiór:** otwarte decyzje O-03–O-06 i O-08 mają zapisane rozstrzygnięcia lub konkretny warunek odroczenia. Koszt obejmuje load balancer i model. Nie powstają zasoby wyłącznie na podstawie tego dokumentu. Zależności: P0-01.
 
 ### P0-03 — Potwierdzić dostęp do AWS i modelu
 
 - [ ] Zweryfikować konto, region `eu-central-1`, wymagane uprawnienia i limity.
-- [ ] Zaimplementować samodzielną warstwę Terraform w `infra/aws/harness/`, z jawnymi limitami, uprawnieniami i danymi wyjściowymi wspólnego API.
-- [ ] Sprawdzić formatowanie, walidację i plan Terraform przed uzgodnionym utworzeniem zasobów.
-- [ ] Przy uzgodnionym uruchomieniu zasobów utworzyć Harness bez aplikacji i Lightsail oraz wykonać ograniczony test Qwen3 32B.
+- [x] Zaimplementować samodzielną warstwę Terraform w `infra/aws/harness/`, z jawnymi limitami, uprawnieniami i danymi wyjściowymi wspólnego API. Wykonano root, tagi, logi, polecenia deploy/update/destroy i testy mockowane. [Zakres i sprawdzenia](0211-agent-terraform.pl.md).
+- [x] Sprawdzić formatowanie i walidację Terraform; przejść sześć testów mockowanego providera i czternaście sprawdzeń helpera, w tym SSO, zgodność konta i bootstrap konfiguracji. Nie jest to test utworzonych zasobów AWS.
+- [x] Sprawdzić rzeczywisty plan Terraform na właściwym koncie przed utworzeniem zasobów. Wykonano po SSO profilem `bosit`: 4 do utworzenia, 0 zmian, 0 usunięć, region `eu-central-1`.
+- [x] Utworzyć Harness bez Lightsail oraz wykonać ograniczony test Qwen3 Next 80B A3B przez Mantle. Użytkownik wykonał apply; integracja wykryła i naprawiła wymagane uprawnienie bearer token oraz selektory `@` funkcji inline. SDK potwierdził rzeczywisty handler odczytu i cykl potwierdzenia/anulowania.
 - [ ] Sprawdzić wynik i rozliczalne użycie, zamiast uznawać sam status zasobu za sukces.
 
 **Odbiór:** zapisane konto i region bez sekretów, samodzielny stan warstwy Harness oraz udane rzeczywiste żądanie przez AgentCore do właściwego modelu. Dostęp do tego samego API jest przewidziany dla DEV/QA/PROD. Brak uprawnień lub limitów jest jawnym blokerem. Zależności: P0-02.
 
 ### P0-04 — Sprawdzić cykl narzędzi w wybranym Harness
 
-- [ ] Sprawdzić narzędzie odczytowe i kontynuację sesji.
-- [ ] Sprawdzić przygotowanie akcji, zatrzymanie na potwierdzenie i wznowienie po odpowiedzi UI.
-- [ ] Wybrać mechanizm przekazywania wywołań do logiki domenowej Next.js.
-- [ ] Zapisać granicę orkiestracji: tylko jedna pętla decydująca o kolejnych krokach agenta.
+- [x] Sprawdzić narzędzie odczytowe i kontynuację sesji. Rzeczywisty test SDK sprawdził wykonanie handlera A04, nie tylko tekst odpowiedzi.
+- [x] Sprawdzić przygotowanie akcji, zatrzymanie na potwierdzenie i wznowienie po odpowiedzi. SDK i Edge: karta PESEL, anulowanie, potwierdzenie zmiany motywu i faktyczna zmiana UI; testy serwera: zgoda, odmowa, wygaśnięcie, replay i izolacja operacji.
+- [x] Wybrać mechanizm przekazywania wywołań do logiki domenowej Next.js: inline functions z walidacją i własnymi handlerami, odpowiedź przez dopasowany `toolResult`.
+- [x] Zapisać granicę orkiestracji: Harness prowadzi rozumowanie, aplikacja obsługuje wyłącznie handoff i zgodę, bez drugiego agenta. [Implementacja i ograniczenia](0212-llm-application-integration.pl.md).
 
 **Odbiór:** działająca próba pełnego cyklu narzędzia z odmową i zgodą w zarządzanym Harness. Wybór wariantu bazowego O-02 został już rozstrzygnięty przez użytkownika. Jeżeli test wykaże ograniczenie, zapisać je i uzgodnić zmianę zamiast samodzielnie zastępować Harness własnym Runtime. Zależności: P0-03.
 
@@ -108,10 +110,10 @@ Katalog [awatarów](0107-avatar-catalog.pl.md) ma nowe portrety i selektor z wys
 - [x] Zainicjalizować Next.js, TypeScript, App Router i ustalone narzędzia projektu w `app/`.
 - [x] Utworzyć podstawowy podział `src/app/` i `src/server/` oraz niezależny endpoint zdrowia.
 - [x] Ustalić i udokumentować `ui/{basic,components,layout}`, `schema/` oraz `i18n/` ze wspólnym `common.json`, `home.json` dla `/` i konwencją pozostałych URL. Zasady: D-15 i D-16; wykonanie: DONE-11.
-- [ ] Dodać kontrakty zdarzeń rozmowy i warstwę dostępu do modelu.
+- [x] Dodać kontrakty zdarzeń rozmowy i warstwę dostępu do modelu: `/api/assistant`, bezpośredni OAuth/JWT, NDJSON delta/state/error/ping, dziesięć narzędzi. Sekret wyłącznie na serwerze, cache tokenu i rzeczywisty streaming sprawdzone w DEV i QA.
 - [x] Przygotować potrzebne szablony konfiguracji bez sekretów oraz prywatne kopie startowe.
 - [x] Zaimplementować odczyt env aplikacji, walidację portu i dostępności plików DEV TLS oraz instrukcję uruchomienia.
-- [ ] Dodać pełną walidację konfiguracji modelu i funkcji domenowych przy implementacji tych integracji.
+- [x] Dodać walidację konfiguracji modelu i wdrożonych narzędzi: ARN/region/model/timeout, Origin, rozmiar i schemat JSON, dopasowanie zgody do sesji; przyszłe integracje wymagają własnych kontraktów.
 - [x] Dodać reguły ignorowania lokalnych certyfikatów, dotenv i artefaktów Next.js/Terraform; `.gitkeep` sam nie jest zabezpieczeniem.
 - [ ] Przy implementacji Docker dodać `.dockerignore` i sprawdzić, że kontekst build nie zawiera kluczy ani sekretów.
 
@@ -119,7 +121,7 @@ Katalog [awatarów](0107-avatar-catalog.pl.md) ma nowe portrety i selektor z wys
 
 ### P0-06 — Zaimplementować sesje i stan kontrolowany przez serwer
 
-- [ ] Tworzyć izolowaną sesję odwiedzającego i mapowanie do sesji AgentCore.
+- [x] Tworzyć izolowaną sesję odwiedzającego i mapowanie do sesji AgentCore. Cookie HttpOnly, kontekst karty przeglądarki, persona, język i namespace; stan jednego procesu z TTL 30 minut. Magazyn wielu instancji pozostaje do wykonania.
 - [ ] Rozdzielić wzorzec persony od konkretnego kontekstu karty/urządzenia. Kilka osób działa równocześnie, także w kartach jednej przeglądarki i przy wspólnych cookies technicznych.
 - [ ] Obsłużyć odświeżenie, zduplikowanie karty i zmianę persony bez mieszania danych, zgód, zaproszeń QR ani odpowiedzi modelu. Zamknięcie kontekstu nie zamyka pozostałych urządzeń.
 - [ ] Oddzielić kontekst DEV/QA/PROD mimo wspólnego API, również w pamięci długoterminowej agenta, jeżeli będzie włączona.
@@ -199,12 +201,13 @@ Katalog [awatarów](0107-avatar-catalog.pl.md) ma nowe portrety i selektor z wys
 
 ### P0-12 — Przygotować wdrożenie na Lightsail
 
-- [ ] Zaimplementować niezależną warstwę hostingu i deployu w `infra/aws/lightsail/`, bez zarządzania wspólnym Harness przy wydaniu aplikacji.
+- [x] Zaimplementować niezależną warstwę hostingu i deployu w `infra/aws/lightsail/`, bez zarządzania wspólnym Harness przy wydaniu aplikacji. Build, prywatne ECR, niezmienne tagi, osobny stan, kontrola konta i ochrona URL w helperze; siedem testów zabezpieczeń.
 - [ ] Wdrożyć ten sam wersjonowany obraz, który sprawdzono w lokalnym QA, oraz przygotować konfigurację reverse proxy i restartu.
-- [ ] Skonfigurować instancję lub instancje, Lightsail Load Balancer, DNS i HTTPS w uzgodnionym regionie.
-- [ ] Dodać niezależny od modelu `/api/health` i sprawdzić docelowe porty oraz ekspozycję instancji.
-- [ ] Sprawdzić streaming i timeouty na pełnej ścieżce publicznej.
-- [ ] Zapisać procedurę wdrożenia, powrotu do poprzedniego obrazu i odtworzenia stanu.
+- [x] Skonfigurować Lightsail Container Service Micro we Frankfurcie, z własnym endpointem HTTPS i wbudowanym równoważeniem, bez osobnego load balancera.
+- [x] Dodać niezależny od modelu `/api/health` i sprawdzić publiczne HTTPS oraz port aplikacji. Health i `/pl` zwracają 200; usługa `RUNNING`, deployment `ACTIVE`.
+- [x] Sprawdzić rzeczywisty streaming na pełnej ścieżce publicznej: Edge widział 33 przyrosty tekstu przed końcem odpowiedzi. Limity 30 s na wywołanie i 120 s na wiadomość pozostają jawne; skrajne timeouty i duże obciążenie wymagają osobnego odbioru.
+- [x] Zapisać procedurę wdrożenia, aktualizacji, powrotu do zachowanego obrazu i ochrony lokalnego stanu. [Runbook](0213-lightsail-container.pl.md). Wykonany rollback i odtworzenie po utracie stanu pozostają osobnym odbiorem.
+- [x] Wykonać aktualizację v1 → v2 bez zmiany URL, ponowić publiczny test streamingu i potwierdzić brak dryfu w obu Terraformach. Restart/aktualizacja nadal zerują rozmowy przechowywane w pamięci procesu.
 - [ ] Sprawdzić wspólne API Harness w PROD i izolację sesji od lokalnych DEV oraz QA.
 
 **Odbiór:** HTTPS, health check, restart, kontrolowany błąd AI i poprzednia wersja obrazu zostały sprawdzone. Obraz ma identyfikator zaakceptowany w QA, a deploy i rollback nie zmieniają zasobów ani stanu Terraform Harness. Sama działająca maszyna lub load balancer nie zamykają zadania. Zależności: P0-02, P0-05, P0-08, P0-11, P0-15. Utworzenie płatnych zasobów i publiczne wdrożenie wymagają osobnego uzgodnienia wykonania.

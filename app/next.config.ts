@@ -1,8 +1,11 @@
 import type { NextConfig } from "next";
 import { networkInterfaces } from "node:os";
+import path from "node:path";
 import createNextIntlPlugin from "next-intl/plugin";
 
 const nextConfig: NextConfig = {
+  output: process.env.CONTAINER_BUILD === "1" ? "standalone" : undefined,
+  outputFileTracingRoot: path.resolve(import.meta.dirname, ".."),
   allowedDevOrigins: [
     "dev.mobywatelai.local",
     "127.0.0.1",

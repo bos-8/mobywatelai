@@ -12,9 +12,12 @@
     "start": "next start",
     "lint": "eslint . --max-warnings 0",
     "typecheck": "next typegen && tsc --noEmit",
-    "check": "pnpm lint && pnpm typecheck"
+    "check": "pnpm lint && pnpm typecheck",
+    "test": "node --conditions=react-server --test tests/*.test.mjs"
   },
   "dependencies": {
+    "@aws-sdk/client-bedrock-agentcore": "3.1179.0",
+    "@aws-sdk/credential-providers": "3.1179.0",
     "@next/env": "16.4.6",
     "next": "16.4.6",
     "next-intl": "4.15.1",

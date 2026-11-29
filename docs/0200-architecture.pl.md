@@ -1,9 +1,15 @@
 ---
-brief: 'Mapa docelowej architektury Next.js, Lightsail, AgentCore i Qwen3 32B.'
+brief: 'Mapa architektury Next.js, Lightsail Container Service, AgentCore Harness, Qwen MoE i Terraform.'
 tags: [architecture, aws, integration]
 ---
 
 # Architektura
+
+[Kontener Next.js na Lightsail](0213-lightsail-container.pl.md) opisuje osobny Terraform hostingu, build i upload do ECR, aktualizację obrazu ze stałym URL HTTPS oraz bezpośrednie połączenie OAuth z Harness.
+
+[Asystent w aplikacji](0212-llm-application-integration.pl.md) opisuje integrację Next.js z działającym Harness: env, strumień odpowiedzi, dziesięć narzędzi, potwierdzanie akcji i ograniczenia stanu sesji w jednym procesie.
+
+[Terraform agenta — Frankfurt](0211-agent-terraform.pl.md) zawiera wykonany root infrastruktury, polecenia deploy/update/destroy, tagi, IAM oraz granice lokalnej weryfikacji. Aktualny model to Qwen3 Next 80B A3B przez Mantle; hosting aplikacji to Container Service bez osobnego LB.
 
 [Docelowa architektura](0201-target-architecture.pl.md) opisuje komponenty, przepływ żądania, granice odpowiedzialności, potwierdzanie akcji i warunki odbioru wdrożenia.
 

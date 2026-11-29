@@ -11,7 +11,7 @@ To specyfikacja do późniejszej implementacji z Bielikiem lub Qwenem. Dokument 
 
 Analiza dotyczy kodu pobranego projektu `mobywatel-ai`, sąsiadującego z tym repozytorium. Nie uruchamiano jego serwera ani płatnych wywołań modeli. Zachowanie opisane jako znalezione w źródłach wynika z odczytu kodu, nie z testu działającej integracji.
 
-W bieżącym Next.js istnieje wspólne wejście AI/wyszukiwanie, lokalne wyszukiwanie i potwierdzana zmiana motywu. Swobodna rozmowa z modelem nadal nie jest podłączona. Poczta, powiadomienia i karty mogą służyć jako wejścia do poniższych rozmów.
+W bieżącym Next.js istnieje wspólne wejście AI/wyszukiwanie, lokalne wyszukiwanie i potwierdzana zmiana motywu. Swobodna rozmowa jest już połączona z Qwenem przez AgentCore Harness. Działają odczyty i kontrolowane karty akcji opisane w [integracji aplikacji](0212-llm-application-integration.pl.md); pełna realizacja poniższych procesów nadal pozostaje specyfikacją. Poczta, powiadomienia i karty mogą służyć jako wejścia do poniższych rozmów.
 
 ## Co rzeczywiście jest w projekcie referencyjnym
 

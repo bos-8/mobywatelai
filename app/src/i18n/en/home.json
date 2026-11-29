@@ -124,9 +124,8 @@
     },
     "phone": {
       "unifiedSearch": {
-        "aiUnavailable": "Bielik is not connected yet. Document and service search is available.",
         "title": "Search and ask",
-        "entry": "Search or ask Bielik",
+        "entry": "Search or ask the assistant",
         "placeholder": "Search or ask…",
         "intro": "Enter a document, service or question. Search results appear immediately.",
         "documentExample": "Driving licence",
@@ -144,8 +143,7 @@
         "cancel": "Cancel",
         "themeChanged": "Theme set.",
         "cancelled": "Change cancelled.",
-        "ask": "Ask Bielik",
-        "requestPending": "Bielik is not connected"
+        "ask": "Ask the assistant"
       },
       "more": {
         "title": "More",
@@ -486,6 +484,46 @@
           "environment": "Environment",
           "travel": "Travel",
           "other": "Other"
+        }
+      },
+      "chat": {
+        "title": "Assistant",
+        "intro": "Ask about your documents, data protection or upcoming tasks.",
+        "conversation": "Conversation with the assistant",
+        "you": "You",
+        "thinking": "The assistant is responding…",
+        "reset": "New conversation",
+        "confirm": "Confirm",
+        "confirmed": "Confirmation saved.",
+        "cancelled": "Action cancelled.",
+        "collisionExample": "I had a collision. What should I do?",
+        "safetyTitle": "Danger — call",
+        "safetyText": "If anyone is injured or danger is ongoing, do not wait for chat — call 112. If a disabled vehicle is on railway tracks, everyone should leave the vehicle and crossing. Do not return for photos or a crossing number. Read the Yellow Sticker number only from a safe place.",
+        "call112": "Call 112",
+        "themeValue": "Theme: {value}",
+        "contrastValue": "Contrast: {value}",
+        "themes": {
+          "dark": "dark",
+          "light": "light",
+          "system": "system"
+        },
+        "contrasts": {
+          "normal": "standard",
+          "high": "high"
+        },
+        "actions": {
+          "reservePesel": "Confirm the PESEL reservation request",
+          "reserveDocument": "Confirm the identity document restriction request",
+          "preferences": "Change appearance",
+          "reportDraft": "Save draft"
+        },
+        "errors": {
+          "generic": "The response could not be completed. Start a new conversation.",
+          "aws_session": "The assistant is temporarily unavailable. Try again later.",
+          "rate_limit": "Too many messages. Try again in a minute.",
+          "assistant_not_configured": "The assistant is temporarily unavailable. Try again later.",
+          "confirmation_pending": "Confirm or cancel the pending action first.",
+          "busy": "Wait for the previous response to finish."
         }
       }
     },

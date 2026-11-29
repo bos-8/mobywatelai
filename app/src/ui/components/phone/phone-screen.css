@@ -225,3 +225,8 @@
   .phone-documents { height: auto; aspect-ratio: 358 / calc(234 + (var(--card-count, 3) - 1) * 54); }
 }
 @media (width < 360px) { .phone-app-document-title { font-size: 15px; } }
+/* The composer stays outside the scrolling transcript. */
+.phone-composer { display: flex; align-items: center; gap: 8px; }
+.phone-composer-bar { flex: 1; min-width: 0; }
+
+.phone-app-actions .phone-assistant-reset { width: 44px; height: 44px; margin-right: 4px; color: var(--phone-ink); background: var(--phone-surface); }

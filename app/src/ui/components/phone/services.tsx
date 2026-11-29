@@ -17,13 +17,16 @@ const icons: Record<ServiceId, typeof ShieldLock> = {
   floodAlert: Water, odysseus: Globe, safeBus: BusFront, bilkom: TrainFront, mkaCard: TicketPerforated, internetAccess: Wifi,
 };
 
-export function PhoneServices({ hasMedical, onMedical, onUnavailable }: { hasMedical: boolean; onMedical: () => void; onUnavailable: (title: string) => void }) {
+export function PhoneServices({ hasMedical, onMedical, onUnavailable, onAssistant }: { hasMedical: boolean; onMedical: () => void; onUnavailable: (title: string) => void; onAssistant?: (prompt: string) => void }) {
   const t = useTranslations("home.phone"), id = useId();
   return <section className="phone-section-page phone-services" data-phone-services aria-label={t("bottomNav.services")}>
     {SERVICE_SECTIONS.map(group => <section key={group.id} className="phone-service-group" data-service-section={group.id} data-tone={group.tone} aria-labelledby={`${id}-${group.id}`}>
       <h2 id={`${id}-${group.id}`}>{t(`serviceCatalog.sections.${group.id}`)}</h2>
       <div className="phone-service-list">
-        {group.services.map(service => { const Icon = icons[service], title = t(`serviceCatalog.items.${service}`); return <PhoneActionRow key={service} icon={<Icon />} data-phone-service={service} onClick={() => onUnavailable(title)}>{title}</PhoneActionRow>; })}
+        {group.services.map(service => { const Icon = icons[service], title = t(`serviceCatalog.items.${service}`); return <PhoneActionRow key={service} icon={<Icon />} data-phone-service={service} onClick={() => {
+          if (onAssistant && ["reservePesel", "reserveDocument", "checkPesel", "onlineSafety", "collision", "drivingEntitlements", "checkInsurance", "yourCases", "environmentViolation"].includes(service)) onAssistant(title);
+          else onUnavailable(title);
+        }}>{title}</PhoneActionRow>; })}
         {group.id === "health" && hasMedical && <PhoneActionRow icon={<HeartPulse />} data-phone-service="medical" onClick={onMedical}>{t("cards.medical")}</PhoneActionRow>}
       </div>
     </section>)}

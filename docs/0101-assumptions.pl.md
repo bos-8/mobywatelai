@@ -15,6 +15,8 @@ Termin konkursu jest ograniczeniem planowania. Gotowość aplikacji oraz samo wy
 
 ## Uzgodnione decyzje
 
+Aktualizacja D-51–D-57 zastępuje wcześniejszy model Qwen3 32B, wariant Lightsail z osobnym load balancerem i otwarte uwierzytelnianie backendu; historyczne wpisy zachowują kontekst wcześniejszych decyzji.
+
 | ID | Decyzja | Status |
 | --- | --- | --- |
 | D-01 | Next.js obsługuje frontend WEB i backend SERVER | Uzgodnione z użytkownikiem |
@@ -107,8 +109,15 @@ Przy zagrożeniu na torach kontakt alarmowy nie może czekać na model, zdjęcie
 | D-46 | QR ratunkowy jest dostępny z blokady; lekarz może szybko odczytać wcześniej udostępnione leki, choroby, grupę krwi i kontakt | W WEB wykonano blokadę aplikacji oraz scenariusz A16 → A14/A15. Systemowa blokada i backendowe potwierdzenie uprawnień lekarza pozostają do implementacji |
 | D-47 | Polski moduł Bielika ma korzystać z szerokiego katalogu wąskich narzędzi; duży model nie jest koniecznym założeniem | Kierunek użytkownika; wystarczalność mniejszego modelu wymaga pomiaru. Bazowy Qwen i API Harness nie są automatycznie zmieniane |
 | D-48 | Senior może zapytać o zastrzeżenie PESEL, utratę dowodu i oszustwa na wnuczka lub policjanta | Wymagania dla rozmowy i kontrolowanych instrukcji; nie są działającą integracją urzędową |
-| D-49 | Bielik może zaproponować zmianę motywu, zapytać o zgodę i zastosować ją w aplikacji | Docelowe narzędzie lokalne z potwierdzeniem; model i wywołanie narzędzia nie są jeszcze podłączone |
+| D-49 | Asystent może zaproponować zmianę motywu, zapytać o zgodę i zastosować ją w aplikacji | Wykonano i sprawdzono z Qwen oraz jawną kartą potwierdzenia. Podłączenie Bielika pozostaje osobnym wyborem |
 | D-50 | Bielik pomaga zgłosić auto na torach, awarie i inne niebezpieczne sytuacje | Kontakt alarmowy i przygotowane instrukcje są niezależne od LLM. Automatyczne przekazanie wymaga odbiorcy, integracji i potwierdzenia dostarczenia |
+| D-51 | Qwen3 Next 80B A3B, MoE, przez Bedrock Mantle Chat Completions we Frankfurcie | Wdrożony i sprawdzony przez rzeczywiste rozmowy, narzędzia oraz potwierdzenia; cały katalog scenariuszy nie ma jeszcze odbioru |
+| D-52 | Next.js w Lightsail Container Service, bez osobnego Lightsail Load Balancera | Wdrożony kontener z własnym HTTPS; publiczne health, UI i streaming sprawdzone |
+| D-53 | Dwa niezależne rooty i stany Terraform: Harness oraz hosting, z tagiem `Project=mobywatelai` | Oba wdrożone; aktualizacja hostingu nie zmienia agenta. Końcowe plany bez zmian; destroy nie wykonywano. [Agent](0211-agent-terraform.pl.md), [hosting](0213-lightsail-container.pl.md) |
+| D-54 | Bezpośredni Next.js → Harness przez Cognito M2M OAuth/JWT | Sekret wyłącznie na serwerze; wspólny cache i odświeżanie godzinnego tokenu przed wygaśnięciem. Bez mostu Lambda. DEV po eksporcie env nie wymaga aktywnego SSO |
+| D-55 | Odpowiedź tekstowa pojawia się podczas generowania | Strumień SDK → NDJSON → UI, bez buforowania kompresji i bez sztucznego odtwarzania gotowej odpowiedzi. Potwierdzono w DEV HTTPS, Docker QA i publicznym HTTPS |
+| D-56 | Rozmowy i zgody są tymczasowym stanem jednego procesu | Osobne konteksty właściciela, persony, języka i karty przeglądarki; TTL 30 minut, reset tworzy nową sesję agenta. Restart lub wydanie obrazu zeruje stan aplikacji; bez trwałej historii rozmów |
+| D-57 | Hosting Micro 1 GB, jedna instancja i stały endpoint HTTPS Lightsail | Wybrany dla demo. Rzeczywiste v1 → v2 zachowało adres; usunięcie i odtworzenie usługi nie gwarantuje tego samego URL. Własna domena jest opcjonalna |
 
 Zakres wykonany i docelowy dla D-45–D-50 rozdziela [QR ratunkowy i Bielik z narzędziami](0112-qr-emergency-bielik-tools.pl.md).
 
@@ -153,14 +162,13 @@ Nie zakładamy automatycznie odtworzenia wszystkich 66 narzędzi prototypu przed
 | ID | Pytanie | Punkt rozstrzygnięcia |
 | --- | --- | --- |
 | O-01 | Jaki proces jest obowiązkowy w pierwszym pokazie? | Przed realizacją scenariuszy |
-| O-03 | Jak backend Lightsail uwierzytelnia się do AgentCore? | Przed integracją chmurową |
-| O-04 | Gdzie trwale przechowujemy sesje, sprawy i oczekujące akcje? | Przed pierwszym procesem ze zmianą stanu |
-| O-05 | Jedna czy dwie instancje Lightsail, jaki pakiet i budżet? | Przed utworzeniem zasobów |
-| O-06 | Jaka domena i kto zarządza DNS? | Przed podłączeniem HTTPS |
+| O-04 | Czy przyszły wariant wielu instancji potrzebuje trwałego magazynu rozmów, zgód i spraw? | Przed zwiększeniem skali; obecne demo używa pamięci jednego procesu według D-56 |
 | O-07 | Czy głos, OCR i języki poza działającymi PL/EN/DE należą do pierwszego zakresu? | Po uruchomieniu bazowego procesu tekstowego |
-| O-08 | Jak długo przechowujemy rozmowy, pliki i logi? | Przed publicznym udostępnieniem |
+| O-08 | Jaka końcowa polityka retencji telemetrii AWS i ewentualnych przesyłanych plików? | Przed odbiorem eksploatacyjnym; rozmowy aplikacji mają TTL 30 minut, własna grupa logów Runtime retencję 7 dni |
 
 Rozważany DynamoDB jest propozycją magazynu stanu, nie uzgodnioną usługą. API Gateway i Lambda również nie zostały zamówione jako obowiązkowe komponenty.
+
+O-03 rozstrzygnięto przez D-54, a O-05 i bazowy wariant O-06 przez D-57. Nie wymagają dalszego wyboru przed uruchomieniem tego demo.
 
 ## Kryteria gotowości demonstracji
 
@@ -175,6 +183,6 @@ Rozważany DynamoDB jest propozycją magazynu stanu, nie uzgodnioną usługą. A
 
 ## Stan realizacji
 
-W `app/` działa Next.js z TypeScript, App Router, routingiem PL/EN/DE, responsywnym ekranem telefonu, wysuwanym i skalowalnym asidem, preferencjami, `/api/health` i launcherem DEV HTTPS. Działają dekoracyjny pasek z bieżącą godziną i `• DEMO` oraz kursor dotyku. Lokalnie istnieją ignorowane env i certyfikaty. Nie zaimplementowano pełnych scenariuszy, sesji, integracji Harness, Terraform, Dockerfile, Compose ani wdrożenia AWS. Dostęp do modelu na konkretnym koncie AWS pozostaje niezweryfikowany.
+W `app/` działa Next.js z TypeScript, App Router, PL/EN/DE, responsywnym telefonem, asidem, preferencjami, `/api/health` i DEV HTTPS. Asystent korzysta z rzeczywistego Qwen przez Harness, z dziesięcioma kontrolowanymi narzędziami, sesjami procesu i potwierdzeniami UI. Wdrożono oba Terraformy i obraz Docker; publiczny hosting działa na Lightsail, a aktualizacja v1 → v2 zachowała URL. Streaming sprawdzono w DEV, QA i publicznym HTTPS. Pozostają rzeczywiste integracje domenowe, pełny odbiór scenariuszy, bezpieczeństwa i obciążenia, rollback oraz odtworzenie po utracie stanu. [Integracja i wyniki](0212-llm-application-integration.pl.md), [hosting i operacje](0213-lightsail-container.pl.md).
 
 [Projekt](0100-project.pl.md) · [Architektura](0201-target-architecture.pl.md) · [Backlog](9999-backlog.pl.md)

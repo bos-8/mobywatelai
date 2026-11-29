@@ -17,6 +17,19 @@
     "start:web": "pnpm --filter @mobywatelai/app run start",
     "lint": "pnpm --filter @mobywatelai/app run lint",
     "typecheck": "pnpm --filter @mobywatelai/app run typecheck",
-    "check": "pnpm typecheck && pnpm lint"
+    "check": "pnpm typecheck && pnpm lint",
+    "test": "pnpm --filter @mobywatelai/app test",
+    "infra:agent:plan": "pwsh -NoLogo -NoProfile -File infra/aws/harness/manage.ps1 plan",
+    "infra:agent:deploy": "pwsh -NoLogo -NoProfile -File infra/aws/harness/manage.ps1 deploy",
+    "infra:agent:update": "pwsh -NoLogo -NoProfile -File infra/aws/harness/manage.ps1 update",
+    "infra:agent:destroy": "pwsh -NoLogo -NoProfile -File infra/aws/harness/manage.ps1 destroy",
+    "infra:agent:status": "pwsh -NoLogo -NoProfile -File infra/aws/harness/manage.ps1 status",
+    "infra:agent:env": "pwsh -NoLogo -NoProfile -File infra/aws/harness/export-env.ps1",
+    "qa:build": "docker build --platform linux/amd64 --file infra/docker/Dockerfile --tag mobywatelai-web:qa .",
+    "infra:web:plan": "pwsh -NoLogo -NoProfile -File infra/aws/lightsail/manage.ps1 plan",
+    "infra:web:deploy": "pwsh -NoLogo -NoProfile -File infra/aws/lightsail/manage.ps1 deploy",
+    "infra:web:update": "pwsh -NoLogo -NoProfile -File infra/aws/lightsail/manage.ps1 update",
+    "infra:web:destroy": "pwsh -NoLogo -NoProfile -File infra/aws/lightsail/manage.ps1 destroy",
+    "infra:web:status": "pwsh -NoLogo -NoProfile -File infra/aws/lightsail/manage.ps1 status"
   }
 }

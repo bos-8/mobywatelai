@@ -124,9 +124,8 @@
     },
     "phone": {
       "unifiedSearch": {
-        "aiUnavailable": "Bielik nie jest jeszcze podłączony. Wyszukiwanie dokumentów i usług działa.",
         "title": "Szukaj i zapytaj",
-        "entry": "Szukaj lub zapytaj Bielika",
+        "entry": "Szukaj lub zapytaj asystenta",
         "placeholder": "Szukaj lub zapytaj…",
         "intro": "Wpisz nazwę dokumentu, usługi lub pytanie. Wyniki wyszukiwania pojawią się od razu.",
         "documentExample": "Prawo jazdy",
@@ -144,8 +143,7 @@
         "cancel": "Anuluj",
         "themeChanged": "Ustawiono motyw.",
         "cancelled": "Zmiana anulowana.",
-        "ask": "Zapytaj Bielika",
-        "requestPending": "Bielik nie jest podłączony"
+        "ask": "Zapytaj asystenta"
       },
       "more": {
         "title": "Więcej",
@@ -486,6 +484,46 @@
           "environment": "Środowisko",
           "travel": "Podróż",
           "other": "Inne"
+        }
+      },
+      "chat": {
+        "title": "Asystent",
+        "intro": "Zapytaj o swoje dokumenty, ochronę danych lub sprawy do załatwienia.",
+        "conversation": "Rozmowa z asystentem",
+        "you": "Ty",
+        "thinking": "Asystent odpowiada…",
+        "reset": "Nowa rozmowa",
+        "confirm": "Potwierdź",
+        "confirmed": "Potwierdzenie zapisane.",
+        "cancelled": "Operacja anulowana.",
+        "collisionExample": "Miałem stłuczkę. Co zrobić?",
+        "safetyTitle": "Niebezpieczeństwo — zadzwoń",
+        "safetyText": "Jeśli ktoś jest ranny lub zagrożenie trwa, nie czekaj na czat — dzwoń pod 112. Gdy niesprawny pojazd stoi na torach, wszyscy powinni opuścić pojazd i przejazd. Nie wracaj po zdjęcia ani numer przejazdu. Numer z Żółtej Naklejki podaj dopiero z bezpiecznego miejsca.",
+        "call112": "Zadzwoń pod 112",
+        "themeValue": "Motyw: {value}",
+        "contrastValue": "Kontrast: {value}",
+        "themes": {
+          "dark": "ciemny",
+          "light": "jasny",
+          "system": "systemowy"
+        },
+        "contrasts": {
+          "normal": "standardowy",
+          "high": "wysoki"
+        },
+        "actions": {
+          "reservePesel": "Potwierdź dyspozycję zastrzeżenia PESEL",
+          "reserveDocument": "Potwierdź dyspozycję zastrzeżenia dowodu",
+          "preferences": "Zmień wygląd aplikacji",
+          "reportDraft": "Zapisz szkic"
+        },
+        "errors": {
+          "generic": "Nie udało się zakończyć odpowiedzi. Rozpocznij nową rozmowę.",
+          "aws_session": "Asystent jest chwilowo niedostępny. Spróbuj ponownie później.",
+          "rate_limit": "Za dużo wiadomości. Spróbuj ponownie za minutę.",
+          "assistant_not_configured": "Asystent jest chwilowo niedostępny. Spróbuj ponownie później.",
+          "confirmation_pending": "Najpierw potwierdź lub anuluj przygotowaną operację.",
+          "busy": "Poczekaj na zakończenie poprzedniej odpowiedzi."
         }
       }
     },

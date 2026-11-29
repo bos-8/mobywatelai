@@ -1,10 +1,12 @@
 ---
 file: .ai/router.md
 brief: "Repository memory router."
-updated: 2026-11-29T21:00:26+01:00
+updated: 2026-11-30T00:34:44+01:00
 ---
 
 # Repository memory
+
+- [Aktualny stan: OAuth/JWT, streaming, wdrożony agent i Lightsail v2](./memories/2026-11-30/20261130-003444-29fab29c-oauth-streaming-lightsail-handoff.md)
 
 - [Aktualny stan: wspólne AI/wyszukiwanie, poczta, powiadomienia i 12 scenariuszy LLM](./memories/2026-11-29/20261129-210026-b9014a2e-inbox-notifications-llm-scenarios.md)
 
@@ -38,18 +40,18 @@ updated: 2026-11-29T21:00:26+01:00
 
 ## TODO
 
-- Wybrać pierwszy proces, reset i retencję sesji oraz sposób wyboru Qwen/Bielik. Dane bazowe są już uzgodnione jako wspólne, stałe mocki: D-33 w [założeniach](../docs/0101-assumptions.pl.md).
-- Zachować niezatwierdzone zmiany poprawki route, poczty/powiadomień i dokumentacji scenariuszy LLM. Lokalny HEAD przy ostatnim zapisie: `c8809cc`; nie wykonano teraz commita, fetch ani pusha. Stan zdalny nie był ponownie weryfikowany.
+- Domknąć pełny odbiór scenariuszy, politykę telemetrii, obciążenie, rollback i odtworzenie stanu. Reset działa, rozmowy mają TTL 30 minut, a bieżącym modelem jest Qwen3 Next 80B A3B; Bielik pozostaje przyszłą opcją.
+- Aktualny stan publikacji i współpracy sprawdzać przez Git. Starsze hashe i informacje o braku integracji w historycznych notatkach nie opisują bieżącego kodu.
 - Użytkownik potwierdził HTTPS z telefonu. Nadal otwarte są fizyczny aparat Android/iOS, zimny start workera po jednostkowym timeoutcie produkcyjnego smoke oraz pełny audyt dostępności; kamera w Edge była testowym MediaStream z canvas.
 
 - Odróżniać działający skaner publicznych fixture od prawdziwej autoryzacji lekarza, systemowej blokady i bezpiecznej wymiany backendowej: [QR i Bielik](../docs/0112-qr-emergency-bielik-tools.pl.md).
 
 ## Planned
 
-- Niezależny Harness przez Terraform, później integracja i pełny proces aplikacji, lokalne QA Docker oraz deploy na Lightsail — według zależności istniejącego backlogu.
+- Dalszy odbiór eksploatacyjny oraz ewentualny wspólny magazyn wielu instancji. Harness, integracja Qwen, lokalne QA Docker i publiczny Lightsail są już wdrożone; szczegóły w najnowszej notatce.
 
-- Bielik z wąskimi narzędziami: pomoc seniorom, PESEL/utrata dowodu, oszustwa, zmiana motywu po zgodzie i przygotowanie zgłoszeń; rzeczywiste wywołania LLM i służb pozostają do wdrożenia. [Zakres D-45–D-50](../docs/0112-qr-emergency-bielik-tools.pl.md).
-- Kanoniczne [12 scenariuszy rozmów LLM](../docs/0113-llm-conversation-scenarios.pl.md) zawierają rozgałęzienia, przykłady i odbiór. Wdrożenie dopiero w kolejnym etapie; dokumentacja nie zamyka zadań implementacyjnych. Instrukcje pilnej pomocy i kontakt alarmowy muszą działać bez modelu.
+- Obecny Qwen obsługuje wąskie narzędzia: pomoc, odczyt PESEL, przygotowanie zgód, wyszukiwanie, zmianę motywu i szkice raportów. Bielik oraz prawdziwe integracje służb/rejestrów pozostają do wdrożenia. [Zakres](../docs/0212-llm-application-integration.pl.md).
+- Kanoniczne [12 scenariuszy rozmów LLM](../docs/0113-llm-conversation-scenarios.pl.md) zawierają rozgałęzienia i odbiór. Wybrane ścieżki działają już przez narzędzia, lecz cały katalog nie ma odbioru. Instrukcje pilnej pomocy i kontakt alarmowy muszą działać bez modelu.
 
 ## Project direction
 

@@ -12,6 +12,7 @@ import { PhoneDocuments } from "./phone/documents";
 import { PhoneDocumentDetails } from "./phone/document-details";
 import { PhoneReminders, PhoneTaskSummary } from "./phone/reminders";
 import { PhoneComposer } from "./phone/composer";
+import { useAssistant } from "./phone/use-assistant";
 import { PhoneNotice, type PhoneNoticeData } from "./phone/notice";
 import { PhoneQrPanel } from "./phone/qr-panel";
 import { PhoneLockScreen } from "./phone/lock-screen";
@@ -31,7 +32,7 @@ export function PhoneScreen({ locked, onUnlock, onSelectPersona, layout, onLayou
   const [notice, setNotice] = useState<PhoneNoticeData | null>(null);
   const [calendarCategory, setCalendarCategory] = useState<CalendarTaskCategory | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
-  const [assistantSubmitted, setAssistantSubmitted] = useState(false);
+  const assistant = useAssistant(persona.id);
   const { tasksOpen, qrMode, qrCardKind, documentKind, section, communicationView, communicationItem } = route;
   const documentTitleId = useId();
   const documentTitle = documentKind === "protection" ? t("documentDetails.values.temporaryProtection")
@@ -59,6 +60,7 @@ export function PhoneScreen({ locked, onUnlock, onSelectPersona, layout, onLayou
     navigationFocus.current = communicationItem ? `[data-communication-item="${communicationItem}"]` : communicationView === "inbox" ? "[data-phone-inbox]" : "[data-phone-notifications]";
   };
   const headerActions = {
+    onResetConversation: section === "ai" && !documentKind && !qrMode && !tasksOpen && !communicationView ? () => { setSearchQuery(""); void assistant.reset(); requestAnimationFrame(() => app.current?.querySelector<HTMLInputElement>("[data-phone-prompt]")?.focus({preventScroll:true})); } : undefined,
     onOpenCommunication: openCommunication,
     unreadInbox: getCommunications("inbox", persona).some(item => !readIds.includes(`inbox:${item.id}`)),
     unreadNotifications: getCommunications("notifications", persona).some(item => !readIds.includes(`notifications:${item.id}`)),
@@ -105,10 +107,11 @@ export function PhoneScreen({ locked, onUnlock, onSelectPersona, layout, onLayou
     else onNavigate({ ...HOME_PHONE_ROUTE, section: tab });
     scroll.current?.scrollTo({ top: 0 });
   };
-  const changeQuery = (value: string) => { setSearchQuery(value); setAssistantSubmitted(false); scroll.current?.scrollTo({ top: 0 }); };
+  const changeQuery = (value: string) => { setSearchQuery(value); };
   const askAssistant = (value: string) => {
-    setSearchQuery(value.trim()); setAssistantSubmitted(true);
-    requestAnimationFrame(() => app.current?.querySelector<HTMLElement>("[data-theme-proposal], [data-assistant-answer]")?.scrollIntoView({ block: "nearest" }));
+    if (assistant.busy || assistant.state.pending || assistant.state.failed) return;
+    void assistant.ask(value.trim()); setSearchQuery("");
+    requestAnimationFrame(() => app.current?.querySelector<HTMLElement>("[data-assistant-answer]")?.scrollIntoView({ block: "nearest" }));
   };
 
   return <div ref={app} className="phone-app" data-phone-app data-phone-persona={persona.id} onKeyDown={event => {
@@ -148,9 +151,9 @@ export function PhoneScreen({ locked, onUnlock, onSelectPersona, layout, onLayou
             previousFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
             setCalendarCategory(kind);
           }} />
-          : section === "services" ? <PhoneServices hasMedical={persona.documents.some(kind => kind === "medical")} onMedical={() => openDocument("medical", "service")} onUnavailable={show} />
+          : section === "services" ? <PhoneServices hasMedical={persona.documents.some(kind => kind === "medical")} onMedical={() => openDocument("medical", "service")} onUnavailable={show} onAssistant={prompt => { selectTab("ai"); askAssistant(prompt); }} />
           : section === "more" ? <PhoneMore onAction={show} />
-          : section === "ai" ? <PhoneAssistant persona={persona} query={searchQuery} submitted={assistantSubmitted} onQuery={changeQuery} onAsk={askAssistant} onDocument={kind => openDocument(kind, "search")} onService={id => {
+          : section === "ai" ? <PhoneAssistant persona={persona} query={searchQuery} assistant={assistant} onQuery={changeQuery} onAsk={askAssistant} onDocument={kind => openDocument(kind, "search")} onService={id => {
             navigationFocus.current = `[data-phone-service="${id}"]`; navigationScroll.current = true; onNavigate({ ...HOME_PHONE_ROUTE, section: "services" });
           }} /> : <>
           <PhoneDocuments persona={persona} layout={layout} onSelect={(_title, kind) => openDocument(kind)} onShowQr={kind => {
@@ -160,7 +163,7 @@ export function PhoneScreen({ locked, onUnlock, onSelectPersona, layout, onLayou
         </>}
       </div>
       </>}
-      <div hidden={section !== "ai" || documentKind !== null || qrMode !== null || communicationView !== null} className="phone-composer-slot"><PhoneComposer message={searchQuery} onChange={changeQuery} onSend={askAssistant} /></div>
+      <div hidden={section !== "ai" || documentKind !== null || qrMode !== null || communicationView !== null} className="phone-composer-slot"><PhoneComposer active={section === "ai" && !documentKind && !qrMode && !communicationView && !locked} message={searchQuery} onChange={changeQuery} onSend={askAssistant} disabled={assistant.busy || !!assistant.state.pending || assistant.state.failed} /></div>
       <PhoneBottomNav active={communicationView ? null : qrMode === "scan" ? "qr" : section} onSelect={selectTab} />
     </div>}
     {notice && <PhoneNotice notice={notice} onClose={close} />}

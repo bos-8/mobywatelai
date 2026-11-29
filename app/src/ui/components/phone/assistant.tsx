@@ -1,51 +1,86 @@
 "use client";
 
-import { useId, useState } from "react";
-import { useTranslations } from "next-intl";
-import { ChatDots, CreditCard2Front, Grid, Palette, Search } from "react-bootstrap-icons";
+import { useEffect, useId, useRef } from "react";
+import { useTranslations, useLocale } from "next-intl";
+import { ChatDots, CreditCard2Front, Grid, Search } from "react-bootstrap-icons";
 import type { DemoDocumentKind, DemoPersona } from "@/schema/demo-personas";
 import { SERVICE_SECTIONS, type ServiceId } from "@/schema/services";
-import { normalizePhoneSearch, searchPhoneItems } from "@/schema/phone-search";
-import { useTheme } from "../theme-provider";
+import { searchPhoneItems } from "@/schema/phone-search";
+import { needsSafetyNotice } from "@/schema/assistant";
 import { PhoneActionRow } from "./action-row";
+import type { PhoneAssistantController } from "./use-assistant";
 import "./assistant.css";
+import { PhoneSafetyNotice } from "./safety-notice";
 
-function ThemeProposal({ requested }: { requested: "dark" | "light" | null }) {
-  const t = useTranslations("home.phone.unifiedSearch"), { theme, ready, selectTheme } = useTheme();
-  const [target] = useState<"dark" | "light">(() => requested ?? (theme === "dark" ? "light" : "dark"));
-  const [status, setStatus] = useState<"pending" | "done" | "cancelled">("pending");
-  return <section className="phone-assistant-tool" data-theme-proposal aria-label={t("themeAction")}>
-    <h3><Palette aria-hidden="true" />{t("themeAction")}</h3>
-    {status === "pending" ? <><p>{t(target === "dark" ? "confirmDark" : "confirmLight")}</p><div>
-      <button type="button" data-theme-confirm disabled={!ready} onClick={() => { selectTheme(target); setStatus("done"); }}>{t("confirm")}</button>
-      <button type="button" data-theme-cancel onClick={() => setStatus("cancelled")}>{t("cancel")}</button>
-    </div></> : <p role="status">{t(status === "done" ? "themeChanged" : "cancelled")}</p>}
-  </section>;
+function AssistantText({ text }: { text: string }) {
+  // A deliberately small formatter: React escapes all content; no HTML/links.
+  return text.split(/(\*\*[^*\n]+\*\*)/g).map((part, index) => part.startsWith("**") && part.endsWith("**")
+    ? <strong key={index}>{part.slice(2, -2)}</strong> : part);
 }
 
-export function PhoneAssistant({ persona, query, submitted, onQuery, onAsk, onDocument, onService }: {
-  persona: DemoPersona; query: string; submitted: boolean; onQuery: (query: string) => void; onAsk: (query: string) => void;
+export function PhoneAssistant({ persona, query, assistant, onQuery, onAsk, onDocument, onService }: {
+  persona: DemoPersona; query: string; assistant: PhoneAssistantController; onQuery: (query: string) => void; onAsk: (query: string) => void;
   onDocument: (kind: DemoDocumentKind) => void; onService: (id: ServiceId) => void;
 }) {
-  const t = useTranslations("home.phone"), search = useTranslations("home.phone.unifiedSearch"), id = useId();
+  const t = useTranslations("home.phone"), search = useTranslations("home.phone.unifiedSearch"), chat = useTranslations("home.phone.chat"), id = useId();
+  const locale = useLocale();
+  const tail = useRef<HTMLDivElement>(null);
+  const { state, busy, error } = assistant;
+  const lastMessage = state.messages.at(-1)?.text;
+  useEffect(() => { const scroll = tail.current?.closest(".phone-app-scroll"); if (busy && scroll && scroll.scrollHeight - scroll.scrollTop - scroll.clientHeight < 180) scroll.scrollTo({top:scroll.scrollHeight}); }, [lastMessage, busy, state.pending]);
   const documents = searchPhoneItems(query, persona.documents.map(kind => ({ kind, label: t(kind === "driving" && persona.id === "A02" ? "temporaryDriving" : `cards.${kind}`) })));
   const services = searchPhoneItems(query, SERVICE_SECTIONS.flatMap(group => group.services.map(service => ({ service, label: t(`serviceCatalog.items.${service}`), keywords: t(`serviceCatalog.sections.${group.id}`) }))));
-  const normalized = normalizePhoneSearch(query), themeQuery = normalized.includes(normalizePhoneSearch(search("themeKeyword")));
+  const safety = needsSafetyNotice(query) || state.messages.some(message => message.role === "user" && needsSafetyNotice(message.text));
+  const pending = state.pending;
+  const lastUserIndex = state.messages.reduce((last, message, index) => message.role === "user" ? index : last, -1);
   return <section className="phone-section-page phone-unified-search" data-phone-assistant aria-label={search("entry")}>
-    <p className="phone-search-lead">{search("entry")}</p>
-    {!query.trim() ? <><p className="phone-search-hint">{search("intro")}</p><div className="phone-search-examples">
+    {!state.messages.length && <p className="phone-search-lead">{search("entry")}</p>}
+    {!query.trim() && !state.messages.length ? <><p className="phone-search-hint">{search("intro")}</p><div className="phone-search-examples">
       {(["documentExample", "peselExample", "themeExample"] as const).map(key => <button type="button" key={key} data-search-example={key} onClick={() => onQuery(search(key))}>{search(key)}</button>)}
-    </div></> : <section aria-labelledby={`${id}-results`} data-search-results>
+      <button type="button" onClick={() => onQuery(chat("collisionExample"))}>{chat("collisionExample")}</button>
+    </div></> : query.trim() && !state.messages.length ? <section aria-labelledby={`${id}-results`} data-search-results>
       <h2 id={`${id}-results`}><Search aria-hidden="true" />{search("results")}</h2>
       <p className="phone-search-hint" role="status">{search("resultCount", { count: documents.length + services.length })}</p>
       {documents.length > 0 && <section className="phone-search-group"><h3>{t("documents")}</h3>{documents.map(item => <PhoneActionRow key={item.kind} data-search-document={item.kind} icon={<CreditCard2Front />} onClick={() => onDocument(item.kind)}>{item.label}</PhoneActionRow>)}</section>}
       {services.length > 0 && <section className="phone-search-group"><h3>{t("bottomNav.services")}</h3>{services.map(item => <PhoneActionRow key={item.service} data-search-service={item.service} icon={<Grid />} onClick={() => onService(item.service)}>{item.label}</PhoneActionRow>)}</section>}
-    </section>}
-    {themeQuery && <ThemeProposal key={query} requested={normalized.includes(normalizePhoneSearch(search("darkKeyword"))) ? "dark" : normalized.includes(normalizePhoneSearch(search("lightKeyword"))) ? "light" : null} />}
-    <section className="phone-assistant-answer" aria-labelledby={`${id}-bielik`} data-assistant-answer>
-      <h2 id={`${id}-bielik`}><ChatDots aria-hidden="true" />Bielik</h2>
-      <p className="phone-search-hint" role={submitted ? "status" : undefined}>{search("aiUnavailable")}</p>
-      {query.trim() && !themeQuery && <button type="button" className="phone-qr-button" data-ask-bielik disabled={submitted} onClick={() => onAsk(query)}>{search(submitted ? "requestPending" : "ask")}</button>}
+    </section> : null}
+    {safety && <PhoneSafetyNotice typing={!!query.trim()} />}
+    <section className="phone-assistant-answer" aria-labelledby={`${id}-assistant`} data-assistant-answer aria-busy={busy}>
+      <div className="phone-assistant-heading"><h2 id={`${id}-assistant`}><ChatDots aria-hidden="true" />{chat("title")}</h2>
+      </div>
+      {!state.messages.length && <p className="phone-search-hint">{chat("intro")}</p>}
+      <div className="phone-assistant-messages" role="log" aria-label={chat("conversation")} aria-live="polite" aria-relevant="additions">
+        {state.messages.map((message, index) => <div key={message.id} className="phone-assistant-entry" data-role={message.role}>
+          <div className="phone-assistant-meta">{chat(message.role === "user" ? "you" : "title")}{message.createdAt && <time dateTime={new Date(message.createdAt).toISOString()}>{new Intl.DateTimeFormat(locale, {hour:"2-digit",minute:"2-digit"}).format(message.createdAt)}</time>}</div>
+          {(message.text || message.searchQuery) && <div className="phone-assistant-message" data-role={message.role}>
+            {message.text && <p data-streaming={busy && message.role === "assistant" && index === state.messages.length - 1}>{message.role === "assistant" ? <AssistantText text={message.text} /> : message.text}</p>}
+            {message.searchQuery && <section data-chat-search><h3><Search aria-hidden="true" />{message.searchQuery}</h3>
+              {searchPhoneItems(message.searchQuery, persona.documents.map(kind => ({kind,label:t(kind === "driving" && persona.id === "A02" ? "temporaryDriving" : `cards.${kind}`)}))).map(item => <PhoneActionRow key={item.kind} icon={<CreditCard2Front />} onClick={()=>onDocument(item.kind)}>{item.label}</PhoneActionRow>)}
+              {searchPhoneItems(message.searchQuery, SERVICE_SECTIONS.flatMap(group => group.services.map(service=>({service,label:t(`serviceCatalog.items.${service}`)})))).map(item=><PhoneActionRow key={item.service} icon={<Grid />} onClick={()=>onService(item.service)}>{item.label}</PhoneActionRow>)}
+              <p className="phone-search-hint">{search("results")}</p>
+            </section>}
+          </div>}
+          {message.choices && index > lastUserIndex && !pending && <div className="phone-assistant-choices">{message.choices.map(option=><button type="button" key={option} disabled={busy || state.failed} onClick={()=>onAsk(option)}>{option}</button>)}</div>}
+        </div>)}
+
+      </div>
+      {pending && <section className="phone-assistant-tool" data-assistant-confirmation>
+        <h3>{chat(`actions.${pending.kind}`)}</h3>
+        {pending.summary && <p>{pending.summary}</p>}
+        {pending.preferences?.theme && <p>{chat("themeValue", { value: chat(`themes.${pending.preferences.theme}`) })}</p>}
+        {pending.preferences?.contrast && <p>{chat("contrastValue", { value: chat(`contrasts.${pending.preferences.contrast}`) })}</p>}
+        <div><button type="button" data-assistant-confirm disabled={busy} onClick={() => void assistant.confirm(pending.id, true)}>{chat("confirm")}</button>
+          <button type="button" data-assistant-cancel disabled={busy} onClick={() => void assistant.confirm(pending.id, false)}>{search("cancel")}</button></div>
+      </section>}
+      {state.receipts.at(-1) && !pending && <p className="phone-search-hint" role="status">{chat(state.receipts.at(-1)!.accepted ? "confirmed" : "cancelled")}</p>}
+      {state.receipts.filter(receipt => receipt.accepted && receipt.kind === "reportDraft").map(receipt => <section className="phone-assistant-tool" key={receipt.id}>
+        <h3>{chat("actions.reportDraft")}</h3><p>{receipt.summary}</p>
+      </section>)}
+      {busy && <p className="phone-assistant-thinking" role="status">{chat("thinking")}</p>}
+      {error && <div className="phone-assistant-error" role="alert"><p>{chat(["aws_session", "rate_limit", "assistant_not_configured", "confirmation_pending", "busy"].includes(error) ? `errors.${error}` : "errors.generic")}</p>
+        <button type="button" onClick={() => { onQuery(""); void assistant.reset(); }}>{chat("reset")}</button></div>}
+      {query.trim() && <button type="button" className="phone-qr-button" data-ask-assistant disabled={busy || !!pending || state.failed} onClick={() => onAsk(query)}>{search("ask")}</button>}
+      <div ref={tail} />
     </section>
   </section>;
 }
