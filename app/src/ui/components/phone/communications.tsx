@@ -8,6 +8,8 @@ import { getDemoContactDetails, getDemoMailEnvelope } from "@/schema/demo-contac
 import { getEmergencyCard, getMissingHealthFields } from "@/schema/emergency-cards";
 import { getDemoVehicle } from "@/schema/demo-vehicles";
 import { PhoneActionRow } from "./action-row";
+import { EReminderNotifications } from "./ereminder-notifications";
+import type { EReminders } from "./use-ereminders";
 import "./communications.css";
 
 const icons: Record<CommunicationTopic, typeof Bell> = {
@@ -15,14 +17,15 @@ const icons: Record<CommunicationTopic, typeof Bell> = {
   education: Mortarboard, family: People, benefit: PersonVcard, professional: Briefcase, residence: Passport, tasks: ListTask,
 };
 
-export function PhoneCommunications({ view, itemId, persona, readIds, onOpen, onReadAll, onRelated }: {
+export function PhoneCommunications({ view, itemId, persona, readIds, onOpen, onReadAll, onRelated, reminders, onCalendar }: {
   view: CommunicationView; itemId: CommunicationItemId | null; persona: DemoPersona; readIds: readonly string[];
   onOpen: (id: CommunicationItemId) => void; onReadAll: () => void; onRelated: (target: CommunicationTarget) => void;
+  reminders: EReminders; onCalendar: (date?: string) => void;
 }) {
   const t = useTranslations("home.phone.communications"), format = useFormatter();
   const phone = useTranslations("home.phone"), health = useTranslations("home.qr");
   const items = getCommunications(view, persona), selected = items.find(item => item.id === itemId);
-  const unread = items.filter(item => !readIds.includes(`${view}:${item.id}`)).length;
+  const unread = items.filter(item => !readIds.includes(`${view}:${item.id}`)).length + (view === "notifications" ? reminders.due.length : 0);
   const date = (value: string) => format.dateTime(new Date(value), { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Warsaw" });
   const card = getEmergencyCard(persona.id), vehicle = getDemoVehicle(persona.id), missing = getMissingHealthFields(card);
   const text = (item: CommunicationItem, field: "title" | "preview" | "body" | "sender" | "action") => t(`${item.content}.${field}`, {
@@ -46,6 +49,7 @@ export function PhoneCommunications({ view, itemId, persona, readIds, onOpen, on
   </article>;
   }
   return <section className="phone-communications" data-communications={view} aria-label={t(`${view}.title`)}>
+    {view === "notifications" && <EReminderNotifications personaId={persona.id} items={reminders.due} onOpen={onCalendar} onDismiss={reminders.dismiss} />}
     {view === "inbox" && <p className="phone-inbox-address" data-inbox-email>{getDemoContactDetails(persona.id)?.email}</p>}
     <div className="phone-communications-summary"><p role="status">{unread ? t("unreadCount", { count: unread }) : t("allRead")}</p><button type="button" data-communications-read-all disabled={!unread} onClick={onReadAll}><Check2All aria-hidden="true" />{t("markAllRead")}</button></div>
     <div className="phone-communications-list">{items.map(item => {

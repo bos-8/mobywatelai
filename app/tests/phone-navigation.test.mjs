@@ -18,7 +18,7 @@ test("every assigned card and QR URL round-trips without embedding personal data
 });
 
 test("only known navigation screens and exact path shapes are accepted", () => {
-  for (const path of ["", "/services", "/tasks", "/ai", "/more", "/qr", "/qr/scan", "/qr/manual", "/inbox", "/notifications", "/inbox/welcome", "/inbox/documents", "/inbox/security", "/notifications/identity", "/notifications/health", "/notifications/safety"]) {
+  for (const path of ["", "/services", "/tasks", "/calendar", "/ai", "/more", "/qr", "/qr/scan", "/qr/manual", "/inbox", "/notifications", "/inbox/welcome", "/inbox/documents", "/inbox/security", "/notifications/identity", "/notifications/health", "/notifications/safety"]) {
     assert.equal(phonePath(parsePhonePath(path.split("/").filter(Boolean))), path);
   }
   for (const path of ["/unknown", "/documents", "/documents/toString", "/qr/show", "/qr/manual/identity", "/qr/show/identity/extra", "/services/extra", "/documents/identity/qr/extra", "/inbox/unknown", "/notifications/welcome", "/inbox/identity", "/notifications/health/extra", "/inbox/__proto__"]) {

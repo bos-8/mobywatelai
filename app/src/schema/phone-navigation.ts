@@ -14,13 +14,14 @@ export type PhoneRoute = Readonly<{
   communicationView: CommunicationView | null;
   communicationItem: CommunicationItemId | null;
   tasksOpen: boolean;
+  calendarOpen: boolean;
   documentKind: DemoDocumentKind | null;
   qrMode: QrMode | null;
   qrCardKind: DemoDocumentKind | null;
   qrView: QrView;
   qrOwnKind: DemoDocumentKind;
 }>;
-export const HOME_PHONE_ROUTE: PhoneRoute = Object.freeze({ section: "documents", moreItem: null, serviceId: null, communicationView: null, communicationItem: null, tasksOpen: false, documentKind: null, qrMode: null, qrCardKind: null, qrView: "start", qrOwnKind: "identity" });
+export const HOME_PHONE_ROUTE: PhoneRoute = Object.freeze({ section: "documents", moreItem: null, serviceId: null, communicationView: null, communicationItem: null, tasksOpen: false, calendarOpen: false, documentKind: null, qrMode: null, qrCardKind: null, qrView: "start", qrOwnKind: "identity" });
 const kinds = new Set<string>(DEMO_PERSONAS.flatMap(person => [...person.documents]));
 const isKind = (value: string | undefined): value is DemoDocumentKind => !!value && kinds.has(value);
 const qrModeFor = (kind: DemoDocumentKind): QrMode => kind === "identity" ? "identity" : kind === "medical" ? "emergency" : "document";
@@ -36,6 +37,7 @@ export function parsePhonePath(segments: readonly string[]): PhoneRoute | null {
   }
   if (segments.length === 1 && (page === "services" || page === "ai" || page === "more")) return { ...HOME_PHONE_ROUTE, section: page };
   if (segments.length === 1 && page === "tasks") return { ...HOME_PHONE_ROUTE, tasksOpen: true };
+  if (segments.length === 1 && page === "calendar") return { ...HOME_PHONE_ROUTE, calendarOpen: true };
   if (page === "documents" && isKind(item) && (segments.length === 2 || (segments.length === 3 && kind === "qr"))) {
     return { ...HOME_PHONE_ROUTE, documentKind: item, ...(kind === "qr" ? { qrMode: qrModeFor(item), qrCardKind: item } : {}) };
   }
@@ -55,6 +57,7 @@ export function phonePath(route: PhoneRoute): string {
   if (route.qrMode) return route.documentKind ? `/documents/${route.documentKind}/qr` : `/qr/document/${route.qrCardKind || (route.qrMode === "emergency" ? "medical" : "identity")}`;
   if (route.documentKind) return `/documents/${route.documentKind}`;
   if (route.tasksOpen) return "/tasks";
+  if (route.calendarOpen) return "/calendar";
   if (route.section === "more" && route.moreItem) return `/more/${route.moreItem}`;
   if (route.section === "services" && route.serviceId) return `/services/${route.serviceId}`;
   return route.section === "documents" ? "" : `/${route.section}`;

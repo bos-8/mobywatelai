@@ -42,20 +42,22 @@ function useReminders(persona: DemoPersona) {
   return reminders;
 }
 
-export function PhoneTaskSummary({ persona, onOpen }: { persona: DemoPersona; onOpen: () => void }) {
+export function PhoneTaskSummary({ persona, onOpen, onCalendar, extraCount = 0 }: { persona: DemoPersona; onOpen: () => void; onCalendar: () => void; extraCount?: number }) {
   const t = useTranslations("home.phone"), reminders = useReminders(persona);
   return <section className="phone-reminders" aria-label={t("todoTitle")}>
     <h2 className="phone-todo-heading"><button type="button" className="phone-todo-summary" data-phone-todo onClick={onOpen}>
-      <ListCheck aria-hidden="true" /><span><strong>{t("todoTitle")}</strong><small data-todo-count={reminders.length}>{t("attentionCount", { count: reminders.length })}</small></span><ChevronRight aria-hidden="true" />
+      <ListCheck aria-hidden="true" /><span><strong>{t("todoTitle")}</strong><small data-todo-count={reminders.length + extraCount}>{t("attentionCount", { count: reminders.length + extraCount })}</small></span><ChevronRight aria-hidden="true" />
     </button></h2>
+    <button type="button" className="phone-calendar-entry-link" data-open-calendar onClick={onCalendar}><Calendar3 aria-hidden="true" />{t("agenda.title")}<ChevronRight aria-hidden="true" /></button>
   </section>;
 }
 
-export function PhoneReminders({ persona, onSelect, onOpenHealth, onOpenDocument, onAddToCalendar }: {
-  persona: DemoPersona; onSelect: (title: string) => void; onOpenHealth: () => void; onOpenDocument: (kind: DemoDocumentKind) => void; onAddToCalendar: (kind: CalendarTaskCategory) => void;
+export function PhoneReminders({ persona, onSelect, onOpenHealth, onOpenDocument, onAddToCalendar, onCalendar }: {
+  persona: DemoPersona; onSelect: (title: string) => void; onOpenHealth: () => void; onOpenDocument: (kind: DemoDocumentKind) => void; onAddToCalendar: (kind: CalendarTaskCategory) => void; onCalendar: () => void;
 }) {
   const t = useTranslations("home.phone"), reminders = useReminders(persona);
   return <section className="phone-reminders phone-tasks-page" data-phone-tasks aria-label={t("todoTitle")}>
+    <button type="button" className="phone-calendar-entry-link" data-open-calendar onClick={onCalendar}><Calendar3 aria-hidden="true" />{t("agenda.title")}<ChevronRight aria-hidden="true" /></button>
     <p className="phone-tasks-count">{t("attentionCount", { count: reminders.length })}</p>
     <div className="phone-reminder-list">{reminders.map(reminder => {
       const kind = reminder.id === "health" ? undefined : reminder.id;

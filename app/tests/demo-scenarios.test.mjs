@@ -64,7 +64,7 @@ test("app guide rejects arbitrary topics, injected keys and prototype names", ()
     assert.equal(executeTool(session("A04"), tool("read_app_guide", input)).result.error, "invalid_guide_topic");
   }
   const guide = executeTool(session("A04"), tool("read_app_guide", { topic: "calendar" })).result;
-  assert.equal(guide.path, "/tasks");
+  assert.equal(guide.path, "/calendar");
   assert.equal(guide.opensAutomatically, false);
   assert.ok(guide.steps.some(step => step.includes("Google Calendar")));
 });

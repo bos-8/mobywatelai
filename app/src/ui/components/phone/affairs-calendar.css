@@ -1,0 +1,55 @@
+.phone-affairs-calendar { padding: 16px; color: var(--phone-ink); }
+.phone-agenda-intro, .phone-agenda-muted, .phone-agenda-empty { margin: 0 0 16px; color: var(--phone-muted); font-size: 13px; line-height: 1.6; }
+.phone-month { border: 1px solid var(--phone-line); border-radius: 16px; padding: 8px; background: var(--phone-surface); }
+.phone-month-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+.phone-month-toolbar > button { width: 44px; height: 44px; flex-shrink: 0; }
+.phone-month-toolbar label { display: grid; justify-items: center; gap: 4px; min-width: 0; font-size: 15px; font-weight: 700; text-transform: capitalize; }
+.phone-month-toolbar input { width: 100%; max-width: 170px; min-height: 44px; border: 0; padding: 2px; font: inherit; font-size: 14px; text-align: center; background: transparent; color: inherit; color-scheme: inherit; }
+.phone-month table { width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 10px; }
+.phone-month th { height: 28px; color: var(--phone-muted); font-size: 11px; font-weight: 650; }
+.phone-month td { height: 44px; padding: 0; text-align: center; }
+.phone-month td button { display: grid; place-content: center; gap: 3px; width: 100%; min-height: 44px; padding: 2px; font-size: 13px; border-radius: 9px; }
+.phone-month td button i { width: 4px; height: 4px; border-radius: 50%; background: transparent; justify-self: center; }
+.phone-month td [data-has-events="true"] i { background: var(--phone-red); }
+.phone-month td [aria-current="date"] { box-shadow: inset 0 0 0 1px var(--phone-ink); font-weight: 750; }
+.phone-month td [aria-pressed="true"] { background: var(--phone-ink); color: var(--phone-bg); }
+.phone-month td [aria-pressed="true"] i { background: currentColor; }
+.phone-affairs-calendar button, .phone-ereminder-notifications button { min-height: 44px; border: 1px solid var(--phone-line); border-radius: 10px; padding: 9px 10px; background: var(--phone-surface); color: var(--phone-ink); font: inherit; font-size: 12px; font-weight: 650; cursor: pointer; }
+.phone-affairs-calendar button:disabled { opacity: .55; cursor: default; }
+.phone-affairs-calendar button:focus-visible, .phone-affairs-calendar :is(input, select):focus-visible, .phone-ereminder-notifications button:focus-visible { outline: 2px solid var(--phone-ink); outline-offset: 2px; }
+.phone-month :is(td button, .phone-month-toolbar > button) { border: 0; background: transparent; }
+.phone-month td [aria-pressed="true"] { background: var(--phone-ink); color: var(--phone-bg); }
+.phone-month-shortcuts, .phone-agenda-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.phone-month-shortcuts { justify-content: space-between; margin-top: 8px; }
+.phone-agenda-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 24px 0 12px; }
+.phone-agenda-section-heading h2 { margin: 0; font-size: 16px; line-height: 1.4; }
+.phone-agenda-section-heading > span { color: var(--phone-muted); font-size: 11px; text-align: right; }
+.phone-agenda-entries { display: grid; gap: 12px; }
+.phone-agenda-entry { padding-bottom: 16px; border-bottom: 1px solid var(--phone-line); }
+.phone-agenda-date { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; color: var(--phone-muted); font-size: 11px; }
+.phone-agenda-date > small { border: 1px solid var(--phone-line); border-radius: 5px; padding: 2px 4px; }
+.phone-agenda-entry h3 { margin: 8px 0 12px; font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; }
+.phone-agenda-actions button, .phone-agenda-add { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.phone-agenda-actions svg { flex: 0 0 16px; height: 16px; }
+.phone-agenda-rule { display: flex; gap: 6px; align-items: center; font-size: 12px; color: var(--phone-muted); }
+.phone-agenda-add { width: 100%; }
+.phone-reminder-editor { display: grid; gap: 14px; margin-top: 16px; border: 1px solid var(--phone-line); border-radius: 14px; padding: 14px; background: var(--phone-surface); }
+.phone-reminder-editor h3 { margin: 0; font-size: 16px; }
+.phone-reminder-editor p { margin: 0; font-size: 13px; line-height: 1.6; overflow-wrap: anywhere; }
+.phone-reminder-editor label { display: grid; gap: 6px; min-width: 0; font-size: 12px; font-weight: 650; }
+.phone-reminder-editor :is(input,select) { box-sizing: border-box; width: 100%; min-width: 0; min-height: 44px; border: 1px solid var(--phone-line); border-radius: 8px; padding: 10px; background: var(--phone-bg); color: var(--phone-ink); font: inherit; font-size: 14px; }
+.phone-reminder-timing { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,.8fr); gap: 10px; }
+.phone-reminder-timing select { font-size: 13px; }
+.phone-reminder-editor small { color: var(--phone-muted); font-size: 11px; line-height: 1.5; }
+.phone-agenda-business { margin-top: 24px; border-top: 1px solid var(--phone-line); padding-top: 16px; }
+.phone-agenda-business h3 { margin: 0 0 8px; font-size: 14px; }
+.phone-agenda-business p { color: var(--phone-muted); font-size: 12px; line-height: 1.6; }
+.phone-agenda-business a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-right: 16px; color: var(--phone-ink); font-size: 12px; }
+.phone-ereminder-card { margin: 12px 0; border: 1px solid var(--phone-line); border-inline-start: 3px solid var(--phone-red); border-radius: 12px; padding: 14px; background: var(--phone-surface); color: var(--phone-ink); }
+.phone-ereminder-card > small { color: var(--phone-muted); font-size: 11px; }
+.phone-ereminder-card h3 { margin: 6px 0 8px; font-size: 15px; line-height: 1.4; overflow-wrap: anywhere; }
+.phone-ereminder-card p { margin: 0 0 10px; font-size: 13px; line-height: 1.5; }
+.phone-ereminder-card > time { display: block; margin-bottom: 12px; color: var(--phone-muted); font-size: 11px; }
+.phone-ereminder-notifications > h2 { display: flex; align-items: center; gap: 8px; font-size: 16px; }
+.phone-agenda-storage-error { font-size: 12px; line-height: 1.5; color: var(--phone-red); }
+.phone-calendar-entry-link { display: flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 8px; padding: 10px 2px; border: 0; background: transparent; color: var(--phone-ink); font: inherit; font-size: 13px; cursor: pointer; }
