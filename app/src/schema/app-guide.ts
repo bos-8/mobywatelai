@@ -1,4 +1,6 @@
 import { PHONE_MORE_ITEMS, type PhoneMoreItem } from "./phone-more.ts";
+import { SERVICE_IDS, type ServiceId } from "./services.ts";
+import { getServiceGuide } from "./service-guides.ts";
 
 const settingSteps: Record<PhoneMoreItem, readonly string[]> = {
   appearance: ["Open Więcej → Wygląd.", "Choose light, dark or system in Motyw. Choose normal or high in Kontrast.", "The existing app preference is applied immediately and remembered in the browser. No chat confirmation is needed for your direct selection."],
@@ -20,14 +22,16 @@ const settingSteps: Record<PhoneMoreItem, readonly string[]> = {
 
 /** Steps refer only to implemented views; no invented registry integrations. */
 const generalGuides = {
+  services: { path: "/services", steps: ["Open Usługi in the bottom menu.", "Choose a service to read its description, preparation and steps.", "Related document buttons use assigned profile data; real appointments, applications and payments are completed in the official institution's system."] },
   qr: { path: "/qr", steps: ["Open Kod QR in the bottom menu.", "Choose scan or manual code entry. Show your own code in the scanner view.", "For a medical QR, select the health card. Emergency notification is also available on the simulated lock screen."] },
   documents: { path: "/", steps: ["Open Dokumenty.", "Tap an assigned card to see its data and validity.", "Use the upper-right corner on a card supporting QR to show that document's code."] },
   calendar: { path: "/tasks", steps: ["Open Sprawy do załatwienia below the document cards.", "Inspect the document and vehicle deadlines.", "A calendar preview can open Google Calendar with a prefilled event; saving it is a separate user action. No reminder is scheduled by the assistant."] },
   assistant: { path: "/ai", steps: ["Open AI in the bottom menu.", "Ask a question or type szukam / szukaj to display matching app services.", "Review any proposed action and accept or cancel its confirmation card."] },
   privacy: { path: "/qr", steps: ["A medical scan uses the selected demo reader's role.", "Only configured medical demo roles and the owner can view a shared health card.", "A public ICE contact is visible to other readers only when the persona explicitly enables it.", "Roles and records are fictional fixtures, not verified medical credentials or a production authorization system."] },
 } as const;
-export type AppGuideTopic = keyof typeof generalGuides | PhoneMoreItem;
+export type AppGuideTopic = keyof typeof generalGuides | PhoneMoreItem | ServiceId;
 type AppGuide = { path: string; steps: readonly string[] };
 export const APP_GUIDES: Readonly<Record<AppGuideTopic, AppGuide>> = Object.freeze({ ...generalGuides,
   ...Object.fromEntries(PHONE_MORE_ITEMS.map(item => [item, { path: `/more/${item}`, steps: settingSteps[item] }])) as Record<PhoneMoreItem, AppGuide>,
+  ...Object.fromEntries(SERVICE_IDS.map(service => [service, { path: `/services/${service}`, steps: getServiceGuide("en", service)!.steps }])) as Record<ServiceId, AppGuide>,
 });

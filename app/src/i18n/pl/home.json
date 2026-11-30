@@ -82,8 +82,8 @@
         "manualInvalid": "Kod jest nieprawidłowy lub wygasł. Wpisz aktualne 8 cyfr spod kodu QR."
       },
       "publicContactTitle": "Kontakt do bliskiej osoby",
-      "publicContactHint": "Ta osoba udostępniła kontakt do bliskiej osoby. Jeśli potrzebuje pomocy, skontaktuj się z podaną osobą.",
-      "publicContactOwnHint": "Każdy po zeskanowaniu zobaczy kontakt do bliskiej osoby. Upoważnione osoby mogą odczytać także udostępnione dane medyczne.",
+      "publicContactHint": "Ta osoba udostępniła kontakt do bliskiej osoby oraz wskazówkę, jak się z nią komunikować. W razie potrzeby skontaktuj się z podaną osobą.",
+      "publicContactOwnHint": "Każdy po zeskanowaniu zobaczy kontakt do bliskiej osoby i udostępnioną notatkę. Upoważnione osoby mogą odczytać także udostępnione dane medyczne.",
       "noneDeclared": "Nie zgłoszono",
       "allergies": {
         "pollen": "Pyłki roślin",
@@ -223,7 +223,7 @@
             "appearance": "Dopasuj wygląd aplikacji do swoich potrzeb. Wybierz motyw i poziom kontrastu.",
             "language": "Wybierz język menu, opisów i odpowiedzi asystenta.",
             "notifications": "Wiadomości i ważne informacje dotyczące wybranej osoby znajdziesz w dwóch osobnych listach.",
-            "contact": "Sprawdź dostępne dane kontaktowe wybranej osoby.",
+            "contact": "Twoje dane kontaktowe: adres e-mail i numer telefonu, jeśli został uzupełniony.",
             "residence": "Podgląd informacji o miejscu zamieszkania dostępnych w profilu.",
             "passport": "Tutaj znajdziesz informacje o paszporcie, gdy zostaną dodane do profilu.",
             "password": "Hasło chroni dostęp do konta. Usługa kont i zmiany hasła nie została jeszcze podłączona.",
@@ -240,7 +240,7 @@
             "appearance": "Ręczny wybór w tym panelu od razu zmienia wygląd. Zmiana zlecona asystentowi nadal wymaga potwierdzenia w rozmowie.",
             "language": "Dostępne języki: polski, angielski i niemiecki.",
             "notifications": "Listy zawierają przygotowane przykłady dla każdej osoby. Powiadomienia systemowe i zaplanowana wysyłka nie są podłączone.",
-            "contact": "Brak wpisu nie oznacza, że osoba nie ma telefonu lub adresu e-mail. Edycja danych nie jest jeszcze dostępna.",
+            "contact": "To dane właściciela profilu. Kontakt do osoby bliskiej jest zapisany osobno w karcie ratunkowej. Edycja danych nie jest dostępna.",
             "residence": "Miasto profilu nie jest potwierdzeniem urzędowego zameldowania. Pełny adres nie został udostępniony.",
             "passport": "Brak danych w aplikacji nie oznacza, że osoba nie posiada paszportu.",
             "password": "Nie wpisuj tutaj prawdziwego hasła, PIN-u ani kodu bankowego. Ten panel nie zmienia danych logowania.",
@@ -745,7 +745,9 @@
           "info": "Informacja",
           "ready": "Aktualne"
         },
-        "noDeadline": "Brak podanego terminu"
+        "noDeadline": "Brak podanego terminu",
+        "fromEmail": "Od",
+        "toEmail": "Do"
       },
       "inbox": "Skrzynka odbiorcza",
       "notifications": "Powiadomienia",
@@ -1027,6 +1029,39 @@
         "citizenship": "Obywatelstwo",
         "birthPlace": "Miejsce urodzenia",
         "birthDatePlace": "Data i miejsce urodzenia"
+      },
+      "serviceDetails": {
+        "steps": "Jak skorzystać",
+        "fields": {
+          "pointLimit": "Limit punktów",
+          "exceededBy": "Przekroczenie limitu",
+          "peselStatus": "Ochrona PESEL",
+          "model": "Pojazd",
+          "registration": "Rejestracja",
+          "inspectionUntil": "Termin przeglądu",
+          "insuranceUntil": "Termin OC",
+          "fines": "Mandaty",
+          "validUntil": "Ważność dokumentu",
+          "activePoints": "Punkty aktywne",
+          "pointsRemaining": "Do limitu pozostaje",
+          "categories": "Kategorie",
+          "temporaryPoints": "Punkty tymczasowe"
+        },
+        "scope": "Ten widok przedstawia informacje i dostępne dane profilu. Nie wysyła wniosków, nie rezerwuje wizyt ani nie wykonuje płatności.",
+        "officialLink": "Oficjalne informacje o usłudze",
+        "zusLink": "Rezerwacja i informacje na stronie ZUS",
+        "askPrompt": "Jak przygotować się do usługi „{service}” i co mogę w niej zrobić?",
+        "openDocument": "Otwórz: {document}",
+        "profileData": "Dane osoby: {name}",
+        "values": {
+          "reserved": "Zastrzeżony",
+          "unknown": "Brak danych",
+          "notReserved": "Niezastrzeżony"
+        },
+        "ask": "Zapytaj Osobistego Bielki",
+        "prepare": "Przed rozpoczęciem",
+        "openScanner": "Otwórz skaner QR",
+        "noData": "Brak danych"
       }
     },
     "personas": {
@@ -1147,7 +1182,18 @@
       "missingIntro": "Brakujące informacje:",
       "missingCount": "Brakujące informacje: {count}",
       "seniorHint": "Możesz poprosić bliską osobę o pomoc w uzupełnieniu danych.",
-      "publicContactNotice": "Kontakt do bliskiej osoby jest dostępny każdemu po zeskanowaniu kodu. Dane medyczne pozostają dostępne tylko upoważnionym osobom."
+      "publicContactNotice": "Kontakt do bliskiej osoby i publiczna notatka są dostępne każdemu po zeskanowaniu kodu. Dane medyczne pozostają dostępne tylko upoważnionym osobom.",
+      "support": {
+        "noteTitle": "Notatka osoby bliskiej",
+        "publicNote": "Wskazówka udostępniona razem z publicznym kontaktem.",
+        "privateNote": "Widoczne w karcie ratunkowej dla upoważnionych osób.",
+        "messageTitle": "Komunikat dla osoby bliskiej",
+        "recipient": "Do: {name}",
+        "copy": "Kopiuj komunikat",
+        "copied": "Skopiowano",
+        "copyError": "Nie udało się skopiować. Zaznacz treść i skopiuj ją ręcznie.",
+        "draftHint": "Szkic do uzupełnienia. Nie wysłano żadnej wiadomości."
+      }
     }
   }
 }

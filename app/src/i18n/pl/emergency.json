@@ -1,0 +1,19 @@
+{
+  "messages": {
+    "A01": "{name} potrzebuje wsparcia rodzica. Proszę o pilny kontakt. Miejsce: [uzupełnij miejsce].",
+    "A03": "{name} potrzebuje wsparcia bliskiej osoby. Proszę o kontakt. Miejsce: [uzupełnij miejsce].",
+    "A05": "{name} potrzebuje wsparcia. Może być potrzebna pomoc w organizacji opieki nad dziećmi. Proszę o pilny kontakt. Miejsce: [uzupełnij miejsce].",
+    "A08": "{name} potrzebuje wsparcia podczas podróży. Proszę o kontakt. Miejsce: [uzupełnij miejsce].",
+    "A11": "{name} potrzebuje wsparcia córki. Proszę o kontakt. Miejsce: [uzupełnij miejsce].",
+    "A12": "{name} potrzebuje wsparcia. Prosimy córkę Magdalenę o pilny kontakt z osobą udzielającą pomocy. Miejsce: [uzupełnij miejsce].",
+    "A13": "{name} potrzebuje wsparcia. Proszę o kontakt i ustalenie dogodnej formy pomocy. Miejsce: [uzupełnij miejsce].",
+    "A14": "{name} potrzebuje wsparcia rodziny. Proszę o kontakt. Miejsce: [uzupełnij miejsce].",
+    "A16": "{name} potrzebuje wsparcia. Prosimy siostrę Joannę o pilny kontakt z osobą udzielającą pomocy. Miejsce: [uzupełnij miejsce].",
+    "A19": "{name} potrzebuje wsparcia partnera. Proszę o kontakt. Miejsce: [uzupełnij miejsce]."
+  },
+  "notes": {
+    "irenaCommunication": "Proszę zwracać się do mamy „Pani Ireno”. Mama woli, gdy rozmówca najpierw się przedstawia, mówi spokojnie i zadaje jedno krótkie pytanie naraz. Proszę dać jej czas na odpowiedź. W razie trudności proszę skontaktować się ze mną — córką Magdaleną.",
+    "askBeforeHelping": "Proszę rozmawiać bezpośrednio z bliską mi osobą i najpierw zapytać, jaka forma pomocy będzie wygodna. Ważne są zgoda i czas na odpowiedź. W razie potrzeby jestem dostępny jako kontakt rodzinny.",
+    "aleksandraCommunication": "Aleksandra woli, gdy rozmówca przedstawia się i wyjaśnia po kolei, co chce zrobić. Proszę dać jej czas na odpowiedź. W razie potrzeby proszę skontaktować się ze mną — siostrą Joanną."
+  }
+}

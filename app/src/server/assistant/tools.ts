@@ -7,10 +7,13 @@ import { getDemoDocumentValidity } from "../../schema/document-validity.ts";
 import { getDemoDocumentDetails } from "../../schema/demo-document-details.ts";
 import { PESEL_RESERVATIONS } from "../../schema/demo-citizen-check.ts";
 import { getEmergencyCard, getMissingHealthFields } from "../../schema/emergency-cards.ts";
+import { getEmergencySupport } from "../../schema/emergency-support.ts";
 import { getCalendarTasks } from "../../schema/calendar-tasks.ts";
 import { getDemoVehicle } from "../../schema/demo-vehicles.ts";
 import { getDemoDriverPoints, DRIVER_POINTS_RULES } from "../../schema/demo-driver-points.ts";
 import { APP_GUIDES, type AppGuideTopic } from "../../schema/app-guide.ts";
+import { isServiceId } from "../../schema/services.ts";
+import { getServiceGuide, serviceSource } from "../../schema/service-guides.ts";
 import { getDemoDocumentHolder } from "../../schema/demo-document-holders.ts";
 import { isPhoneMoreItem, PHONE_MORE_ITEMS, type PhoneMoreItem } from "../../schema/phone-more.ts";
 import { AssistantError, type Conversation, type PendingAction } from "./store.ts";
@@ -56,11 +59,14 @@ export function executeTool(conversation: Conversation, call: ToolCall): ToolOut
       const card = getEmergencyCard(persona.id);
       return { result: { source: "fixture", sharingEnabled: card?.sharingEnabled ?? false, publicContactEnabled: card?.publicContactEnabled ?? false,
         publicContactAvailable: !!(card?.publicContactEnabled && card.contact?.phone), medicalReaderRolesSimulated: true,
+        publicCaregiverNoteAvailable: getEmergencySupport(persona.id, conversation.locale, true).note !== null,
         hasHealthCard: card !== null, ownerAndConfiguredMedicalRolesOnly: true, missingHealthFields: getMissingHealthFields(card), otherPersonRead: false, editingSupported: false } };
     }
     case "read_app_guide": {
       if (Object.keys(args).join(",") !== "topic" || typeof args.topic !== "string" || !Object.hasOwn(APP_GUIDES, args.topic)) return { result: { error: "invalid_guide_topic" } };
       if (isPhoneMoreItem(args.topic)) settingLink(conversation, args.topic);
+      if (isServiceId(args.topic)) return { result: { topic: args.topic, path: APP_GUIDES[args.topic].path,
+        ...getServiceGuide(conversation.locale, args.topic), sourceUrl: serviceSource(args.topic), opensAutomatically: false, externalActionCompleted: false } };
       return { result: { topic: args.topic, ...APP_GUIDES[args.topic as AppGuideTopic], opensAutomatically: false } };
     }
     case "search_app": {
@@ -78,7 +84,7 @@ export function executeTool(conversation: Conversation, call: ToolCall): ToolOut
       return { result: { reserved: status, canPrepare: persona.age >= 18 && status === false, source: "fixture", checkedAt: DEMO_REFERENCE_DATE } };
     case "read_my_documents": return { result: { source: "fixture", owner: persona.name, referenceDate: DEMO_REFERENCE_DATE,
       documents: persona.documents.map(kind => ({ kind, ...(kind === "identity" ? { ...getDemoIdentityDocument(persona.id), holder: getDemoDocumentHolder(persona.id) } : kind === "medical" ? { available: true } : getDemoDocumentDetails(persona.id, kind)) })) } };
-    case "read_health_card": return { result: { source: "fixture", card: getEmergencyCard(persona.id), diagnosticAdvice: false, editingSupported: false } };
+    case "read_health_card": return { result: { source: "fixture", card: getEmergencyCard(persona.id), support: getEmergencySupport(persona.id, conversation.locale), diagnosticAdvice: false, editingSupported: false } };
     case "read_citizen_check":
       conversation.statusRead = true;
       return { result: { source: "fixture", owner: { name: persona.name, age: persona.age, city: persona.city }, documents: [...persona.documents], reserved: status,

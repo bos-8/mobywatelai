@@ -8,6 +8,7 @@ import { LANGUAGE_COOKIE_KEY, persistLanguage } from "@/cookies";
 import { isAppLocale, LOCALE_META } from "@/schema/i18n";
 import type { PhoneMoreItem } from "@/schema/phone-more";
 import type { DemoPersona } from "@/schema/demo-personas";
+import { getDemoContactDetails } from "@/schema/demo-contact-details";
 import type { CommunicationView } from "@/schema/phone-communications";
 import { useTheme } from "../theme-provider";
 import { useContrast } from "../contrast-provider";
@@ -23,8 +24,9 @@ export function PhoneMoreDetail({ item, persona, onCommunication, onAssistant }:
   const locale = useLocale(), router = useRouter(), pathname = usePathname();
   const [pending, startTransition] = useTransition();
   const noData = t("panels.noData");
+  const contact = getDemoContactDetails(persona.id);
   const rows: Partial<Record<PhoneMoreItem, readonly [string, string][]>> = {
-    contact: [["name", persona.name], ["email", noData], ["phone", noData]],
+    contact: [["name", persona.name], ["email", contact?.email ?? noData], ["phone", contact?.phone ?? noData]],
     residence: [["city", persona.city], ["address", noData]],
     passport: [["passportNumber", noData], ["passportValidity", noData]],
     password: [["account", t("panels.noAccount")]],
@@ -62,7 +64,7 @@ export function PhoneMoreDetail({ item, persona, onCommunication, onAssistant }:
       }}>{LOCALE_META.map(language => <option key={language.code} value={language.code}>{language.label}</option>)}</select>
       <small>{t("panels.languageHint")}</small>
     </label></div>}
-    {rows[item] && <dl className="phone-setting-panel phone-setting-data">{rows[item]!.map(([label, value]) => <div key={label}><dt>{t(`panels.fields.${label}`)}</dt><dd>{value}</dd></div>)}</dl>}
+    {rows[item] && <dl className="phone-setting-panel phone-setting-data">{rows[item]!.map(([label, value]) => <div key={label} data-contact-field={item === "contact" ? label : undefined}><dt>{t(`panels.fields.${label}`)}</dt><dd>{value}</dd></div>)}</dl>}
     {item === "notifications" && <div className="phone-more-list">
       <PhoneActionRow icon={<Bell />} data-setting-notifications onClick={() => onCommunication("notifications")}>{t("panels.openNotifications")}</PhoneActionRow>
       <PhoneActionRow icon={<Envelope />} data-setting-inbox onClick={() => onCommunication("inbox")}>{t("panels.openInbox")}</PhoneActionRow>

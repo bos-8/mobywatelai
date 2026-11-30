@@ -82,8 +82,8 @@
         "manualInvalid": "Der Code ist ungültig oder abgelaufen. Gib die aktuellen 8 Ziffern unter dem QR-Code ein."
       },
       "publicContactTitle": "Vertraute Kontaktperson",
-      "publicContactHint": "Diese Person hat eine Kontaktperson freigegeben. Wenn sie Hilfe benötigt, kontaktieren Sie die unten genannte Person.",
-      "publicContactOwnHint": "Jeder kann nach dem Scannen Ihre Kontaktperson sehen. Berechtigte Personen können zusätzlich freigegebene medizinische Angaben lesen.",
+      "publicContactHint": "Diese Person teilt den Kontakt einer nahestehenden Person und einen Hinweis zur Kommunikation. Wenden Sie sich bei Bedarf an die genannte Person.",
+      "publicContactOwnHint": "Alle können nach dem Scannen den Notfallkontakt und den geteilten Hinweis sehen. Berechtigte Personen können auch freigegebene medizinische Angaben lesen.",
       "noneDeclared": "Keine gemeldet",
       "allergies": {
         "pollen": "Pollen",
@@ -223,7 +223,7 @@
             "appearance": "Passen Sie die App an Ihre Bedürfnisse an. Wählen Sie Design und Kontrast.",
             "language": "Wählen Sie die Sprache für Menüs, Beschreibungen und Antworten des Assistenten.",
             "notifications": "Nachrichten und wichtige Hinweise für die ausgewählte Person stehen in zwei getrennten Listen.",
-            "contact": "Prüfen Sie die verfügbaren Kontaktdaten der ausgewählten Person.",
+            "contact": "Ihre Kontaktdaten: E-Mail-Adresse und Telefonnummer, sofern hinterlegt.",
             "residence": "Sehen Sie die im Profil verfügbaren Ortsangaben ein.",
             "passport": "Reisepassdaten erscheinen hier, sobald sie dem Profil hinzugefügt werden.",
             "password": "Ein Passwort schützt den Kontozugang. Konto- und Passwortdienste sind noch nicht angebunden.",
@@ -240,7 +240,7 @@
             "appearance": "Die Auswahl hier ändert das Aussehen sofort. Eine beim Assistenten beauftragte Änderung erfordert weiterhin eine Bestätigung im Chat.",
             "language": "Verfügbare Sprachen: Polnisch, Englisch und Deutsch.",
             "notifications": "Die Listen enthalten vorbereitete Beispiele für jede Person. System-Push-Mitteilungen und geplanter Versand sind nicht angebunden.",
-            "contact": "Fehlende Angaben bedeuten nicht, dass die Person kein Telefon oder keine E-Mail hat. Bearbeitung ist noch nicht verfügbar.",
+            "contact": "Diese Angaben gehören der Profilinhaberin oder dem Profilinhaber. Der Notfallkontakt ist separat in der Notfallkarte hinterlegt. Die Angaben lassen sich hier nicht bearbeiten.",
             "residence": "Die Stadt im Profil bestätigt keine amtliche Meldeadresse. Eine vollständige Adresse ist nicht angegeben.",
             "passport": "Fehlende App-Daten bedeuten nicht, dass die Person keinen Reisepass besitzt.",
             "password": "Geben Sie hier kein echtes Passwort, keine PIN und keinen Bankcode ein. Dieses Panel ändert keine Anmeldedaten.",
@@ -745,7 +745,9 @@
           "info": "Information",
           "ready": "Aktuell"
         },
-        "noDeadline": "Keine Frist angegeben"
+        "noDeadline": "Keine Frist angegeben",
+        "fromEmail": "Von",
+        "toEmail": "An"
       },
       "inbox": "Posteingang",
       "notifications": "Benachrichtigungen",
@@ -1027,6 +1029,39 @@
         "citizenship": "Staatsangehörigkeit",
         "birthPlace": "Geburtsort",
         "birthDatePlace": "Geburtsdatum und -ort"
+      },
+      "serviceDetails": {
+        "steps": "So nutzen Sie den Dienst",
+        "fields": {
+          "pointLimit": "Punktegrenze",
+          "exceededBy": "Grenze überschritten um",
+          "peselStatus": "PESEL-Schutz",
+          "model": "Fahrzeug",
+          "registration": "Kennzeichen",
+          "inspectionUntil": "Untersuchungsfrist",
+          "insuranceUntil": "Versicherungsfrist",
+          "fines": "Bußgelder",
+          "validUntil": "Dokumentgültigkeit",
+          "activePoints": "Aktive Punkte",
+          "pointsRemaining": "Verbleibend bis zur Grenze",
+          "categories": "Kategorien",
+          "temporaryPoints": "Vorläufige Punkte"
+        },
+        "scope": "Diese Seite erklärt den Dienst und zeigt verfügbare Profildaten. Sie sendet keine Anträge, bucht keine Termine und führt keine Zahlungen aus.",
+        "officialLink": "Offizielle Informationen zum Dienst",
+        "zusLink": "Buchung und Informationen auf der ZUS-Website",
+        "askPrompt": "Wie bereite ich mich auf den Dienst „{service}“ vor und was kann ich dort erledigen?",
+        "openDocument": "Öffnen: {document}",
+        "profileData": "Profildaten: {name}",
+        "values": {
+          "reserved": "Gesperrt",
+          "unknown": "Nicht angegeben",
+          "notReserved": "Nicht gesperrt"
+        },
+        "ask": "Osobisty Bielki fragen",
+        "prepare": "Vor dem Start",
+        "openScanner": "QR-Scanner öffnen",
+        "noData": "Nicht angegeben"
       }
     },
     "personas": {
@@ -1147,7 +1182,18 @@
       "missingIntro": "Fehlende Angaben:",
       "missingCount": "Fehlende Angaben: {count}",
       "seniorHint": "Sie können eine vertraute Person bitten, Ihnen beim Ergänzen der Angaben zu helfen.",
-      "publicContactNotice": "Wer den Code scannt, kann Ihre Kontaktperson sehen. Medizinische Angaben bleiben berechtigten Personen vorbehalten."
+      "publicContactNotice": "Der Notfallkontakt und der öffentliche Hinweis sind für alle nach dem Scannen sichtbar. Medizinische Angaben bleiben berechtigten Personen vorbehalten.",
+      "support": {
+        "noteTitle": "Hinweis einer nahestehenden Person",
+        "publicNote": "Zusammen mit dem öffentlichen Notfallkontakt geteilter Hinweis.",
+        "privateNote": "In der Notfallkarte für berechtigte Personen sichtbar.",
+        "messageTitle": "Nachricht an eine nahestehende Person",
+        "recipient": "An: {name}",
+        "copy": "Nachricht kopieren",
+        "copied": "Kopiert",
+        "copyError": "Kopieren fehlgeschlagen. Markieren Sie den Text und kopieren Sie ihn manuell.",
+        "draftHint": "Entwurf zum Ergänzen. Es wurde keine Nachricht gesendet."
+      }
     }
   }
 }

@@ -1,4 +1,4 @@
-/** Display catalogue only; external public services are not integrated. */
+/** Informational catalogue; external public services are not integrated. */
 export const SERVICE_SECTIONS = [
   { id: "dataProtection", tone: "purple", services: ["reservePesel", "reserveDocument", "onlineSafety", "checkIdentity", "checkPesel"] },
   { id: "safety", tone: "red", services: ["defenceTraining", "safetyGuide"] },
@@ -13,3 +13,7 @@ export const SERVICE_SECTIONS = [
 ] as const;
 
 export type ServiceId = typeof SERVICE_SECTIONS[number]["services"][number];
+export const SERVICE_IDS: readonly ServiceId[] = SERVICE_SECTIONS.flatMap(section => [...section.services]);
+export function isServiceId(value: unknown): value is ServiceId {
+  return typeof value === "string" && SERVICE_IDS.some(service => service === value);
+}

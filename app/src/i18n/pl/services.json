@@ -1,0 +1,326 @@
+{
+  "reservePesel": {
+    "description": "Sprawdź ochronę swojego numeru PESEL i poznaj sposób przygotowania dyspozycji zastrzeżenia.",
+    "prepare": "Upewnij się, że wybrano właściwą osobę. Nie podawaj pełnego numeru PESEL w rozmowie.",
+    "steps": [
+      "Sprawdź widoczny status wybranego profilu.",
+      "Poproś asystenta o wyjaśnienie lub przygotowanie dyspozycji.",
+      "Przeczytaj podsumowanie przed potwierdzeniem. Rejestr państwowy nie jest tutaj zmieniany."
+    ]
+  },
+  "reserveDocument": {
+    "description": "Pomoc po zgubieniu dokumentu: uporządkuj sytuację i przygotuj dalsze kroki.",
+    "prepare": "Ustal, czy dokument należy do Ciebie, czy został znaleziony. Nie udostępniaj zdjęć cudzego dokumentu.",
+    "steps": [
+      "Otwórz własny dokument i sprawdź jego dane.",
+      "Opisz asystentowi, co się stało.",
+      "Sprawdź podgląd dyspozycji. Zastrzeżenie w zewnętrznym systemie wymaga osobnego działania."
+    ]
+  },
+  "onlineSafety": {
+    "description": "Wsparcie przy podejrzanych SMS-ach, telefonach i próbach wyłudzenia danych.",
+    "prepare": "Nie klikaj podejrzanych linków i nie przekazuj haseł ani kodów bankowych.",
+    "steps": [
+      "Opisz zdarzenie bez wrażliwych danych.",
+      "Ustal, czy przekazano pieniądze lub dane.",
+      "Skorzystaj ze wskazówek asystenta i oficjalnych kanałów odpowiedniej instytucji."
+    ]
+  },
+  "checkIdentity": {
+    "description": "Dowiedz się, jak sprawdza się status dokumentu. Odczyt przykładowego QR to osobna funkcja tego projektu.",
+    "prepare": "Sprawdzenie w rejestrze i zeskanowanie QR nie są tym samym potwierdzeniem.",
+    "steps": [
+      "Zapoznaj się z opisem oficjalnej usługi.",
+      "Do odczytu danych persony użyj przycisku Kod QR.",
+      "Nie traktuj publicznego kodu przykładowej osoby jako urzędowego poświadczenia."
+    ]
+  },
+  "checkPesel": {
+    "description": "Oficjalna usługa służy sprawdzaniu zastrzeżenia PESEL innej osoby. Ten widok wyjaśnia jej przeznaczenie.",
+    "prepare": "Nie wpisuj rzeczywistych identyfikatorów innych osób do asystenta.",
+    "steps": [
+      "Sprawdź zasady usługi w oficjalnym katalogu.",
+      "W tym projekcie asystent może odczytać tylko status wybranej persony.",
+      "Rzeczywistą weryfikację wykonaj we właściwej usłudze, poza tym podglądem."
+    ]
+  },
+  "defenceTraining": {
+    "description": "Informacje pomocne przy zapoznaniu się z ofertą szkoleń obronnych.",
+    "prepare": "Program, miejsce i dostępność terminów sprawdź u organizatora.",
+    "steps": [
+      "Określ temat, którym jesteś zainteresowany.",
+      "Sprawdź aktualne informacje o szkoleniu.",
+      "Zapisy i potwierdzenie uczestnictwa wykonaj w systemie organizatora."
+    ]
+  },
+  "safetyGuide": {
+    "description": "Punkt wyjścia do przygotowania siebie i bliskich na sytuacje kryzysowe.",
+    "prepare": "Ustal rodzinny plan kontaktu i miejsce przechowywania potrzebnych informacji.",
+    "steps": [
+      "Wybierz zagadnienie, które chcesz omówić.",
+      "Zapytaj asystenta o praktyczne przygotowanie.",
+      "W pilnym zagrożeniu skorzystaj z pomocy alarmowej, zamiast czekać na czat."
+    ]
+  },
+  "publicHealth": {
+    "description": "Informacje o sposobie szukania oficjalnych komunikatów dotyczących zdrowia publicznego.",
+    "prepare": "Ten ekran nie pokazuje bieżącego monitoringu ani oceny Twojego stanu zdrowia.",
+    "steps": [
+      "Sprawdź komunikaty właściwych instytucji.",
+      "Zwróć uwagę na datę i obszar komunikatu.",
+      "W indywidualnej sprawie skorzystaj z właściwej pomocy medycznej."
+    ]
+  },
+  "prescriptions": {
+    "description": "Dowiedz się, gdzie szukać informacji o receptach i ich realizacji.",
+    "prepare": "Nie udostępniaj w rozmowie kodu recepty ani danych potrzebnych do jej odbioru.",
+    "steps": [
+      "Sprawdź receptę w swoim oficjalnym koncie pacjenta.",
+      "W razie niejasności skontaktuj się z osobą wystawiającą receptę lub farmaceutą.",
+      "Kartę zdrowia w tym projekcie traktuj jako osobny zestaw własnych wpisów."
+    ]
+  },
+  "patientAccount": {
+    "description": "Informacje o korzystaniu z Internetowego Konta Pacjenta i rozdzieleniu go od lokalnej karty zdrowia.",
+    "prepare": "Karta ratunkowa nie zastępuje danych IKP ani dokumentacji medycznej.",
+    "steps": [
+      "Otwórz właściwy oficjalny serwis pacjenta.",
+      "Zaloguj się przez jego bezpieczny mechanizm.",
+      "W tym projekcie możesz osobno obejrzeć przypisaną kartę zdrowia."
+    ]
+  },
+  "landRegister": {
+    "description": "Informacje pomocne przy szukaniu danych księgi wieczystej nieruchomości.",
+    "prepare": "Korzystaj z oficjalnego serwisu; nie przekazuj dokumentów i danych nieruchomości do czatu bez potrzeby.",
+    "steps": [
+      "Ustal, jakiej nieruchomości dotyczy sprawa.",
+      "Sprawdź wymagane dane w oficjalnej usłudze.",
+      "Odczyt księgi i ewentualne wnioski wykonaj w systemie właściwej instytucji."
+    ]
+  },
+  "passportCollection": {
+    "description": "Wskazówki, jak sprawdzić informacje o odbiorze paszportu.",
+    "prepare": "Dane paszportu i status odbioru nie są połączone z tym projektem.",
+    "steps": [
+      "Sprawdź potwierdzenie swojej sprawy.",
+      "Zweryfikuj status w oficjalnej usłudze lub placówce.",
+      "Przygotuj się do odbioru zgodnie z informacją otrzymaną z urzędu."
+    ]
+  },
+  "qualifiedSignature": {
+    "description": "Wyjaśnienie roli podpisu kwalifikowanego przy elektronicznym podpisywaniu dokumentów.",
+    "prepare": "Nie podawaj w czacie PIN-u, hasła ani klucza do podpisu.",
+    "steps": [
+      "Ustal, jakiego podpisu wymaga dokument.",
+      "Sprawdź narzędzie i certyfikat u dostawcy.",
+      "Przeczytaj dokument i podpisz go we właściwym, zaufanym narzędziu."
+    ]
+  },
+  "handleCase": {
+    "description": "Pomoc w uporządkowaniu sprawy urzędowej i znalezieniu dalszej ścieżki.",
+    "prepare": "Wymagania, opłaty i terminy potwierdź w instytucji prowadzącej sprawę.",
+    "steps": [
+      "Opisz własnymi słowami, co chcesz załatwić.",
+      "Ustal właściwą instytucję i zakres potrzebnych informacji.",
+      "Wniosek wyślij i zachowaj potwierdzenie w oficjalnym systemie."
+    ]
+  },
+  "yourCases": {
+    "description": "Przejdź do spraw wymagających uwagi i terminów wynikających z dokumentów wybranej osoby.",
+    "prepare": "Lista w tym projekcie opiera się na przypisanych dokumentach, a nie na urzędowym rejestrze wszystkich spraw.",
+    "steps": [
+      "Otwórz Sprawy do załatwienia.",
+      "Sprawdź dokumenty, OC i przeglądy wymagające uwagi.",
+      "Otwórz szczegóły lub przygotuj wydarzenie w kalendarzu."
+    ]
+  },
+  "identityCollection": {
+    "description": "Informacje pomocne przy sprawdzeniu odbioru nowego dowodu osobistego.",
+    "prepare": "Wyświetlany mDowód nie potwierdza gotowości dokumentu do odbioru w urzędzie.",
+    "steps": [
+      "Sprawdź informacje otrzymane przy składaniu wniosku.",
+      "Zweryfikuj gotowość dokumentu w oficjalnym kanale.",
+      "Ustal sposób odbioru z urzędem prowadzącym sprawę."
+    ]
+  },
+  "zusVisit": {
+    "description": "E-wizyta to wideorozmowa z pracownikiem ZUS. Możesz omówić sprawę bez przychodzenia do placówki.",
+    "prepare": "Przygotuj internet, kamerę, mikrofon i spokojne miejsce. Do indywidualnej sprawy miej pod ręką dokument tożsamości.",
+    "steps": [
+      "Na stronie ZUS wybierz temat, dzień i godzinę konsultacji.",
+      "Podaj wymagane dane w oficjalnym formularzu i sprawdź potwierdzenie.",
+      "W terminie wizyty otwórz otrzymany link i udostępnij kamerę oraz mikrofon."
+    ]
+  },
+  "elections": {
+    "description": "Informacje pomagające przygotować się do spraw związanych z głosowaniem.",
+    "prepare": "Ten ekran nie potwierdza wpisu do rejestru wyborców ani aktualnego lokalu wyborczego.",
+    "steps": [
+      "Wybierz rodzaj informacji, której potrzebujesz.",
+      "Sprawdź datę i właściwość komunikatu w oficjalnym serwisie.",
+      "Wnioski i potwierdzenia załatw we właściwym urzędzie lub usłudze."
+    ]
+  },
+  "personalSignature": {
+    "description": "Informacje o podpisie osobistym związanym z warstwą elektroniczną dowodu.",
+    "prepare": "Nie przekazuj nikomu kodów PIN dokumentu ani danych uwierzytelniających.",
+    "steps": [
+      "Sprawdź, jaki rodzaj podpisu jest akceptowany w Twojej sprawie.",
+      "Przygotuj właściwy dokument i narzędzie do podpisywania.",
+      "Podpis wykonaj samodzielnie w oficjalnym procesie."
+    ]
+  },
+  "collision": {
+    "description": "Uporządkuj informacje po kolizji i przygotuj szkic opisu zdarzenia.",
+    "prepare": "Najpierw oceń bezpieczeństwo ludzi. Ranni lub pilne zagrożenie wymagają pomocy, a nie wypełniania formularza.",
+    "steps": [
+      "Ustal, czy ktoś jest ranny i czy miejsce jest bezpieczne.",
+      "Jeśli sytuacja pozwala, opisz zdarzenie asystentowi.",
+      "Przeczytaj szkic. Nie jest on podpisanym oświadczeniem ani wysłanym zgłoszeniem szkody."
+    ]
+  },
+  "checkInsurance": {
+    "description": "Sprawdź termin OC zapisany dla pojazdu wybranej osoby.",
+    "prepare": "Data z profilu nie jest bieżącą weryfikacją ubezpieczenia w zewnętrznym rejestrze.",
+    "steps": [
+      "Porównaj numer rejestracyjny i model.",
+      "Sprawdź zapisany termin OC.",
+      "Rzeczywisty stan polisy potwierdź w oficjalnym kanale lub u ubezpieczyciela."
+    ]
+  },
+  "penaltyPoints": {
+    "description": "Zobacz aktywne i tymczasowe punkty karne oraz wyliczenie pozostałej liczby do limitu.",
+    "prepare": "Saldo dotyczy wybranej persony. Brak danych nie jest zerowym stanem punktów.",
+    "steps": [
+      "Sprawdź aktywne punkty i przypisany limit.",
+      "Odczytaj pozostałą liczbę; punkty tymczasowe są pokazane osobno.",
+      "Asystent może wyjaśnić dane, lecz nie zmienia punktów ani decyzji urzędu."
+    ]
+  },
+  "drivingEntitlements": {
+    "description": "Podejrzyj dane przypisanej karty prawa jazdy i jej termin ważności.",
+    "prepare": "Widok dokumentu nie jest bieżącą weryfikacją uprawnień w rejestrze.",
+    "steps": [
+      "Otwórz kartę prawa jazdy, jeśli jest przypisana.",
+      "Sprawdź kategorię i ważność dokumentu.",
+      "Wątpliwości dotyczące rzeczywistych uprawnień wyjaśnij we właściwej instytucji."
+    ]
+  },
+  "vehicleHistory": {
+    "description": "Punkt wyjścia do sprawdzenia pojazdu i informacji o jego historii.",
+    "prepare": "Ten projekt pokazuje dane pojazdu, ale nie jest połączony z rejestrem jego historii.",
+    "steps": [
+      "Porównaj dane identyfikujące pojazd.",
+      "Sprawdź zapisane terminy przeglądu i OC.",
+      "Pełną historię zweryfikuj we właściwej oficjalnej usłudze."
+    ]
+  },
+  "ePayments": {
+    "description": "Informacje o elektronicznym regulowaniu należności związanych ze sprawami urzędowymi.",
+    "prepare": "Nie wpisuj w czacie danych karty, kodu BLIK ani hasła do banku.",
+    "steps": [
+      "Sprawdź należność w oficjalnym systemie.",
+      "Zweryfikuj odbiorcę i tytuł płatności.",
+      "Płatność zatwierdź wyłącznie w zaufanym kanale; ten ekran jej nie inicjuje."
+    ]
+  },
+  "fines": {
+    "description": "Dowiedz się, gdzie sprawdzić informacje o mandatach i ich opłaceniu.",
+    "prepare": "Dane o mandatach nie zostały pobrane. Brak listy nie oznacza braku należności.",
+    "steps": [
+      "Zweryfikuj mandat w oficjalnym kanale.",
+      "Sprawdź dane odbiorcy i informacje o płatności.",
+      "Zachowaj potwierdzenie wykonanej czynności w swoim systemie."
+    ]
+  },
+  "companyRegister": {
+    "description": "Informacje o sprawdzaniu danych podmiotu w Krajowym Rejestrze Sądowym.",
+    "prepare": "W tym profilu nie ma połączenia z KRS ani potwierdzenia reprezentacji spółki.",
+    "steps": [
+      "Ustal, którego podmiotu dotyczy sprawa.",
+      "Sprawdź dane w oficjalnym rejestrze.",
+      "Zwróć uwagę na aktualność i zakres pobranej informacji."
+    ]
+  },
+  "company": {
+    "description": "Pomoc w uporządkowaniu informacji o własnej działalności gospodarczej.",
+    "prepare": "Profil przedsiębiorcy jest przykładowy i nie stanowi odpisu z rejestru.",
+    "steps": [
+      "Wybierz temat dotyczący swojej firmy.",
+      "Sprawdź potrzebne dane w oficjalnym systemie.",
+      "Zmiany i wnioski złóż we właściwej usłudze, poza tym podglądem."
+    ]
+  },
+  "environmentViolation": {
+    "description": "Przygotuj opis zauważonego problemu środowiskowego, np. odpadów w niedozwolonym miejscu.",
+    "prepare": "Nie narażaj się, aby zebrać zdjęcia lub dane. Pilne zagrożenie ludzi wymaga odpowiedniej pomocy.",
+    "steps": [
+      "Opisz konkretne obserwacje i bezpiecznie znaną lokalizację.",
+      "Omów z asystentem pilność sytuacji.",
+      "Sprawdź szkic opisu; nie jest on automatycznie wysyłany do instytucji."
+    ]
+  },
+  "airQuality": {
+    "description": "Wskazówki, jak szukać informacji o jakości powietrza w swojej okolicy.",
+    "prepare": "Ten ekran nie pobiera bieżących pomiarów ani nie ocenia warunków zdrowotnych.",
+    "steps": [
+      "Wybierz interesującą Cię lokalizację.",
+      "Sprawdź aktualny pomiar i czas publikacji u oficjalnego dostawcy.",
+      "Zapoznaj się z komunikatami dotyczącymi danego obszaru."
+    ]
+  },
+  "floodAlert": {
+    "description": "Informacje o sprawdzaniu komunikatów związanych z ryzykiem powodziowym.",
+    "prepare": "Nie jest to aktualna mapa zagrożeń ani system alarmowania.",
+    "steps": [
+      "Sprawdź oficjalne ostrzeżenia dla swojej lokalizacji.",
+      "Zwróć uwagę na datę i obszar komunikatu.",
+      "Wykonuj polecenia służb; w bezpośrednim zagrożeniu korzystaj z pomocy alarmowej."
+    ]
+  },
+  "odysseus": {
+    "description": "Informacje o przygotowaniu zgłoszenia podróży zagranicznej w systemie Odyseusz.",
+    "prepare": "Nie przekazuj do czatu pełnych danych paszportu ani planu pobytu, jeśli nie są potrzebne.",
+    "steps": [
+      "Uporządkuj podstawowe informacje o podróży.",
+      "Sprawdź zasady w oficjalnym serwisie.",
+      "Zgłoszenie podróży wykonaj samodzielnie w systemie Odyseusz."
+    ]
+  },
+  "safeBus": {
+    "description": "Wskazówki dotyczące sprawdzania informacji o autobusie przed podróżą.",
+    "prepare": "Ten ekran nie pobiera aktualnych danych autobusu ani przewoźnika.",
+    "steps": [
+      "Ustal pojazd na podstawie informacji od przewoźnika.",
+      "Sprawdź go we właściwej oficjalnej usłudze.",
+      "Porównaj wynik z rzeczywistym pojazdem przed podróżą."
+    ]
+  },
+  "bilkom": {
+    "description": "Informacje o korzystaniu z usług kolejowych Bilkom i danych biletów.",
+    "prepare": "W tym projekcie nie ma połączonego konta, rozkładu ani zakupionych biletów.",
+    "steps": [
+      "Sprawdź swoją podróż i bilet w systemie przewoźnika lub Bilkom.",
+      "Zweryfikuj datę, trasę i dane podróżnego.",
+      "Zakup i okazanie biletu wykonaj w przeznaczonej do tego usłudze."
+    ]
+  },
+  "mkaCard": {
+    "description": "MKA to Małopolska Karta Aglomeracyjna, powiązana z usługami transportowymi regionu.",
+    "prepare": "Ten projekt nie odczytuje konta MKA ani zapisanych biletów.",
+    "steps": [
+      "Sprawdź informacje o karcie na portalu MKA.",
+      "Zweryfikuj własną kartę i ofertę operatora.",
+      "Dodanie karty lub zakup biletu wykonaj w obsługującym ją systemie."
+    ]
+  },
+  "internetAccess": {
+    "description": "Informacje o zgłaszaniu potrzeby dostępu do szybkiego internetu stacjonarnego.",
+    "prepare": "Nie jest to ustawienie Wi-Fi telefonu. Zgłoszenie dotyczy dostępu do sieci pod adresem.",
+    "steps": [
+      "Sprawdź dostępność internetu w oficjalnym serwisie.",
+      "Ustal, czy brakuje dostępu, czy potrzebujesz lepszej prędkości.",
+      "Zapotrzebowanie zgłoś w systemie internet.gov.pl; ten podgląd go nie wysyła."
+    ]
+  }
+}

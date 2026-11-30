@@ -4,6 +4,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { Bell, Briefcase, CarFront, Check2All, CreditCard2Front, ExclamationCircle, HeartPulse, ListTask, Mortarboard, Passport, People, PersonVcard, ShieldLock } from "react-bootstrap-icons";
 import { getCommunications, type CommunicationView, type CommunicationItemId, type CommunicationItem, type CommunicationTarget, type CommunicationTopic } from "@/schema/phone-communications";
 import type { DemoPersona } from "@/schema/demo-personas";
+import { getDemoContactDetails, getDemoMailEnvelope } from "@/schema/demo-contact-details";
 import { getEmergencyCard, getMissingHealthFields } from "@/schema/emergency-cards";
 import { getDemoVehicle } from "@/schema/demo-vehicles";
 import { PhoneActionRow } from "./action-row";
@@ -34,8 +35,10 @@ export function PhoneCommunications({ view, itemId, persona, readIds, onOpen, on
   });
   if (selected) {
     const Icon = icons[selected.topic];
+    const mail = view === "inbox" ? getDemoMailEnvelope(persona.id, selected.id) : null;
     return <article className="phone-communications phone-message" data-communication-detail={selected.id} data-topic={selected.topic} data-priority={selected.priority} aria-label={text(selected, "title")}>
     <div className="phone-message-sender"><span aria-hidden="true"><Icon /></span><div><strong>{text(selected, "sender")}</strong><time dateTime={selected.date}>{date(selected.date)}</time></div></div>
+    {mail && <dl className="phone-message-addresses" data-mail-envelope><div><dt>{t("fromEmail")}</dt><dd data-mail-from>{mail.from}</dd></div><div><dt>{t("toEmail")}</dt><dd data-mail-to>{mail.to}</dd></div></dl>}
     <span className="phone-message-priority">{selected.priority === "attention" && <ExclamationCircle aria-hidden="true" />}{t(`priority.${selected.priority}`)}</span>
     <h2 tabIndex={-1}>{text(selected, "title")}</h2>
     <p>{text(selected, "body")}</p>
@@ -43,6 +46,7 @@ export function PhoneCommunications({ view, itemId, persona, readIds, onOpen, on
   </article>;
   }
   return <section className="phone-communications" data-communications={view} aria-label={t(`${view}.title`)}>
+    {view === "inbox" && <p className="phone-inbox-address" data-inbox-email>{getDemoContactDetails(persona.id)?.email}</p>}
     <div className="phone-communications-summary"><p role="status">{unread ? t("unreadCount", { count: unread }) : t("allRead")}</p><button type="button" data-communications-read-all disabled={!unread} onClick={onReadAll}><Check2All aria-hidden="true" />{t("markAllRead")}</button></div>
     <div className="phone-communications-list">{items.map(item => {
       const isUnread = !readIds.includes(`${view}:${item.id}`);

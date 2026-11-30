@@ -1,0 +1,19 @@
+{
+  "messages": {
+    "A01": "Bitte nehmen Sie dringend wegen {name} Kontakt auf. Unterstützung durch einen Elternteil wird benötigt. Ort: [Ort ergänzen].",
+    "A03": "Bitte nehmen Sie wegen {name} Kontakt auf. Unterstützung durch eine nahestehende Person wird benötigt. Ort: [Ort ergänzen].",
+    "A05": "Bitte nehmen Sie dringend wegen {name} Kontakt auf. Hilfe bei der Organisation der Kinderbetreuung könnte nötig sein. Ort: [Ort ergänzen].",
+    "A08": "Bitte nehmen Sie wegen {name} Kontakt auf. Unterstützung während einer Reise wird benötigt. Ort: [Ort ergänzen].",
+    "A11": "Bitte nehmen Sie wegen {name} Kontakt auf. Unterstützung durch die Tochter wird benötigt. Ort: [Ort ergänzen].",
+    "A12": "Bitte nehmen Sie dringend wegen {name} Kontakt auf. Magdalena wird um Hilfe beim Kontakt zur Familie gebeten. Ort: [Ort ergänzen].",
+    "A13": "Bitte nehmen Sie wegen {name} Kontakt auf. Hilfe einer nahestehenden Person zur Abstimmung passender Unterstützung wird benötigt. Ort: [Ort ergänzen].",
+    "A14": "Bitte nehmen Sie wegen {name} Kontakt auf. Unterstützung durch die Familie wird benötigt. Ort: [Ort ergänzen].",
+    "A16": "Bitte nehmen Sie dringend wegen {name} Kontakt auf. Joanna wird um Kontakt mit der helfenden Person gebeten. Ort: [Ort ergänzen].",
+    "A19": "Bitte nehmen Sie wegen {name} Kontakt auf. Unterstützung durch den Partner wird benötigt. Ort: [Ort ergänzen]."
+  },
+  "notes": {
+    "irenaCommunication": "Bitte sprechen Sie meine Mutter mit „Pani Ireno“ an. Sie mag es, wenn sich ihr Gegenüber zuerst vorstellt, ruhig spricht und jeweils eine kurze Frage stellt. Geben Sie ihr bitte Zeit zum Antworten. Bei Verständigungsschwierigkeiten kontaktieren Sie mich — ihre Tochter Magdalena.",
+    "askBeforeHelping": "Sprechen Sie bitte direkt mit meiner angehörigen Person und fragen Sie zuerst, welche Hilfe angenehm wäre. Einverständnis und Zeit zum Antworten sind wichtig. Bei Bedarf bin ich als Familienkontakt erreichbar.",
+    "aleksandraCommunication": "Aleksandra mag es, wenn sich ihr Gegenüber vorstellt und Schritt für Schritt erklärt, was es tun möchte. Geben Sie ihr bitte Zeit zum Antworten. Bei Bedarf kontaktieren Sie mich — ihre Schwester Joanna."
+  }
+}

@@ -82,8 +82,8 @@
         "manualInvalid": "The code is invalid or expired. Enter the current 8 digits below the QR code."
       },
       "publicContactTitle": "Trusted contact",
-      "publicContactHint": "This person has made a trusted contact available. If they need help, contact the person listed below.",
-      "publicContactOwnHint": "Anyone scanning this code can see your trusted contact. Authorized readers can also read shared medical information.",
+      "publicContactHint": "This person shares a loved one’s contact and guidance on communicating with them. Contact the named person if help is needed.",
+      "publicContactOwnHint": "Anyone scanning can see the loved one’s contact and shared note. Authorised readers can also see the shared medical information.",
       "noneDeclared": "None reported",
       "allergies": {
         "pollen": "Pollen",
@@ -223,7 +223,7 @@
             "appearance": "Adjust the app to your needs. Choose a theme and contrast level.",
             "language": "Choose the language of menus, descriptions and assistant replies.",
             "notifications": "Messages and important updates for the selected person are available in two separate lists.",
-            "contact": "Review the selected person's available contact information.",
+            "contact": "Your contact details: email address and phone number, if provided.",
             "residence": "Review the location information available in the profile.",
             "passport": "Passport information will appear here when it is added to the profile.",
             "password": "A password protects account access. Account and password-change services are not connected yet.",
@@ -240,7 +240,7 @@
             "appearance": "A selection here changes the appearance immediately. A change requested through the assistant still requires confirmation in the chat.",
             "language": "Available languages: Polish, English and German.",
             "notifications": "The lists contain prepared examples for each person. System push notifications and scheduled delivery are not connected.",
-            "contact": "Missing information does not mean the person has no phone or email. Editing is not available yet.",
+            "contact": "These details belong to the profile owner. The emergency contact is stored separately in the emergency card. Editing is unavailable.",
             "residence": "The profile city is not proof of an officially registered address. A full address is not provided.",
             "passport": "Missing app data does not mean the person has no passport.",
             "password": "Do not enter a real password, PIN or banking code here. This panel does not change login details.",
@@ -745,7 +745,9 @@
           "info": "Information",
           "ready": "Up to date"
         },
-        "noDeadline": "No deadline provided"
+        "noDeadline": "No deadline provided",
+        "fromEmail": "From",
+        "toEmail": "To"
       },
       "inbox": "Inbox",
       "notifications": "Notifications",
@@ -1027,6 +1029,39 @@
         "citizenship": "Citizenship",
         "birthPlace": "Place of birth",
         "birthDatePlace": "Date and place of birth"
+      },
+      "serviceDetails": {
+        "steps": "How to use it",
+        "fields": {
+          "pointLimit": "Point limit",
+          "exceededBy": "Limit exceeded by",
+          "peselStatus": "PESEL protection",
+          "model": "Vehicle",
+          "registration": "Registration",
+          "inspectionUntil": "Inspection date",
+          "insuranceUntil": "Insurance date",
+          "fines": "Fines",
+          "validUntil": "Document validity",
+          "activePoints": "Active points",
+          "pointsRemaining": "Remaining to limit",
+          "categories": "Categories",
+          "temporaryPoints": "Temporary points"
+        },
+        "scope": "This page explains the service and shows available profile data. It does not submit applications, book appointments or make payments.",
+        "officialLink": "Official service information",
+        "zusLink": "Booking and information on the ZUS website",
+        "askPrompt": "How do I prepare for the “{service}” service and what can I do with it?",
+        "openDocument": "Open: {document}",
+        "profileData": "Profile data: {name}",
+        "values": {
+          "reserved": "Reserved",
+          "unknown": "Not provided",
+          "notReserved": "Not reserved"
+        },
+        "ask": "Ask Osobisty Bielki",
+        "prepare": "Before you begin",
+        "openScanner": "Open QR scanner",
+        "noData": "Not provided"
       }
     },
     "personas": {
@@ -1147,7 +1182,18 @@
       "missingIntro": "Missing information:",
       "missingCount": "Missing entries: {count}",
       "seniorHint": "You can ask someone close to you to help complete this information.",
-      "publicContactNotice": "Anyone scanning the code can see your trusted contact. Medical information remains available only to authorized readers."
+      "publicContactNotice": "The loved one’s contact and public note are available to anyone scanning the code. Medical information remains limited to authorised readers.",
+      "support": {
+        "noteTitle": "Note from a loved one",
+        "publicNote": "Guidance shared alongside the public emergency contact.",
+        "privateNote": "Visible in the emergency card to authorised readers.",
+        "messageTitle": "Message for a loved one",
+        "recipient": "To: {name}",
+        "copy": "Copy message",
+        "copied": "Copied",
+        "copyError": "Could not copy. Select the text and copy it manually.",
+        "draftHint": "Draft to complete. No message has been sent."
+      }
     }
   }
 }

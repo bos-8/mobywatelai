@@ -18,3 +18,29 @@
 @media (prefers-color-scheme: dark) { :where(:root:not([data-theme="light"]):not([data-theme="dark"])) .phone-service-group { --service-accent: color-mix(in srgb, var(--service-color) 55%, #fff); } }
 :root[data-contrast="high"] .phone-service-group { --service-accent: var(--phone-ink); --action-icon-bg: var(--phone-bg); --action-icon-ink: var(--phone-ink); }
 :root[data-contrast="high"] .phone-service-group .phone-action-icon { border: 1px solid var(--phone-line); }
+.phone-section-page.phone-service-detail { padding: 20px 16px; }
+.phone-service-intro { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+.phone-service-intro > .phone-action-icon { flex-shrink: 0; width: 48px; height: 48px; }
+.phone-service-intro > div { min-width: 0; }
+.phone-service-intro p { margin: 0 0 5px; color: var(--phone-muted); font-size: 12px; }
+.phone-service-intro h2 { display: block; margin: 0; font-size: 21px; line-height: 1.3; overflow-wrap: anywhere; }
+.phone-service-intro h2::before { display: none; }
+.phone-service-description { margin: 0 0 22px; color: var(--phone-ink); font-size: 15px; line-height: 1.65; }
+.phone-service-detail h3 { margin: 0 0 10px; color: var(--phone-ink); font-size: 15px; font-weight: 700; }
+.phone-service-prepare, .phone-service-steps, .phone-service-facts { margin: 0 0 22px; }
+.phone-service-prepare p, .phone-service-steps li { color: var(--phone-muted); font-size: 14px; line-height: 1.65; }
+.phone-service-steps ol { display: grid; gap: 10px; margin: 0; padding-left: 23px; list-style: decimal; }
+.phone-service-steps li { padding-left: 4px; }
+.phone-service-facts { border: 1px solid var(--phone-line); border-radius: 16px; padding: 16px; background: var(--phone-surface); }
+.phone-service-facts dl { margin: 0; }
+.phone-service-facts dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: start; gap: 12px; padding: 10px 0; }
+.phone-service-facts dl > div + div { border-top: 1px solid var(--phone-line); }
+.phone-service-facts dt { color: var(--phone-muted); font-size: 12px; line-height: 1.5; }
+.phone-service-facts dd { margin: 0; color: var(--phone-ink); font-size: 14px; line-height: 1.5; font-weight: 650; text-align: right; overflow-wrap: anywhere; }
+.phone-service-expired { margin: 10px 0 0; color: var(--phone-red); font-size: 13px; font-weight: 700; }
+.phone-service-actions { display: grid; gap: 10px; margin-top: 24px; }
+.phone-service-official { display: grid; grid-template-columns: 20px minmax(0, 1fr); align-items: center; gap: 5px 10px; min-height: 52px; border: 1px solid var(--phone-line); border-radius: 14px; padding: 12px 16px; color: var(--phone-ink); background: var(--phone-surface); font-size: 14px; font-weight: 600; text-decoration: none; }
+.phone-service-official small { grid-column: 2; color: var(--phone-muted); font-size: 11px; font-weight: 400; overflow-wrap: anywhere; }
+.phone-service-official:focus-visible { outline: 2px solid var(--phone-red); outline-offset: 3px; }
+.phone-service-scope { display: flex; align-items: flex-start; gap: 8px; margin-top: 20px; color: var(--phone-muted); font-size: 12px; line-height: 1.55; }
+.phone-service-scope > svg { flex-shrink: 0; width: 16px; height: 16px; margin-top: 2px; }

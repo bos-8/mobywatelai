@@ -4,11 +4,13 @@ import type { QrMode } from "./qr.ts";
 import { getCommunications, isCommunicationItem, type CommunicationView, type CommunicationItemId } from "./phone-communications.ts";
 import { getAssistantScenario } from "./demo-scenarios.ts";
 import { isPhoneMoreItem, type PhoneMoreItem } from "./phone-more.ts";
+import { isServiceId, type ServiceId } from "./services.ts";
 
 export type QrView = "start" | "scanner" | "manual" | "own";
 export type PhoneRoute = Readonly<{
   section: "documents" | "services" | "ai" | "more";
   moreItem: PhoneMoreItem | null;
+  serviceId: ServiceId | null;
   communicationView: CommunicationView | null;
   communicationItem: CommunicationItemId | null;
   tasksOpen: boolean;
@@ -18,7 +20,7 @@ export type PhoneRoute = Readonly<{
   qrView: QrView;
   qrOwnKind: DemoDocumentKind;
 }>;
-export const HOME_PHONE_ROUTE: PhoneRoute = Object.freeze({ section: "documents", moreItem: null, communicationView: null, communicationItem: null, tasksOpen: false, documentKind: null, qrMode: null, qrCardKind: null, qrView: "start", qrOwnKind: "identity" });
+export const HOME_PHONE_ROUTE: PhoneRoute = Object.freeze({ section: "documents", moreItem: null, serviceId: null, communicationView: null, communicationItem: null, tasksOpen: false, documentKind: null, qrMode: null, qrCardKind: null, qrView: "start", qrOwnKind: "identity" });
 const kinds = new Set<string>(DEMO_PERSONAS.flatMap(person => [...person.documents]));
 const isKind = (value: string | undefined): value is DemoDocumentKind => !!value && kinds.has(value);
 const qrModeFor = (kind: DemoDocumentKind): QrMode => kind === "identity" ? "identity" : kind === "medical" ? "emergency" : "document";
@@ -27,6 +29,7 @@ const qrModeFor = (kind: DemoDocumentKind): QrMode => kind === "identity" ? "ide
 export function parsePhonePath(segments: readonly string[]): PhoneRoute | null {
   const [page, item, kind, extra] = segments;
   if (!segments.length) return HOME_PHONE_ROUTE;
+  if (page === "services" && segments.length === 2 && isServiceId(item)) return { ...HOME_PHONE_ROUTE, section: "services", serviceId: item };
   if (page === "more" && segments.length === 2 && isPhoneMoreItem(item)) return { ...HOME_PHONE_ROUTE, section: "more", moreItem: item };
   if ((page === "inbox" || page === "notifications") && (segments.length === 1 || (segments.length === 2 && isCommunicationItem(page, item)))) {
     return { ...HOME_PHONE_ROUTE, communicationView: page, communicationItem: (item as CommunicationItemId | undefined) ?? null };
@@ -53,6 +56,7 @@ export function phonePath(route: PhoneRoute): string {
   if (route.documentKind) return `/documents/${route.documentKind}`;
   if (route.tasksOpen) return "/tasks";
   if (route.section === "more" && route.moreItem) return `/more/${route.moreItem}`;
+  if (route.section === "services" && route.serviceId) return `/services/${route.serviceId}`;
   return route.section === "documents" ? "" : `/${route.section}`;
 }
 

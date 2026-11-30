@@ -1,0 +1,19 @@
+{
+  "messages": {
+    "A01": "Please contact us urgently about {name}. A parent's support is needed. Location: [enter location].",
+    "A03": "Please contact us about {name}. Support from a close relative is needed. Location: [enter location].",
+    "A05": "Please contact us urgently about {name}. Help organizing childcare may be needed. Location: [enter location].",
+    "A08": "Please contact us about {name}. A close relative's support is needed during travel. Location: [enter location].",
+    "A11": "Please contact us about {name}. Support from the daughter is needed. Location: [enter location].",
+    "A12": "Please contact us urgently about {name}. Magdalena's help contacting the family is requested. Location: [enter location].",
+    "A13": "Please contact us about {name}. Help from a relative is needed to agree a comfortable form of support. Location: [enter location].",
+    "A14": "Please contact us about {name}. Family support is needed. Location: [enter location].",
+    "A16": "Please contact us urgently about {name}. Joanna is asked to contact the person providing help. Location: [enter location].",
+    "A19": "Please contact us about {name}. Support from the partner is needed. Location: [enter location]."
+  },
+  "notes": {
+    "irenaCommunication": "Please address my mother as “Pani Ireno”. She prefers people to introduce themselves first, speak calmly and ask one short question at a time. Please give her time to answer. If communication is difficult, please contact me — her daughter Magdalena.",
+    "askBeforeHelping": "Please speak directly to my relative and first ask what form of help would be comfortable. Consent and time to respond matter. I am available as the family contact if needed.",
+    "aleksandraCommunication": "Aleksandra prefers people to introduce themselves and explain one step at a time what they would like to do. Please give her time to respond. If needed, please contact me — her sister Joanna."
+  }
+}

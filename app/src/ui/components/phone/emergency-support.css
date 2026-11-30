@@ -1,0 +1,12 @@
+.phone-emergency-support { display: grid; gap: 18px; margin-top: 22px; }
+.phone-caregiver-note, .phone-emergency-message { padding: 16px; border: 1px solid var(--phone-line); border-radius: 14px; background: var(--phone-surface); color: var(--phone-ink); }
+.phone-caregiver-note { border-inline-start: 3px solid var(--phone-red); }
+.phone-emergency-support h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 15px; line-height: 1.4; font-weight: 700; }
+.phone-emergency-support h3 > svg { flex: 0 0 19px; height: 19px; }
+.phone-emergency-support p { margin: 0; font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
+.phone-emergency-support .phone-caregiver-author, .phone-emergency-support .phone-emergency-recipient { margin-bottom: 12px; color: var(--phone-muted); font-size: 12px; }
+.phone-caregiver-note small { display: block; margin-top: 12px; color: var(--phone-muted); font-size: 11px; line-height: 1.5; }
+.phone-emergency-message-text { white-space: pre-wrap; }
+.phone-emergency-message button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; margin-top: 14px; padding: 10px 12px; border: 1px solid var(--phone-line); border-radius: 10px; background: var(--phone-bg); color: var(--phone-ink); font: inherit; font-size: 13px; font-weight: 650; cursor: pointer; }
+.phone-emergency-message button:focus-visible { outline: 2px solid var(--phone-red); outline-offset: 3px; }
+.phone-emergency-message .phone-emergency-draft-hint { margin-top: 10px; color: var(--phone-muted); font-size: 12px; }

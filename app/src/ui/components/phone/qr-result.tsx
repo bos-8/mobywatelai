@@ -9,6 +9,7 @@ import { parsePersonQr } from "@/schema/qr";
 import { EmergencyContactDetails, HealthFields } from "./health-card";
 import { DocumentQrFields } from "./document-qr-fields";
 import { DocumentCardData } from "./document-card-data";
+import { EmergencySupportDetails } from "./emergency-support";
 
 export function QrResult({ value, reader }: { value: string; reader: DemoPersona }) {
   const t = useTranslations("home.qr");
@@ -27,8 +28,9 @@ export function QrResult({ value, reader }: { value: string; reader: DemoPersona
     {parsed.kind === "identity" ? <div data-qr-document="identity"><h3>{t("identityDocument")}</h3><DocumentCardData persona={subject} kind="identity" /></div> : parsed.kind === "document" ? <DocumentQrFields personaId={subject.id} kind={parsed.documentKind} /> : publicOnly ? <div data-qr-public-contact>
       <h3>{t("publicContactTitle")}</h3><p className="phone-qr-hint">{t("publicContactHint")}</p>
       <dl className="phone-qr-fields"><div><dt>{t("fields.contact")}</dt><dd><EmergencyContactDetails contact={publicContact} /></dd></div></dl>
+      <EmergencySupportDetails personaId={subject.id} publicOnly />
     </div> : card && <>
-      <HealthFields card={card} />
+      <HealthFields card={card} personaId={subject.id} />
       <p className="phone-qr-hint">{t("declaredData")}</p>
     </>}
   </section>;

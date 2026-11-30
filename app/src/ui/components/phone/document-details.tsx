@@ -30,7 +30,7 @@ function DocumentInformation({ persona, kind, labelledBy }: { persona: DemoPerso
       {kind === "medical" ? <>
         <HealthCompletionNotice persona={persona} card={medical} />
         {medical?.publicContactEnabled && <PublicContactNotice />}
-        <HealthFields card={medical} includeSharing />
+        <HealthFields card={medical} personaId={persona.id} includeSharing />
       </> : <CardFields fields={fields} />}
       <p className="phone-identity-reference">{kind === "medical" ? qr("declaredData") : t("identityDetails.asOf", { date: date(DEMO_REFERENCE_DATE) })}</p>
     </div>

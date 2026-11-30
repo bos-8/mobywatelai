@@ -1,0 +1,326 @@
+{
+  "reservePesel": {
+    "description": "Review protection of your PESEL number and learn how to prepare a reservation request.",
+    "prepare": "Check the selected person. Do not enter a full PESEL number in the conversation.",
+    "steps": [
+      "Review the profile status shown below.",
+      "Ask the assistant to explain or prepare a request.",
+      "Read the preview before confirming. The government register is not changed here."
+    ]
+  },
+  "reserveDocument": {
+    "description": "Get help after losing a document and organize your next steps.",
+    "prepare": "Distinguish your own lost document from someone else's found document. Do not share another person's document photo.",
+    "steps": [
+      "Open your assigned document and review its data.",
+      "Explain the situation to the assistant.",
+      "Review the request preview. An external restriction requires a separate action."
+    ]
+  },
+  "onlineSafety": {
+    "description": "Guidance for suspicious messages, calls and attempts to obtain your data.",
+    "prepare": "Avoid suspicious links and never share passwords or banking codes.",
+    "steps": [
+      "Describe the event without sensitive information.",
+      "Establish whether money or data was already shared.",
+      "Use the guidance and the institution's official contact channels."
+    ]
+  },
+  "checkIdentity": {
+    "description": "Learn about checking document status. Reading a sample QR is a separate feature of this project.",
+    "prepare": "A register check and a QR scan provide different kinds of verification.",
+    "steps": [
+      "Read the official service information.",
+      "Use the QR scanner to read a fictional profile.",
+      "A public sample code is not an official identity credential."
+    ]
+  },
+  "checkPesel": {
+    "description": "The official service checks another person's PESEL reservation. This page explains its purpose.",
+    "prepare": "Do not enter real identifiers belonging to other people in the assistant.",
+    "steps": [
+      "Review the official service rules.",
+      "This project's assistant can read only the selected profile's own status.",
+      "Perform real verification through the appropriate official service."
+    ]
+  },
+  "defenceTraining": {
+    "description": "An introduction to finding information about defence training.",
+    "prepare": "Confirm the programme, place and available dates with the organizer.",
+    "steps": [
+      "Choose the topic that interests you.",
+      "Check current training information.",
+      "Register and confirm participation through the organizer's system."
+    ]
+  },
+  "safetyGuide": {
+    "description": "A starting point for preparing yourself and your family for emergencies.",
+    "prepare": "Agree a family contact plan and keep essential information accessible.",
+    "steps": [
+      "Choose the issue you want to discuss.",
+      "Ask the assistant about practical preparation.",
+      "For immediate danger, seek emergency help rather than wait for chat."
+    ]
+  },
+  "publicHealth": {
+    "description": "Find out how to look for official public-health announcements.",
+    "prepare": "This page does not show live monitoring or assess your health.",
+    "steps": [
+      "Check the responsible institution's announcements.",
+      "Review their publication date and geographical scope.",
+      "Seek appropriate medical assistance for an individual health concern."
+    ]
+  },
+  "prescriptions": {
+    "description": "Learn where to find prescription information and fulfilment details.",
+    "prepare": "Do not share prescription access codes or collection credentials in chat.",
+    "steps": [
+      "Review prescriptions in your official patient account.",
+      "Ask the prescriber or pharmacist about any uncertainty.",
+      "Treat this project's health card as a separate set of personal entries."
+    ]
+  },
+  "patientAccount": {
+    "description": "Learn about the Internet Patient Account and how it differs from the local health card.",
+    "prepare": "An emergency card does not replace IKP or medical records.",
+    "steps": [
+      "Open the appropriate official patient service.",
+      "Use its secure sign-in method.",
+      "Separately review your assigned health card in this project."
+    ]
+  },
+  "landRegister": {
+    "description": "Guidance for finding land and mortgage register information about a property.",
+    "prepare": "Use the official service and avoid sharing property documents in chat unnecessarily.",
+    "steps": [
+      "Identify which property the matter concerns.",
+      "Check the official service's required information.",
+      "Read the register or submit requests in the responsible institution's system."
+    ]
+  },
+  "passportCollection": {
+    "description": "Guidance on checking information about collecting a passport.",
+    "prepare": "Passport records and collection status are not connected to this project.",
+    "steps": [
+      "Review your application confirmation.",
+      "Check status through an official service or office.",
+      "Prepare for collection according to the office's instructions."
+    ]
+  },
+  "qualifiedSignature": {
+    "description": "Understand the role of a qualified electronic signature.",
+    "prepare": "Never share a signature PIN, password or private key in chat.",
+    "steps": [
+      "Identify the signature type required for your document.",
+      "Check your provider's signing tool and certificate.",
+      "Read the document and sign it using a trusted tool."
+    ]
+  },
+  "handleCase": {
+    "description": "Organize an administrative matter and find the next steps.",
+    "prepare": "Confirm requirements, fees and deadlines with the responsible institution.",
+    "steps": [
+      "Explain what you want to accomplish.",
+      "Identify the institution and the information you need.",
+      "Submit through the official system and keep its confirmation."
+    ]
+  },
+  "yourCases": {
+    "description": "Open tasks needing attention and deadlines from the selected person's documents.",
+    "prepare": "This list uses assigned documents, not a government register of all your cases.",
+    "steps": [
+      "Open the task list.",
+      "Review document, insurance and inspection deadlines.",
+      "Open details or prepare a calendar event."
+    ]
+  },
+  "identityCollection": {
+    "description": "Guidance for checking collection of a new identity card.",
+    "prepare": "The displayed digital identity card does not confirm collection readiness at an office.",
+    "steps": [
+      "Review the information received with your application.",
+      "Check readiness through an official channel.",
+      "Arrange collection with the responsible office."
+    ]
+  },
+  "zusVisit": {
+    "description": "An e-visit is a video conversation with a ZUS employee, allowing you to discuss a matter remotely.",
+    "prepare": "Prepare internet access, a camera, microphone and a quiet place. Keep your identity document ready for an individual case.",
+    "steps": [
+      "On the ZUS website, choose a topic, date and time.",
+      "Complete the official form and check the confirmation.",
+      "At the appointment time, open the received link and allow camera and microphone access."
+    ]
+  },
+  "elections": {
+    "description": "Prepare for matters related to voting.",
+    "prepare": "This page does not confirm voter registration or your current polling station.",
+    "steps": [
+      "Choose the information you need.",
+      "Check the date and scope of the official announcement.",
+      "Complete requests and confirmations with the responsible office or service."
+    ]
+  },
+  "personalSignature": {
+    "description": "Learn about the personal signature associated with an electronic identity card.",
+    "prepare": "Never share document PINs or authentication details.",
+    "steps": [
+      "Check which signature type is accepted for your case.",
+      "Prepare the appropriate document and signing tool.",
+      "Complete signing yourself in the official process."
+    ]
+  },
+  "collision": {
+    "description": "Organize information after a collision and prepare an incident draft.",
+    "prepare": "People's safety comes first. Injuries or immediate danger require help rather than paperwork.",
+    "steps": [
+      "Establish whether anyone is injured and the location is safe.",
+      "If the situation permits, describe the event to the assistant.",
+      "Review the draft. It is not a signed statement or submitted insurance claim."
+    ]
+  },
+  "checkInsurance": {
+    "description": "Review the insurance date recorded for the selected person's vehicle.",
+    "prepare": "A fixture date is not a current external insurance-register check.",
+    "steps": [
+      "Compare the registration number and model.",
+      "Review the recorded insurance date.",
+      "Confirm actual cover through an official channel or your insurer."
+    ]
+  },
+  "penaltyPoints": {
+    "description": "Review active and temporary penalty points and the calculated remainder to the limit.",
+    "prepare": "The balance belongs to the selected profile. Missing data does not mean zero points.",
+    "steps": [
+      "Review active points and the applicable limit.",
+      "Read the calculated remainder; temporary points are shown separately.",
+      "The assistant can explain the data but cannot change points or official decisions."
+    ]
+  },
+  "drivingEntitlements": {
+    "description": "Review the assigned driving card and its expiry date.",
+    "prepare": "Displaying a document is not a live register check of driving entitlements.",
+    "steps": [
+      "Open the driving card if one is assigned.",
+      "Review the category and validity.",
+      "Resolve questions about actual entitlements with the responsible institution."
+    ]
+  },
+  "vehicleHistory": {
+    "description": "A starting point for checking a vehicle and its history.",
+    "prepare": "This project shows vehicle fixtures without a history-register connection.",
+    "steps": [
+      "Compare identifying vehicle information.",
+      "Review inspection and insurance dates.",
+      "Verify the full history through the appropriate official service."
+    ]
+  },
+  "ePayments": {
+    "description": "Learn about electronic payments related to administrative matters.",
+    "prepare": "Do not enter card details, BLIK codes or banking passwords in chat.",
+    "steps": [
+      "Check the amount due in the official system.",
+      "Verify the recipient and payment reference.",
+      "Authorize payment in a trusted channel. This page does not initiate it."
+    ]
+  },
+  "fines": {
+    "description": "Learn where to check fines and payment information.",
+    "prepare": "Fine records have not been retrieved. An empty list would not prove no outstanding balance.",
+    "steps": [
+      "Verify the fine through an official channel.",
+      "Review recipient and payment information.",
+      "Keep confirmation of your action in the appropriate system."
+    ]
+  },
+  "companyRegister": {
+    "description": "Learn about checking an entity in the National Court Register.",
+    "prepare": "This profile has no KRS connection or verified authority to represent a company.",
+    "steps": [
+      "Identify the entity concerned.",
+      "Review its information in the official register.",
+      "Check the currency and scope of the retrieved information."
+    ]
+  },
+  "company": {
+    "description": "Organize information about your own business.",
+    "prepare": "The fictional entrepreneur profile is not a registry extract.",
+    "steps": [
+      "Choose the business matter you need help with.",
+      "Check relevant information in the official system.",
+      "Submit changes or applications through the appropriate service."
+    ]
+  },
+  "environmentViolation": {
+    "description": "Prepare a description of an environmental concern, such as illegally dumped waste.",
+    "prepare": "Do not risk your safety to obtain photos. Immediate danger to people needs appropriate help.",
+    "steps": [
+      "Describe concrete observations and a safely known location.",
+      "Discuss urgency with the assistant.",
+      "Review the draft; it is not automatically sent to an institution."
+    ]
+  },
+  "airQuality": {
+    "description": "Guidance for finding air-quality information in your area.",
+    "prepare": "This page does not retrieve live measurements or assess health conditions.",
+    "steps": [
+      "Choose your area of interest.",
+      "Check the latest measurement and timestamp with the official provider.",
+      "Read relevant announcements for the area."
+    ]
+  },
+  "floodAlert": {
+    "description": "Learn how to check flood-risk announcements.",
+    "prepare": "This is not a live hazard map or warning system.",
+    "steps": [
+      "Review official warnings for your location.",
+      "Check the publication date and geographical scope.",
+      "Follow emergency-service instructions and seek help for immediate danger."
+    ]
+  },
+  "odysseus": {
+    "description": "Prepare for registering an overseas trip in the Odyseusz system.",
+    "prepare": "Avoid sharing full passport information or unnecessary itinerary details in chat.",
+    "steps": [
+      "Organize basic trip information.",
+      "Check the official service's rules.",
+      "Register your trip yourself in Odyseusz."
+    ]
+  },
+  "safeBus": {
+    "description": "Guidance for checking bus information before a journey.",
+    "prepare": "This page does not retrieve current bus or operator records.",
+    "steps": [
+      "Identify the vehicle using the operator's information.",
+      "Check it through the appropriate official service.",
+      "Compare the result with the actual vehicle before travelling."
+    ]
+  },
+  "bilkom": {
+    "description": "Learn about Bilkom rail services and ticket information.",
+    "prepare": "No account, timetable or purchased tickets are connected to this project.",
+    "steps": [
+      "Review your journey and ticket in Bilkom or the operator's system.",
+      "Check date, route and passenger details.",
+      "Purchase and present tickets in the appropriate service."
+    ]
+  },
+  "mkaCard": {
+    "description": "MKA is the Małopolska Agglomeration Card, associated with regional transport services.",
+    "prepare": "This project does not read an MKA account or tickets.",
+    "steps": [
+      "Review card information on the MKA portal.",
+      "Check your card and the operator's offer.",
+      "Add the card or buy tickets through the supported system."
+    ]
+  },
+  "internetAccess": {
+    "description": "Learn about reporting the need for fast fixed-line internet access.",
+    "prepare": "This is not a phone Wi-Fi setting. The request concerns network access at an address.",
+    "steps": [
+      "Review coverage in the official service.",
+      "Identify whether access is missing or a higher speed is needed.",
+      "Submit your request in internet.gov.pl; this preview does not send it."
+    ]
+  }
+}

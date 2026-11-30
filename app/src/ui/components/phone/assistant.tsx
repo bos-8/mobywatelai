@@ -65,7 +65,7 @@ export function PhoneAssistant({ persona, query, exampleTitle, assistant, onQuer
             {message.text && <p data-streaming={busy && message.role === "assistant" && index === state.messages.length - 1}>{message.role === "assistant" ? <AssistantText text={message.text} /> : message.text}</p>}
             {message.searchQuery && <section data-chat-search><h3><Search aria-hidden="true" />{message.searchQuery}</h3>
               {searchPhoneItems(message.searchQuery, persona.documents.map(kind => ({kind,label:t(kind === "driving" && persona.id === "A02" ? "temporaryDriving" : `cards.${kind}`)}))).map(item => <PhoneActionRow key={item.kind} icon={<CreditCard2Front />} onClick={()=>onDocument(item.kind)}>{item.label}</PhoneActionRow>)}
-              {searchPhoneItems(message.searchQuery, SERVICE_SECTIONS.flatMap(group => group.services.map(service=>({service,label:t(`serviceCatalog.items.${service}`)})))).map(item=><PhoneActionRow key={item.service} icon={<Grid />} onClick={()=>onService(item.service)}>{item.label}</PhoneActionRow>)}
+              {searchPhoneItems(message.searchQuery, SERVICE_SECTIONS.flatMap(group => group.services.map(service=>({service,label:t(`serviceCatalog.items.${service}`)})))).map(item=><PhoneActionRow key={item.service} data-search-service={item.service} icon={<Grid />} onClick={()=>onService(item.service)}>{item.label}</PhoneActionRow>)}
               {searchPhoneItems(message.searchQuery, settingsIndex).map(item => <PhoneActionRow key={item.setting} data-chat-setting={item.setting} icon={<Gear />} onClick={() => onSetting(item.setting)}>{item.label}</PhoneActionRow>)}
               <p className="phone-search-hint">{search("results")}</p>
             </section>}
