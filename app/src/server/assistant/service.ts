@@ -7,12 +7,18 @@ import { executeTool, confirmAction } from "./tools.ts";
 import { AssistantError, publicState, resetConversation, type Conversation } from "./store.ts";
 import { createAnswerGate } from "./answer-gate.ts";
 import { isProfileReadTool, requiredProfileReadForMessage } from "./tool-routing.ts";
+import { isReadabilityRequest, proposeReadableContrast, READABILITY_COPY } from "./readability.ts";
+import { detectMessageLanguage, explicitLanguageRequest, requestedTheme, proposalCopy, proposeUiPreference } from "./preference-proposals.ts";
+import { respondToDisorientation } from "./disorientation.ts";
+import { needsContextRead } from "./app-context.ts";
+import { parseAssistantAppContext } from "../../schema/assistant-context.ts";
 
 type Emit = (event: AssistantEvent) => void;
 function toolResult(id: string, result: Record<string, unknown>): HarnessContentBlock {
   return { toolResult: { toolUseId: id, content: [{ text: JSON.stringify(result) }], status: result.error ? "error" : "success" } };
 }
 export async function runAssistantTurn(conversation: Conversation, input: AssistantRequest, signal: AbortSignal, emit: Emit, invoke = invokeHarness) {
+  signal.throwIfAborted();
   if (input.reset) { resetConversation(conversation); emit({ type: "state", state: publicState(conversation) }); return; }
   if (conversation.requests.has(input.requestId)) { emit({ type: "state", state: publicState(conversation) }); return; }
   const command = input.message?.trim().toLocaleLowerCase().replace(/[.!?]+$/u, "") ?? "";
@@ -40,21 +46,52 @@ export async function runAssistantTurn(conversation: Conversation, input: Assist
   if (conversation.state.messages.length >= 60) throw new AssistantError("conversation_limit", 409);
   if (input.message && conversation.pending) throw new AssistantError("confirmation_pending", 409);
   conversation.preferences = input.preferences;
+  if (input.appContext) {
+    const appContext = parseAssistantAppContext(input.appContext, conversation.personaId);
+    if (!appContext) throw new AssistantError("invalid_request");
+    conversation.appContext = { ...conversation.appContext, ...appContext };
+  }
   let messages: HarnessMessage[];
   if (input.confirmation) {
+    const appAction = conversation.pending?.source === "app" ? conversation.pending.action : undefined;
+    const nativePromptCopy = conversation.pending?.action.promptCopy;
+    const pendingLanguage = conversation.pending?.action.language;
     const outcome = confirmAction(conversation, input.confirmation.operationId, input.confirmation.accepted);
+    if (pendingLanguage && !input.confirmation.accepted) conversation.declinedLanguages = [...new Set([...(conversation.declinedLanguages ?? []), pendingLanguage])];
+    if (appAction?.prompt) {
+      const copy = appAction.prompt === "readability" ? READABILITY_COPY[appAction.promptLocale ?? input.locale] : proposalCopy(appAction, input.locale);
+      conversation.requests.add(input.requestId);
+      conversation.state.messages.push({ id: randomUUID(), role: "user", createdAt: Date.now(), text: input.confirmation.accepted ? copy.yes : copy.no },
+        { id: randomUUID(), role: "assistant", createdAt: Date.now(), text: outcome.result.status === "confirmed" ? copy.confirmed : outcome.result.status === "expired" ? copy.expired : copy.cancelled,
+          ...(outcome.result.status === "confirmed" && conversation.interruptedQuestion ? { resumeQuestion: conversation.interruptedQuestion } : {}) });
+      emit({ type: "state", state: publicState(conversation) }); return;
+    }
+    if (!outcome.callId) throw new Error("missing_native_tool_result_id");
     conversation.state.messages.push({ id: randomUUID(), createdAt: Date.now(), role: "user", text: input.confirmation.accepted ?
-      ({ pl: "Potwierdzam", en: "Confirm", de: "Bestätigen" })[input.locale] : ({ pl: "Anuluję", en: "Cancel", de: "Abbrechen" })[input.locale] });
+      nativePromptCopy?.yes ?? ({ pl: "Potwierdzam", en: "Confirm", de: "Bestätigen" })[input.locale] : nativePromptCopy?.no ?? ({ pl: "Anuluję", en: "Cancel", de: "Abbrechen" })[input.locale] });
     messages = [{ role: "user", content: [toolResult(outcome.callId, outcome.result)] }];
   } else {
     const text = input.message!.trim();
+    if (text === conversation.interruptedQuestion) conversation.interruptedQuestion = undefined;
+    const previousQuestion = [...conversation.state.messages].reverse().find(message => message.role === "user" &&
+      !isReadabilityRequest(message.text) && !requestedTheme(message.text) && !explicitLanguageRequest(message.text) &&
+      /\?|^(czy |jak |kiedy |ile |what |how |when |wie |wann )/i.test(message.text))?.text;
     conversation.state.messages.push({ id: randomUUID(), createdAt: Date.now(), role: "user", text });
-    messages = [{ role: "user", content: [{ text }] }];
+    if (respondToDisorientation(conversation, text)) { conversation.requests.add(input.requestId); emit({ type: "state", state: publicState(conversation) }); return; }
+    const messageLanguage = detectMessageLanguage(text), theme = requestedTheme(text), language = explicitLanguageRequest(text);
+    if (theme) { conversation.interruptedQuestion ??= previousQuestion; conversation.requests.add(input.requestId); proposeUiPreference(conversation, { theme }, messageLanguage ?? conversation.locale); emit({ type: "state", state: publicState(conversation) }); return; }
+    if (isReadabilityRequest(text)) {
+      conversation.interruptedQuestion ??= previousQuestion; conversation.requests.add(input.requestId); proposeReadableContrast(conversation, messageLanguage ?? conversation.locale);
+      emit({ type: "state", state: publicState(conversation) }); return;
+    }
+    const targetLanguage = language ?? (messageLanguage && messageLanguage !== conversation.locale && !conversation.declinedLanguages?.includes(messageLanguage) ? messageLanguage : null);
+    if (targetLanguage) { conversation.interruptedQuestion ??= language ? previousQuestion : text; conversation.requests.add(input.requestId); proposeUiPreference(conversation, { language: targetLanguage }, targetLanguage); emit({ type: "state", state: publicState(conversation) }); return; }
+    messages = [...(conversation.seedMessages ?? []).map(message => ({ role: message.role, content: [{ text: message.text }] })), { role: "user", content: [{ text }] }];
   }
   conversation.requests.add(input.requestId);
   emit({ type: "state", state: publicState(conversation) });
   let outputTokens = 0;
-  const requiredRead = requiredProfileReadForMessage(input.message ?? "");
+  const requiredRead = needsContextRead(input.message ?? "", conversation) ? "read_app_context" : requiredProfileReadForMessage(input.message ?? "");
   let readCompleted = !requiredRead, repairs = 0;
   if (requiredRead) emit({ type: "progress", phase: "collecting" });
   // Each handoff returns only matching toolResult blocks to the SAME AWS session.
@@ -68,6 +105,7 @@ export async function runAssistantTurn(conversation: Conversation, input: Assist
       emit({ type: "delta", id: answer.id, text, createdAt: answer.createdAt });
     }, !readCompleted);
     const result = await invoke(conversation, messages, signal, gate.push, { requiredTool: !readCompleted ? requiredRead : undefined });
+    conversation.seedMessages = undefined;
     const internalReply = gate.finish();
     outputTokens += result.outputTokens;
     if (outputTokens > 4000) throw new Error("turn_limit");
@@ -75,7 +113,7 @@ export async function runAssistantTurn(conversation: Conversation, input: Assist
       if (internalReply || !readCompleted) {
         if (repairs++ >= 1) throw new Error("invalid_assistant_response");
         // Never interpret prose as an executable tool call or invent a toolUseId.
-        messages = [{ role: "user", content: [{ text: "Poprzednia odpowiedź nie była odpowiedzią dla użytkownika. Wykonaj wymagany odczyt przez natywne wywołanie narzędzia, następnie odpowiedz prostym językiem interfejsu. Nie wypisuj nazw funkcji ani ich argumentów. Nie przygotowuj zmian, których użytkownik nie zlecił." }] }];
+        messages = [{ role: "user", content: [{ text: "Poprzednia odpowiedź zawierała wewnętrzną nazwę funkcji lub pomijała wymagany odczyt. Jeśli potrzebujesz narzędzia, wywołaj je natywnie. Pytanie z wyborami wyświetl jako prawdziwe przyciski. Następnie odpowiedz prostym językiem interfejsu, bez nazw funkcji i argumentów. Nie przygotowuj zmian, których użytkownik nie zlecił." }] }];
         continue;
       }
       emit({ type: "state", state: publicState(conversation) }); return;

@@ -1,6 +1,192 @@
 {
   "about": {
-    "title": "About",
-    "description": "mObywatel.ai is an assistant concept that helps people understand administrative matters and work through each step."
+    "title": "About the project",
+    "description": "mObywatel.ai combines citizen context, a language model and tools to turn a question into a practical next step.",
+    "eyebrow": "mObywatel.ai · concept and team",
+    "heroLead": "A small model. The right tools. Context that matters.",
+    "heroText": "An assistant should understand the question, retrieve the right information and guide the user safely through the next steps.",
+    "modelNote": "The current implementation uses Qwen3 Next 80B A3B through AWS Bedrock Mantle. BIELIK PERUN READY describes the intended integration with the Polish model and PERUN infrastructure, this integration has not yet been deployed or verified.",
+    "openDemo": "Open the application",
+    "explore": "Explore scenarios",
+    "contents": "On this page",
+    "nav": {
+      "approach": "Approach",
+      "target": "Target architecture",
+      "aws": "Currently on AWS",
+      "team": "Team",
+      "onprem": "On-premises"
+    },
+    "approach": {
+      "eyebrow": "The idea",
+      "title": "A small model supported by tools and data",
+      "lead": "We are designing an assistant where a small model coordinates specialised tools. Data, rules and permissions remain the responsibility of the application.",
+      "items": {
+        "context": {
+          "title": "Answers grounded in data",
+          "body": "The selected document, deadline, message and saved contact provide relevant context. The model retrieves information rather than guessing its current state."
+        },
+        "resources": {
+          "title": "Less work for the model",
+          "body": "Code handles reads, validation and operations. This makes it possible to design for a smaller model and reduce RAM, GPU and generation requirements."
+        },
+        "quality": {
+          "title": "Accuracy through tools and control",
+          "body": "Explicit schemas, permission checks and confirmation of changes reduce room for error. Quality and resource use still need measurement with the target model and realistic scenarios."
+        }
+      }
+    },
+    "target": {
+      "eyebrow": "Development direction",
+      "title": "Small model + tooling + MCP + data",
+      "description": "The model selects a tool, the backend validates arguments and permissions, and MCP exposes controlled data operations. Changes requiring consent pass through user confirmation.",
+      "status": "Target architecture",
+      "caption": "Arrows show the order in which a request is handled. Results return through the same layers. MCP and the database are planned.",
+      "nodes": {
+        "application": {
+          "title": "Citizen application",
+          "description": "Question, current screen, selected person and consent."
+        },
+        "model": {
+          "title": "Small language model",
+          "description": "Intent recognition and tool selection. Intended: Bielik / PERUN."
+        },
+        "tools": {
+          "title": "Domain tools",
+          "description": "Backend validation, permissions, reads and confirmations."
+        },
+        "mcp": {
+          "title": "MCP adapters",
+          "description": "Consistent access to documents, services and data."
+        },
+        "data": {
+          "title": "Database and systems",
+          "description": "Citizen data, affairs, reminders and operation records."
+        }
+      },
+      "databaseTitle": "A database behind the tool layer",
+      "databaseText": "The target system retrieves context from a database and permitted integrations. The model has no direct database or arbitrary SQL access. The backend defines the reads, operations and data scope available to each person."
+    },
+    "aws": {
+      "eyebrow": "Current implementation",
+      "title": "Web and agent on AWS in Frankfurt",
+      "description": "Next.js combines the interface and server in Lightsail Container Service. The server calls AgentCore Harness, receives streaming responses and executes supported tools.",
+      "status": "Current architecture",
+      "caption": "Lightsail Container Service provides HTTPS and load balancing, without a separate load balancer. Application tools run on the Next.js server, Harness coordinates the conversation and model calls.",
+      "nodes": {
+        "browser": {
+          "title": "Browser / phone",
+          "description": "Next.js interface, documents, QR codes and conversation."
+        },
+        "lightsail": {
+          "title": "Lightsail Container Service",
+          "description": "Next.js WEB + SERVER, HTTPS and a stable service URL."
+        },
+        "harness": {
+          "title": "AgentCore Harness",
+          "description": "Agent session, tool loop and response streaming."
+        },
+        "model": {
+          "title": "Amazon Bedrock Mantle",
+          "description": "Currently: Qwen3 Next 80B A3B Instruct (MoE)."
+        }
+      },
+      "support": {
+        "registry": {
+          "title": "Amazon ECR",
+          "description": "Versioned application container images."
+        },
+        "auth": {
+          "title": "Amazon Cognito",
+          "description": "OAuth 2.0 client credentials, server-side secrets."
+        },
+        "logs": {
+          "title": "Amazon CloudWatch",
+          "description": "Agent execution logs from AgentCore."
+        }
+      },
+      "dataNote": "The current prototype uses fixed fictional data and in-memory server conversations. Reminders are saved in this browser. A production database and MCP integrations are the next stage."
+    },
+    "diagram": {
+      "planned": "Planned",
+      "download": "Download diagrams for diagrams.net (.drawio)",
+      "local": "Diagram images and source files are stored in this project. The views use no external renderer.",
+      "licenses": "Image provenance and licences"
+    },
+    "team": {
+      "eyebrow": "People behind the project",
+      "title": "Team",
+      "description": "Architecture, cloud operations, AI and project coordination.",
+      "members": {
+        "kacper": {
+          "role": "Architect · Cloud Ops",
+          "education": "Doctoral researcher - Opole University of Technology, Faculty of Computer Science."
+        },
+        "jakub": {
+          "role": "AI specialist",
+          "education": "Doctoral researcher - Opole University of Technology, Faculty of Computer Science."
+        },
+        "natalia": {
+          "role": "Project Owner · Project Manager",
+          "education": "First-cycle engineering studies in Computer Science - University of Silesia."
+        }
+      },
+      "logoAlt": "FeatureFromTheFuture team logo",
+      "profileLabel": "{provider}: {name} - opens a new tab"
+    },
+    "onprem": {
+      "eyebrow": "Target deployment option",
+      "title": "The entire system can run on-premises",
+      "description": "The application, model, sessions, MCP tools, database and logs can run on the organisation’s own infrastructure. The LLM would be served by vLLM on local GPU-equipped servers.",
+      "diagramTitle": "Organisation network · local vLLM and GPUs",
+      "status": "Planned option",
+      "branchTitle": "Separate backend path: controlled tools and data",
+      "caption": "The upper path handles conversation and inference. The backend separately executes tools connected to MCP and the database, the LLM has no direct database connection. All components shown are local.",
+      "nodes": {
+        "browser": {
+          "title": "Browser / phone",
+          "description": "Interface available within the organisation’s network."
+        },
+        "application": {
+          "title": "Local Next.js",
+          "description": "WEB + SERVER, citizen context, permissions and consent."
+        },
+        "agent": {
+          "title": "Local orchestration",
+          "description": "Agent loop and sessions. Planned replacement for Harness."
+        },
+        "vllm": {
+          "title": "vLLM · GPU server",
+          "description": "Model weights and inference on local GPUs. Private OpenAI-compatible API."
+        },
+        "tools": {
+          "title": "Backend tools",
+          "description": "Argument validation, access controls and approval of changes."
+        },
+        "mcp": {
+          "title": "Local MCP servers",
+          "description": "Controlled operations on internal services and documents."
+        },
+        "data": {
+          "title": "Local database",
+          "description": "Citizen records, affairs, reminders and operation history."
+        }
+      },
+      "requirements": {
+        "privacy": {
+          "title": "Data stays local",
+          "body": "Questions, context and results can stay within the organisation’s network. An isolated deployment requires models and local data sources to be supplied beforehand. External registries remain separate optional network integrations."
+        },
+        "operations": {
+          "title": "The full stack under local control",
+          "body": "Local identity, model and image storage, sessions, secrets, monitoring and logs replace the corresponding cloud services. Only the backend reaches the private inference API through a controlled gateway."
+        },
+        "hardware": {
+          "title": "GPUs sized for the model and workload",
+          "body": "VRAM, GPU count, weight precision, context length and concurrent conversations require measurement. The selected model, chat template and tool support must be compatible with vLLM."
+        }
+      },
+      "scope": "This is a target option. The current prototype uses AWS. Local deployment requires a vLLM adapter, local orchestration, identity and validation of the selected model.",
+      "source": "vLLM API documentation"
+    }
   }
 }

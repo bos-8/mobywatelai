@@ -929,7 +929,8 @@
           "reservePesel": "Potwierdź dyspozycję zastrzeżenia PESEL",
           "reserveDocument": "Potwierdź dyspozycję zastrzeżenia dowodu",
           "preferences": "Zmień wygląd aplikacji",
-          "reportDraft": "Zapisz szkic"
+          "reportDraft": "Zapisz szkic",
+          "reminder": "Dodaj ePrzypomnienie"
         },
         "errors": {
           "generic": "Nie udało się zakończyć odpowiedzi. Rozpocznij nową rozmowę.",
@@ -940,7 +941,61 @@
           "busy": "Poczekaj na zakończenie poprzedniej odpowiedzi."
         },
         "scenariosLink": "Zobacz wszystkie scenariusze",
-        "collecting": "Zbieranie danych użytkownika…"
+        "collecting": "Zbieranie danych użytkownika…",
+        "readability": {
+          "question": "Czy włączyć wysoki kontrast, aby tekst w aplikacji był wyraźniejszy?",
+          "yes": "Tak",
+          "no": "Nie",
+          "confirmed": "Wysoki kontrast jest włączony. Możesz wrócić do zwykłego kontrastu w Więcej → Wygląd.",
+          "cancelled": "Kontrast pozostaje bez zmian.",
+          "expired": "Ta propozycja wygasła. Poproś ponownie o zmianę kontrastu.",
+          "already": "Wysoki kontrast jest już włączony. W ustawieniach wyglądu możesz też sprawdzić wybrany motyw."
+        },
+        "preferenceProposals": {
+          "yes": "Tak",
+          "no": "Nie",
+          "cancelled": "Ustawienie pozostaje bez zmian.",
+          "expired": "Propozycja wygasła. Poproś ponownie o zmianę.",
+          "language": {
+            "question": "Zmienić język aplikacji na {language}? Rozmowa i wybrana osoba zostaną zachowane.",
+            "confirmed": "Język aplikacji zmieniono na {language}. Możemy kontynuować tę rozmowę.",
+            "already": "Ten język aplikacji jest już wybrany."
+          },
+          "light": {
+            "question": "Czy włączyć jasny motyw, żeby aplikacja nie była tak ciemna?",
+            "confirmed": "Jasny motyw jest włączony.",
+            "already": "Jasny motyw jest już włączony. Możesz sprawdzić ustawienia wyglądu."
+          },
+          "dark": {
+            "question": "Czy włączyć ciemny motyw, żeby aplikacja nie była tak jasna?",
+            "confirmed": "Ciemny motyw jest włączony.",
+            "already": "Ciemny motyw jest już włączony. Możesz sprawdzić ustawienia wyglądu."
+          }
+        },
+        "disorientation": {
+          "contact": "Nie znam Pani aktualnej lokalizacji. Proszę zadzwonić do zapisanej osoby bliskiej: {name}. Numer w karcie: {phone}.",
+          "missingContact": "Nie znam aktualnej lokalizacji. Nie ma tu zapisanego kontaktu do bliskiej osoby. Proszę poprosić osobę w pobliżu o pomoc.",
+          "urgent": "Jeśli dezorientacja pojawiła się nagle lub jest Pani w niebezpieczeństwie, proszę zadzwonić pod 112 albo poprosić osobę obok o wykonanie tego telefonu. Nie znam Pani lokalizacji.",
+          "noPhone": "numer nie został uzupełniony",
+          "showContact": "Pokaż kontakt: {name}"
+        },
+        "context": {
+          "openCalendar": "Otwórz kalendarz",
+          "openSource": "Wróć do omawianego ekranu",
+          "openHealthCompletion": "Sprawdź brakujące dane karty",
+          "resume": "Kontynuuj poprzednie pytanie",
+          "reminderSummary": "{title} · {date} · {repeat}\nPrzypomnienie: {days} dni wcześniej o {time} (Europe/Warsaw).",
+          "monthly": "co miesiąc",
+          "once": "jednorazowo",
+          "reminderHint": "Przypomnienie działa na tym urządzeniu, gdy aplikacja jest otwarta.",
+          "reminderSaved": "Przypomnienie zapisane w kalendarzu na tym urządzeniu.",
+          "reminderFailed": "Nie udało się dodać przypomnienia. Otwórz kalendarz i sprawdź ustawienia.",
+          "style": "Sposób odpowiedzi asystenta",
+          "styleHint": "Wybierz krótsze zdania i jeden krok naraz. Ustawienie dotyczy tej osoby na tym urządzeniu.",
+          "standard": "Standardowy",
+          "simple": "Prosty, krok po kroku",
+          "reminderAction": "Dodaj ePrzypomnienie"
+        }
       },
       "scenarios": {
         "pesel": {
@@ -961,7 +1016,7 @@
         "collision": {
           "title": "Stłuczka na parkingu",
           "prompt": "Miałem stłuczkę na parkingu. Co mam teraz zrobić?",
-          "result": "Najpierw pytanie o rannych i bezpieczeństwo. Przy bezpiecznej kolizji bez rannych — szkic opisu do sprawdzenia, bez przypisywania winy."
+          "result": "Najpierw pytanie o rannych i bezpieczeństwo. Przy bezpiecznej kolizji bez rannych - szkic opisu do sprawdzenia, bez przypisywania winy."
         },
         "railway": {
           "title": "Auto utknęło na torach",
@@ -971,12 +1026,12 @@
         "crossing": {
           "title": "Awaria rogatek",
           "prompt": "Rogatka na przejeździe nie działa. Chcę zgłosić awarię.",
-          "result": "Ocena bezpośredniego zagrożenia. Gdy nie ma zagrożenia — dane miejsca i ewentualny numer przejazdu, potem szkic zgłoszenia."
+          "result": "Ocena bezpośredniego zagrożenia. Gdy nie ma zagrożenia - dane miejsca i ewentualny numer przejazdu, potem szkic zgłoszenia."
         },
         "animal": {
           "title": "Zwierzę na drodze",
           "prompt": "Na drodze leży potrącone zwierzę. Chcę to zgłosić.",
-          "result": "Pytanie o bezpieczeństwo ludzi i ruchu. Bez zachęcania do wejścia na jezdnię; pilne zagrożenie kierowane do 112, pozostałe do szkicu."
+          "result": "Pytanie o bezpieczeństwo ludzi i ruchu. Bez zachęcania do wejścia na jezdnię, pilne zagrożenie kierowane do 112, pozostałe do szkicu."
         },
         "deadlines": {
           "title": "Co niedługo wygasa?",
@@ -996,7 +1051,7 @@
         "privacy": {
           "title": "Kto odczyta kartę ratunkową?",
           "prompt": "Czy każda osoba, która zeskanuje mój kod ratunkowy, zobaczy moje choroby?",
-          "result": "Wyjaśnienie udostępniania Ireny: obywatel widzi kontakt ICE, medyczna rola w pokazie — udostępnioną kartę. Bez odczytu cudzych danych przez AI."
+          "result": "Wyjaśnienie udostępniania Ireny: obywatel widzi kontakt ICE, medyczna rola w pokazie - udostępnioną kartę. Bez odczytu cudzych danych przez AI."
         },
         "appearance": {
           "title": "Czytelniej dla seniora",
@@ -1007,6 +1062,41 @@
           "title": "Znajdź usługę bez szukania w menu",
           "prompt": "Szukam usługi Zastrzeż PESEL.",
           "result": "Narzędzie wyszukiwania pokazuje pasujące elementy aplikacji w rozmowie. Samo znalezienie usługi nie wykonuje operacji."
+        },
+        "appHelp": {
+          "title": "Pomoc w obsłudze aplikacji",
+          "prompt": "Jak zmienić wygląd aplikacji?",
+          "result": "Wyjaśnienie kroków i przycisk do ustawień wyglądu."
+        },
+        "conversation": {
+          "title": "Poznaj możliwości Bielkiego",
+          "prompt": "Cześć! W czym możesz mi pomóc w tej aplikacji?",
+          "result": "Krótka rozmowa o dostępnych funkcjach i kolejnych krokach."
+        },
+        "settingsSearch": {
+          "title": "Wyszukaj ustawienie",
+          "prompt": "Szukaj ustawień powiadomień",
+          "result": "Wyniki wyszukiwania w rozmowie i przejście do właściwego panelu."
+        },
+        "theme": {
+          "title": "Zmień motyw przez rozmowę",
+          "prompt": "Zmień motyw na ciemny",
+          "result": "Podgląd zmiany motywu i rzeczywiste przyciski potwierdzenia."
+        },
+        "language": {
+          "title": "Zmień język aplikacji",
+          "prompt": "Please switch the language to English",
+          "result": "Propozycja zmiany języka z zachowaniem rozmowy."
+        },
+        "reminders": {
+          "title": "Dodaj przypomnienie o ZUS",
+          "prompt": "Przypominaj mi o ZUS",
+          "result": "Podgląd terminu i godziny, lokalny zapis po zatwierdzeniu."
+        },
+        "newConversation": {
+          "title": "Rozpocznij nową rozmowę",
+          "prompt": "Nowa rozmowa",
+          "result": "Pytanie o zgodę na wyczyszczenie bieżącej rozmowy."
         }
       },
       "cardContext": {

@@ -1,6 +1,7 @@
 {
   "name": "mobywatelai",
-  "version": "0.1.0",
+  "version": "2.1.3",
+  "license": "AGPL-3.0-only",
   "private": true,
   "packageManager": "pnpm@12.15.0",
   "engines": {

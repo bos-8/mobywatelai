@@ -6,7 +6,7 @@
     "lead": "Someone needs help. A bystander can find a relative's contact while a doctor reads shared medical information without retyping the patient's records.",
     "value": "Less manual entry and less risk of a transcription error when time matters.",
     "rolesTitle": "Choose a perspective",
-    "rolesHint": "For an easy setup, display the patient on a computer and open the doctor's scanner on a phone. Repeat as an ordinary citizen. Each code below opens a role; it does not contain medical records.",
+    "rolesHint": "For an easy setup, display the patient on a computer and open the doctor's scanner on a phone. Repeat as an ordinary citizen. Each code below opens a role, it does not contain medical records.",
     "age": "Age {age}",
     "roleQrHint": "Scan with the system camera to open this view on another device.",
     "roles": {
@@ -15,21 +15,21 @@
         "description": "An older person with dementia. She shares her health card and her daughter's contact. Her medication list is intentionally missing to demonstrate incomplete records.",
         "access": "Displays her health card's QR code.",
         "open": "Open the patient's card",
-        "qr": "Open Irena — patient"
+        "qr": "Open Irena - patient"
       },
       "doctor": {
         "label": "Doctor",
         "description": "Ewa reads the same code with a simulated medical role. She sees all shared fields, including clear indications of missing data.",
         "access": "Access to the shared medical card.",
         "open": "Open the doctor's scanner",
-        "qr": "Open Ewa — doctor"
+        "qr": "Open Ewa - doctor"
       },
       "citizen": {
         "label": "Bystander",
         "description": "Michał can help contact Irena's daughter. He does not receive conditions, medications, allergies or blood group.",
         "access": "Publicly shared ICE contact only.",
         "open": "Open the citizen's scanner",
-        "qr": "Open Michał — citizen"
+        "qr": "Open Michał - citizen"
       }
     },
     "stepsTitle": "Run the demonstration",
@@ -59,7 +59,7 @@
       "conditionsDoctor": "Entered health-card fields",
       "conditionsCitizen": "No access",
       "medication": "Medications",
-      "medicationDoctor": "Not entered — needs completion",
+      "medicationDoctor": "Not entered - needs completion",
       "medicationCitizen": "No access",
       "blood": "Blood group",
       "bloodDoctor": "Declared card entry",
@@ -89,8 +89,8 @@
         "third": "Staff compare the details with available sources and the facility's procedures. A phone alone must not trigger automatic linking of medical records to the patient.",
         "value": "An additional lead when the patient cannot introduce themselves and identity documents are unavailable."
       },
-      "scope": "The app currently reads fictional cards. Integration with registration, hospital systems and medical records has not been implemented. Real access from an operating system's lock screen requires a separate mobile integration; choosing a doctor in this demonstration simulates authorization.",
-      "verification": "A found phone may belong to someone else. Staff must verify the information; a QR does not replace identification procedures, medical assessment or the facility's records. An unavailable phone or code must not delay urgent care."
+      "scope": "The app currently reads fictional cards. Integration with registration, hospital systems and medical records has not been implemented. Real access from an operating system's lock screen requires a separate mobile integration, choosing a doctor in this demonstration simulates authorization.",
+      "verification": "A found phone may belong to someone else. Staff must verify the information, a QR does not replace identification procedures, medical assessment or the facility's records. An unavailable phone or code must not delay urgent care."
     }
   }
 }

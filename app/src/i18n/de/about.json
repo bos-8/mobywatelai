@@ -1,6 +1,192 @@
 {
   "about": {
     "title": "Über das Projekt",
-    "description": "mObywatel.ai ist ein Konzept für einen Assistenten, der hilft, behördliche Angelegenheiten zu verstehen und die nächsten Schritte zu erledigen."
+    "description": "mObywatel.ai verbindet den Kontext der Bürger, ein Sprachmodell und Werkzeuge für konkrete nächste Schritte.",
+    "eyebrow": "mObywatel.ai · Konzept und Team",
+    "heroLead": "Kleines Modell. Passende Werkzeuge. Relevanter Kontext.",
+    "heroText": "Der Assistent soll die Frage verstehen, die richtigen Informationen abrufen und sicher durch die nächsten Schritte führen.",
+    "modelNote": "Die aktuelle Implementierung nutzt Qwen3 Next 80B A3B über AWS Bedrock Mantle. BIELIK PERUN READY steht für die geplante Integration des polnischen Modells und der PERUN-Infrastruktur, sie wurde noch nicht bereitgestellt oder verifiziert.",
+    "openDemo": "Anwendung öffnen",
+    "explore": "Szenarien ansehen",
+    "contents": "Auf dieser Seite",
+    "nav": {
+      "approach": "Ansatz",
+      "target": "Zielarchitektur",
+      "aws": "Aktuell auf AWS",
+      "team": "Team",
+      "onprem": "On-Premises"
+    },
+    "approach": {
+      "eyebrow": "Die Idee",
+      "title": "Kleines Modell mit Werkzeugen und Daten",
+      "lead": "Wir entwickeln einen Assistenten, in dem ein kleines Modell spezialisierte Werkzeuge koordiniert. Daten, Regeln und Berechtigungen bleiben in der Anwendung.",
+      "items": {
+        "context": {
+          "title": "Antworten auf Basis von Daten",
+          "body": "Dokument, Frist, Nachricht und gespeicherter Kontakt liefern den passenden Kontext. Das Modell ruft Informationen ab und muss deren Zustand nicht erraten."
+        },
+        "resources": {
+          "title": "Weniger Arbeit für das Modell",
+          "body": "Code übernimmt Datenabrufe, Validierung und Aktionen. So kann das System für ein kleineres Modell ausgelegt und der Bedarf an RAM, GPU und Textgenerierung reduziert werden."
+        },
+        "quality": {
+          "title": "Genauigkeit durch Werkzeuge und Kontrolle",
+          "body": "Explizite Schemata, Berechtigungsprüfungen und bestätigte Änderungen begrenzen Fehler. Qualität und Ressourcenbedarf müssen mit dem Zielmodell und realistischen Szenarien gemessen werden."
+        }
+      }
+    },
+    "target": {
+      "eyebrow": "Entwicklungsrichtung",
+      "title": "Kleines Modell + Tooling + MCP + Daten",
+      "description": "Das Modell wählt ein Werkzeug. Das Backend prüft Argumente und Berechtigungen, MCP stellt kontrollierte Datenoperationen bereit. Zustimmungspflichtige Änderungen werden bestätigt.",
+      "status": "Zielarchitektur",
+      "caption": "Pfeile zeigen die Reihenfolge der Anfrageverarbeitung. Ergebnisse gehen durch dieselben Schichten zurück. MCP und Datenbank sind geplant.",
+      "nodes": {
+        "application": {
+          "title": "Bürgeranwendung",
+          "description": "Frage, aktueller Bildschirm, gewählte Person und Zustimmung."
+        },
+        "model": {
+          "title": "Kleines Sprachmodell",
+          "description": "Absicht erkennen und Werkzeug wählen. Geplant: Bielik / PERUN."
+        },
+        "tools": {
+          "title": "Fachliche Werkzeuge",
+          "description": "Backend: Validierung, Berechtigungen, Abrufe und Bestätigungen."
+        },
+        "mcp": {
+          "title": "MCP-Adapter",
+          "description": "Einheitlicher Zugriff auf Dokumente, Dienste und Daten."
+        },
+        "data": {
+          "title": "Datenbank und Systeme",
+          "description": "Bürgerdaten, Vorgänge, Erinnerungen und Aktionsprotokoll."
+        }
+      },
+      "databaseTitle": "Datenbank hinter der Werkzeugschicht",
+      "databaseText": "Das Zielsystem bezieht Kontext aus einer Datenbank und zugelassenen Integrationen. Das Modell erhält keinen direkten Datenbankzugriff und führt kein beliebiges SQL aus. Das Backend legt erlaubte Abrufe, Aktionen und Datenbereiche fest."
+    },
+    "aws": {
+      "eyebrow": "Aktuelle Implementierung",
+      "title": "Web und Agent auf AWS in Frankfurt",
+      "description": "Next.js vereint Oberfläche und Server im Lightsail Container Service. Der Server ruft AgentCore Harness auf, empfängt gestreamte Antworten und führt unterstützte Werkzeuge aus.",
+      "status": "Aktuelle Architektur",
+      "caption": "Lightsail Container Service stellt HTTPS und Lastverteilung ohne separaten Load Balancer bereit. Die Anwendungswerkzeuge laufen auf dem Next.js-Server, Harness koordiniert Gespräch und Modellaufrufe.",
+      "nodes": {
+        "browser": {
+          "title": "Browser / Smartphone",
+          "description": "Next.js-Oberfläche, Dokumente, QR-Codes und Gespräch."
+        },
+        "lightsail": {
+          "title": "Lightsail Container Service",
+          "description": "Next.js WEB + SERVER, HTTPS und stabile Service-URL."
+        },
+        "harness": {
+          "title": "AgentCore Harness",
+          "description": "Agentensitzung, Werkzeugschleife und Antwortstream."
+        },
+        "model": {
+          "title": "Amazon Bedrock Mantle",
+          "description": "Aktuell: Qwen3 Next 80B A3B Instruct (MoE)."
+        }
+      },
+      "support": {
+        "registry": {
+          "title": "Amazon ECR",
+          "description": "Versionierte Container-Images der Anwendung."
+        },
+        "auth": {
+          "title": "Amazon Cognito",
+          "description": "OAuth 2.0 Client Credentials, Geheimnisse bleiben auf dem Server."
+        },
+        "logs": {
+          "title": "Amazon CloudWatch",
+          "description": "Protokolle des Agenten aus AgentCore."
+        }
+      },
+      "dataNote": "Der aktuelle Prototyp verwendet feste fiktive Daten und Gespräche im Serverspeicher. Erinnerungen werden in diesem Browser gespeichert. Produktionsdatenbank und MCP-Integrationen folgen in einer späteren Phase."
+    },
+    "diagram": {
+      "planned": "Geplant",
+      "download": "Diagramme für diagrams.net herunterladen (.drawio)",
+      "local": "Grafiken und Diagrammquellen liegen in diesem Projekt. Die Ansichten benötigen keinen externen Renderer.",
+      "licenses": "Herkunft und Lizenzen der Grafiken"
+    },
+    "team": {
+      "eyebrow": "Menschen hinter dem Projekt",
+      "title": "Team",
+      "description": "Architektur, Cloud-Betrieb, KI und Projektkoordination.",
+      "members": {
+        "kacper": {
+          "role": "Architekt · Cloud Ops",
+          "education": "Doktorand - Technische Universität Opole, Fakultät für Informatik."
+        },
+        "jakub": {
+          "role": "KI-Spezialist",
+          "education": "Doktorand - Technische Universität Opole, Fakultät für Informatik."
+        },
+        "natalia": {
+          "role": "Project Owner · Project Manager",
+          "education": "Ingenieurstudium im ersten Studienzyklus, Informatik - Schlesische Universität."
+        }
+      },
+      "logoAlt": "Logo des Teams FeatureFromTheFuture",
+      "profileLabel": "{provider}: {name} - öffnet einen neuen Tab"
+    },
+    "onprem": {
+      "eyebrow": "Geplante Bereitstellungsoption",
+      "title": "Das gesamte System kann On-Premises laufen",
+      "description": "Anwendung, Modell, Sitzungen, MCP-Werkzeuge, Datenbank und Protokolle können auf der eigenen Infrastruktur der Organisation laufen. Das LLM würde über vLLM auf lokalen Servern mit Grafikkarten bereitgestellt.",
+      "diagramTitle": "Organisationsnetz · lokales vLLM und GPUs",
+      "status": "Geplante Option",
+      "branchTitle": "Separater Backend-Pfad: kontrollierte Werkzeuge und Daten",
+      "caption": "Der obere Pfad verarbeitet Gespräch und Inferenz. Das Backend führt separat Werkzeuge mit MCP- und Datenbankzugriff aus, das LLM hat keine direkte Datenbankverbindung. Alle gezeigten Komponenten sind lokal.",
+      "nodes": {
+        "browser": {
+          "title": "Browser / Smartphone",
+          "description": "Oberfläche im Netzwerk der Organisation."
+        },
+        "application": {
+          "title": "Lokales Next.js",
+          "description": "WEB + SERVER, Bürgerkontext, Berechtigungen und Zustimmung."
+        },
+        "agent": {
+          "title": "Lokale Orchestrierung",
+          "description": "Agentenschleife und Sitzungen. Geplanter Ersatz für Harness."
+        },
+        "vllm": {
+          "title": "vLLM · GPU-Server",
+          "description": "Modellgewichte und Inferenz auf lokalen GPUs. Private OpenAI-kompatible API."
+        },
+        "tools": {
+          "title": "Backend-Werkzeuge",
+          "description": "Argumentprüfung, Zugriffskontrolle und Bestätigung von Änderungen."
+        },
+        "mcp": {
+          "title": "Lokale MCP-Server",
+          "description": "Kontrollierte Operationen auf internen Diensten und Dokumenten."
+        },
+        "data": {
+          "title": "Lokale Datenbank",
+          "description": "Bürgerdaten, Vorgänge, Erinnerungen und Aktionshistorie."
+        }
+      },
+      "requirements": {
+        "privacy": {
+          "title": "Daten bleiben lokal",
+          "body": "Fragen, Kontext und Ergebnisse können im Organisationsnetz bleiben. Ein isolierter Betrieb erfordert zuvor bereitgestellte Modelle und lokale Datenquellen. Externe Register bleiben separate optionale Netzwerkintegrationen."
+        },
+        "operations": {
+          "title": "Der gesamte Stack unter eigener Kontrolle",
+          "body": "Lokale Identität, Modell- und Image-Speicher, Sitzungen, Geheimnisse, Monitoring und Protokolle ersetzen die entsprechenden Cloud-Dienste. Nur das Backend erreicht die private Inferenz-API über ein kontrolliertes Gateway."
+        },
+        "hardware": {
+          "title": "GPUs passend zu Modell und Last",
+          "body": "VRAM, GPU-Anzahl, Präzision der Gewichte, Kontextlänge und gleichzeitige Gespräche müssen gemessen werden. Modell, Chat-Vorlage und Werkzeugunterstützung müssen zu vLLM passen."
+        }
+      },
+      "scope": "Dies ist eine Zieloption. Der aktuelle Prototyp nutzt AWS. Die lokale Bereitstellung erfordert einen vLLM-Adapter, lokale Orchestrierung, Identität und Tests des gewählten Modells.",
+      "source": "vLLM-API-Dokumentation"
+    }
   }
 }

@@ -1,0 +1,28 @@
+Diagram assets for mObywatel.ai
+
+Source: https://github.com/jgraph/drawio
+Pinned revision: 7afea0175e310a1d0ac2dad8ccc3b4ada0b01b38
+Original paths, SHA-256 checksums and sizes: sources.json
+
+The six PNG files are unchanged copies from src/main/webapp/img/lib/clip_art/.
+They are served locally. No external diagram renderer is loaded.
+Bielki artwork is project-owned artwork, separate from the downloaded icons.
+The on-premise GPU symbol uses the bundled react-bootstrap-icons GpuCard,
+rendered to embedded SVG in the editable diagram by the local generator.
+These generic symbols are not official AWS service logos.
+
+Upstream code license: LICENSE.txt. Icon and stencil terms from upstream README:
+
+## License
+
+The source code in this repository is licensed under the [Apache License 2.0](LICENSE).
+
+The icon sets, stencil libraries, and diagram templates are provided under the following terms:
+
+> The icon sets and stencil libraries included in this software, and any derivatives thereof (including conversions to other formats, traced reproductions, substantially similar visual representations, or AI-generated images created using these icons as reference or training input), may not be used as software assets in, distributed for use with, or incorporated into Atlassian products or products distributed through the Atlassian marketplace or plugin ecosystem, without explicit written permission.
+>
+> This restriction does not apply to end-user diagram output (such as exported images or documents) created using this software.
+
+Some icons are originally defined by third-party copyright holders; we have verified that all original licenses permit use in this project. Additional third-party JavaScript libraries are included, all with licenses compatible with Apache 2.0 (no GPL or AGPL).
+
+We make no copyright claim on diagrams you create with this software.

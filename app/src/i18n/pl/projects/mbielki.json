@@ -1,8 +1,8 @@
 {
   "projectBielki": {
     "back": "Wszystkie scenariusze",
-    "lead": "Zapytaj własnymi słowami. Osobisty Bielki sprawdzi dostępne dane, zapyta o brakującą informację i pomoże przygotować kolejny krok — z decyzją po Twojej stronie.",
-    "modelNote": "Obecnie odpowiada Qwen. „Bielik PERUN ready” oznacza kierunek rozwoju; integracja z Bielikiem i PERUN nie jest jeszcze wdrożona ani zweryfikowana.",
+    "lead": "Zapytaj własnymi słowami. Osobisty Bielki sprawdzi dostępne dane, zapyta o brakującą informację i pomoże przygotować kolejny krok - z decyzją po Twojej stronie.",
+    "modelNote": "Obecnie odpowiada Qwen. „Bielik PERUN ready” oznacza kierunek rozwoju, integracja z Bielikiem i PERUN nie jest jeszcze wdrożona ani zweryfikowana.",
     "capabilitiesTitle": "Jak pomaga mBielki",
     "capabilities": {
       "read": {
@@ -15,17 +15,154 @@
       },
       "confirm": {
         "title": "Najpierw proponuje",
-        "text": "Zmiana wyglądu wymaga potwierdzenia. Zastrzeżenia i zgłoszenia tworzą podgląd lub szkic — nie zmieniają rejestrów i nie wzywają służb."
+        "text": "Zmiana wyglądu wymaga potwierdzenia. Zastrzeżenia i zgłoszenia tworzą podgląd lub szkic - nie zmieniają rejestrów i nie wzywają służb."
       }
     },
     "scenariosTitle": "Rozmowy do wypróbowania",
-    "scenariosHint": "Każdy przykład otwiera odpowiednią osobę i wpisuje pytanie do pola rozmowy. Sprawdź je i naciśnij bielika, aby wysłać. Możesz też wpisać własne pytanie. Nowy przykład nie usuwa wcześniejszej rozmowy.",
+    "scenariosHint": "Każdy przykład otwiera odpowiednią osobę i wpisuje pytanie do pola rozmowy. Sprawdź je i naciśnij przycisk wysyłania. Możesz też wpisać własne pytanie. Nowy przykład zachowuje wcześniejszą rozmowę.",
     "try": "Wypróbuj rozmowę",
     "showQr": "Pokaż QR do tego przykładu",
     "qrHint": "Otwiera profil i przygotowuje pytanie. Nie wysyła wiadomości automatycznie.",
     "limitsTitle": "Co robi ten pokaz",
-    "limits": "Rozmowa jest tymczasowa, utrzymywana w pamięci serwera, bez zapisu w bazie. Profile są stałe, fikcyjne i wspólne dla pokazu; rozmowy są rozdzielone według urządzenia/karty przeglądarki i osoby. Przygotowanie dyspozycji nie oznacza jej wykonania w rzeczywistym systemie.",
-    "safety": "W niebezpieczeństwie asystent kieruje do 112. Nie diagnozuje, nie dobiera leków i nie zgłasza zdarzeń do służb. Skan medyczny ma osobny zakres uprawnień — LLM nie odczytuje cudzych kart.",
-    "safetySource": "Oficjalne wskazówki: kontakt z 112"
+    "limits": "Rozmowa jest tymczasowa, utrzymywana w pamięci serwera, bez zapisu w bazie. Profile są stałe, fikcyjne i wspólne dla pokazu, rozmowy są rozdzielone według urządzenia/karty przeglądarki i osoby. Przygotowanie dyspozycji nie oznacza jej wykonania w rzeczywistym systemie.",
+    "safety": "W niebezpieczeństwie asystent kieruje do 112. Nie diagnozuje, nie dobiera leków i nie zgłasza zdarzeń do służb. Dane po skanie są dostępne wyłącznie w zakresie przyznanym skanującej osobie.",
+    "safetySource": "Oficjalne wskazówki: kontakt z 112",
+    "onprem": {
+      "title": "Docelowo także w pełni on-premise",
+      "description": "mBielki może docelowo korzystać z lokalnego vLLM na serwerach GPU, z narzędziami, MCP i bazą danych w sieci organizacji. Obecna wersja działa na AWS, wariant lokalny jest planowany.",
+      "openArchitecture": "Zobacz architekturę on-premise"
+    },
+    "catalog": {
+      "contents": "Na stronie mBielki",
+      "title": "Wszystkie możliwości asystenta",
+      "description": "Rozmowa, wyszukiwarka aplikacji i przejścia do ustawień działają w jednym miejscu. Bielki korzysta z kontekstu wybranej osoby i proponuje konkretne działania do sprawdzenia.",
+      "groups": {
+        "application": "Rozmowa i pomoc w aplikacji",
+        "preferences": "Wygląd i język",
+        "citizen": "Twoje dane i sprawy",
+        "safety": "Bezpieczeństwo i zgłoszenia"
+      },
+      "items": {
+        "help": {
+          "title": "Jak coś zrobić w aplikacji",
+          "body": "Wyjaśnia działanie dokumentów, usług, QR i paneli Więcej. Może pokazać przycisk prowadzący do właściwego ustawienia.",
+          "example": "Jak zmienić wygląd aplikacji?"
+        },
+        "search": {
+          "title": "Wyszukiwarka funkcji i ustawień",
+          "body": "Zwroty szukaj, szukam i znajdź uruchamiają wyszukiwanie w aplikacji. Wyniki w rozmowie prowadzą do dokumentów, usług i ustawień.",
+          "example": "Szukaj ustawień powiadomień"
+        },
+        "conversation": {
+          "title": "Zwykła rozmowa i dalsze pytania",
+          "body": "Pamięta bieżący wątek, odpowiada na pytania o aplikację i prowadzi krok po kroku. Polecenie nowa rozmowa wyświetla pytanie o potwierdzenie resetu.",
+          "example": "Cześć! W czym możesz mi pomóc w tej aplikacji?"
+        },
+        "letters": {
+          "title": "Wyjaśnianie wiadomości i pism",
+          "body": "Korzysta z treści otwartej wiadomości lub podanego tekstu. Wyjaśnia znaczenie i wskazuje zawarte w nim terminy, bez zgadywania dat czy opłat.",
+          "example": "Co oznacza to pismo i co mam teraz zrobić?"
+        },
+        "theme": {
+          "title": "Zmiana motywu",
+          "body": "Możesz poprosić o jasny, ciemny lub systemowy motyw. Sygnały za ciemno i za jasno prowadzą do propozycji zmiany z przyciskami Tak i Nie.",
+          "example": "Zmień motyw na ciemny"
+        },
+        "contrast": {
+          "title": "Większy kontrast i czytelność",
+          "body": "Zgłoszenie trudności z odczytaniem tekstu od razu pokazuje propozycję wysokiego kontrastu. Ustawienie zmienia się po potwierdzeniu.",
+          "example": "Nie widzę tekstów w aplikacji, możesz pomóc?"
+        },
+        "language": {
+          "title": "Język aplikacji",
+          "body": "Rozpoznaje wyraźne wiadomości po polsku, angielsku i niemiecku. Proponuje zmianę języka, zachowuje rozmowę i pozwala wrócić do wcześniejszego pytania.",
+          "example": "Please switch the language to English"
+        },
+        "status": {
+          "title": "PESEL, dokumenty i kierowca",
+          "body": "Sprawdza zapisany status PESEL, daty dokumentów, OC, przeglądu i punkty karne. Może przygotować dyspozycję zastrzeżenia do zatwierdzenia, bez zmiany urzędowych rejestrów.",
+          "example": "Czy mam zastrzeżony PESEL i co mi wygasa?"
+        },
+        "context": {
+          "title": "Kontekst ekranu i karty ratunkowej",
+          "body": "Uwzględnia ostatnio oglądany dokument, wiadomość, brakujące pola zdrowia i kontakt ICE. Dane osoby po skanie otrzymuje tylko w dozwolonym zakresie.",
+          "example": "Kiedy ten dokument wygasa? Czego brakuje w mojej karcie?"
+        },
+        "reminders": {
+          "title": "Kalendarz i ePrzypomnienia",
+          "body": "Przygotowuje termin i godzinę przypomnienia. Po zatwierdzeniu zapis trafia do lokalnego kalendarza, a powiadomienie pojawia się w otwartej aplikacji na tym urządzeniu.",
+          "example": "Przypominaj mi o ZUS"
+        },
+        "railway": {
+          "title": "Auto na torach lub awaria rogatek",
+          "body": "Rozróżnia bezpośrednie zagrożenie i usterkę. Pomaga uporządkować informacje potrzebne do rozmowy ze służbami, z pierwszeństwem bezpieczeństwa ludzi.",
+          "example": "Auto utknęło na przejeździe kolejowym, co robić?"
+        },
+        "collision": {
+          "title": "Stłuczka i mStłuczka",
+          "body": "Najpierw pyta o rannych i bezpieczeństwo. Po potwierdzeniu bezpiecznej kolizji pomaga przejść do mStłuczki i przygotować szkic opisu.",
+          "example": "Miałem stłuczkę, nikomu nic się nie stało"
+        },
+        "hazards": {
+          "title": "Inne niebezpieczne sytuacje",
+          "body": "Pomaga opisać przeszkodę, zwierzę na drodze, usterkę lub zagrożenie środowiskowe. Ocenia pilność pytaniami i może przygotować szkic zgłoszenia.",
+          "example": "Na drodze leży potrącone zwierzę, chcę to zgłosić"
+        },
+        "fraud": {
+          "title": "Podejrzane SMS-y i oszustwa",
+          "body": "Pomaga uporządkować podejrzaną wiadomość lub próbę oszustwa na wnuczka. Pyta, czy przekazano pieniądze lub dane, bez proszenia o hasła i kody.",
+          "example": "Ktoś podaje się za wnuczka i prosi mnie o przelew"
+        }
+      }
+    },
+    "flows": {
+      "title": "Dwa przykłady rozmowy w sytuacji stresowej",
+      "description": "Asystent najpierw ustala pilność i bezpieczeństwo. Przyciski odpowiedzi i kolejne pytania prowadzą do właściwej ścieżki, z decyzjami po stronie użytkownika.",
+      "railway": {
+        "title": "Samochód utknął na przejeździe",
+        "steps": {
+          "first": {
+            "title": "1. Ludzie i pilna pomoc",
+            "body": "Gdy niesprawny pojazd stoi na torach, wszyscy powinni opuścić pojazd i przejazd. Asystent pokazuje kontakt z 112 i nie każe czekać na dalszą rozmowę."
+          },
+          "second": {
+            "title": "2. Czy wszyscy są poza przejazdem?",
+            "body": "Odpowiedź Tak pozwala uporządkować dalsze informacje. Nie lub Nie wiem oznacza dalsze skupienie na bezpieczeństwie ludzi. Samochód na torach nadal stanowi pilne zagrożenie."
+          },
+          "third": {
+            "title": "3. Numer z Żółtej Naklejki",
+            "body": "Tylko z bezpiecznego miejsca można odczytać 9-cyfrowy numer przejazdu z naklejki na napędzie rogatki lub odwrocie krzyża św. Andrzeja. Brak numeru nie może opóźniać telefonu pod 112."
+          },
+          "fourth": {
+            "title": "4. Informacje dla operatora",
+            "body": "Bielki pomaga zebrać opis, numer przejazdu i informacje o ludziach. Użytkownik przekazuje je operatorowi 112. Aplikacja nie dzwoni sama, nie zatrzymuje pociągów i nie potwierdza wysłania zgłoszenia."
+          }
+        },
+        "source": "PKP PLK - postępowanie na przejeździe"
+      },
+      "collision": {
+        "title": "Stłuczka, ranni czy bezpieczna kolizja?",
+        "steps": {
+          "first": {
+            "title": "1. Czy ktoś jest ranny lub źle się czuje?",
+            "body": "Tak lub Nie wiem kieruje do pilnej pomocy przez 112. Odpowiedź Nie otwiera następne pytanie o bezpieczeństwo miejsca, zamiast od razu rozpoczynać formalności."
+          },
+          "second": {
+            "title": "2. Czy miejsce jest bezpieczne?",
+            "body": "Dopiero brak rannych i potwierdzenie bezpiecznej sytuacji pozwalają przejść do opisu kolizji. Przy trwającym zagrożeniu asystent zatrzymuje formalności."
+          },
+          "third": {
+            "title": "3. Przejście do mStłuczki",
+            "body": "Przy bezpiecznej kolizji asystent może pokazać usługę mStłuczka. Dopytuje o liczbę pojazdów i zgodę uczestników. Rzeczywista usługa dotyczy dwóch pojazdów zarejestrowanych w Polsce i zdarzeń bez rannych."
+          },
+          "fourth": {
+            "title": "4. Szkic do sprawdzenia",
+            "body": "Może przygotować szkic opisu zdarzenia do przejrzenia i zatwierdzenia. W tym prototypie przejście do mStłuczki nie oznacza podpisania oświadczenia ani przekazania go ubezpieczycielowi."
+          }
+        },
+        "openService": "Otwórz mStłuczkę w aplikacji",
+        "source": "Ministerstwo Cyfryzacji - warunki mStłuczki"
+      }
+    }
   }
 }

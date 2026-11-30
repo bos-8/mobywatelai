@@ -3,6 +3,11 @@
 !package.json
 !pnpm-lock.yaml
 !pnpm-workspace.yaml
+!.dockerignore
+!.gitignore
+!README.md
+!LICENSE
+!THIRD_PARTY_NOTICES.md
 !app/
 app/**
 !app/package.json
@@ -13,6 +18,8 @@ app/**
 !app/eslint.config.*
 !app/src/
 !app/src/**
+!app/scripts/
+!app/scripts/**
 !app/public/
 !app/public/**
 !infra/
@@ -45,3 +52,4 @@ infra/docker/**
 **/*.tfstate*
 **/*.tfvars*
 **/*.tfplan
+app/public/source/

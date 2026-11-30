@@ -1,6 +1,6 @@
 /** Server-owned routing, based on the user's request rather than model-produced text. */
-export type ProfileReadTool = "read_citizen_check" | "read_driver_documents" | "read_pesel_reservation_status" | "read_my_documents" | "read_health_card" | "read_calendar_deadlines" | "read_app_settings" | "read_emergency_access";
-const profileReads: readonly string[] = ["read_citizen_check", "read_driver_documents", "read_pesel_reservation_status", "read_my_documents", "read_health_card", "read_calendar_deadlines", "read_app_settings", "read_emergency_access"];
+export type ProfileReadTool = "read_citizen_check" | "read_driver_documents" | "read_pesel_reservation_status" | "read_my_documents" | "read_health_card" | "read_calendar_deadlines" | "read_app_settings" | "read_emergency_access" | "read_app_context";
+const profileReads: readonly string[] = ["read_citizen_check", "read_driver_documents", "read_pesel_reservation_status", "read_my_documents", "read_health_card", "read_calendar_deadlines", "read_app_settings", "read_emergency_access", "read_app_context"];
 export const isProfileReadTool = (name: string): name is ProfileReadTool => profileReads.includes(name);
 export function requiredProfileReadForMessage(text: string): ProfileReadTool | undefined {
   const tool = requiredToolForMessage(text);

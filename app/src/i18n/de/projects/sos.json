@@ -15,21 +15,21 @@
         "description": "Eine Seniorin mit Demenz. Sie teilt ihre Gesundheitskarte und den Kontakt ihrer Tochter. Die Medikamentenliste fehlt absichtlich als Beispiel unvollständiger Angaben.",
         "access": "Zeigt den QR-Code ihrer Gesundheitskarte.",
         "open": "Patientenkarte öffnen",
-        "qr": "Irena öffnen — Patientin"
+        "qr": "Irena öffnen - Patientin"
       },
       "doctor": {
         "label": "Ärztin",
         "description": "Ewa liest denselben Code mit einer simulierten medizinischen Rolle. Sie sieht alle freigegebenen Felder und deutlich gekennzeichnete fehlende Angaben.",
         "access": "Zugang zur freigegebenen Gesundheitskarte.",
         "open": "Scanner der Ärztin öffnen",
-        "qr": "Ewa öffnen — Ärztin"
+        "qr": "Ewa öffnen - Ärztin"
       },
       "citizen": {
         "label": "Zeuge",
         "description": "Michał kann helfen, Irenas Tochter zu erreichen. Er erhält keine Krankheiten, Medikamente, Allergien oder Blutgruppe.",
         "access": "Nur öffentlich freigegebener ICE-Kontakt.",
         "open": "Scanner des Bürgers öffnen",
-        "qr": "Michał öffnen — Bürger"
+        "qr": "Michał öffnen - Bürger"
       }
     },
     "stepsTitle": "Vorführung Schritt für Schritt",
@@ -59,7 +59,7 @@
       "conditionsDoctor": "Eingetragene Gesundheitsdaten",
       "conditionsCitizen": "Kein Zugang",
       "medication": "Medikamente",
-      "medicationDoctor": "Nicht eingetragen — ergänzen",
+      "medicationDoctor": "Nicht eingetragen - ergänzen",
       "medicationCitizen": "Kein Zugang",
       "blood": "Blutgruppe",
       "bloodDoctor": "Selbst deklarierter Eintrag",
@@ -89,8 +89,8 @@
         "third": "Personal gleicht die Angaben mit verfügbaren Quellen und den Verfahren der Einrichtung ab. Ein Telefon allein darf keine automatische Zuordnung einer Patientenakte auslösen.",
         "value": "Ein zusätzlicher Anhaltspunkt, wenn sich die Person nicht vorstellen kann und Dokumente fehlen."
       },
-      "scope": "Aktuell können fiktive Karten in der App gelesen werden. Eine Integration mit Anmeldung, Krankenhaussystemen und Patientenakten ist noch nicht umgesetzt. Echter Zugriff über den Betriebssystem-Sperrbildschirm erfordert eine eigene mobile Integration; die Arztwahl simuliert hier eine Berechtigung.",
-      "verification": "Ein gefundenes Telefon kann einer anderen Person gehören. Personal muss die Angaben prüfen; ein QR ersetzt weder Identifizierungsverfahren noch medizinische Beurteilung oder die Dokumentation der Einrichtung. Ein fehlendes Telefon oder ein fehlender Code darf dringende Hilfe nicht verzögern."
+      "scope": "Aktuell können fiktive Karten in der App gelesen werden. Eine Integration mit Anmeldung, Krankenhaussystemen und Patientenakten ist noch nicht umgesetzt. Echter Zugriff über den Betriebssystem-Sperrbildschirm erfordert eine eigene mobile Integration, die Arztwahl simuliert hier eine Berechtigung.",
+      "verification": "Ein gefundenes Telefon kann einer anderen Person gehören. Personal muss die Angaben prüfen, ein QR ersetzt weder Identifizierungsverfahren noch medizinische Beurteilung oder die Dokumentation der Einrichtung. Ein fehlendes Telefon oder ein fehlender Code darf dringende Hilfe nicht verzögern."
     }
   }
 }

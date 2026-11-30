@@ -13,12 +13,14 @@ import type { CommunicationView } from "@/schema/phone-communications";
 import { useTheme } from "../theme-provider";
 import { useContrast } from "../contrast-provider";
 import { PhoneActionRow } from "./action-row";
+import { useAssistantStyle } from "./use-assistant-style";
 import "./more.css";
 
 export function PhoneMoreDetail({ item, persona, onCommunication, onAssistant }: {
   item: PhoneMoreItem; persona: DemoPersona; onCommunication: (view: CommunicationView) => void; onAssistant: () => void;
 }) {
   const t = useTranslations("home.phone.more"), id = useId();
+  const context = useTranslations("home.phone.chat.context"), communication = useAssistantStyle(persona.id);
   const { theme, ready: themeReady, selectTheme } = useTheme();
   const { contrast, ready: contrastReady, selectContrast } = useContrast();
   const locale = useLocale(), router = useRouter(), pathname = usePathname();
@@ -63,6 +65,12 @@ export function PhoneMoreDetail({ item, persona, onCommunication, onAssistant }:
         startTransition(() => router.replace(`${pathname}${window.location.search}${window.location.hash}`, { locale: next, scroll: false }));
       }}>{LOCALE_META.map(language => <option key={language.code} value={language.code}>{language.label}</option>)}</select>
       <small>{t("panels.languageHint")}</small>
+    </label><label className="phone-setting-field" htmlFor={`${id}-communication`}>
+      <strong>{context("style")}</strong>
+      <select id={`${id}-communication`} data-setting-communication value={communication.style} disabled={!communication.ready} onChange={event => {
+        if (event.target.value === "standard" || event.target.value === "simple") communication.selectStyle(event.target.value);
+      }}><option value="standard">{context("standard")}</option><option value="simple">{context("simple")}</option></select>
+      <small>{context("styleHint")}</small>
     </label></div>}
     {rows[item] && <dl className="phone-setting-panel phone-setting-data">{rows[item]!.map(([label, value]) => <div key={label} data-contact-field={item === "contact" ? label : undefined}><dt>{t(`panels.fields.${label}`)}</dt><dd>{value}</dd></div>)}</dl>}
     {item === "notifications" && <div className="phone-more-list">

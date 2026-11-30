@@ -9,7 +9,7 @@ import { EmergencySupportDetails } from "./emergency-support";
 
 export function EmergencyContactDetails({ contact }: { contact: Pick<EmergencyContact, "name" | "relationship" | "phone"> | null }) {
   const t = useTranslations("home.qr");
-  return contact ? <span className="phone-health-contact"><span>{contact.name} · {t(`relationships.${contact.relationship}`)}</span><span>{contact.phone || t("phoneNotProvided")}</span></span> : t("notProvided");
+  return contact ? <span className="phone-health-contact" data-health-contact tabIndex={-1}><span>{contact.name} · {t(`relationships.${contact.relationship}`)}</span><span>{contact.phone || t("phoneNotProvided")}</span></span> : t("notProvided");
 }
 
 export function HealthFields({ card, personaId, includeSharing = false }: { card: EmergencyCard | null; personaId: string; includeSharing?: boolean }) {
@@ -29,7 +29,7 @@ export function HealthCompletionNotice({ persona, card }: { persona: DemoPersona
   const t = useTranslations("home.health"), qr = useTranslations("home.qr");
   const missing = getMissingHealthFields(card);
   if (!missing.length) return null;
-  return <aside className="phone-health-completion" aria-label={t("completeTitle")} data-health-incomplete>
+  return <aside className="phone-health-completion" tabIndex={-1} aria-label={t("completeTitle")} data-health-incomplete>
     <ExclamationCircle aria-hidden="true" /><div><h2>{t("completeTitle")}</h2><p>{t("missingIntro")}</p>
       <ul>{missing.map(field => <li key={field}>{qr(`fields.${field}`)}</li>)}</ul>
       {persona.age >= 65 && <p>{t("seniorHint")}</p>}

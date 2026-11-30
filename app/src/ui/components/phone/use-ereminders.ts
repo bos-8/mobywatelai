@@ -3,6 +3,7 @@
 import { useCallback, useMemo, useSyncExternalStore } from "react";
 import { DEMO_REFERENCE_DATE } from "@/schema/demo-personas";
 import { getDueReminders, parseReminderSettings, validReminderRule, warsawClock, type CustomAffair, type ReminderRule, type ReminderSettings } from "@/schema/reminder-calendar";
+import { applyAssistantReminder } from "@/schema/assistant-reminders";
 
 const changed = "mobywatelai:reminders-updated", fallback = new Map<string, string>();
 const serverTime = Date.parse(`${DEMO_REFERENCE_DATE}T12:00:00Z`);
@@ -37,6 +38,11 @@ export function useEReminders(personaId: string) {
   const clock = warsawClock(now);
   return {
     ready, now, clock, settings, sessionOnly: ready && fallback.has(key), due: getDueReminders(personaId, settings, now),
+    applyAssistant: (operation: unknown) => {
+      const next = applyAssistantReminder(personaId, fresh(), operation);
+      if (!next) return false;
+      write(next); return true;
+    },
     saveRule: (id: string, daysBefore: number, time: string) => {
       const rule: ReminderRule = { daysBefore, time, startsOn: clock.day };
       if (validReminderRule(rule)) { const current = fresh(); write({ ...current, rules: { ...current.rules, [id]: rule }, dismissed: current.dismissed.filter(item => !item.startsWith(`${id}@`)) }); }

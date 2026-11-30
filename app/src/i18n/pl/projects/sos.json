@@ -3,7 +3,7 @@
     "back": "Wszystkie scenariusze",
     "eyebrow": "01 · karta ratunkowa",
     "title": "mObywatel . SOS",
-    "lead": "Ktoś potrzebuje pomocy. Jedna osoba może szybko odnaleźć kontakt do bliskiego, a lekarka — odczytać udostępnione informacje medyczne bez przepisywania danych pacjenta.",
+    "lead": "Ktoś potrzebuje pomocy. Jedna osoba może szybko odnaleźć kontakt do bliskiego, a lekarka - odczytać udostępnione informacje medyczne bez przepisywania danych pacjenta.",
     "value": "Mniej przepisywania danych i mniejsze ryzyko pomyłki w chwili, gdy czas ma znaczenie.",
     "rolesTitle": "Wybierz perspektywę",
     "rolesHint": "Najwygodniej: pacjentka na komputerze, skaner lekarki na telefonie. Następnie powtórz skan jako zwykły obywatel. Każdy kod poniżej otwiera rolę, a nie udostępnia danych medycznych.",
@@ -12,24 +12,24 @@
     "roles": {
       "patient": {
         "label": "Pacjentka",
-        "description": "Seniorka z demencją. Udostępnia kartę zdrowia oraz kontakt do córki. Lista leków nie jest uzupełniona — to celowy przykład brakujących danych.",
+        "description": "Seniorka z demencją. Udostępnia kartę zdrowia oraz kontakt do córki. Lista leków nie jest uzupełniona - to celowy przykład brakujących danych.",
         "access": "Wyświetla kod swojej karty zdrowia.",
         "open": "Otwórz kartę pacjentki",
-        "qr": "Otwórz Irenę — pacjentkę"
+        "qr": "Otwórz Irenę - pacjentkę"
       },
       "doctor": {
         "label": "Lekarka",
         "description": "Ewa odczytuje ten sam kod jako osoba z medyczną rolą w pokazie. Widzi wszystkie udostępnione pola i wyraźne braki danych.",
         "access": "Dostęp do udostępnionej karty medycznej.",
         "open": "Otwórz skaner lekarki",
-        "qr": "Otwórz Ewę — lekarkę"
+        "qr": "Otwórz Ewę - lekarkę"
       },
       "citizen": {
         "label": "Świadek zdarzenia",
         "description": "Michał może pomóc skontaktować się z córką Ireny. Nie otrzymuje rozpoznań, leków, alergii ani grupy krwi.",
         "access": "Tylko publicznie udostępniony kontakt ICE.",
         "open": "Otwórz skaner obywatela",
-        "qr": "Otwórz Michała — obywatela"
+        "qr": "Otwórz Michała - obywatela"
       }
     },
     "stepsTitle": "Przeprowadź pokaz krok po kroku",
@@ -59,7 +59,7 @@
       "conditionsDoctor": "Wpisy z karty zdrowia",
       "conditionsCitizen": "Brak dostępu",
       "medication": "Leki",
-      "medicationDoctor": "Brak danych — do uzupełnienia",
+      "medicationDoctor": "Brak danych - do uzupełnienia",
       "medicationCitizen": "Brak dostępu",
       "blood": "Grupa krwi",
       "bloodDoctor": "Deklarowany wpis z karty",
@@ -89,8 +89,8 @@
         "third": "Personel porównuje informacje z dostępnymi źródłami i procedurą placówki. Sam telefon nie jest podstawą automatycznego połączenia dokumentacji z pacjentem.",
         "value": "Dodatkowy punkt zaczepienia, gdy pacjent nie może się przedstawić, a dokumentów nie ma pod ręką."
       },
-      "scope": "Obecnie działa odczyt fikcyjnej karty w aplikacji. Integracja z rejestracją, systemem szpitalnym i dokumentacją medyczną nie jest jeszcze wdrożona. Rzeczywisty dostęp z systemowego ekranu blokady wymaga osobnej integracji mobilnej; wybór lekarza w tym pokazie symuluje uprawnienia.",
-      "verification": "Znaleziony telefon może należeć do innej osoby. Dane wymagają weryfikacji przez personel; QR nie zastępuje procedury identyfikacji, oceny medycznej ani dokumentacji placówki. Brak telefonu lub kodu nie może opóźniać pilnej pomocy."
+      "scope": "Obecnie działa odczyt fikcyjnej karty w aplikacji. Integracja z rejestracją, systemem szpitalnym i dokumentacją medyczną nie jest jeszcze wdrożona. Rzeczywisty dostęp z systemowego ekranu blokady wymaga osobnej integracji mobilnej, wybór lekarza w tym pokazie symuluje uprawnienia.",
+      "verification": "Znaleziony telefon może należeć do innej osoby. Dane wymagają weryfikacji przez personel, QR nie zastępuje procedury identyfikacji, oceny medycznej ani dokumentacji placówki. Brak telefonu lub kodu nie może opóźniać pilnej pomocy."
     }
   }
 }

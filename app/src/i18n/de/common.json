@@ -21,7 +21,7 @@
     "footer": {
       "projectAttribution": "for {project} project",
       "description": "Eine gemeinsame Grundlage für Geschäftsanwendungen.",
-      "license": "Lizenz",
+      "license": "AGPLv3",
       "backToTop": "Zurück zum Seitenanfang",
       "version": "Version {version}",
       "status": {
@@ -29,7 +29,9 @@
         "available": "Web: verfügbar",
         "unavailable": "Web: nicht verfügbar"
       },
-      "referenceLicense": "Lizenz der Benutzeroberfläche aus modulon-poc"
+      "projectLicense": "Vollständige GNU-AGPLv3-Projektlizenz (AGPL-3.0-only)",
+      "sourceCode": "Quellcode",
+      "sourceCodeLabel": "Quellcode dieser Anwendungsversion herunterladen"
     },
     "navigation": {
       "home": "Startseite",
@@ -39,7 +41,9 @@
       "skipContent": "Zum Inhalt springen",
       "loadingPreferences": "Einstellungen werden geladen…",
       "team": "Team",
-      "projects": "Szenarien"
+      "projects": "Szenarien",
+      "sos": "mObywatel SOS",
+      "bielki": "mBielki"
     },
     "metadata": {
       "description": "Ihre Dokumente und Anliegen an einem Ort."

@@ -1,8 +1,8 @@
 {
   "projectBielki": {
     "back": "Alle Szenarien",
-    "lead": "Frage mit eigenen Worten. Osobisty Bielki prüft verfügbare Angaben, fragt gezielt nach und hilft, den nächsten Schritt vorzubereiten — Du entscheidest.",
-    "modelNote": "Derzeit antwortet Qwen. „Bielik PERUN ready“ bezeichnet die geplante Richtung; eine Integration mit Bielik und PERUN ist noch nicht umgesetzt oder geprüft.",
+    "lead": "Frage mit eigenen Worten. Osobisty Bielki prüft verfügbare Angaben, fragt gezielt nach und hilft, den nächsten Schritt vorzubereiten - Du entscheidest.",
+    "modelNote": "Derzeit antwortet Qwen. „Bielik PERUN ready“ bezeichnet die geplante Richtung, eine Integration mit Bielik und PERUN ist noch nicht umgesetzt oder geprüft.",
     "capabilitiesTitle": "So hilft mBielki",
     "capabilities": {
       "read": {
@@ -19,13 +19,150 @@
       }
     },
     "scenariosTitle": "Gespräche zum Ausprobieren",
-    "scenariosHint": "Jedes Beispiel öffnet die passende Person und füllt das Nachrichtenfeld. Prüfe die Frage und drücke den Adler zum Senden, oder formuliere eine eigene Frage. Das bisherige Gespräch wird dabei nicht gelöscht.",
+    "scenariosHint": "Jedes Beispiel öffnet die passende Person und füllt das Nachrichtenfeld. Prüfe die Frage und drücke Senden oder formuliere eine eigene Frage. Das bisherige Gespräch bleibt erhalten.",
     "try": "Gespräch ausprobieren",
     "showQr": "QR für dieses Beispiel anzeigen",
     "qrHint": "Öffnet das Profil und bereitet eine Frage vor. Sendet keine Nachricht automatisch.",
     "limitsTitle": "Umfang dieser Vorführung",
-    "limits": "Gespräche bleiben vorübergehend im Serverspeicher, ohne Datenbank. Profile sind feste fiktive Beispiele für die gesamte Vorführung; Gespräche sind nach Gerät/Browser-Tab und Person getrennt. Eine vorbereitete Anweisung wird nicht in echten Registern ausgeführt.",
-    "safety": "Bei Gefahr verweist der Assistent auf 112. Er diagnostiziert nicht, wählt keine Medikamente und meldet keine Vorfälle an Rettungsdienste. Medizinische Scans haben eigene Zugriffsregeln; das LLM liest keine fremden Karten.",
-    "safetySource": "Offizielle Hinweise: Kontakt mit 112"
+    "limits": "Gespräche bleiben vorübergehend im Serverspeicher, ohne Datenbank. Profile sind feste fiktive Beispiele für die gesamte Vorführung, Gespräche sind nach Gerät/Browser-Tab und Person getrennt. Eine vorbereitete Anweisung wird nicht in echten Registern ausgeführt.",
+    "safety": "Bei Gefahr verweist der Assistent auf 112. Er diagnostiziert nicht, wählt keine Medikamente und meldet keine Vorfälle an Rettungsdienste. Gescannte Daten sind nur im für die lesende Person freigegebenen Umfang verfügbar.",
+    "safetySource": "Offizielle Hinweise: Kontakt mit 112",
+    "onprem": {
+      "title": "Vollständiger On-Premises-Betrieb als Ziel",
+      "description": "mBielki kann künftig lokales vLLM auf GPU-Servern nutzen, mit Werkzeugen, MCP und Datenbank im Organisationsnetz. Die aktuelle Version läuft auf AWS, die lokale Option ist geplant.",
+      "openArchitecture": "On-Premises-Architektur ansehen"
+    },
+    "catalog": {
+      "contents": "Auf der mBielki-Seite",
+      "title": "Alle Möglichkeiten des Assistenten",
+      "description": "Gespräch, Anwendungssuche und Einstellungslinks greifen ineinander. Bielki verwendet den Kontext der gewählten Person und schlägt überprüfbare Aktionen vor.",
+      "groups": {
+        "application": "Gespräch und Hilfe zur App",
+        "preferences": "Darstellung und Sprache",
+        "citizen": "Eigene Daten und Vorgänge",
+        "safety": "Sicherheit und Meldungen"
+      },
+      "items": {
+        "help": {
+          "title": "Die Anwendung bedienen",
+          "body": "Erklärt Dokumente, Dienste, QR und Mehr-Bereiche. Kann eine Schaltfläche zur passenden Einstellung anzeigen.",
+          "example": "Wie ändere ich das Erscheinungsbild der App?"
+        },
+        "search": {
+          "title": "Funktionen und Einstellungen suchen",
+          "body": "Suchanfragen finden Dokumente, Dienste und Einstellungen. Anklickbare Ergebnisse erscheinen im Gespräch.",
+          "example": "Suche die Benachrichtigungseinstellungen"
+        },
+        "conversation": {
+          "title": "Gespräch und weitere Fragen",
+          "body": "Behält den aktuellen Gesprächskontext und führt Schritt für Schritt. Neues Gespräch erfordert eine Bestätigung vor dem Zurücksetzen.",
+          "example": "Hallo! Wobei kannst du mir in dieser App helfen?"
+        },
+        "letters": {
+          "title": "Nachrichten und Schreiben verstehen",
+          "body": "Verwendet die geöffnete Nachricht oder angegebenen Text, erklärt den Inhalt und nennt enthaltene Fristen, ohne Daten oder Gebühren zu erraten.",
+          "example": "Was bedeutet dieses Schreiben und was soll ich tun?"
+        },
+        "theme": {
+          "title": "Design ändern",
+          "body": "Helles, dunkles oder Systemdesign anfragen. Zu dunkel und zu hell führen zu einem Vorschlag mit Ja und Nein.",
+          "example": "Ändere das App-Design auf dunkel"
+        },
+        "contrast": {
+          "title": "Kontrast und Lesbarkeit",
+          "body": "Bei schwer lesbarem Text erscheint direkt ein Vorschlag für hohen Kontrast. Die Einstellung ändert sich nach Bestätigung.",
+          "example": "Ich kann den Text in der App nicht lesen, kannst du helfen?"
+        },
+        "language": {
+          "title": "Sprache der Anwendung",
+          "body": "Erkennt eindeutige polnische, englische und deutsche Nachrichten. Bietet einen Sprachwechsel an und behält Gespräch und vorherige Frage.",
+          "example": "Please switch the language to English"
+        },
+        "status": {
+          "title": "PESEL, Dokumente und Fahren",
+          "body": "Liest gespeicherten PESEL-Status, Dokumentfristen, Versicherung, Untersuchung und Strafpunkte. Sperraufträge erfordern Zustimmung und ändern keine amtlichen Register.",
+          "example": "Ist meine PESEL gesperrt und was läuft ab?"
+        },
+        "context": {
+          "title": "Bildschirm- und Notfallkartenkontext",
+          "body": "Nutzt das zuletzt geöffnete Dokument oder die Nachricht, fehlende Gesundheitsangaben und den Notfallkontakt. Daten gescannter Personen bleiben auf den erlaubten Umfang begrenzt.",
+          "example": "Wann läuft dieses Dokument ab? Was fehlt auf meiner Karte?"
+        },
+        "reminders": {
+          "title": "Kalender und eErinnerungen",
+          "body": "Bereitet Datum und Uhrzeit zur Prüfung vor. Nach Zustimmung wird eine lokale Erinnerung gespeichert, die bei geöffneter App auf diesem Gerät erscheint.",
+          "example": "Erinnere mich an meine ZUS-Beiträge"
+        },
+        "railway": {
+          "title": "Auto auf Gleisen oder defekte Schranke",
+          "body": "Unterscheidet akute Gefahr und technische Störung. Hilft, Informationen für Hilfskräfte zu ordnen, mit Vorrang für die Sicherheit der Menschen.",
+          "example": "Mein Auto steckt auf einem Bahnübergang fest, was tun?"
+        },
+        "collision": {
+          "title": "Kollision und mStłuczka",
+          "body": "Fragt zuerst nach Verletzten und Sicherheit. Nach einer bestätigten sicheren Kollision kann mStłuczka geöffnet und ein Entwurf erstellt werden.",
+          "example": "Ich hatte eine Kollision und niemand ist verletzt"
+        },
+        "hazards": {
+          "title": "Weitere gefährliche Situationen",
+          "body": "Hilft bei der Beschreibung von Hindernissen, Tieren auf der Straße, Störungen und Umweltgefahren. Fragt nach Dringlichkeit und kann einen Meldungsentwurf vorbereiten.",
+          "example": "Ein verletztes Tier liegt auf der Straße, ich möchte es melden"
+        },
+        "fraud": {
+          "title": "Verdächtige SMS und Betrug",
+          "body": "Hilft, verdächtige Nachrichten oder einen Enkeltrick einzuordnen. Fragt nach weitergegebenem Geld oder Daten, ohne Passwörter und Codes anzufordern.",
+          "example": "Jemand gibt sich als mein Enkel aus und bittet um eine Überweisung"
+        }
+      }
+    },
+    "flows": {
+      "title": "Zwei Gespräche in belastenden Situationen",
+      "description": "Zuerst werden Dringlichkeit und Sicherheit geklärt. Antwortschaltflächen und Rückfragen führen zum nächsten Schritt, die Entscheidung bleibt beim Nutzer.",
+      "railway": {
+        "title": "Auto steckt auf einem Bahnübergang fest",
+        "steps": {
+          "first": {
+            "title": "1. Menschen und schnelle Hilfe",
+            "body": "Steht ein defektes Fahrzeug auf den Gleisen, sollen alle das Fahrzeug und den Übergang verlassen. Der Assistent zeigt den Kontakt zu 112 und lässt niemanden auf den Chat warten."
+          },
+          "second": {
+            "title": "2. Sind alle außerhalb des Übergangs?",
+            "body": "Ja ermöglicht das Ordnen weiterer Informationen. Nein oder Unsicher hält den Fokus auf der Sicherheit. Das Fahrzeug auf den Gleisen bleibt eine akute Gefahr."
+          },
+          "third": {
+            "title": "3. Kennung des gelben Aufklebers",
+            "body": "Nur aus sicherer Position die neunstellige Übergangskennung am Schrankenantrieb oder auf der Rückseite des Andreaskreuzes ablesen. Eine fehlende Kennung darf den Anruf bei 112 nicht verzögern."
+          },
+          "fourth": {
+            "title": "4. Angaben für die Leitstelle",
+            "body": "Bielki hilft, Beschreibung, Übergangsnummer und Angaben zu Personen zu ordnen. Der Nutzer meldet sie an 112. Die App ruft nicht automatisch an, stoppt keine Züge und bestätigt keinen Einsatz."
+          }
+        },
+        "source": "PKP PLK - Hinweise am Bahnübergang"
+      },
+      "collision": {
+        "title": "Kollision, Verletzte oder sicheres Bagatellereignis?",
+        "steps": {
+          "first": {
+            "title": "1. Ist jemand verletzt oder fühlt sich unwohl?",
+            "body": "Ja oder Unsicher führt zu dringender Hilfe über 112. Nein führt zunächst zur Frage nach einem sicheren Ort und erst dann zu Formalitäten."
+          },
+          "second": {
+            "title": "2. Ist der Ort sicher?",
+            "body": "Erst ohne Verletzte und nach Bestätigung der Sicherheit kann die Beschreibung fortgesetzt werden. Bestehende Gefahr stoppt die Formalitäten."
+          },
+          "third": {
+            "title": "3. mStłuczka öffnen",
+            "body": "Bei einer sicheren Kollision kann der Assistent mStłuczka anzeigen. Er fragt nach Fahrzeugzahl und Einigkeit. Der offizielle Dienst gilt für zwei in Polen zugelassene Fahrzeuge und Ereignisse ohne Verletzte."
+          },
+          "fourth": {
+            "title": "4. Entwurf prüfen",
+            "body": "Ein Entwurf der Beschreibung kann geprüft und bestätigt werden. In diesem Prototyp bedeutet das Öffnen von mStłuczka weder eine Unterschrift noch eine Übermittlung an den Versicherer."
+          }
+        },
+        "openService": "mStłuczka in der App öffnen",
+        "source": "Digitalministerium - Bedingungen für mStłuczka"
+      }
+    }
   }
 }

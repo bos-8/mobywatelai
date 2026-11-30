@@ -206,7 +206,7 @@
 .phone-composer-bar > svg { width: 21px; height: 21px; flex-shrink: 0; color: var(--phone-muted); }
 .phone-composer input { min-width: 0; width: 0; flex: 1; border: 0; border-radius: 4px; background: transparent; padding: 8px 0; font: inherit; font-size: 16px; color: var(--phone-ink); }
 .phone-composer input::placeholder { color: var(--phone-muted); }
-.phone-composer button { display: grid; width: 38px; height: 38px; flex-shrink: 0; place-items: center; border: 0; border-radius: 50%; background: var(--phone-red); color: #fff; cursor: pointer; }
+.phone-composer button { display: grid; width: 44px; height: 44px; flex-shrink: 0; place-items: center; border: 0; border-radius: 50%; background: var(--phone-red); color: #fff; cursor: pointer; }
 .phone-composer button:disabled { opacity: .45; cursor: default; }
 .phone-composer button svg { width: 22px; height: 22px; }
 .phone-screen button:focus-visible, .phone-screen input:focus-visible { outline: 2px solid var(--phone-red); outline-offset: 3px; }

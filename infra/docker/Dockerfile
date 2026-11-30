@@ -3,11 +3,22 @@ WORKDIR /workspace
 ENV NEXT_TELEMETRY_DISABLED=1 CONTAINER_BUILD=1
 RUN npm install --global pnpm@12.15.0 --ignore-scripts
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY LICENSE THIRD_PARTY_NOTICES.md README.md .dockerignore .gitignore ./
 COPY app/package.json ./app/package.json
 RUN pnpm install --frozen-lockfile
 COPY app ./app
 COPY infra/aws/harness/config/tools.json ./infra/aws/harness/config/tools.json
-RUN pnpm build
+COPY infra/docker/Dockerfile ./infra/docker/Dockerfile
+# Archive the source of this exact image before generating build output.
+# Only allowlisted Docker context files are present; private runtime env is absent.
+RUN tar --exclude='*/node_modules' --exclude='*/.next' --exclude='*.tsbuildinfo' \
+      --exclude='app/public/source' -czf /tmp/mobywatelai-source.tar.gz \
+      LICENSE THIRD_PARTY_NOTICES.md README.md .dockerignore .gitignore \
+      package.json pnpm-lock.yaml pnpm-workspace.yaml app \
+      infra/docker/Dockerfile infra/aws/harness/config/tools.json \
+    && mkdir -p app/public/source \
+    && cp /tmp/mobywatelai-source.tar.gz app/public/source/mobywatelai-source.tar.gz \
+    && pnpm build
 
 FROM node:26.12.1-bookworm-slim AS runtime
 WORKDIR /workspace

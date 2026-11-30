@@ -1,8 +1,8 @@
 {
   "projectBielki": {
     "back": "All scenarios",
-    "lead": "Ask in your own words. Osobisty Bielki checks available records, asks for missing information and helps prepare the next step — with you in control.",
-    "modelNote": "Currently powered by Qwen. “Bielik PERUN ready” describes the intended direction; integration with Bielik and PERUN has not been deployed or verified.",
+    "lead": "Ask in your own words. Osobisty Bielki checks available records, asks for missing information and helps prepare the next step - with you in control.",
+    "modelNote": "Currently powered by Qwen. “Bielik PERUN ready” describes the intended direction, integration with Bielik and PERUN has not been deployed or verified.",
     "capabilitiesTitle": "How mBielki helps",
     "capabilities": {
       "read": {
@@ -15,17 +15,154 @@
       },
       "confirm": {
         "title": "Proposes before acting",
-        "text": "Appearance changes require confirmation. Restrictions and reports create previews or drafts; they do not update registries or call emergency services."
+        "text": "Appearance changes require confirmation. Restrictions and reports create previews or drafts, they do not update registries or call emergency services."
       }
     },
     "scenariosTitle": "Conversations to try",
-    "scenariosHint": "Each example opens the appropriate profile and fills the message field. Review it and press the eagle to send, or write your own question. Opening an example does not erase the previous conversation.",
+    "scenariosHint": "Each example opens the appropriate profile and fills the message field. Review it and press Send, or write your own question. Opening an example keeps the previous conversation.",
     "try": "Try this conversation",
     "showQr": "Show this example's QR",
     "qrHint": "Opens the profile and prepares a question. No message is sent automatically.",
     "limitsTitle": "What this demonstration does",
-    "limits": "Conversations are temporary and held in server memory without a database. Profiles are fixed fictional examples shared across the demonstration; conversations are separated by device/browser tab and person. Preparing an instruction does not execute it in an actual registry.",
-    "safety": "In danger, the assistant directs you to 112. It does not diagnose, choose medication or report incidents to emergency services. Medical scanning has separate access rules; the LLM cannot read other people's cards.",
-    "safetySource": "Official guidance: contacting 112"
+    "limits": "Conversations are temporary and held in server memory without a database. Profiles are fixed fictional examples shared across the demonstration, conversations are separated by device/browser tab and person. Preparing an instruction does not execute it in an actual registry.",
+    "safety": "In danger, the assistant directs you to 112. It does not diagnose, select medication or report incidents to emergency services. Scanned data is available only within the scope granted to the reader.",
+    "safetySource": "Official guidance: contacting 112",
+    "onprem": {
+      "title": "Fully on-premises as a target option",
+      "description": "mBielki can be designed to use local vLLM on GPU servers, with tools, MCP and the database inside the organisation’s network. The current version runs on AWS, the local option is planned.",
+      "openArchitecture": "View the on-premises architecture"
+    },
+    "catalog": {
+      "contents": "On the mBielki page",
+      "title": "Everything the assistant can help with",
+      "description": "Conversation, application search and settings links work together. Bielki uses the selected person’s context and proposes specific actions for review.",
+      "groups": {
+        "application": "Conversation and app help",
+        "preferences": "Appearance and language",
+        "citizen": "Your records and affairs",
+        "safety": "Safety and reports"
+      },
+      "items": {
+        "help": {
+          "title": "How to use the application",
+          "body": "Explains documents, services, QR and More panels. It can show a button leading to the relevant setting.",
+          "example": "How do I change the app appearance?"
+        },
+        "search": {
+          "title": "Search functions and settings",
+          "body": "Search and find requests look up documents, services and settings. Clickable results appear in the conversation.",
+          "example": "Find notification settings"
+        },
+        "conversation": {
+          "title": "Conversation and follow-up questions",
+          "body": "Keeps the current thread and guides you step by step. The new conversation command asks for confirmation before resetting.",
+          "example": "Hello! What can you help me with in this application?"
+        },
+        "letters": {
+          "title": "Understand messages and letters",
+          "body": "Uses the open message or supplied text, explains its meaning and identifies stated deadlines without guessing dates or fees.",
+          "example": "What does this letter mean and what should I do?"
+        },
+        "theme": {
+          "title": "Change the theme",
+          "body": "Ask for a light, dark or system theme. Too dark and too bright complaints produce a proposed change with Yes and No buttons.",
+          "example": "Change the app theme to dark"
+        },
+        "contrast": {
+          "title": "Contrast and readability",
+          "body": "Difficulty reading text immediately produces a high-contrast proposal. The setting changes after approval.",
+          "example": "I cannot read the app text, can you help?"
+        },
+        "language": {
+          "title": "Application language",
+          "body": "Recognises clear Polish, English and German messages. Offers a language change, keeps the conversation and lets you resume your earlier question.",
+          "example": "Please switch the language to English"
+        },
+        "status": {
+          "title": "PESEL, documents and driving",
+          "body": "Reads the recorded PESEL status, document dates, insurance, inspection and penalty points. Restriction instructions require approval and do not update official registries.",
+          "example": "Is my PESEL reserved and what is expiring?"
+        },
+        "context": {
+          "title": "Screen and emergency-card context",
+          "body": "Uses the last viewed document or message, missing health details and the saved emergency contact. Scanned-person data is limited to the reader’s permitted scope.",
+          "example": "When does this document expire? What is missing from my card?"
+        },
+        "reminders": {
+          "title": "Calendar and eReminders",
+          "body": "Prepares a date and time for review. Approval saves a local reminder, shown while the application is open on this device.",
+          "example": "Remind me about my ZUS contributions"
+        },
+        "railway": {
+          "title": "A vehicle on the tracks or a barrier fault",
+          "body": "Distinguishes immediate danger from a technical fault. Helps organise information for emergency responders, prioritising people’s safety.",
+          "example": "My car is stuck on a railway crossing, what should I do?"
+        },
+        "collision": {
+          "title": "A collision and mStłuczka",
+          "body": "First asks about injuries and safety. After a safe collision is confirmed, it can open mStłuczka and prepare a description draft.",
+          "example": "I had a collision and nobody is hurt"
+        },
+        "hazards": {
+          "title": "Other dangerous situations",
+          "body": "Helps describe an obstacle, animal on the road, technical fault or environmental hazard. It asks about urgency and can prepare a report draft.",
+          "example": "There is an injured animal on the road, I want to report it"
+        },
+        "fraud": {
+          "title": "Suspicious texts and scams",
+          "body": "Helps review a suspicious message or impersonation attempt. Asks whether money or information was shared without requesting passwords or codes.",
+          "example": "Someone claiming to be my grandson is asking for a transfer"
+        }
+      }
+    },
+    "flows": {
+      "title": "Two conversations in stressful situations",
+      "description": "The assistant first checks urgency and safety. Answer buttons and follow-up questions guide the next step, with decisions left to the user.",
+      "railway": {
+        "title": "A car is stuck on a railway crossing",
+        "steps": {
+          "first": {
+            "title": "1. People and urgent help",
+            "body": "If a disabled vehicle is on the tracks, everyone should leave the vehicle and crossing. The assistant shows the 112 contact and does not ask users to wait for the chat."
+          },
+          "second": {
+            "title": "2. Is everyone away from the crossing?",
+            "body": "Yes allows the next details to be organised. No or Not sure keeps attention on people’s safety. The vehicle on the tracks remains an urgent hazard."
+          },
+          "third": {
+            "title": "3. The Yellow Sticker identifier",
+            "body": "Only from a safe place, read the 9-digit crossing identifier on the barrier mechanism or the back of the St Andrew’s cross. A missing identifier must not delay calling 112."
+          },
+          "fourth": {
+            "title": "4. Information for the operator",
+            "body": "Bielki helps organise the description, crossing number and information about people. The user relays it to 112. The app does not call automatically, stop trains or confirm dispatch."
+          }
+        },
+        "source": "PKP PLK - railway-crossing guidance"
+      },
+      "collision": {
+        "title": "Collision, injuries or a safe minor incident?",
+        "steps": {
+          "first": {
+            "title": "1. Is anyone injured or feeling unwell?",
+            "body": "Yes or Not sure directs the user to urgent help through 112. No leads to a question about the safety of the location before paperwork."
+          },
+          "second": {
+            "title": "2. Is the location safe?",
+            "body": "Only no injuries and a confirmed safe situation allow the description process to continue. Ongoing danger stops the paperwork flow."
+          },
+          "third": {
+            "title": "3. Open mStłuczka",
+            "body": "For a safe collision, the assistant can show mStłuczka. It asks about vehicle count and agreement between participants. The official service covers two vehicles registered in Poland and incidents without injuries."
+          },
+          "fourth": {
+            "title": "4. A draft for review",
+            "body": "It can prepare a description draft for review and approval. In this prototype, opening mStłuczka does not sign a statement or deliver it to an insurer."
+          }
+        },
+        "openService": "Open mStłuczka in the app",
+        "source": "Ministry of Digital Affairs - mStłuczka conditions"
+      }
+    }
   }
 }

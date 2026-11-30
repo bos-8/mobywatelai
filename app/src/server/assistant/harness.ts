@@ -32,7 +32,7 @@ export function createOAuthHarnessClient(oauth: ReturnType<typeof getAssistantCo
 export type HarnessInvokeControl = { requiredTool?: ProfileReadTool };
 export async function invokeHarness(conversation: Conversation, messages: HarnessMessage[], signal: AbortSignal, onText: (text: string) => void, control: HarnessInvokeControl = {}) {
   const config = getAssistantConfig();
-  const userText = messages.flatMap(message => message.content).find(block => block?.text)?.text ?? "";
+  const userText = messages.filter(message => message.role === "user").flatMap(message => message.content).filter(block => block?.text).at(-1)?.text ?? "";
   const requestedTool = control.requiredTool ?? requiredToolForMessage(userText);
   const input: InvokeHarnessCommandInput = {
     harnessArn: config.arn, qualifier: config.qualifier, runtimeSessionId: conversation.id,

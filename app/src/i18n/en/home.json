@@ -929,7 +929,8 @@
           "reservePesel": "Confirm the PESEL reservation request",
           "reserveDocument": "Confirm the identity document restriction request",
           "preferences": "Change appearance",
-          "reportDraft": "Save draft"
+          "reportDraft": "Save draft",
+          "reminder": "Add an eReminder"
         },
         "errors": {
           "generic": "The response could not be completed. Start a new conversation.",
@@ -940,7 +941,61 @@
           "busy": "Wait for the previous response to finish."
         },
         "scenariosLink": "Explore all scenarios",
-        "collecting": "Gathering user data…"
+        "collecting": "Gathering user data…",
+        "readability": {
+          "question": "Turn on high contrast to make the app text easier to see?",
+          "yes": "Yes",
+          "no": "No",
+          "confirmed": "High contrast is on. You can return to normal contrast in More → Appearance.",
+          "cancelled": "Your contrast setting is unchanged.",
+          "expired": "This proposal has expired. Ask to change contrast again.",
+          "already": "High contrast is already on. You can also check your selected theme in Appearance settings."
+        },
+        "preferenceProposals": {
+          "yes": "Yes",
+          "no": "No",
+          "cancelled": "Your setting is unchanged.",
+          "expired": "This proposal has expired. Ask to change the setting again.",
+          "language": {
+            "question": "Switch the app language to {language}? Your conversation and selected profile will be kept.",
+            "confirmed": "The app language has changed to {language}. We can continue this conversation.",
+            "already": "This app language is already selected."
+          },
+          "light": {
+            "question": "Turn on the light theme to make the app less dark?",
+            "confirmed": "The light theme is on.",
+            "already": "The light theme is already on. You can check Appearance settings."
+          },
+          "dark": {
+            "question": "Turn on the dark theme to make the app less bright?",
+            "confirmed": "The dark theme is on.",
+            "already": "The dark theme is already on. You can check Appearance settings."
+          }
+        },
+        "disorientation": {
+          "contact": "I do not know your current location. Please call your saved emergency contact: {name}. Number on the card: {phone}.",
+          "missingContact": "I do not know your current location. No loved one’s contact is saved here. Please ask someone nearby for help.",
+          "urgent": "If the confusion started suddenly or you are in danger, call 112 or ask someone nearby to call. I do not know your location.",
+          "noPhone": "no number provided",
+          "showContact": "Show contact: {name}"
+        },
+        "context": {
+          "openCalendar": "Open calendar",
+          "openSource": "Return to the screen discussed",
+          "openHealthCompletion": "Review missing health-card details",
+          "resume": "Continue your previous question",
+          "reminderSummary": "{title} · {date} · {repeat}\nReminder: {days} days before at {time} (Europe/Warsaw).",
+          "monthly": "every month",
+          "once": "once",
+          "reminderHint": "Reminders appear on this device while the app is open.",
+          "reminderSaved": "Reminder saved in the calendar on this device.",
+          "reminderFailed": "The reminder could not be added. Open the calendar to review settings.",
+          "style": "Assistant response style",
+          "styleHint": "Choose shorter sentences and one step at a time. This applies to this person on this device.",
+          "standard": "Standard",
+          "simple": "Simple, step by step",
+          "reminderAction": "Add an eReminder"
+        }
       },
       "scenarios": {
         "pesel": {
@@ -976,7 +1031,7 @@
         "animal": {
           "title": "An animal on the road",
           "prompt": "An animal has been hit and is lying on the road. I want to report it.",
-          "result": "Checks risks to people and traffic without directing anyone onto the road. Urgent danger goes to 112; otherwise a draft can be prepared."
+          "result": "Checks risks to people and traffic without directing anyone onto the road. Urgent danger goes to 112, otherwise a draft can be prepared."
         },
         "deadlines": {
           "title": "What is expiring soon?",
@@ -1007,6 +1062,41 @@
           "title": "Find a service without browsing menus",
           "prompt": "Find the PESEL reservation service.",
           "result": "The search tool displays matching app services in the conversation. Finding a service does not perform an operation."
+        },
+        "appHelp": {
+          "title": "Application help",
+          "prompt": "How do I change the app appearance?",
+          "result": "Step-by-step guidance with a button opening appearance settings."
+        },
+        "conversation": {
+          "title": "Explore Bielki’s capabilities",
+          "prompt": "Hello! What can you help me with in this application?",
+          "result": "A short conversation about available features and next steps."
+        },
+        "settingsSearch": {
+          "title": "Find a setting",
+          "prompt": "Find notification settings",
+          "result": "Search results in the conversation with a link to the right panel."
+        },
+        "theme": {
+          "title": "Change the theme by chatting",
+          "prompt": "Change the app theme to dark",
+          "result": "A theme preview with actual confirmation buttons."
+        },
+        "language": {
+          "title": "Change the app language",
+          "prompt": "Please switch the language to German",
+          "result": "A language proposal that keeps the conversation."
+        },
+        "reminders": {
+          "title": "Add a ZUS reminder",
+          "prompt": "Remind me about my ZUS contributions",
+          "result": "Review the date and time, then approve a local reminder."
+        },
+        "newConversation": {
+          "title": "Start a new conversation",
+          "prompt": "New conversation",
+          "result": "A confirmation question before clearing the current chat."
         }
       },
       "cardContext": {

@@ -17,6 +17,14 @@ import { getServiceGuide, serviceSource } from "../../schema/service-guides.ts";
 import { getDemoDocumentHolder } from "../../schema/demo-document-holders.ts";
 import { isPhoneMoreItem, PHONE_MORE_ITEMS, type PhoneMoreItem } from "../../schema/phone-more.ts";
 import { AssistantError, type Conversation, type PendingAction } from "./store.ts";
+import { prepareUiProposal, explicitLanguageRequest } from "./preference-proposals.ts";
+import { assistantLocale } from "../../schema/assistant.ts";
+import { getAppContext } from "./app-context.ts";
+import { prepareAssistantReminder, reminderEntries } from "../../schema/assistant-reminders.ts";
+import { EMPTY_REMINDERS } from "../../schema/reminder-calendar.ts";
+import pl from "../../i18n/pl/home.json" with { type: "json" };
+import en from "../../i18n/en/home.json" with { type: "json" };
+import de from "../../i18n/de/home.json" with { type: "json" };
 
 export type ToolCall = { name: string; id: string; input: unknown };
 export type ToolOutcome = { result: Record<string, unknown>; pending?: PendingAction };
@@ -36,9 +44,35 @@ export function executeTool(conversation: Conversation, call: ToolCall): ToolOut
   if (!isRecord(args)) return { result: { error: "invalid_tool_arguments" } };
   const persona = getDemoPersona(conversation.personaId);
   const status = PESEL_RESERVATIONS[persona.id];
-  const noArgs = ["read_pesel_reservation_status", "prepare_pesel_reservation", "read_my_documents", "read_citizen_check", "read_health_card", "prepare_document_restriction", "read_calendar_deadlines", "read_driver_documents", "read_emergency_access", "read_app_settings"];
+  const noArgs = ["read_pesel_reservation_status", "prepare_pesel_reservation", "read_my_documents", "read_citizen_check", "read_health_card", "prepare_document_restriction", "read_calendar_deadlines", "read_driver_documents", "read_emergency_access", "read_app_settings", "read_app_context"];
   if (noArgs.includes(call.name) && Object.keys(args).length) return { result: { error: "unexpected_tool_arguments" } };
   switch (call.name) {
+    case "read_app_context": return { result: getAppContext(conversation) };
+    case "show_context_action": {
+      if (Object.keys(args).join(",") !== "target" || !["source", "calendar", "healthCompletion"].includes(String(args.target))) return { result: { error: "invalid_context_target" } };
+      const context = getAppContext(conversation), copy = ({ pl, en, de })[conversation.locale].home.phone.chat.context;
+      const path = args.target === "calendar" ? "/calendar" : args.target === "healthCompletion" ? context.healthCompletion.path : context.sourceScreen?.path;
+      if (path === undefined || path === null || path === "/ai") return { result: { error: "context_target_unavailable" } };
+      if (args.target === "healthCompletion" && !context.healthCompletion.missingFields.length) return { result: { error: "health_card_already_complete" } };
+      conversation.state.messages.push({ id: randomUUID(), role: "assistant", text: "", createdAt: Date.now(), navigation: { path,
+        label: args.target === "calendar" ? copy.openCalendar : args.target === "healthCompletion" ? copy.openHealthCompletion : copy.openSource,
+        ...(args.target === "healthCompletion" ? { focus: "healthCompletion" as const } : {}) } });
+      return { result: { status: "context_link_displayed", path, opensAutomatically: false, medicalEditingSupported: false } };
+    }
+    case "prepare_reminder": {
+      if (conversation.pending) return { result: { error: "confirmation_pending" } };
+      const id = randomUUID(), settings = conversation.appContext?.reminders ?? EMPTY_REMINDERS;
+      const reminder = prepareAssistantReminder(persona.id, args, settings, id);
+      if (!reminder) return { result: { error: "invalid_or_unavailable_reminder", referenceDate: new Date().toISOString(), scope: "own_calendar_only" } };
+      const phone = ({ pl, en, de })[conversation.locale].home.phone, copy = phone.chat.context;
+      const entry = reminderEntries(persona.id, settings, Date.now()).find(entry => entry.id === reminder.entryId && entry.date === reminder.date);
+      const title = reminder.custom?.title ?? entry?.title ?? (entry?.documentKind ? phone.cards[entry.documentKind] : entry?.kind === "zus" ? phone.agenda.business.zus : entry?.kind === "pit" ? phone.agenda.business.pit : copy.openCalendar);
+      const summary = copy.reminderSummary.replaceAll("{title}", title).replaceAll("{date}", reminder.date).replaceAll("{days}", String(reminder.rule.daysBefore)).replaceAll("{time}", reminder.rule.time).replaceAll("{repeat}", reminder.custom?.monthly || entry?.monthly ? copy.monthly : copy.once);
+      const action = { id, kind: "reminder" as const, summary, expiresAt: Date.now() + 5 * 60_000, reminder };
+      const pending: PendingAction = { action, toolUseId: call.id, result: { operation: "local_reminder", deviceWriteCompleted: false, delivery: "in_app_on_this_device_while_open", systemPush: false, externalDelivery: false } };
+      conversation.pending = pending; conversation.state.pending = action;
+      return { result: { status: "awaiting_ui_confirmation" }, pending };
+    }
     case "read_app_settings": return { result: { preferences: conversation.preferences, language: conversation.locale, settings: PHONE_MORE_ITEMS,
       capabilities: { appearance: "editable", language: "editable_in_settings", personalData: "read_only_fixture", notifications: "in_app_lists_only", password: "not_configured", biometrics: "not_configured" }, changesApplied: false } };
     case "show_app_setting": {
@@ -48,7 +82,8 @@ export function executeTool(conversation: Conversation, call: ToolCall): ToolOut
     }
     case "read_calendar_deadlines": return { result: { source: "fixture", referenceDate: DEMO_REFERENCE_DATE,
       deadlines: [...getCalendarTasks(persona.id, "document"), ...getCalendarTasks(persona.id, "vehicle")].sort((a, b) => a.date.localeCompare(b.date)),
-      calendarImported: false, notificationsScheduled: false } };
+      localCalendar: getAppContext(conversation).calendar,
+      calendarImported: false, notificationsScheduled: false, systemPush: false } };
     case "read_driver_documents": {
       const points = getDemoDriverPoints(persona.id);
       return { result: { source: "fixture", referenceDate: DEMO_REFERENCE_DATE, owner: persona.name,
@@ -99,6 +134,17 @@ export function executeTool(conversation: Conversation, call: ToolCall): ToolOut
       if (persona.age < 18) return { result: { error: "guardian_required" } };
       return proposal(conversation, call, "reserveDocument", `${persona.name} · ${getDemoIdentityDocument(persona.id)?.number}`, { operation: "document_restriction", source: "fixture", registryChanged: false, externalDelivery: false });
     case "prepare_preferences": {
+      if (Object.hasOwn(args, "language")) {
+        const language = assistantLocale(args.language);
+        if (Object.keys(args).length !== 1 || !language || language === conversation.locale) return { result: { error: "invalid_language_change" } };
+        const lastUser = [...conversation.state.messages].reverse().find(message => message.role === "user")?.text ?? "";
+        if (conversation.declinedLanguages?.includes(language) && explicitLanguageRequest(lastUser) !== language) return { result: { error: "language_change_declined" } };
+        const action = prepareUiProposal(conversation, { language }, language);
+        conversation.state.messages.push({ id: randomUUID(), role: "assistant", createdAt: Date.now(), text: action.promptCopy!.question });
+        const pending: PendingAction = { action, toolUseId: call.id, result: { operation: "language_preference", language } };
+        conversation.pending = pending; conversation.state.pending = action;
+        return { result: { status: "awaiting_ui_confirmation" }, pending };
+      }
       if (!Object.keys(args).length || Object.keys(args).some(key => key !== "theme" && key !== "contrast") ||
         (args.theme !== undefined && !["dark", "light", "system"].includes(String(args.theme))) ||
         (args.contrast !== undefined && !["normal", "high"].includes(String(args.contrast)))) return { result: { error: "invalid_preferences" } };
@@ -120,12 +166,14 @@ export function executeTool(conversation: Conversation, call: ToolCall): ToolOut
     default: return { result: { error: "unknown_tool" } };
   }
 }
-export function confirmAction(conversation: Conversation, operationId: string, accepted: boolean): { callId: string; result: Record<string, unknown> } {
+export function confirmAction(conversation: Conversation, operationId: string, accepted: boolean): { callId?: string; result: Record<string, unknown> } {
   const pending = conversation.pending;
   if (!pending || pending.action.id !== operationId) throw new AssistantError("invalid_confirmation", 409);
   const expired = pending.action.expiresAt < Date.now();
   const confirmed = accepted && !expired;
   const receipt = { id: pending.action.id, kind: pending.action.kind, accepted: confirmed, summary: pending.action.summary,
+    ...(confirmed && pending.action.language ? { language: pending.action.language } : {}),
+    ...(confirmed && pending.action.reminder ? { reminder: pending.action.reminder } : {}),
     ...(confirmed && pending.action.preferences ? { preferences: pending.action.preferences } : {}) };
   conversation.state.receipts.push(receipt);
   if (receipt.preferences) conversation.preferences = { ...conversation.preferences, ...receipt.preferences };

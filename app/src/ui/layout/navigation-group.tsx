@@ -2,13 +2,14 @@
 
 import { Fragment, useLayoutEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
-import { HouseDoor, InfoCircle, People, Collection } from "react-bootstrap-icons";
+import { HouseDoor, InfoCircle, HeartPulse } from "react-bootstrap-icons";
+import { BielkiMark } from "@/ui/basic/bielki-mark";
 import { Link } from "@/i18n/navigation";
 import { navigationActive, type NavigationItem } from "@/config/navigation";
 import { cx } from "@/ui/basic/styles";
 import { layoutStyles } from "./styles";
 
-const icons = { home: HouseDoor, about: InfoCircle, team: People, projects: Collection };
+const icons = { home: HouseDoor, about: InfoCircle, sos: HeartPulse, bielki: BielkiMark };
 
 /** Shared main navigation with an active indicator and decorative separators. */
 export function NavigationGroup({ items, pathname, label, variant = "primary", onNavigate }: {

@@ -21,7 +21,7 @@
     "footer": {
       "projectAttribution": "for {project} project",
       "description": "Wspólny fundament aplikacji biznesowych.",
-      "license": "Licencja",
+      "license": "AGPLv3",
       "backToTop": "Wróć na początek strony",
       "version": "Wersja {version}",
       "status": {
@@ -29,7 +29,9 @@
         "available": "Web: dostępny",
         "unavailable": "Web: niedostępny"
       },
-      "referenceLicense": "Licencja interfejsu z projektu modulon-poc"
+      "projectLicense": "Pełny tekst licencji projektu GNU AGPLv3 (AGPL-3.0-only)",
+      "sourceCode": "Kod źródłowy",
+      "sourceCodeLabel": "Pobierz kod źródłowy tej wersji aplikacji"
     },
     "navigation": {
       "home": "Strona główna",
@@ -39,7 +41,9 @@
       "skipContent": "Przejdź do treści",
       "loadingPreferences": "Ładowanie preferencji…",
       "team": "Zespół",
-      "projects": "Scenariusze"
+      "projects": "Scenariusze",
+      "sos": "mObywatel SOS",
+      "bielki": "mBielki"
     },
     "metadata": {
       "description": "Twoje dokumenty i sprawy w jednym miejscu."

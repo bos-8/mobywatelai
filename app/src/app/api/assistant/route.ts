@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { assistantLocale, assistantPersona, parseAssistantRequest, type AssistantEvent } from "@/schema/assistant";
 import { getAssistantConfig } from "@/server/assistant/config";
-import { acquireTurn, replaceConversation, AssistantError, getConversation, publicState, SESSION_TTL_MS } from "@/server/assistant/store";
+import { acquireTurn, replaceConversation, AssistantError, getConversation, publicState, SESSION_TTL_MS, continueConversationInLanguage } from "@/server/assistant/store";
 import { runAssistantTurn } from "@/server/assistant/service";
 
 export const runtime = "nodejs";
@@ -34,7 +34,7 @@ export async function GET(request: NextRequest) {
 }
 async function readBody(request: NextRequest): Promise<unknown> {
   if (!request.headers.get("content-type")?.startsWith("application/json")) throw new AssistantError("invalid_request", 415);
-  if (Number(request.headers.get("content-length")) > 8192) throw new AssistantError("request_too_large", 413);
+  if (Number(request.headers.get("content-length")) > 49152) throw new AssistantError("request_too_large", 413);
   const reader = request.body?.getReader();
   if (!reader) throw new AssistantError("invalid_request");
   const chunks: Uint8Array[] = [];
@@ -44,7 +44,7 @@ async function readBody(request: NextRequest): Promise<unknown> {
       const chunk = await reader.read();
       if (chunk.done) break;
       size += chunk.value.byteLength;
-      if (size > 8192) { await reader.cancel(); throw new AssistantError("request_too_large", 413); }
+      if (size > 49152) { await reader.cancel(); throw new AssistantError("request_too_large", 413); }
       chunks.push(chunk.value);
     }
     try { return JSON.parse(Buffer.concat(chunks).toString("utf8")); } catch { throw new AssistantError("invalid_request"); }
@@ -84,6 +84,7 @@ export async function POST(request: NextRequest) {
         const heartbeat = setInterval(() => emit({ type: "ping" }), 10_000);
         try {
           await runAssistantTurn(current.conversation, input, controller.signal, emit);
+          if (continueConversationInLanguage(current.owner, current.config.namespace, current.conversation)) emit({ type: "state", state: publicState(current.conversation) });
         } catch (error) {
           const name = error instanceof Error ? error.name : "UnknownError";
           const code = error instanceof AssistantError ? error.message : controller.signal.aborted ? "timeout" :

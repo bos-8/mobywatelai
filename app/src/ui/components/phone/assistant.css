@@ -11,14 +11,16 @@
 .phone-assistant-answer { border-top: 1px solid var(--phone-line); margin-top: 24px; }
 .phone-assistant-tool { margin-top: 20px; border: 1px solid var(--phone-line); border-radius: 16px; padding: 14px; background: var(--phone-surface); }
 .phone-assistant-tool h3 { margin-top: 0; }
+.phone-assistant-tool[data-preference-proposal] { margin-top: 8px; padding: 0; border: 0; background: transparent; }
 .phone-assistant-tool p { font-size: 14px; line-height: 1.5; }
 .phone-assistant-tool > div { display: flex; flex-wrap: wrap; gap: 8px; }
 .phone-assistant-tool button { flex: 1; min-height: 44px; border: 1px solid var(--phone-line); border-radius: 10px; padding: 8px 12px; background: var(--phone-bg); color: var(--phone-ink); font: inherit; cursor: pointer; }
 .phone-unified-search button:focus-visible { outline: 2px solid var(--phone-red); outline-offset: 2px; }
 .phone-assistant-heading { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 58px; }
 .phone-assistant-heading h2 > svg { color: var(--phone-red); width: 26px; height: 26px; }
-.phone-bielki-ornament { position: absolute; z-index: -1; width: 190px; height: 76px; right: -28px; top: -10px; color: var(--phone-red); opacity: .12; pointer-events: none; }
-:root[data-contrast="high"] .phone-bielki-ornament { display: none; }
+.phone-unified-search { position: relative; isolation: isolate; min-height: 100%; }
+.phone-bielki-watermark { position: absolute; z-index: -1; width: min(86%, 340px); height: auto; right: 2%; top: 90px; color: var(--phone-red); opacity: .35; pointer-events: none; user-select: none; }
+:root[data-contrast="high"] .phone-bielki-watermark { display: none; }
 .phone-assistant-reset { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 12px; background: var(--phone-surface); color: var(--phone-ink); cursor: pointer; }
 .phone-assistant-messages { display: grid; gap: 12px; }
 .phone-assistant-message { max-width: 95%; padding: 12px 14px; border: 1px solid var(--phone-line); border-radius: 16px 16px 16px 4px; background: var(--phone-surface); color: var(--phone-ink); overflow-wrap: anywhere; }

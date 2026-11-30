@@ -1,9 +1,9 @@
-import { getTranslations } from "next-intl/server";
+import { notFound } from "next/navigation";
+import { redirect } from "@/i18n/navigation";
+import { isAppLocale } from "@/schema/i18n";
 
-export default async function TeamPage() {
-  const t = await getTranslations("team");
-  return <div className="mx-auto w-full max-w-6xl space-y-5 px-4 py-8 sm:px-6">
-    <h1 className="text-3xl font-semibold tracking-tight">{t("title")}</h1>
-    <p className="leading-relaxed text-muted-foreground">{t("description")}</p>
-  </div>;
+export default async function TeamPage({ params }: PageProps<"/[locale]/team">) {
+  const { locale } = await params;
+  if (!isAppLocale(locale)) notFound();
+  redirect({ href: "/about#team", locale });
 }

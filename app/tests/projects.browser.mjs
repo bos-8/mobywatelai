@@ -7,6 +7,7 @@ import os from "node:os";
 import path from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { createDocumentQr, createQrFallback } from "../src/schema/qr.ts";
+import { ASSISTANT_SCENARIOS } from "../src/schema/demo-scenarios.ts";
 
 const base = new URL(process.env.TEST_BASE_URL || "http://127.0.0.1:3015");
 assert.ok(["localhost", "127.0.0.1"].includes(base.hostname), "Only a local app may be tested.");
@@ -78,7 +79,7 @@ try {
     assert.equal(await evaluate("document.querySelector('.project-heading').textContent.includes('MISSING_MESSAGE')"), false);
   }
   await open("/pl/projects/mbielki", "[data-scenario]");
-  assert.equal(await evaluate("document.querySelectorAll('[data-scenario]').length"), 13);
+  assert.equal(await evaluate("document.querySelectorAll('[data-scenario]').length"), ASSISTANT_SCENARIOS.length);
   await click("[data-scenario=pesel] summary");
   await until(() => evaluate("Boolean(document.querySelector('[data-scenario=pesel] [data-project-qr] svg'))"), "expanded scenario QR");
   await screenshot("bielki-mobile");
@@ -107,7 +108,7 @@ try {
     assert.equal(await evaluate("document.querySelector('[data-qr-result]').textContent.includes('Demencja')"), reader === "A14");
     assert.equal(await evaluate("Boolean(document.querySelector('[data-qr-manual-screen]'))"), false);
   }
-  console.log("PASS: PL/EN/DE pages fit 320px; 13 examples; no automatic model calls; doctor vs public ICE scan.");
+  console.log(`PASS: PL/EN/DE pages fit 320px; ${ASSISTANT_SCENARIOS.length} examples; no automatic model calls; doctor vs public ICE scan.`);
   await open("/pl/projects/sos", "[data-project-qr] svg");
   await evaluate("document.documentElement.dataset.theme='dark';document.documentElement.dataset.contrast='high'");
   assert.equal(await evaluate("getComputedStyle(document.querySelector('.project-qr')).backgroundColor"), "rgb(255, 255, 255)");

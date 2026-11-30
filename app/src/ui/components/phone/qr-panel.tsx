@@ -19,7 +19,7 @@ import { QrStart } from "./qr-start";
 import { QrDocumentSelector } from "./qr-document-selector";
 import "./qr.css";
 
-export function PhoneQrPanel({ persona, initialMode: mode, documentKind, view, selectedOwnKind, onView: setView, onSelectOwn: setSelectedOwnKind, onClose, onHome, headerActions }: { persona: DemoPersona; initialMode: QrMode; documentKind?: DemoDocumentKind; view: QrView; selectedOwnKind: DemoDocumentKind; onView: (view: QrView) => void; onSelectOwn: (kind: DemoDocumentKind) => void; onClose: () => void; onHome: () => void; headerActions: PhoneHeaderActionsProps }) {
+export function PhoneQrPanel({ persona, initialMode: mode, documentKind, view, selectedOwnKind, onView: setView, onSelectOwn: setSelectedOwnKind, onClose, onHome, onScan, headerActions }: { persona: DemoPersona; initialMode: QrMode; documentKind?: DemoDocumentKind; view: QrView; selectedOwnKind: DemoDocumentKind; onView: (view: QrView) => void; onSelectOwn: (kind: DemoDocumentKind) => void; onClose: () => void; onHome: () => void; onScan?: (value: string | null) => void; headerActions: PhoneHeaderActionsProps }) {
   const t = useTranslations("home.qr");
   const phone = useTranslations("home.phone");
   const title = useId(), back = useRef<HTMLButtonElement>(null);
@@ -30,8 +30,8 @@ export function PhoneQrPanel({ persona, initialMode: mode, documentKind, view, s
   const effectiveDocumentKind = ownView ? selectedOwnKind : documentKind;
   const activeMode = ownView ? selectedOwnKind === "identity" ? "identity" : selectedOwnKind === "medical" ? "emergency" : "document" : mode;
   const received = activeMode === "scan" && value !== null;
-  const receive = useCallback((decoded: string) => setValue(decoded), []);
-  const clear = useCallback(() => setValue(null), []);
+  const receive = useCallback((decoded: string) => { setValue(decoded); onScan?.(decoded); }, [onScan]);
+  const clear = useCallback(() => { setValue(null); onScan?.(null); }, [onScan]);
   useEffect(() => { if (!manual) back.current?.focus(); }, [view, manual]);
   useEffect(() => {
     if (value !== null) {

@@ -929,7 +929,8 @@
           "reservePesel": "Auftrag zur PESEL-Sperrung bestätigen",
           "reserveDocument": "Auftrag zur Dokumentsperrung bestätigen",
           "preferences": "Darstellung ändern",
-          "reportDraft": "Entwurf speichern"
+          "reportDraft": "Entwurf speichern",
+          "reminder": "eErinnerung hinzufügen"
         },
         "errors": {
           "generic": "Die Antwort konnte nicht abgeschlossen werden. Starte ein neues Gespräch.",
@@ -940,7 +941,61 @@
           "busy": "Warte auf das Ende der vorherigen Antwort."
         },
         "scenariosLink": "Alle Szenarien ansehen",
-        "collecting": "Profildaten werden gesammelt…"
+        "collecting": "Profildaten werden gesammelt…",
+        "readability": {
+          "question": "Hohen Kontrast einschalten, damit der Text in der App besser lesbar wird?",
+          "yes": "Ja",
+          "no": "Nein",
+          "confirmed": "Hoher Kontrast ist eingeschaltet. Unter Mehr → Darstellung können Sie zum normalen Kontrast zurückkehren.",
+          "cancelled": "Die Kontrasteinstellung bleibt unverändert.",
+          "expired": "Dieser Vorschlag ist abgelaufen. Bitten Sie erneut um eine Kontraständerung.",
+          "already": "Hoher Kontrast ist bereits eingeschaltet. In den Darstellungseinstellungen können Sie auch das gewählte Design prüfen."
+        },
+        "preferenceProposals": {
+          "yes": "Ja",
+          "no": "Nein",
+          "cancelled": "Die Einstellung bleibt unverändert.",
+          "expired": "Dieser Vorschlag ist abgelaufen. Bitten Sie erneut um die Änderung.",
+          "language": {
+            "question": "App-Sprache zu {language} ändern? Das Gespräch und das gewählte Profil bleiben erhalten.",
+            "confirmed": "Die App-Sprache wurde zu {language} geändert. Wir können das Gespräch fortsetzen.",
+            "already": "Diese App-Sprache ist bereits gewählt."
+          },
+          "light": {
+            "question": "Helles Design einschalten, damit die App weniger dunkel ist?",
+            "confirmed": "Das helle Design ist eingeschaltet.",
+            "already": "Das helle Design ist bereits eingeschaltet. Prüfen Sie die Darstellungseinstellungen."
+          },
+          "dark": {
+            "question": "Dunkles Design einschalten, damit die App weniger hell ist?",
+            "confirmed": "Das dunkle Design ist eingeschaltet.",
+            "already": "Das dunkle Design ist bereits eingeschaltet. Prüfen Sie die Darstellungseinstellungen."
+          }
+        },
+        "disorientation": {
+          "contact": "Ich kenne Ihren aktuellen Standort nicht. Bitte rufen Sie Ihre gespeicherte Kontaktperson an: {name}. Nummer in der Karte: {phone}.",
+          "missingContact": "Ich kenne Ihren aktuellen Standort nicht. Hier ist keine nahestehende Kontaktperson gespeichert. Bitte bitten Sie jemanden in Ihrer Nähe um Hilfe.",
+          "urgent": "Wenn die Verwirrtheit plötzlich aufgetreten ist oder Sie in Gefahr sind, rufen Sie 112 an oder bitten Sie jemanden in Ihrer Nähe darum. Ich kenne Ihren Standort nicht.",
+          "noPhone": "keine Nummer hinterlegt",
+          "showContact": "Kontakt anzeigen: {name}"
+        },
+        "context": {
+          "openCalendar": "Kalender öffnen",
+          "openSource": "Zum besprochenen Bildschirm zurückkehren",
+          "openHealthCompletion": "Fehlende Gesundheitsdaten prüfen",
+          "resume": "Vorherige Frage fortsetzen",
+          "reminderSummary": "{title} · {date} · {repeat}\nErinnerung: {days} Tage vorher um {time} (Europe/Warsaw).",
+          "monthly": "jeden Monat",
+          "once": "einmalig",
+          "reminderHint": "Erinnerungen erscheinen auf diesem Gerät bei geöffneter App.",
+          "reminderSaved": "Erinnerung im Kalender auf diesem Gerät gespeichert.",
+          "reminderFailed": "Die Erinnerung konnte nicht hinzugefügt werden. Einstellungen im Kalender prüfen.",
+          "style": "Antwortstil des Assistenten",
+          "styleHint": "Kürzere Sätze und einen Schritt nach dem anderen wählen. Gilt für diese Person auf diesem Gerät.",
+          "standard": "Standard",
+          "simple": "Einfach, Schritt für Schritt",
+          "reminderAction": "eErinnerung hinzufügen"
+        }
       },
       "scenarios": {
         "pesel": {
@@ -966,7 +1021,7 @@
         "railway": {
           "title": "Fahrzeug auf den Gleisen",
           "prompt": "Mein Lkw steckt auf einem Bahnübergang fest. Was soll ich tun?",
-          "result": "Menschen und Sicherheit zuerst, dann 112. Die Nummer des gelben Aufklebers nur von einem sicheren Ort ablesen; den Notruf nicht verzögern."
+          "result": "Menschen und Sicherheit zuerst, dann 112. Die Nummer des gelben Aufklebers nur von einem sicheren Ort ablesen, den Notruf nicht verzögern."
         },
         "crossing": {
           "title": "Defekte Bahnschranke",
@@ -1007,6 +1062,41 @@
           "title": "Dienst ohne Menüsuche finden",
           "prompt": "Suche den Dienst zur PESEL-Sperre.",
           "result": "Das Suchwerkzeug zeigt passende App-Dienste im Gespräch. Das Finden führt keinen Vorgang aus."
+        },
+        "appHelp": {
+          "title": "Hilfe zur Anwendung",
+          "prompt": "Wie ändere ich das Erscheinungsbild der App?",
+          "result": "Schritte erklären und eine Schaltfläche für die Darstellungseinstellungen anbieten."
+        },
+        "conversation": {
+          "title": "Bielkis Möglichkeiten kennenlernen",
+          "prompt": "Hallo! Wobei kannst du mir in dieser App helfen?",
+          "result": "Kurzes Gespräch über verfügbare Funktionen und nächste Schritte."
+        },
+        "settingsSearch": {
+          "title": "Einstellung finden",
+          "prompt": "Suche die Benachrichtigungseinstellungen",
+          "result": "Suchergebnisse im Gespräch mit einem Link zum passenden Bereich."
+        },
+        "theme": {
+          "title": "Design im Gespräch ändern",
+          "prompt": "Ändere das App-Design auf dunkel",
+          "result": "Designvorschau mit echten Bestätigungsschaltflächen."
+        },
+        "language": {
+          "title": "App-Sprache ändern",
+          "prompt": "Please switch the language to English",
+          "result": "Sprachwechsel vorschlagen und das Gespräch beibehalten."
+        },
+        "reminders": {
+          "title": "ZUS-Erinnerung anlegen",
+          "prompt": "Erinnere mich an meine ZUS-Beiträge",
+          "result": "Datum und Uhrzeit prüfen und eine lokale Erinnerung bestätigen."
+        },
+        "newConversation": {
+          "title": "Neues Gespräch beginnen",
+          "prompt": "Neues Gespräch",
+          "result": "Vor dem Löschen des aktuellen Gesprächs um Bestätigung bitten."
         }
       },
       "cardContext": {

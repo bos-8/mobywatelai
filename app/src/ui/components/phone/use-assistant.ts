@@ -6,6 +6,10 @@ import { EMPTY_ASSISTANT, type AssistantEvent, type AssistantProgress, type Assi
 import type { DemoPersonaId } from "@/schema/demo-personas";
 import { useTheme } from "../theme-provider";
 import { useContrast } from "../contrast-provider";
+import { LANGUAGE_COOKIE_KEY, persistLanguage } from "@/cookies";
+import { usePathname, useRouter } from "@/i18n/navigation";
+import type { AssistantAppContext } from "@/schema/assistant-context";
+import type { AssistantReminder } from "@/schema/assistant-reminders";
 
 let browserContext: string | undefined;
 function getBrowserContext() {
@@ -19,18 +23,21 @@ function getBrowserContext() {
   return browserContext;
 }
 
-export function useAssistant(personaId: DemoPersonaId) {
+export function useAssistant(personaId: DemoPersonaId, context?: { getContext: () => AssistantAppContext; onReminder: (reminder: AssistantReminder) => boolean }) {
   const locale = useLocale() as "pl" | "en" | "de";
+  const router = useRouter(), pathname = usePathname();
   const { theme, selectTheme } = useTheme(), { contrast, selectContrast } = useContrast();
   const key = `${personaId}:${locale}`;
   const [states, setStates] = useState<Record<string, AssistantState>>({});
   const [errors, setErrors] = useState<Record<string, string | null>>({});
+  const [reminderResults, setReminderResults] = useState<Record<string, "saved" | "failed">>({});
   const [busyKey, setBusyKey] = useState<string | null>(null);
   const [progress, setProgress] = useState<AssistantProgress | null>(null);
   const request = useRef<AbortController | null>(null), busy = useRef(false);
   const initialization = useRef<Promise<void>>(Promise.resolve());
   const applied = useRef(new Set<string>());
   const state = states[key] ?? EMPTY_ASSISTANT;
+  const onReminder = context?.onReminder;
   useEffect(() => {
     const controller = new AbortController();
     request.current?.abort(); busy.current = false;
@@ -47,12 +54,27 @@ export function useAssistant(personaId: DemoPersonaId) {
   }, [key, personaId, locale]);
   useEffect(() => {
     for (const receipt of state.receipts) {
-      if (!receipt.accepted || !receipt.preferences || applied.current.has(receipt.id)) continue;
+      if (!receipt.accepted || applied.current.has(receipt.id)) continue;
+      if (receipt.reminder) {
+        applied.current.add(receipt.id);
+        const result = onReminder?.(receipt.reminder) ? "saved" : "failed";
+        setReminderResults(current => ({ ...current, [receipt.id]: result }));
+        continue;
+      }
+      if (receipt.language) {
+        if (busyKey === key || !receipt.contextId) continue;
+        applied.current.add(receipt.id); browserContext = receipt.contextId;
+        try { sessionStorage.setItem("mobywatelai_chat_context", receipt.contextId); } catch {}
+        persistLanguage(receipt.language, LANGUAGE_COOKIE_KEY);
+        router.replace(`${pathname}${window.location.search}${window.location.hash}`, { locale: receipt.language, scroll: false });
+        continue;
+      }
+      if (!receipt.preferences) continue;
       applied.current.add(receipt.id);
       if (receipt.preferences.theme) selectTheme(receipt.preferences.theme);
       if (receipt.preferences.contrast) selectContrast(receipt.preferences.contrast);
     }
-  }, [state.receipts, selectTheme, selectContrast]);
+  }, [state.receipts, selectTheme, selectContrast, busyKey, key, pathname, router, onReminder]);
   async function send(action: { message: string } | { confirmation: { operationId: string; accepted: boolean } } | { reset: true }) {
     if ("reset" in action) { request.current?.abort(); busy.current = false; }
     if (busy.current) return;
@@ -61,7 +83,7 @@ export function useAssistant(personaId: DemoPersonaId) {
     try {
       await initialization.current;
       controller.signal.throwIfAborted();
-      const body: AssistantRequest = { personaId, locale, requestId: crypto.randomUUID(), contextId: getBrowserContext(), preferences: { theme, contrast }, ...action };
+      const body: AssistantRequest = { personaId, locale, requestId: crypto.randomUUID(), contextId: getBrowserContext(), preferences: { theme, contrast }, ...(context ? { appContext: context.getContext() } : {}), ...action };
       if ("message" in action) setStates(current => ({ ...current, [key]: { ...(current[key] ?? EMPTY_ASSISTANT), messages: [...(current[key]?.messages ?? []), { id: body.requestId, createdAt: Date.now(), role: "user", text: action.message }] } }));
       const response = await fetch("/api/assistant", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/x-ndjson", "X-Assistant-Progress": "1" }, body: JSON.stringify(body), signal: controller.signal, cache: "no-store" });
       if (!response.ok) { const value = await response.json(); throw new Error(value.error || "upstream_error"); }
@@ -99,7 +121,7 @@ export function useAssistant(personaId: DemoPersonaId) {
       if (request.current === controller) { request.current = null; busy.current = false; setBusyKey(null); setProgress(null); }
     }
   }
-  return { state, busy: busyKey === key, progress: busyKey === key ? progress : null, error: errors[key] ?? null,
+  return { state, reminderResults, busy: busyKey === key, progress: busyKey === key ? progress : null, error: errors[key] ?? null,
     ask: (message: string) => send({ message }), confirm: (operationId: string, accepted: boolean) => send({ confirmation: { operationId, accepted } }), reset: () => send({ reset: true }) };
 }
 export type PhoneAssistantController = ReturnType<typeof useAssistant>;

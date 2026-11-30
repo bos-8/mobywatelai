@@ -3,15 +3,20 @@ import { randomUUID } from "node:crypto";
 import type { AssistantAction, AssistantLocale, AssistantPreferences, AssistantState } from "../../schema/assistant.ts";
 import type { DemoPersonaId } from "../../schema/demo-personas.ts";
 import { isInternalToolReply } from "./answer-gate.ts";
+import type { AssistantAppContext } from "../../schema/assistant-context.ts";
 
 export class AssistantError extends Error {
   status: number;
   constructor(code: string, status = 400) { super(code); this.status = status; }
 }
-export type PendingAction = { action: AssistantAction; toolUseId: string; result: Record<string, unknown> };
+export type PendingAction = { action: AssistantAction; result: Record<string, unknown> } & ({ source: "app"; toolUseId?: never } | { source?: "harness"; toolUseId: string });
 export type Conversation = {
   id: string; personaId: DemoPersonaId; locale: AssistantLocale; updatedAt: number; busy: boolean; cancel?: () => void;
   state: AssistantState; pending: PendingAction | null; requests: Set<string>; statusRead: boolean; preferences: AssistantPreferences;
+  declinedLanguages?: AssistantLocale[];
+  seedMessages?: { role: "user" | "assistant"; text: string }[];
+  appContext?: AssistantAppContext;
+  interruptedQuestion?: string;
 };
 type Store = { conversations: Map<string, Conversation>; requests: Map<string, number[]>; active: number };
 const globalStore = globalThis as typeof globalThis & { mobywatelAssistant?: Store };
@@ -35,12 +40,35 @@ export function getConversation(owner: string, personaId: DemoPersonaId, locale:
 }
 export function publicState(conversation: Conversation): AssistantState {
   const state = structuredClone(conversation.state);
-  state.messages = state.messages.filter(message => message.role !== "assistant" || message.choices || message.searchQuery || message.setting || !isInternalToolReply(message.text));
+  state.messages = state.messages.filter(message => message.role !== "assistant" || message.choices || message.searchQuery || message.setting || message.emergencyContact || message.navigation || message.resumeQuestion || !isInternalToolReply(message.text));
   return state;
 }
 export function resetConversation(conversation: Conversation) {
   conversation.id = randomUUID(); conversation.pending = null; conversation.statusRead = false; conversation.requests.clear();
   conversation.state = { messages: [], pending: null, receipts: [], failed: false };
+  conversation.declinedLanguages = []; conversation.seedMessages = undefined;
+  conversation.appContext = undefined; conversation.interruptedQuestion = undefined;
+}
+
+/** Explicitly approved same-owner locale transfer; never overwrite an existing language conversation. */
+export function continueConversationInLanguage(owner: string, namespace: string, source: Conversation) {
+  const receipt = source.state.receipts.at(-1);
+  if (!receipt?.accepted || !receipt.language || receipt.contextId || receipt.language === source.locale) return null;
+  if (![...store.conversations].some(([key, conversation]) => conversation === source && key.startsWith(`${namespace}:${owner}:`))) throw new AssistantError("invalid_language_transfer", 403);
+  const contextId = randomUUID(), target = getConversation(owner, source.personaId, receipt.language, namespace, contextId);
+  receipt.contextId = contextId;
+  target.state = publicState(source); target.state.pending = null; target.state.failed = false;
+  target.preferences = { ...source.preferences }; target.declinedLanguages = [...(source.declinedLanguages ?? [])];
+  target.appContext = source.appContext ? structuredClone(source.appContext) : undefined;
+  target.interruptedQuestion = source.interruptedQuestion;
+  const seed: NonNullable<Conversation["seedMessages"]> = [];
+  for (const message of target.state.messages.filter(message => message.text).slice(-12)) {
+    const previous = seed.at(-1), text = message.text.slice(0, 1500);
+    if (previous?.role === message.role) previous.text += `\n${text}`; else seed.push({ role: message.role, text });
+  }
+  while (seed[0]?.role === "assistant") seed.shift();
+  target.seedMessages = seed;
+  return { contextId, conversation: target };
 }
 export function acquireTurn(conversation: Conversation, owner: string) {
   if (conversation.busy) throw new AssistantError("busy", 409);

@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
-import { BielkiMark } from "@/ui/basic/bielki-mark";
+import { SendFill } from "react-bootstrap-icons";
 
 export function PhoneComposer({ message, onChange, onSend, active = true, disabled = false }: { message: string; onChange: (message: string) => void; onSend: (message: string) => void; disabled?: boolean; active?: boolean }) {
   const t = useTranslations("home.phone");
@@ -23,7 +23,7 @@ export function PhoneComposer({ message, onChange, onSend, active = true, disabl
     <div className="phone-composer-bar">
       <input ref={input} id={inputId} data-phone-prompt value={message} disabled={disabled} onChange={event => onChange(event.target.value)}
         placeholder={t("unifiedSearch.placeholder")} enterKeyHint="send" autoComplete="off" maxLength={2000} />
-      <button type="submit" aria-label={t("send")} disabled={disabled || !message.trim()}><BielkiMark /></button>
+      <button type="submit" data-phone-send aria-label={t("send")} disabled={disabled || !message.trim()}><SendFill aria-hidden="true" /></button>
     </div>
   </form>;
 }

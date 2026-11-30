@@ -3,6 +3,13 @@ import type { AppLocale } from "./i18n.ts";
 
 /** URL contains an allowlisted example id, never free text or medical data. */
 export const ASSISTANT_SCENARIOS = [
+  { id: "appHelp", personaId: "A04" },
+  { id: "conversation", personaId: "A04" },
+  { id: "settingsSearch", personaId: "A04" },
+  { id: "theme", personaId: "A11" },
+  { id: "language", personaId: "A18" },
+  { id: "reminders", personaId: "A04" },
+  { id: "newConversation", personaId: "A04" },
   { id: "pesel", personaId: "A04" },
   { id: "lostDocument", personaId: "A04" },
   { id: "scam", personaId: "A12" },
