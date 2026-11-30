@@ -1,0 +1,31 @@
+{
+  "projectBielki": {
+    "back": "Alle Szenarien",
+    "lead": "Frage mit eigenen Worten. Osobisty Bielki prüft verfügbare Angaben, fragt gezielt nach und hilft, den nächsten Schritt vorzubereiten — Du entscheidest.",
+    "modelNote": "Derzeit antwortet Qwen. „Bielik PERUN ready“ bezeichnet die geplante Richtung; eine Integration mit Bielik und PERUN ist noch nicht umgesetzt oder geprüft.",
+    "capabilitiesTitle": "So hilft mBielki",
+    "capabilities": {
+      "read": {
+        "title": "Kennt den Profilkontext",
+        "text": "PESEL-Status, Dokumente, Fristen und Gesundheitskarte stammen aus Werkzeugen für das gewählte Profil. Fehlende Angaben bleiben unbekannt."
+      },
+      "ask": {
+        "title": "Führt Schritt für Schritt",
+        "text": "Eine Frage pro Schritt, Antwortschaltflächen und Suchergebnisse im Gespräch. Antworten erscheinen nach und nach."
+      },
+      "confirm": {
+        "title": "Schlägt zuerst vor",
+        "text": "Designänderungen erfordern eine Bestätigung. Sperren und Meldungen werden als Vorschau oder Entwurf vorbereitet, ohne Register zu ändern oder Rettungsdienste zu verständigen."
+      }
+    },
+    "scenariosTitle": "Gespräche zum Ausprobieren",
+    "scenariosHint": "Jedes Beispiel öffnet die passende Person und füllt das Nachrichtenfeld. Prüfe die Frage und drücke den Adler zum Senden, oder formuliere eine eigene Frage. Das bisherige Gespräch wird dabei nicht gelöscht.",
+    "try": "Gespräch ausprobieren",
+    "showQr": "QR für dieses Beispiel anzeigen",
+    "qrHint": "Öffnet das Profil und bereitet eine Frage vor. Sendet keine Nachricht automatisch.",
+    "limitsTitle": "Umfang dieser Vorführung",
+    "limits": "Gespräche bleiben vorübergehend im Serverspeicher, ohne Datenbank. Profile sind feste fiktive Beispiele für die gesamte Vorführung; Gespräche sind nach Gerät/Browser-Tab und Person getrennt. Eine vorbereitete Anweisung wird nicht in echten Registern ausgeführt.",
+    "safety": "Bei Gefahr verweist der Assistent auf 112. Er diagnostiziert nicht, wählt keine Medikamente und meldet keine Vorfälle an Rettungsdienste. Medizinische Scans haben eigene Zugriffsregeln; das LLM liest keine fremden Karten.",
+    "safetySource": "Offizielle Hinweise: Kontakt mit 112"
+  }
+}

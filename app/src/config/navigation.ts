@@ -1,7 +1,7 @@
 export type NavigationItem = {
-  href: "/" | "/about" | "/team";
-  label: "home" | "about" | "team";
-  icon: "home" | "about" | "team";
+  href: "/" | "/about" | "/team" | "/projects";
+  label: "home" | "about" | "team" | "projects";
+  icon: "home" | "about" | "team" | "projects";
   exact?: boolean;
 };
 
@@ -9,7 +9,8 @@ const home: NavigationItem = { href: "/", label: "home", icon: "home", exact: tr
 const about: NavigationItem = { href: "/about", label: "about", icon: "about" };
 const team: NavigationItem = { href: "/team", label: "team", icon: "team" };
 
-export const primaryNavigation: NavigationItem[] = [home, about, team];
+const projects: NavigationItem = { href: "/projects", label: "projects", icon: "projects" };
+export const primaryNavigation: NavigationItem[] = [home, projects, about, team];
 
 export function normalizeNavigationPath(pathname: string): string {
   return pathname.split(/[?#]/, 1)[0].replace(/\/+$/, "") || "/";

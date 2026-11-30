@@ -43,7 +43,7 @@ run "bounded_frankfurt_agent" {
     error_message = "The selected Qwen must use Frankfurt Mantle, not implicit Converse/global routing."
   }
   assert {
-    condition     = toset(aws_bedrockagentcore_harness.this.allowed_tools) == toset(["@read_pesel_reservation_status", "@prepare_pesel_reservation", "@read_my_documents", "@read_citizen_check", "@read_health_card", "@prepare_preferences", "@prepare_document_restriction", "@prepare_report", "@search_app", "@offer_choices"])
+    condition     = toset(aws_bedrockagentcore_harness.this.allowed_tools) == toset(["@read_pesel_reservation_status", "@prepare_pesel_reservation", "@read_my_documents", "@read_citizen_check", "@read_health_card", "@prepare_preferences", "@prepare_document_restriction", "@prepare_report", "@search_app", "@offer_choices", "@read_calendar_deadlines", "@read_driver_documents", "@read_emergency_access", "@read_app_guide", "@read_app_settings", "@show_app_setting"])
     error_message = "Only explicit read/prepare tools are allowed; no shell or automatic mutation."
   }
   assert {

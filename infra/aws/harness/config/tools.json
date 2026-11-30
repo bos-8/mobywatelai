@@ -173,5 +173,112 @@
       ],
       "additionalProperties": false
     }
+  },
+  {
+    "name": "read_calendar_deadlines",
+    "description": "Odczytaj rzeczywiste terminy dokumentów, OC i przeglądu bieżącej persony. Nie tworzy wydarzeń ani przypomnień.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "read_driver_documents",
+    "description": "Odczytaj własne prawo jazdy, pojazd, OC, przegląd i punkty karne. driverPoints zawiera aktywne i tymczasowe punkty, limit 20/24, remainingToLimit oraz przekroczenie. Null oznacza brak danych, nigdy zero. Dane są fikcyjne; narzędzie nie sprawdza rejestrów.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "read_emergency_access",
+    "description": "Wyjaśnij ustawienia udostępniania własnej karty ratunkowej i publicznego kontaktu ICE. Role medyczne są symulowane. Nie czyta cudzych danych.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "read_app_guide",
+    "description": "Pobierz zweryfikowane kroki obsługi istniejącego widoku. Dla tematów z Więcej pokazuje również klikalny przycisk do panelu. Nie zmienia ustawień. Przetłumacz kroki na język rozmowy.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "topic": {
+          "type": "string",
+          "enum": [
+            "qr",
+            "documents",
+            "calendar",
+            "assistant",
+            "privacy",
+            "contact",
+            "residence",
+            "passport",
+            "password",
+            "biometrics",
+            "notifications",
+            "appearance",
+            "language",
+            "certificates",
+            "activity",
+            "about",
+            "support",
+            "rating",
+            "idea",
+            "deactivate"
+          ]
+        }
+      },
+      "required": [
+        "topic"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "description": "Odczytaj bieżący motyw, kontrast, język i dostępne panele Więcej. Tylko odczyt. Nie zgaduj konfiguracji hasła, biometrii lub powiadomień systemowych.",
+    "inputSchema": {
+      "properties": {},
+      "additionalProperties": false,
+      "type": "object"
+    },
+    "name": "read_app_settings"
+  },
+  {
+    "description": "Pokaż w rozmowie klikalny przycisk do konkretnego panelu Więcej, np. appearance, language lub notifications. Użytkownik sam klika; narzędzie nie zmienia ustawień i nie otwiera widoku automatycznie.",
+    "inputSchema": {
+      "properties": {
+        "setting": {
+          "enum": [
+            "contact",
+            "residence",
+            "passport",
+            "password",
+            "biometrics",
+            "notifications",
+            "appearance",
+            "language",
+            "certificates",
+            "activity",
+            "about",
+            "support",
+            "rating",
+            "idea",
+            "deactivate"
+          ],
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "setting"
+      ],
+      "type": "object"
+    },
+    "name": "show_app_setting"
   }
 ]

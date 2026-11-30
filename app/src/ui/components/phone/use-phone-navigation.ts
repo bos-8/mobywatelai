@@ -11,7 +11,7 @@ export function usePhoneNavigation() {
   const previousUrls = useRef(new Map<string, string>());
   const persona = phonePersona(search.get("persona"));
   const route = routeForPersona(parsePhonePath(pathname.split("/").filter(Boolean).slice(1)) || HOME_PHONE_ROUTE, persona);
-  const canonical = phoneUrl(locale, route, persona.id);
+  const canonical = phoneUrl(locale, route, persona.id, search.get("scenario"));
   const requested = `${pathname}${search.size ? `?${search.toString()}` : ""}`;
   useEffect(() => {
     // A delayed effect must not overwrite a navigation already performed by the user.
@@ -21,7 +21,7 @@ export function usePhoneNavigation() {
   }, [canonical, requested, router]);
 
   const navigate = (next: PhoneRoute, nextPersona: DemoPersonaId = persona.id) => {
-    const url = phoneUrl(locale, routeForPersona(next, phonePersona(nextPersona)), nextPersona);
+    const url = phoneUrl(locale, routeForPersona(next, phonePersona(nextPersona)), nextPersona, search.get("scenario"));
     const previous = `${window.location.pathname}${window.location.search}`;
     if (url !== previous) {
       previousUrls.current.set(url, previous);

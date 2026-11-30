@@ -1,0 +1,31 @@
+{
+  "projectBielki": {
+    "back": "All scenarios",
+    "lead": "Ask in your own words. Osobisty Bielki checks available records, asks for missing information and helps prepare the next step — with you in control.",
+    "modelNote": "Currently powered by Qwen. “Bielik PERUN ready” describes the intended direction; integration with Bielik and PERUN has not been deployed or verified.",
+    "capabilitiesTitle": "How mBielki helps",
+    "capabilities": {
+      "read": {
+        "title": "Uses the person's context",
+        "text": "PESEL status, documents, deadlines and health records come from tools for the selected profile. Missing data stays unknown."
+      },
+      "ask": {
+        "title": "Guides you step by step",
+        "text": "One question at a time, answer buttons and search results in the conversation. Responses appear progressively."
+      },
+      "confirm": {
+        "title": "Proposes before acting",
+        "text": "Appearance changes require confirmation. Restrictions and reports create previews or drafts; they do not update registries or call emergency services."
+      }
+    },
+    "scenariosTitle": "Conversations to try",
+    "scenariosHint": "Each example opens the appropriate profile and fills the message field. Review it and press the eagle to send, or write your own question. Opening an example does not erase the previous conversation.",
+    "try": "Try this conversation",
+    "showQr": "Show this example's QR",
+    "qrHint": "Opens the profile and prepares a question. No message is sent automatically.",
+    "limitsTitle": "What this demonstration does",
+    "limits": "Conversations are temporary and held in server memory without a database. Profiles are fixed fictional examples shared across the demonstration; conversations are separated by device/browser tab and person. Preparing an instruction does not execute it in an actual registry.",
+    "safety": "In danger, the assistant directs you to 112. It does not diagnose, choose medication or report incidents to emergency services. Medical scanning has separate access rules; the LLM cannot read other people's cards.",
+    "safetySource": "Official guidance: contacting 112"
+  }
+}

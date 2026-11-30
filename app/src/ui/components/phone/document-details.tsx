@@ -4,7 +4,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import Image from "next/image";
 import { useRef } from "react";
 import { CheckCircle, ExclamationCircle, InfoCircle, QrCodeScan, CreditCard2Front, ShieldCheck, ThreeDots } from "react-bootstrap-icons";
-import { getDemoIdentityDocument, getDocumentValidity } from "@/schema/demo-documents";
+import { getDemoDocumentValidity } from "@/schema/document-validity";
 import { DEMO_REFERENCE_DATE, type DemoDocumentKind, type DemoPersona } from "@/schema/demo-personas";
 import { getDemoDocumentDetails } from "@/schema/demo-document-details";
 import { getEmergencyCard, getMissingHealthFields } from "@/schema/emergency-cards";
@@ -41,8 +41,7 @@ export function PhoneDocumentDetails({ persona, kind, labelledBy, onShowQr, onAc
   const t = useTranslations("home.phone.documentDetails");
   const identity = useTranslations("home.phone.identityDetails.status");
   const details = useRef<HTMLDivElement>(null);
-  const expiration = kind === "identity" ? getDemoIdentityDocument(persona.id)?.validUntil : getDemoDocumentDetails(persona.id, kind)?.fields.find(field => field.label === "validUntil")?.value;
-  const validity = getDocumentValidity(expiration);
+  const validity = getDemoDocumentValidity(persona.id, kind);
   const incomplete = kind === "medical" && getMissingHealthFields(getEmergencyCard(persona.id)).length > 0;
   const tone = kind === "medical" ? incomplete ? "warning" : "info" : validity === "valid" ? "valid" : validity === "unknown" ? "info" : "warning";
   const StatusIcon = tone === "valid" ? CheckCircle : tone === "warning" ? ExclamationCircle : InfoCircle;

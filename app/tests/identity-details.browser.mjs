@@ -7,6 +7,7 @@ import path from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { DEMO_PERSONAS, DEMO_REFERENCE_DATE, DEFAULT_PERSONA_ID } from "../src/schema/demo-personas.ts";
 import { getDemoIdentityDocument, getDocumentValidity } from "../src/schema/demo-documents.ts";
+import { getDemoDocumentHolder } from "../src/schema/demo-document-holders.ts";
 import { getCalendarTasks } from "../src/schema/calendar-tasks.ts";
 import { createPersonQr, createQrFallback } from "../src/schema/qr.ts";
 
@@ -70,6 +71,8 @@ async function key(key, code = key, modifiers = 0) {
 
 async function openDetails(persona, locale, labels) {
   const identity = getDemoIdentityDocument(persona.id);
+  const holder = getDemoDocumentHolder(persona.id);
+  const { home } = JSON.parse(await readFile(new URL(`../src/i18n/${locale}/home.json`, import.meta.url), "utf8"));
   const formatDate = date => new Intl.DateTimeFormat(locale, { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }).format(new Date(`${date}T00:00:00.000Z`));
   await click('[data-phone-document="identity"]');
   await until(() => evaluate("Boolean(document.querySelector('[data-identity-details]'))"), "identity details");
@@ -84,9 +87,10 @@ async function openDetails(persona, locale, labels) {
   assert.deepEqual(actual.values, [
     persona.name,
     formatDate(persona.birthDate),
-    persona.city, identity.number, formatDate(identity.validUntil), labels.status[getDocumentValidity(identity.validUntil)],
+    holder.birthPlace, home.phone.documentDetails.values[holder.citizenship], holder.peselMasked,
+    persona.city, identity.number, formatDate(holder.identityIssuedOn), formatDate(identity.validUntil), labels.status[getDocumentValidity(identity.validUntil)],
   ]);
-  assert.deepEqual(actual.labels, [labels.fullName, labels.birthDate, labels.city, labels.documentNumber, labels.validUntil, labels.statusLabel]);
+  assert.deepEqual(actual.labels, [labels.fullName, labels.birthDate, home.phone.documentFace.birthPlace, home.phone.documentFace.citizenship, "PESEL", labels.city, labels.documentNumber, home.phone.documentDetails.fields.issuedOn, labels.validUntil, labels.statusLabel]);
   assert.equal(actual.reference, labels.asOf.replace("{date}", formatDate(DEMO_REFERENCE_DATE)));
   assert.equal(actual.back, labels.back);
   const portraitUrl = new URL(actual.portrait, base);
@@ -107,9 +111,13 @@ async function openDetails(persona, locale, labels) {
   assert.equal(onCard.expanded, "true");
   assert.equal(onCard.visible, true);
   assert.ok(onCard.values.includes(identity.number));
-  assert.ok(onCard.values.includes(persona.city));
+  assert.ok(onCard.values.includes(holder.peselMasked));
   assert.equal(onCard.overflow, false);
   assert.ok(Math.abs(onCard.height - cardHeight) < 0.5, "revealing data must not resize the card");
+  if (!onCard.dataFits) {
+    console.log("Card geometry:", await evaluate("JSON.stringify({width:innerWidth,hero:document.querySelector('[data-document-hero=identity]').getBoundingClientRect().toJSON(),data:document.querySelector('[data-document-card-data]').getBoundingClientRect().toJSON(),toggle:document.querySelector('[data-document-toggle-data]').getBoundingClientRect().toJSON()})"));
+    await writeFile(path.join(tempRoot, "mobywatelai-front-overflow.png"), Buffer.from((await send("Page.captureScreenshot", {format:"png"})).data,"base64"));
+  }
   assert.equal(onCard.dataFits, true, "on-card fields must fit above the control");
   await key("Enter", "Enter");
   await until(() => evaluate("document.querySelector('[data-document-toggle-data]').getAttribute('aria-expanded') === 'false' && document.querySelector('[data-document-card-data]').hidden"), "keyboard hides on-card data");

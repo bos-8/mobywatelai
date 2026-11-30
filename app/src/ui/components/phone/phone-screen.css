@@ -73,6 +73,20 @@
 .phone-document-status > svg { width: 26px; height: 26px; flex-shrink: 0; }
 .phone-document-status[data-tone="valid"] > svg { color: #23834b; }
 .phone-document-status[data-tone="warning"] > svg { color: var(--phone-red); }
+.phone-document-status[data-document-validity="expired"] { border-color: var(--phone-red); color: var(--phone-red); background: var(--phone-red-wash); }
+.phone-card-expired { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; border-radius: 6px; padding: 3px 7px; background: #fff; color: #a21632; font-size: 11px; font-weight: 700; }
+.phone-card-expired svg { width: 14px; height: 14px; flex-shrink: 0; }
+.phone-card-title-status { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.phone-card-title-status > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.phone-card-title-status > small { flex-shrink: 0; border-radius: 4px; padding: 2px 5px; background: #fff; color: #a21632; font-size: 9px; line-height: 1.4; font-weight: 700; white-space: nowrap; }
+.phone-documents[data-layout="grid"] .phone-card-title-status { flex-wrap: wrap; gap: 2px; }
+.phone-documents[data-layout="grid"] .phone-card-title-status > small { font-size: 8px; }
+.phone-document[data-document-validity="expired"] { outline: 2px solid var(--phone-red); outline-offset: -2px; }
+.phone-scanned-expired { display: flex; align-items: center; gap: 8px; color: var(--phone-red); font-weight: 700; }
+.phone-scanned-expired svg { width: 20px; height: 20px; flex-shrink: 0; }
+.phone-reminder[data-reminder-expired="true"] { border-color: var(--phone-red); background: var(--phone-red-wash); }
+.phone-reminder[data-reminder-expired="true"] .phone-reminder-main { color: var(--phone-red); }
+:root[data-contrast="high"] :is(.phone-card-expired, .phone-card-title-status > small) { background: var(--phone-ink); color: var(--phone-bg); }
 .phone-document-quick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin: 16px 12px 4px; }
 .phone-document-quick button { display: flex; flex-direction: column; align-items: center; gap: 8px; border: 0; border-radius: 12px; background: transparent; color: var(--phone-ink); padding: 4px 2px 8px; font-size: 12px; line-height: 1.35; overflow-wrap: anywhere; cursor: pointer; }
 .phone-document-quick button > span { display: grid; place-items: center; width: 52px; height: 52px; border: 1px solid var(--phone-line); border-radius: 50%; background: var(--phone-surface); color: var(--phone-red); }
@@ -137,10 +151,11 @@
 .phone-avatar { display: block; width: 74px; height: 96px; flex-shrink: 0; overflow: hidden; border-radius: 8px; background: #ffffff30; box-shadow: 0 0 0 1px #ffffff80; }
 .phone-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
 .phone-identity-content strong, .phone-identity-content small { display: block; }
-.phone-identity-content small { margin-top: 8px; font-size: 10px; }
+.phone-identity-content small { margin-top: 8px; font-size: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .phone-driving-content { display: flex; align-items: center; gap: 18px; padding: 12px 18px; }
 .phone-driving-category { display: block; font-size: 64px; font-weight: 700; }
-.phone-vehicle-content { position: absolute; inset: auto 0 25px; display: flex; align-items: center; justify-content: center; }
+.phone-vehicle-content { position: absolute; inset: auto 0 25px; display: flex; flex-direction: column; gap: 4px; align-items: center; justify-content: center; }
+.phone-vehicle-content small { max-width: calc(100% - 24px); font-size: 10px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-shadow: 0 1px 4px #000; }
 .phone-vehicle-content span { border-radius: 5px; background: #fff; color: #222; padding: 3px 12px; font-size: 13px; font-weight: 700; letter-spacing: .1em; }
 .phone-vehicle-art { display: block; width: 100%; height: auto; border-radius: 12px; }
 .phone-section-heading { display: flex; align-items: center; gap: 8px; padding: 0 20px 12px; }

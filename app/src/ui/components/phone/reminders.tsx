@@ -3,16 +3,18 @@
 import type { ReactNode } from "react";
 import { useFormatter, useTranslations } from "next-intl";
 import { Calendar3, CalendarPlus, CarFront, ChevronRight, HeartPulse, ListCheck } from "react-bootstrap-icons";
-import type { DemoPersona } from "@/schema/demo-personas";
+import type { DemoDocumentKind, DemoPersona } from "@/schema/demo-personas";
+import { getDocumentValidity } from "@/schema/demo-documents";
 import { getEmergencyCard, getMissingHealthFields } from "@/schema/emergency-cards";
 import { getCalendarTasks, type CalendarTaskCategory } from "@/schema/calendar-tasks";
 
-export function ReminderCard({ id, title, detail, icon, onClick, onAddToCalendar, kind }: {
+export function ReminderCard({ id, title, detail, icon, onClick, onAddToCalendar, kind, expired }: {
   id: string; title: string; detail: string; icon: ReactNode; onClick: () => void;
   onAddToCalendar?: () => void; kind?: CalendarTaskCategory;
+  expired?: boolean;
 }) {
   const t = useTranslations("home.phone.calendar");
-  return <div className="phone-reminder">
+  return <div className="phone-reminder" data-reminder-expired={expired || undefined}>
     <button type="button" className="phone-reminder-main" data-phone-reminder={id} onClick={onClick}>
       {icon}<strong>{title}</strong><small>{detail}</small>
     </button>
@@ -27,15 +29,17 @@ function useReminders(persona: DemoPersona) {
   const health = useTranslations("home.health");
   const format = useFormatter();
   const missing = getMissingHealthFields(getEmergencyCard(persona.id));
+  const expiredDocument = getCalendarTasks(persona.id, "document").find(task => getDocumentValidity(task.date) === "expired");
   const nearestDate = (kind: CalendarTaskCategory) => {
     const date = getCalendarTasks(persona.id, kind)[0]?.date;
     return date ? format.dateTime(new Date(`${date}T00:00:00.000Z`), { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" }) : t("calendar.noDateShort");
   };
-  return [
+  const reminders: { id: "health" | "document" | "vehicle"; title: string; detail: string; icon: ReactNode; expired?: boolean; documentKind?: DemoDocumentKind }[] = [
     ...(missing.length ? [{ id: "health" as const, title: health("completeTitle"), detail: health("missingCount", { count: missing.length }), icon: <HeartPulse aria-hidden="true" /> }] : []),
-    { id: "document" as const, title: t(persona.id === "A04" ? "reminderOne" : "checkDocuments"), detail: nearestDate("document"), icon: <Calendar3 aria-hidden="true" /> },
+    { id: "document" as const, title: t(expiredDocument ? "expiredDocuments" : persona.id === "A04" ? "reminderOne" : "checkDocuments"), detail: nearestDate("document"), icon: <Calendar3 aria-hidden="true" />, expired: !!expiredDocument, documentKind: expiredDocument?.documentKind },
     ...(persona.documents.some(kind => kind === "vehicle") ? [{ id: "vehicle" as const, title: t("reminderTwo"), detail: nearestDate("vehicle"), icon: <CarFront aria-hidden="true" /> }] : []),
   ];
+  return reminders;
 }
 
 export function PhoneTaskSummary({ persona, onOpen }: { persona: DemoPersona; onOpen: () => void }) {
@@ -47,16 +51,16 @@ export function PhoneTaskSummary({ persona, onOpen }: { persona: DemoPersona; on
   </section>;
 }
 
-export function PhoneReminders({ persona, onSelect, onOpenHealth, onAddToCalendar }: {
-  persona: DemoPersona; onSelect: (title: string) => void; onOpenHealth: () => void; onAddToCalendar: (kind: CalendarTaskCategory) => void;
+export function PhoneReminders({ persona, onSelect, onOpenHealth, onOpenDocument, onAddToCalendar }: {
+  persona: DemoPersona; onSelect: (title: string) => void; onOpenHealth: () => void; onOpenDocument: (kind: DemoDocumentKind) => void; onAddToCalendar: (kind: CalendarTaskCategory) => void;
 }) {
   const t = useTranslations("home.phone"), reminders = useReminders(persona);
   return <section className="phone-reminders phone-tasks-page" data-phone-tasks aria-label={t("todoTitle")}>
     <p className="phone-tasks-count">{t("attentionCount", { count: reminders.length })}</p>
     <div className="phone-reminder-list">{reminders.map(reminder => {
       const kind = reminder.id === "health" ? undefined : reminder.id;
-      return <ReminderCard key={reminder.id} id={reminder.id} title={reminder.title} detail={reminder.detail} icon={reminder.icon} kind={kind}
-        onClick={() => reminder.id === "health" ? onOpenHealth() : onSelect(reminder.title)}
+      return <ReminderCard key={reminder.id} id={reminder.id} title={reminder.title} detail={reminder.detail} icon={reminder.icon} kind={kind} expired={reminder.expired}
+        onClick={() => reminder.id === "health" ? onOpenHealth() : reminder.documentKind ? onOpenDocument(reminder.documentKind) : onSelect(reminder.title)}
         onAddToCalendar={kind ? () => onAddToCalendar(kind) : undefined} />;
     })}</div>
   </section>;

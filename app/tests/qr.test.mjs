@@ -67,6 +67,7 @@ test("QR and numeric representations rotate together at the two-minute boundary 
 });
 
 test("numeric fallback uniquely resolves every assigned card to the same QR including medical policy routes", () => {
+  assert.ok(DEMO_PERSONAS.reduce((count, person) => count + person.documents.length, 0) > 64, "Expanded inventory must exercise references beyond the former limit");
   const codes = new Set();
   for (const person of DEMO_PERSONAS) for (const kind of person.documents) {
     const qr = createDocumentQr(kind, person.id), code = createQrFallback(qr);

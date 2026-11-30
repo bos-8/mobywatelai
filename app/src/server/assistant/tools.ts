@@ -2,16 +2,25 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import { isRecord, type AssistantActionKind, type AssistantPreferences } from "../../schema/assistant.ts";
 import { DEMO_REFERENCE_DATE, getDemoPersona } from "../../schema/demo-personas.ts";
-import { getDemoIdentityDocument } from "../../schema/demo-documents.ts";
+import { getDemoIdentityDocument, getDocumentValidity } from "../../schema/demo-documents.ts";
+import { getDemoDocumentValidity } from "../../schema/document-validity.ts";
 import { getDemoDocumentDetails } from "../../schema/demo-document-details.ts";
 import { PESEL_RESERVATIONS } from "../../schema/demo-citizen-check.ts";
 import { getEmergencyCard, getMissingHealthFields } from "../../schema/emergency-cards.ts";
 import { getCalendarTasks } from "../../schema/calendar-tasks.ts";
+import { getDemoVehicle } from "../../schema/demo-vehicles.ts";
+import { getDemoDriverPoints, DRIVER_POINTS_RULES } from "../../schema/demo-driver-points.ts";
+import { APP_GUIDES, type AppGuideTopic } from "../../schema/app-guide.ts";
+import { getDemoDocumentHolder } from "../../schema/demo-document-holders.ts";
+import { isPhoneMoreItem, PHONE_MORE_ITEMS, type PhoneMoreItem } from "../../schema/phone-more.ts";
 import { AssistantError, type Conversation, type PendingAction } from "./store.ts";
 
 export type ToolCall = { name: string; id: string; input: unknown };
 export type ToolOutcome = { result: Record<string, unknown>; pending?: PendingAction };
 const reportCategories = ["crossing_fault", "road_hazard", "environment", "fraud", "collision", "animal", "letter"];
+function settingLink(conversation: Conversation, setting: PhoneMoreItem) {
+  conversation.state.messages.push({ id: randomUUID(), role: "assistant", text: "", createdAt: Date.now(), setting });
+}
 function proposal(conversation: Conversation, call: ToolCall, kind: AssistantActionKind, summary: string,
   result: Record<string, unknown>, preferences?: Partial<AssistantPreferences>): ToolOutcome {
   const action = { id: randomUUID(), kind, summary, expiresAt: Date.now() + 5 * 60_000, ...(preferences ? { preferences } : {}) };
@@ -24,9 +33,36 @@ export function executeTool(conversation: Conversation, call: ToolCall): ToolOut
   if (!isRecord(args)) return { result: { error: "invalid_tool_arguments" } };
   const persona = getDemoPersona(conversation.personaId);
   const status = PESEL_RESERVATIONS[persona.id];
-  const noArgs = ["read_pesel_reservation_status", "prepare_pesel_reservation", "read_my_documents", "read_citizen_check", "read_health_card", "prepare_document_restriction"];
+  const noArgs = ["read_pesel_reservation_status", "prepare_pesel_reservation", "read_my_documents", "read_citizen_check", "read_health_card", "prepare_document_restriction", "read_calendar_deadlines", "read_driver_documents", "read_emergency_access", "read_app_settings"];
   if (noArgs.includes(call.name) && Object.keys(args).length) return { result: { error: "unexpected_tool_arguments" } };
   switch (call.name) {
+    case "read_app_settings": return { result: { preferences: conversation.preferences, language: conversation.locale, settings: PHONE_MORE_ITEMS,
+      capabilities: { appearance: "editable", language: "editable_in_settings", personalData: "read_only_fixture", notifications: "in_app_lists_only", password: "not_configured", biometrics: "not_configured" }, changesApplied: false } };
+    case "show_app_setting": {
+      if (Object.keys(args).join(",") !== "setting" || !isPhoneMoreItem(args.setting)) return { result: { error: "invalid_setting" } };
+      settingLink(conversation, args.setting);
+      return { result: { status: "setting_link_displayed", setting: args.setting, path: `/more/${args.setting}`, opensAutomatically: false, changesApplied: false } };
+    }
+    case "read_calendar_deadlines": return { result: { source: "fixture", referenceDate: DEMO_REFERENCE_DATE,
+      deadlines: [...getCalendarTasks(persona.id, "document"), ...getCalendarTasks(persona.id, "vehicle")].sort((a, b) => a.date.localeCompare(b.date)),
+      calendarImported: false, notificationsScheduled: false } };
+    case "read_driver_documents": {
+      const points = getDemoDriverPoints(persona.id);
+      return { result: { source: "fixture", referenceDate: DEMO_REFERENCE_DATE, owner: persona.name,
+        driving: getDemoDocumentDetails(persona.id, "driving"), vehicleDocument: getDemoDocumentDetails(persona.id, "vehicle"), vehicle: getDemoVehicle(persona.id),
+        penaltyPoints: points?.activePoints ?? null, driverPoints: points, pointRules: DRIVER_POINTS_RULES, fines: null, registryChecked: false } };
+    }
+    case "read_emergency_access": {
+      const card = getEmergencyCard(persona.id);
+      return { result: { source: "fixture", sharingEnabled: card?.sharingEnabled ?? false, publicContactEnabled: card?.publicContactEnabled ?? false,
+        publicContactAvailable: !!(card?.publicContactEnabled && card.contact?.phone), medicalReaderRolesSimulated: true,
+        hasHealthCard: card !== null, ownerAndConfiguredMedicalRolesOnly: true, missingHealthFields: getMissingHealthFields(card), otherPersonRead: false, editingSupported: false } };
+    }
+    case "read_app_guide": {
+      if (Object.keys(args).join(",") !== "topic" || typeof args.topic !== "string" || !Object.hasOwn(APP_GUIDES, args.topic)) return { result: { error: "invalid_guide_topic" } };
+      if (isPhoneMoreItem(args.topic)) settingLink(conversation, args.topic);
+      return { result: { topic: args.topic, ...APP_GUIDES[args.topic as AppGuideTopic], opensAutomatically: false } };
+    }
     case "search_app": {
       if (Object.keys(args).join(',') !== 'query' || typeof args.query !== 'string' || !args.query.trim() || args.query.length > 100) return { result: { error: 'invalid_search' } };
       conversation.state.messages.push({id: randomUUID(), role: 'assistant', text: '', createdAt: Date.now(), searchQuery: args.query.trim()});
@@ -41,11 +77,15 @@ export function executeTool(conversation: Conversation, call: ToolCall): ToolOut
       conversation.statusRead = true;
       return { result: { reserved: status, canPrepare: persona.age >= 18 && status === false, source: "fixture", checkedAt: DEMO_REFERENCE_DATE } };
     case "read_my_documents": return { result: { source: "fixture", owner: persona.name, referenceDate: DEMO_REFERENCE_DATE,
-      documents: persona.documents.map(kind => ({ kind, ...(kind === "identity" ? getDemoIdentityDocument(persona.id) : kind === "medical" ? { available: true } : getDemoDocumentDetails(persona.id, kind)) })) } };
-    case "read_health_card": return { result: { source: "fixture", card: getEmergencyCard(persona.id), diagnosticAdvice: false } };
-    case "read_citizen_check": return { result: { source: "fixture", reserved: status, referenceDate: DEMO_REFERENCE_DATE,
-      deadlines: [...getCalendarTasks(persona.id, "document"), ...getCalendarTasks(persona.id, "vehicle")],
-      missingHealthFields: getMissingHealthFields(getEmergencyCard(persona.id)) } };
+      documents: persona.documents.map(kind => ({ kind, ...(kind === "identity" ? { ...getDemoIdentityDocument(persona.id), holder: getDemoDocumentHolder(persona.id) } : kind === "medical" ? { available: true } : getDemoDocumentDetails(persona.id, kind)) })) } };
+    case "read_health_card": return { result: { source: "fixture", card: getEmergencyCard(persona.id), diagnosticAdvice: false, editingSupported: false } };
+    case "read_citizen_check":
+      conversation.statusRead = true;
+      return { result: { source: "fixture", owner: { name: persona.name, age: persona.age, city: persona.city }, documents: [...persona.documents], reserved: status,
+        peselStatus: status === null ? "unknown" : status ? "reserved" : "not_reserved", referenceDate: DEMO_REFERENCE_DATE,
+        documentValidity: persona.documents.map(kind => ({ kind, status: getDemoDocumentValidity(persona.id, kind) })),
+        deadlines: [...getCalendarTasks(persona.id, "document"), ...getCalendarTasks(persona.id, "vehicle")].sort((a,b)=>a.date.localeCompare(b.date)).map(task => ({ ...task, status: getDocumentValidity(task.date) })),
+        healthCardAvailable: getEmergencyCard(persona.id) !== null, missingHealthFields: getMissingHealthFields(getEmergencyCard(persona.id)) } };
     case "prepare_pesel_reservation":
       if (!conversation.statusRead || status !== false || persona.age < 18) return { result: { error: "read_status_first_or_action_unavailable", reserved: status } };
       return proposal(conversation, call, "reservePesel", persona.name, { operation: "pesel_reservation", source: "fixture", registryChanged: false, externalDelivery: false });

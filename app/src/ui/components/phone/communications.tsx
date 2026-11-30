@@ -1,34 +1,57 @@
 "use client";
 
 import { useFormatter, useTranslations } from "next-intl";
-import { Bell, Check2All, Envelope, EnvelopeOpen, ShieldCheck } from "react-bootstrap-icons";
-import { getCommunications, type CommunicationView, type CommunicationItemId } from "@/schema/phone-communications";
+import { Bell, Briefcase, CarFront, Check2All, CreditCard2Front, ExclamationCircle, HeartPulse, ListTask, Mortarboard, Passport, People, PersonVcard, ShieldLock } from "react-bootstrap-icons";
+import { getCommunications, type CommunicationView, type CommunicationItemId, type CommunicationItem, type CommunicationTarget, type CommunicationTopic } from "@/schema/phone-communications";
 import type { DemoPersona } from "@/schema/demo-personas";
+import { getEmergencyCard, getMissingHealthFields } from "@/schema/emergency-cards";
+import { getDemoVehicle } from "@/schema/demo-vehicles";
 import { PhoneActionRow } from "./action-row";
 import "./communications.css";
 
+const icons: Record<CommunicationTopic, typeof Bell> = {
+  identity: PersonVcard, health: HeartPulse, security: ShieldLock, driving: CreditCard2Front, vehicle: CarFront,
+  education: Mortarboard, family: People, benefit: PersonVcard, professional: Briefcase, residence: Passport, tasks: ListTask,
+};
+
 export function PhoneCommunications({ view, itemId, persona, readIds, onOpen, onReadAll, onRelated }: {
   view: CommunicationView; itemId: CommunicationItemId | null; persona: DemoPersona; readIds: readonly string[];
-  onOpen: (id: CommunicationItemId) => void; onReadAll: () => void; onRelated: (id: CommunicationItemId) => void;
+  onOpen: (id: CommunicationItemId) => void; onReadAll: () => void; onRelated: (target: CommunicationTarget) => void;
 }) {
   const t = useTranslations("home.phone.communications"), format = useFormatter();
+  const phone = useTranslations("home.phone"), health = useTranslations("home.qr");
   const items = getCommunications(view, persona), selected = items.find(item => item.id === itemId);
   const unread = items.filter(item => !readIds.includes(`${view}:${item.id}`)).length;
-  const date = (value: string) => format.dateTime(new Date(value), { year: "numeric", month: "long", day: "numeric" });
-  if (selected) return <article className="phone-communications phone-message" data-communication-detail={selected.id} aria-label={t(`${view}.${selected.id}.title`)}>
-    <div className="phone-message-sender"><span aria-hidden="true">{view === "inbox" ? <EnvelopeOpen /> : <Bell />}</span><div><strong>{t(`${view}.${selected.id}.sender`)}</strong><time dateTime={selected.date}>{date(selected.date)}</time></div></div>
-    <h2 tabIndex={-1}>{t(`${view}.${selected.id}.title`)}</h2>
-    <p>{t(`${view}.${selected.id}.body`, { name: persona.name })}</p>
-    <PhoneActionRow data-communication-related icon={<ShieldCheck />} onClick={() => onRelated(selected.id)}>{t(`${view}.${selected.id}.action`)}</PhoneActionRow>
+  const date = (value: string) => format.dateTime(new Date(value), { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Warsaw" });
+  const card = getEmergencyCard(persona.id), vehicle = getDemoVehicle(persona.id), missing = getMissingHealthFields(card);
+  const text = (item: CommunicationItem, field: "title" | "preview" | "body" | "sender" | "action") => t(`${item.content}.${field}`, {
+    name: persona.name, city: persona.city, count: missing.length, documentCount: persona.documents.length,
+    document: item.documentKind ? phone(item.documentKind === "driving" && persona.id === "A02" ? "temporaryDriving" : `cards.${item.documentKind}`) : phone("documents"),
+    deadline: item.deadline ? format.dateTime(new Date(`${item.deadline}T12:00:00Z`), { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }) : t("noDeadline"),
+    deadlineLabel: item.deadlineField ? phone(`calendar.deadlines.${item.deadlineField}`) : phone("details"),
+    missing: format.list(missing.map(field => health(`fields.${field}`))),
+    vehicle: vehicle?.model ?? "", registration: vehicle?.registration ?? "", contact: card?.contact?.name ?? health("notProvided"),
+  });
+  if (selected) {
+    const Icon = icons[selected.topic];
+    return <article className="phone-communications phone-message" data-communication-detail={selected.id} data-topic={selected.topic} data-priority={selected.priority} aria-label={text(selected, "title")}>
+    <div className="phone-message-sender"><span aria-hidden="true"><Icon /></span><div><strong>{text(selected, "sender")}</strong><time dateTime={selected.date}>{date(selected.date)}</time></div></div>
+    <span className="phone-message-priority">{selected.priority === "attention" && <ExclamationCircle aria-hidden="true" />}{t(`priority.${selected.priority}`)}</span>
+    <h2 tabIndex={-1}>{text(selected, "title")}</h2>
+    <p>{text(selected, "body")}</p>
+    <PhoneActionRow data-communication-related icon={<Icon />} onClick={() => onRelated(selected.target)}>{text(selected, "action")}</PhoneActionRow>
   </article>;
+  }
   return <section className="phone-communications" data-communications={view} aria-label={t(`${view}.title`)}>
     <div className="phone-communications-summary"><p role="status">{unread ? t("unreadCount", { count: unread }) : t("allRead")}</p><button type="button" data-communications-read-all disabled={!unread} onClick={onReadAll}><Check2All aria-hidden="true" />{t("markAllRead")}</button></div>
     <div className="phone-communications-list">{items.map(item => {
       const isUnread = !readIds.includes(`${view}:${item.id}`);
-      return <PhoneActionRow key={item.id} data-communication-item={item.id} data-unread={isUnread} icon={view === "inbox" ? isUnread ? <Envelope /> : <EnvelopeOpen /> : <Bell />} onClick={() => onOpen(item.id)}>
-        <span className="phone-message-meta"><span>{t(`${view}.${item.id}.sender`)}</span><time dateTime={item.date}>{date(item.date)}</time></span>
-        <strong>{t(`${view}.${item.id}.title`)}{isUnread && <span className="phone-message-unread">{t("new")}</span>}</strong>
-        <span className="phone-message-preview">{t(`${view}.${item.id}.preview`)}</span>
+      const Icon = icons[item.topic];
+      return <PhoneActionRow key={item.id} data-communication-item={item.id} data-unread={isUnread} data-topic={item.topic} data-priority={item.priority} icon={<Icon />} onClick={() => onOpen(item.id)}>
+        <span className="phone-message-meta"><span>{text(item, "sender")}</span><time dateTime={item.date}>{date(item.date)}</time></span>
+        <strong>{text(item, "title")}</strong>
+        <span className="phone-message-preview">{text(item, "preview")}</span>
+        <span className="phone-message-badges"><span className="phone-message-priority">{item.priority === "attention" && <ExclamationCircle aria-hidden="true" />}{t(`priority.${item.priority}`)}</span>{isUnread && <span className="phone-message-unread">{t("new")}</span>}</span>
       </PhoneActionRow>;
     })}</div>
   </section>;

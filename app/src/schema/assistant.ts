@@ -1,4 +1,5 @@
 import { DEMO_PERSONAS, type DemoPersonaId } from "./demo-personas.ts";
+import type { PhoneMoreItem } from "./phone-more.ts";
 
 export type AssistantLocale = "pl" | "en" | "de";
 export type AssistantPreferences = { theme: "light" | "dark" | "system"; contrast: "normal" | "high" };
@@ -10,9 +11,10 @@ export type AssistantRequest = { personaId: DemoPersonaId; locale: AssistantLoca
 export type AssistantActionKind = "reservePesel" | "reserveDocument" | "preferences" | "reportDraft";
 export type AssistantAction = { id: string; kind: AssistantActionKind; summary: string; expiresAt: number; preferences?: Partial<AssistantPreferences> };
 export type AssistantReceipt = { id: string; kind: AssistantActionKind; accepted: boolean; summary?: string; preferences?: Partial<AssistantPreferences> };
-export type AssistantMessage = { id: string; role: "user" | "assistant"; text: string; createdAt?: number; choices?: string[]; searchQuery?: string };
+export type AssistantMessage = { id: string; role: "user" | "assistant"; text: string; createdAt?: number; choices?: string[]; searchQuery?: string; setting?: PhoneMoreItem };
 export type AssistantState = { messages: AssistantMessage[]; pending: AssistantAction | null; receipts: AssistantReceipt[]; resetRequested?: boolean; failed: boolean };
-export type AssistantEvent = { type: "delta"; id: string; text: string; createdAt?: number } | { type: "state"; state: AssistantState } | { type: "error"; code: string } | { type: "ping" };
+export type AssistantProgress = "collecting" | "answering";
+export type AssistantEvent = { type: "delta"; id: string; text: string; createdAt?: number } | { type: "state"; state: AssistantState } | { type: "progress"; phase: AssistantProgress } | { type: "error"; code: string } | { type: "ping" };
 export const EMPTY_ASSISTANT: AssistantState = { messages: [], pending: null, receipts: [], failed: false };
 
 export function assistantPersona(value: unknown): DemoPersonaId | null {

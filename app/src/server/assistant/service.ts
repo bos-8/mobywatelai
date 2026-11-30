@@ -5,6 +5,8 @@ import type { AssistantEvent, AssistantRequest } from "../../schema/assistant.ts
 import { invokeHarness } from "./harness.ts";
 import { executeTool, confirmAction } from "./tools.ts";
 import { AssistantError, publicState, resetConversation, type Conversation } from "./store.ts";
+import { createAnswerGate } from "./answer-gate.ts";
+import { isProfileReadTool, requiredProfileReadForMessage } from "./tool-routing.ts";
 
 type Emit = (event: AssistantEvent) => void;
 function toolResult(id: string, result: Record<string, unknown>): HarnessContentBlock {
@@ -52,19 +54,32 @@ export async function runAssistantTurn(conversation: Conversation, input: Assist
   conversation.requests.add(input.requestId);
   emit({ type: "state", state: publicState(conversation) });
   let outputTokens = 0;
+  const requiredRead = requiredProfileReadForMessage(input.message ?? "");
+  let readCompleted = !requiredRead, repairs = 0;
+  if (requiredRead) emit({ type: "progress", phase: "collecting" });
   // Each handoff returns only matching toolResult blocks to the SAME AWS session.
   // Never replay assistant toolUse or accept toolResult/history from a browser.
   for (let iteration = 0; iteration < 4; iteration++) {
     signal.throwIfAborted();
     const answer = { id: randomUUID(), createdAt: Date.now(), role: "assistant" as const, text: "" };
-    const result = await invoke(conversation, messages, signal, text => {
+    const gate = createAnswerGate(text => {
       if (!answer.text) { answer.createdAt = Date.now(); conversation.state.messages.push(answer); }
       answer.text += text;
       emit({ type: "delta", id: answer.id, text, createdAt: answer.createdAt });
-    });
+    }, !readCompleted);
+    const result = await invoke(conversation, messages, signal, gate.push, { requiredTool: !readCompleted ? requiredRead : undefined });
+    const internalReply = gate.finish();
     outputTokens += result.outputTokens;
     if (outputTokens > 4000) throw new Error("turn_limit");
-    if (!result.tools.length) { emit({ type: "state", state: publicState(conversation) }); return; }
+    if (!result.tools.length) {
+      if (internalReply || !readCompleted) {
+        if (repairs++ >= 1) throw new Error("invalid_assistant_response");
+        // Never interpret prose as an executable tool call or invent a toolUseId.
+        messages = [{ role: "user", content: [{ text: "Poprzednia odpowiedź nie była odpowiedzią dla użytkownika. Wykonaj wymagany odczyt przez natywne wywołanie narzędzia, następnie odpowiedz prostym językiem interfejsu. Nie wypisuj nazw funkcji ani ich argumentów. Nie przygotowuj zmian, których użytkownik nie zlecił." }] }];
+        continue;
+      }
+      emit({ type: "state", state: publicState(conversation) }); return;
+    }
     // Serialize preparations: one outstanding UI approval, no competing mutations.
     if (result.tools.filter(tool => tool.name.startsWith("prepare_")).length > 1) throw new Error("multiple_pending_actions");
     const results: HarnessContentBlock[] = [];
@@ -73,12 +88,15 @@ export async function runAssistantTurn(conversation: Conversation, input: Assist
       if (call.name.startsWith("prepare_") && result.tools.length !== 1) {
         results.push(toolResult(call.id, { error: "prepare_action_separately" })); continue;
       }
+      if (isProfileReadTool(call.name)) emit({ type: "progress", phase: "collecting" });
       const outcome = executeTool(conversation, call);
+      if (call.name === requiredRead && !outcome.result.error) readCompleted = true;
       if (outcome.pending) { emit({ type: "state", state: publicState(conversation) }); return; }
       emit({ type: "state", state: publicState(conversation) });
       results.push(toolResult(call.id, outcome.result));
     }
     messages = [{ role: "user", content: results }];
+    emit({ type: "progress", phase: readCompleted ? "answering" : "collecting" });
   }
   throw new Error("turn_limit");
 }

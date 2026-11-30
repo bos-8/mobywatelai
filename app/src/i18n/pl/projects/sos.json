@@ -1,0 +1,96 @@
+{
+  "projectSos": {
+    "back": "Wszystkie scenariusze",
+    "eyebrow": "01 · karta ratunkowa",
+    "title": "mObywatel . SOS",
+    "lead": "Ktoś potrzebuje pomocy. Jedna osoba może szybko odnaleźć kontakt do bliskiego, a lekarka — odczytać udostępnione informacje medyczne bez przepisywania danych pacjenta.",
+    "value": "Mniej przepisywania danych i mniejsze ryzyko pomyłki w chwili, gdy czas ma znaczenie.",
+    "rolesTitle": "Wybierz perspektywę",
+    "rolesHint": "Najwygodniej: pacjentka na komputerze, skaner lekarki na telefonie. Następnie powtórz skan jako zwykły obywatel. Każdy kod poniżej otwiera rolę, a nie udostępnia danych medycznych.",
+    "age": "{age} lat",
+    "roleQrHint": "Zeskanuj aparatem systemowym, aby otworzyć ten widok na drugim urządzeniu.",
+    "roles": {
+      "patient": {
+        "label": "Pacjentka",
+        "description": "Seniorka z demencją. Udostępnia kartę zdrowia oraz kontakt do córki. Lista leków nie jest uzupełniona — to celowy przykład brakujących danych.",
+        "access": "Wyświetla kod swojej karty zdrowia.",
+        "open": "Otwórz kartę pacjentki",
+        "qr": "Otwórz Irenę — pacjentkę"
+      },
+      "doctor": {
+        "label": "Lekarka",
+        "description": "Ewa odczytuje ten sam kod jako osoba z medyczną rolą w pokazie. Widzi wszystkie udostępnione pola i wyraźne braki danych.",
+        "access": "Dostęp do udostępnionej karty medycznej.",
+        "open": "Otwórz skaner lekarki",
+        "qr": "Otwórz Ewę — lekarkę"
+      },
+      "citizen": {
+        "label": "Świadek zdarzenia",
+        "description": "Michał może pomóc skontaktować się z córką Ireny. Nie otrzymuje rozpoznań, leków, alergii ani grupy krwi.",
+        "access": "Tylko publicznie udostępniony kontakt ICE.",
+        "open": "Otwórz skaner obywatela",
+        "qr": "Otwórz Michała — obywatela"
+      }
+    },
+    "stepsTitle": "Przeprowadź pokaz krok po kroku",
+    "steps": {
+      "patient": {
+        "title": "Pokaż kartę ratunkową",
+        "text": "Otwórz Irenę i pozostaw jej QR na ekranie. Możesz też zablokować symulowany telefon przyciskiem kłódki i rozwinąć powiadomienie mObywatela. QR w aplikacji zmienia się co 2 minuty."
+      },
+      "doctor": {
+        "title": "Zeskanuj jako lekarka",
+        "text": "Na drugim urządzeniu otwórz Ewę, włącz aparat i zeskanuj QR Ireny. Wynik zastąpi obszar skanera. Zobaczysz wpisane dane karty i informację o nieuzupełnionych lekach. Przy braku aparatu wybierz Wpisz kod."
+      },
+      "citizen": {
+        "title": "Porównaj widok obywatela",
+        "text": "Zmień czytającą osobę na Michała lub otwórz jego przycisk powyżej i zeskanuj aktualny kod Ireny ponownie. Otrzymasz tylko kontakt do bliskiej osoby. To ustawienie konkretnej pacjentki, nie wszystkich profili."
+      }
+    },
+    "accessTitle": "Ten sam kod, różny zakres informacji",
+    "table": {
+      "data": "Informacja",
+      "doctor": "Lekarka",
+      "citizen": "Obywatel",
+      "contact": "Kontakt do bliskiego",
+      "contactDoctor": "Kontakt do córki",
+      "contactCitizen": "Kontakt do córki",
+      "conditions": "Choroby i alergie",
+      "conditionsDoctor": "Wpisy z karty zdrowia",
+      "conditionsCitizen": "Brak dostępu",
+      "medication": "Leki",
+      "medicationDoctor": "Brak danych — do uzupełnienia",
+      "medicationCitizen": "Brak dostępu",
+      "blood": "Grupa krwi",
+      "bloodDoctor": "Deklarowany wpis z karty",
+      "bloodCitizen": "Brak dostępu"
+    },
+    "scope": "To demonstracja na fikcyjnych profilach. Wybór Ewy symuluje rolę medyczną i nie weryfikuje uprawnień zawodowych. Docelowo wymaga to rzeczywistej autoryzacji i audytu. Dane z karty, w tym grupa krwi, nie zastępują weryfikacji medycznej. Numery kontaktów są fikcyjne.",
+    "safetyTitle": "Pomoc ma pierwszeństwo",
+    "safety": "W rzeczywistym zagrożeniu życia lub zdrowia dzwoń pod 112 i stosuj się do poleceń operatora. Nie odkładaj wezwania pomocy, aby szukać telefonu, uruchamiać aplikację albo skanować QR.",
+    "safetySource": "Oficjalne wskazówki: jak zgłaszać pod 112",
+    "hospital": {
+      "stage": "Kierunek rozwoju · systemy medyczne",
+      "title": "Od karty ratunkowej do systemu placówki",
+      "intro": "SOS może wspierać nie tylko pomoc na miejscu zdarzenia, ale też rejestrację i przyjęcie do szpitala. Docelowo skan przygotuje podgląd udostępnionych danych w systemie placówki, ograniczając ręczne przepisywanie. Personel sprawdzi dane przed ich przypisaniem do rekordu pacjenta.",
+      "registration": {
+        "title": "Rejestracja w przychodni lub szpitalu",
+        "description": "Pacjent pokazuje kod, a uprawniony pracownik otrzymuje uzgodniony zakres danych do sprawdzenia. Zamiast kilkukrotnego przepisywania imienia i nazwiska dane trafiają do podglądu formularza.",
+        "first": "Pacjent świadomie udostępnia kod podczas rejestracji.",
+        "second": "System placówki pokazuje dostępne dane oraz wskazuje brakujące informacje.",
+        "third": "Pracownik weryfikuje dane i zatwierdza powiązanie z istniejącym rekordem lub utworzenie nowego.",
+        "value": "Mniej przepisywania, mniej literówek i większa czytelność danych przy obsłudze pacjenta."
+      },
+      "admission": {
+        "title": "Nieprzytomny pacjent bez dokumentów",
+        "description": "Na oddział lub SOR trafia osoba nieprzytomna. Nie znaleziono dokumentu, ale jest telefon z wcześniej udostępnioną kartą ratunkową. Jej kod może dostarczyć personelowi informacji pomocnych w dalszej weryfikacji.",
+        "first": "Jeżeli karta jest dostępna, personel otwiera powiadomienie ratunkowe bez przeglądania prywatnej zawartości telefonu. W pokazie odbywa się to na symulowanym ekranie blokady.",
+        "second": "Uprawniona osoba skanuje kod i odczytuje dostępne informacje: dane osoby, wpisane choroby, leki, alergie i kontakt do bliskiego. Braki pozostają wyraźnie zaznaczone.",
+        "third": "Personel porównuje informacje z dostępnymi źródłami i procedurą placówki. Sam telefon nie jest podstawą automatycznego połączenia dokumentacji z pacjentem.",
+        "value": "Dodatkowy punkt zaczepienia, gdy pacjent nie może się przedstawić, a dokumentów nie ma pod ręką."
+      },
+      "scope": "Obecnie działa odczyt fikcyjnej karty w aplikacji. Integracja z rejestracją, systemem szpitalnym i dokumentacją medyczną nie jest jeszcze wdrożona. Rzeczywisty dostęp z systemowego ekranu blokady wymaga osobnej integracji mobilnej; wybór lekarza w tym pokazie symuluje uprawnienia.",
+      "verification": "Znaleziony telefon może należeć do innej osoby. Dane wymagają weryfikacji przez personel; QR nie zastępuje procedury identyfikacji, oceny medycznej ani dokumentacji placówki. Brak telefonu lub kodu nie może opóźniać pilnej pomocy."
+    }
+  }
+}

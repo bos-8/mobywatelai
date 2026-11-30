@@ -38,7 +38,8 @@
       "menu": "Open navigation menu",
       "skipContent": "Skip to content",
       "loadingPreferences": "Loading preferences…",
-      "team": "Team"
+      "team": "Team",
+      "projects": "Scenarios"
     },
     "metadata": {
       "description": "Your documents and services in one place."

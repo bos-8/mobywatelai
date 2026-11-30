@@ -120,11 +120,18 @@
       "dataLabel": "Profil",
       "aboutTitle": "Twoje sprawy, prościej",
       "description": "Na komputerze i tablecie poznasz aplikację w ramce telefonu. Na telefonie ten sam ekran wypełnia całe okno. Nawigację i ustawienia znajdziesz pod przyciskiem menu.",
-      "sourceLicense": "Informacje o materiale referencyjnym"
+      "sourceLicense": "Informacje o materiale referencyjnym",
+      "assistantCitizen": "Status ochrony PESEL, dokumenty i terminy wybranej osoby.",
+      "assistantSafety": "Pytania o bezpieczeństwo i pomoc w przygotowaniu opisu zdarzenia.",
+      "assistantTitle": "Osobisty Bielki",
+      "assistantGuide": "Instrukcje i skróty do konkretnych ustawień.",
+      "assistantModel": "Obecnie odpowiada Qwen. Bielik PERUN to planowany kierunek rozwoju, a nie aktywna integracja.",
+      "assistantScenarios": "Poznaj scenariusze mBielki",
+      "assistantDescription": "Pomoc w aplikacji pod ręką: zapytaj własnymi słowami, a asystent wyjaśni kolejne kroki i pokaże właściwą funkcję."
     },
     "phone": {
       "unifiedSearch": {
-        "title": "Szukaj i zapytaj",
+        "title": "Osobisty Bielki",
         "entry": "Szukaj lub zapytaj asystenta",
         "placeholder": "Szukaj lub zapytaj…",
         "intro": "Wpisz nazwę dokumentu, usługi lub pytanie. Wyniki wyszukiwania pojawią się od razu.",
@@ -169,7 +176,84 @@
           "idea": "Zgłoś pomysł",
           "deactivate": "Dezaktywacja aplikacji"
         },
-        "logout": "Wyloguj się"
+        "logout": "Wyloguj się",
+        "panels": {
+          "noData": "Brak danych",
+          "noAccount": "Brak skonfigurowanego konta",
+          "notConfigured": "Nie skonfigurowano",
+          "noCertificates": "Brak wydanych certyfikatów",
+          "noHistory": "Historia nie jest zapisywana",
+          "theme": "Motyw",
+          "contrast": "Kontrast",
+          "language": "Język aplikacji",
+          "themes": {
+            "system": "Zgodnie z systemem",
+            "light": "Jasny",
+            "dark": "Ciemny"
+          },
+          "contrasts": {
+            "normal": "Standardowy",
+            "high": "Wysoki"
+          },
+          "themeHint": "Zmiana działa od razu. Wybrany motyw jest zapamiętywany w tej przeglądarce.",
+          "contrastHint": "Wysoki kontrast poprawia czytelność tekstu i kontrolek.",
+          "languageHint": "Zmieni się język interfejsu. Wybrana osoba i bieżący panel pozostaną otwarte.",
+          "openNotifications": "Otwórz powiadomienia",
+          "openInbox": "Otwórz wiadomości",
+          "askAssistant": "Zapytaj Osobistego Bielki",
+          "openSetting": "Otwórz: {setting}",
+          "helpPrompt": "Jak korzystać z opcji „{setting}” w aplikacji?",
+          "fields": {
+            "name": "Imię i nazwisko",
+            "email": "E-mail",
+            "phone": "Telefon",
+            "city": "Miasto z profilu",
+            "address": "Adres zameldowania",
+            "passportNumber": "Numer paszportu",
+            "passportValidity": "Ważność paszportu",
+            "account": "Konto użytkownika",
+            "status": "Status",
+            "profile": "Wybrany profil",
+            "history": "Historia",
+            "app": "Aplikacja",
+            "assistant": "Asystent",
+            "model": "Model językowy"
+          },
+          "descriptions": {
+            "appearance": "Dopasuj wygląd aplikacji do swoich potrzeb. Wybierz motyw i poziom kontrastu.",
+            "language": "Wybierz język menu, opisów i odpowiedzi asystenta.",
+            "notifications": "Wiadomości i ważne informacje dotyczące wybranej osoby znajdziesz w dwóch osobnych listach.",
+            "contact": "Sprawdź dostępne dane kontaktowe wybranej osoby.",
+            "residence": "Podgląd informacji o miejscu zamieszkania dostępnych w profilu.",
+            "passport": "Tutaj znajdziesz informacje o paszporcie, gdy zostaną dodane do profilu.",
+            "password": "Hasło chroni dostęp do konta. Usługa kont i zmiany hasła nie została jeszcze podłączona.",
+            "biometrics": "Logowanie odciskiem palca lub rozpoznawaniem twarzy wymaga skonfigurowanej usługi uwierzytelniania.",
+            "certificates": "Miejsce na certyfikaty przypisane do konta i informacje o ich ważności.",
+            "activity": "Informacje o zakresie historii i bieżącym profilu.",
+            "about": "mObywatel.ai prezentuje cyfrowe dokumenty, kartę ratunkową i pomoc osobistego asystenta.",
+            "support": "Potrzebujesz wskazówek? Osobisty Bielki pomoże znaleźć funkcję i wyjaśni kolejne kroki.",
+            "rating": "Podziel się oceną aplikacji, gdy zostanie udostępniony kanał zbierania opinii.",
+            "idea": "Pomysły pomogą rozwijać aplikację. Formularz wysyłki nie został jeszcze podłączony.",
+            "deactivate": "Dezaktywacja powinna wymagać świadomego potwierdzenia i dotyczyć wyłącznie własnego konta."
+          },
+          "notes": {
+            "appearance": "Ręczny wybór w tym panelu od razu zmienia wygląd. Zmiana zlecona asystentowi nadal wymaga potwierdzenia w rozmowie.",
+            "language": "Dostępne języki: polski, angielski i niemiecki.",
+            "notifications": "Listy zawierają przygotowane przykłady dla każdej osoby. Powiadomienia systemowe i zaplanowana wysyłka nie są podłączone.",
+            "contact": "Brak wpisu nie oznacza, że osoba nie ma telefonu lub adresu e-mail. Edycja danych nie jest jeszcze dostępna.",
+            "residence": "Miasto profilu nie jest potwierdzeniem urzędowego zameldowania. Pełny adres nie został udostępniony.",
+            "passport": "Brak danych w aplikacji nie oznacza, że osoba nie posiada paszportu.",
+            "password": "Nie wpisuj tutaj prawdziwego hasła, PIN-u ani kodu bankowego. Ten panel nie zmienia danych logowania.",
+            "biometrics": "Przycisk odcisku palca na ekranie blokady służy do obsługi podglądu telefonu. Nie odczytuje danych biometrycznych.",
+            "certificates": "Ten panel nie wystawia i nie unieważnia certyfikatów.",
+            "activity": "Rozmowy działają w pamięci tymczasowej. Nie są urzędowym rejestrem czynności ani trwałą historią konta.",
+            "about": "To niezależny projekt demonstracyjny z fikcyjnymi profilami. Bielik PERUN ready opisuje kierunek rozwoju; obecnie odpowiedzi generuje Qwen.",
+            "support": "Przejście do asystenta nie tworzy zgłoszenia technicznego i nie wysyła danych do zespołu wsparcia.",
+            "rating": "Aplikacja nie jest połączona ze sklepem ani systemem ocen. Żadna ocena nie jest wysyłana.",
+            "idea": "Nie wysyłamy pomysłów do zewnętrznego systemu. W rozmowie nie podawaj danych wrażliwych.",
+            "deactivate": "Nie ma podłączonej usługi usuwania kont. Ten panel nie usuwa profili, dokumentów ani danych w rejestrach."
+          }
+        }
       },
       "documentDetails": {
         "showData": "Pokaż dane",
@@ -230,7 +314,15 @@
           "protectionType": "Rodzaj ochrony",
           "residenceCountry": "Kraj zamieszkania",
           "city": "Miejscowość",
-          "sharing": "Udostępnianie ratunkowego QR"
+          "sharing": "Udostępnianie ratunkowego QR",
+          "surname": "Nazwisko",
+          "givenNames": "Imiona",
+          "birthDate": "Data urodzenia",
+          "birthPlace": "Miejsce urodzenia",
+          "doctoralSchool": "Szkoła doktorska",
+          "discipline": "Dyscyplina",
+          "doctoralNumber": "Numer legitymacji",
+          "yearOfStudy": "Rok kształcenia"
         },
         "values": {
           "temporary": "Tymczasowe prawo jazdy",
@@ -258,7 +350,8 @@
           "poland": "Polska",
           "enabled": "Włączone",
           "disabled": "Wyłączone",
-          "generalSurgery": "Chirurgia ogólna"
+          "generalSurgery": "Chirurgia ogólna",
+          "ukraine": "Ukraina"
         }
       },
       "documents": "Dokumenty",
@@ -275,7 +368,8 @@
         "professional": "Prawo wykonywania zawodu",
         "qualification": "Kwalifikacje",
         "medical": "Karta zdrowia",
-        "protection": "Dokument ochrony czasowej"
+        "protection": "Dokument ochrony czasowej",
+        "doctoral": "Legitymacja doktorancka"
       },
       "details": "Szczegóły",
       "vehicleLabel": "Samochód osobowy",
@@ -333,7 +427,325 @@
             "body": "W sekcji Ochrona danych znajdziesz funkcje związane z ochroną numeru PESEL, dokumentów oraz bezpieczeństwem w sieci.",
             "action": "Zobacz usługi ochrony danych"
           }
-        }
+        },
+        "profiles": {
+          "A01": {
+            "sender": "Twoja szkoła",
+            "title": "Legitymacja przed szkolnym wyjazdem",
+            "preview": "Sprawdź legitymację i kartę rodziny przed wyjściem.",
+            "body": "{name}, legitymacja szkolna jest ważna do {deadline}.\n\nOtwórz ją i sprawdź swoje dane przed szkolnym wyjazdem. W dokumentach masz także Kartę Dużej Rodziny.",
+            "action": "Otwórz legitymację"
+          },
+          "A02": {
+            "sender": "Uprawnienia kierowcy",
+            "title": "Twoje tymczasowe prawo jazdy B2",
+            "preview": "Pierwsze uprawnienia mają własny termin ważności.",
+            "body": "{name}, Twoje tymczasowe prawo jazdy ma kategorię B2 i termin ważności {deadline}.\n\nSprawdź szczegóły dokumentu. Nie jest to potwierdzenie bezterminowych uprawnień.",
+            "action": "Sprawdź prawo jazdy B2"
+          },
+          "A03": {
+            "sender": "Sprawy studenckie",
+            "title": "Legitymacja na kolejny semestr",
+            "preview": "Dane studenta i termin dokumentu w jednym miejscu.",
+            "body": "{name}, Twoja legitymacja studencka jest ważna do {deadline}.\n\nPrzed wyjazdem na uczelnię sprawdź numer legitymacji, semestr i dane widoczne na dokumencie.",
+            "action": "Otwórz legitymację studencką"
+          },
+          "A04": {
+            "sender": "Twoja firma i pojazd",
+            "title": "Przygotuj dokumenty auta do wyjazdu",
+            "preview": "{vehicle} · {registration} — sprawdź dane pojazdu.",
+            "body": "{name}, w Twoich dokumentach jest {vehicle}, numer rejestracyjny {registration}.\n\nOtwórz kartę pojazdu, aby sprawdzić datę badania technicznego i OC przed kolejnym wyjazdem.",
+            "action": "Otwórz kartę pojazdu"
+          },
+          "A05": {
+            "sender": "Twoja rodzina",
+            "title": "Karta Dużej Rodziny pod ręką",
+            "preview": "Sprawdź dane rodziny przed wspólnym wyjazdem.",
+            "body": "{name}, Twoja Karta Dużej Rodziny zawiera dane rodzica i trojga dzieci.\n\nOtwórz kartę i sprawdź informacje przypisane do rodziny. Lena ma własną kartę na swoim koncie.",
+            "action": "Otwórz Kartę Dużej Rodziny"
+          },
+          "A06": {
+            "sender": "Sprawy zawodowe",
+            "title": "Uporządkuj sprawy przed wizytą",
+            "preview": "Przygotuj dokumenty i sprawdź terminy.",
+            "body": "{name}, przed wizytą w sprawie pracy przejrzyj dokumenty i listę swoich spraw.\n\nW aplikacji masz mDowód. Nie ma tutaj decyzji o przyznaniu świadczenia ani potwierdzenia umówionej wizyty.",
+            "action": "Zobacz swoje sprawy"
+          },
+          "A07": {
+            "sender": "Sprawy rodziny",
+            "title": "Twoje sprawy w jednym miejscu",
+            "preview": "Sprawdź ochronę danych i brakujące informacje.",
+            "body": "{name}, na liście spraw znajdziesz stan ochrony PESEL oraz informacje o brakach w karcie zdrowia.\n\nPrzejrzyj je, gdy znajdziesz chwilę. Ta wiadomość nie jest decyzją o przyznaniu świadczenia.",
+            "action": "Przejrzyj swoje sprawy"
+          },
+          "A08": {
+            "sender": "Kierowca zawodowy",
+            "title": "Dokumenty przed kolejną trasą",
+            "preview": "Sprawdź kategorie B / C / CE i dokumenty ciężarówki.",
+            "body": "{name}, Twoje prawo jazdy zawiera kategorie B / C / CE.\n\nSprawdź dokument przed trasą. W osobnej karcie pojazdu znajdziesz MAN TGX, rejestrację {registration} oraz terminy OC i przeglądu.",
+            "action": "Otwórz uprawnienia"
+          },
+          "A09": {
+            "sender": "Uprawnienia kierowcy",
+            "title": "Zbliża się termin prawa jazdy",
+            "preview": "Ważność dokumentu: {deadline}.",
+            "body": "{name}, Twoje prawo jazdy ma termin ważności {deadline}.\n\nOtwórz dokument i sprawdź datę. Termin możesz także znaleźć w Sprawach do załatwienia i samodzielnie dodać do kalendarza.",
+            "action": "Sprawdź termin prawa jazdy"
+          },
+          "A10": {
+            "sender": "Dokumenty seniora",
+            "title": "Legitymacja emeryta w telefonie",
+            "preview": "Sprawdź dokument przed wizytą lub wyjazdem.",
+            "body": "{name}, Twoja legitymacja emeryta jest dostępna w dokumentach.\n\nOtwórz ją, aby sprawdzić numer i dane świadczenia. Ta wiadomość nie potwierdza kwoty ani terminu wypłaty emerytury.",
+            "action": "Otwórz legitymację"
+          },
+          "A11": {
+            "sender": "Pojazd i gospodarstwo",
+            "title": "Sprawdź auto przed wyjazdem",
+            "preview": "{vehicle} · {registration} — terminy masz na karcie.",
+            "body": "{name}, otwórz kartę auta {vehicle} o rejestracji {registration}.\n\nZnajdziesz w niej wpisane terminy OC i badania technicznego. To dane Twojego dokumentu, bez sprawdzania zewnętrznych rejestrów.",
+            "action": "Otwórz dokument pojazdu"
+          },
+          "A12": {
+            "sender": "Kontakt ratunkowy",
+            "title": "Kontakt do córki jest dostępny przez QR",
+            "preview": "Bliska osoba: {contact}.",
+            "body": "{name}, kontakt do osoby bliskiej — {contact} — jest publicznie udostępniony w Twojej karcie ratunkowej.\n\nZwykła osoba po skanie zobaczy kontakt, a nie choroby i leki. Karta nadal wymaga uzupełnienia listy leków.",
+            "action": "Sprawdź kartę ratunkową"
+          },
+          "A13": {
+            "sender": "Twoje uprawnienia",
+            "title": "Orzeczenie bez szukania w papierach",
+            "preview": "Sprawdź dane dokumentu i jego termin.",
+            "body": "{name}, dokument dotyczący niepełnosprawności jest ważny do {deadline}.\n\nOtwórz kartę i sprawdź dane. W dokumentach masz również osobną legitymację rencisty.",
+            "action": "Otwórz orzeczenie"
+          },
+          "A14": {
+            "sender": "Dokumenty medyczne",
+            "title": "Prawo wykonywania zawodu pod ręką",
+            "preview": "Sprawdź dokument lekarza przed dyżurem.",
+            "body": "{name}, w Twojej karcie zawodowej są numer prawa wykonywania zawodu i specjalizacja z medycyny rodzinnej.\n\nOtwórz dokument, aby sprawdzić dane lub wyświetlić jego kod QR przed okazaniem.",
+            "action": "Otwórz dokument zawodowy"
+          },
+          "A15": {
+            "sender": "Ratownictwo medyczne",
+            "title": "Twoje kwalifikacje ratownika",
+            "preview": "Dokument kwalifikacji ma termin {deadline}.",
+            "body": "{name}, karta kwalifikacji ratownika medycznego jest ważna do {deadline}.\n\nSprawdź numer dokumentu i zakres kwalifikacji. Jest to osobny dokument od prawa wykonywania zawodu lekarza.",
+            "action": "Otwórz kwalifikacje"
+          },
+          "A16": {
+            "sender": "Twoja karta zdrowia",
+            "title": "Informacje ratunkowe w jednym miejscu",
+            "preview": "Sprawdź własne wpisy przed udostępnieniem kodu.",
+            "body": "{name}, Twoja karta zawiera wpis o padaczce, przyjmowanym leku i kontakcie do osoby bliskiej.\n\nOtwórz kartę, aby sprawdzić wpisane dane. Karta służy odczytowi informacji i nie zastępuje oceny medycznej.",
+            "action": "Otwórz swoją kartę zdrowia"
+          },
+          "A17": {
+            "sender": "Prywatność karty zdrowia",
+            "title": "Udostępnianie karty jest wyłączone",
+            "preview": "Kod ratunkowy nie udostępnia Twoich danych.",
+            "body": "{name}, udostępnianie Twojej karty zdrowia jest obecnie wyłączone. Publiczny kontakt ICE również nie jest włączony.\n\nMożesz odczytać własne wpisy w aplikacji. Zmiana ustawienia udostępniania nie jest jeszcze dostępna.",
+            "action": "Zobacz swoją kartę"
+          },
+          "A18": {
+            "sender": "Dokumenty pobytowe",
+            "title": "Sprawdź dokument ochrony czasowej",
+            "preview": "Dokument i miasto pobytu: {city}.",
+            "body": "{name}, Twój dokument ochrony czasowej zawiera miasto {city} i termin ważności {deadline}.\n\nOtwórz kartę, aby sprawdzić dane. Ta wiadomość nie przedłuża ochrony i nie jest nową decyzją urzędu.",
+            "action": "Otwórz dokument pobytowy"
+          },
+          "A19": {
+            "sender": "Twoja praktyka medyczna",
+            "title": "Dokumenty przed dyżurem chirurgicznym",
+            "preview": "Prawo wykonywania zawodu i specjalizacja na karcie.",
+            "body": "{name}, na karcie zawodowej masz wpisaną chirurgię ogólną i numer prawa wykonywania zawodu.\n\nOtwórz dokument lub jego kod QR. W pozostałych kartach znajdziesz także prawo jazdy i auto {vehicle}.",
+            "action": "Otwórz kartę zawodową"
+          }
+        },
+        "templates": {
+          "deadlineSoon": {
+            "sender": "Sprawy do załatwienia",
+            "title": "Zbliża się ważny termin",
+            "preview": "{document}: {deadlineLabel} — {deadline}.",
+            "body": "{name}, najbliższy termin to {deadline}.\n\nDokument: {document}.\nRodzaj terminu: {deadlineLabel}.\n\nSprawdź listę spraw i dostępny podgląd wpisu do kalendarza. Zapis wydarzenia wymaga Twojej decyzji.",
+            "action": "Zobacz terminy"
+          },
+          "documentOverview": {
+            "sender": "Twoje dokumenty",
+            "title": "Przejrzyj swoje dokumenty i terminy",
+            "preview": "Liczba dokumentów: {documentCount}.",
+            "body": "{name}, masz przypisane dokumenty: {documentCount}.\n\nNa liście spraw znajdziesz ich istniejące terminy i informacje wymagające uwagi. Żadne przypomnienie nie zostało automatycznie dodane do kalendarza.",
+            "action": "Zobacz swoje sprawy"
+          },
+          "peselReserved": {
+            "sender": "Ochrona danych",
+            "title": "PESEL jest zastrzeżony",
+            "preview": "Status ochrony PESEL: aktywne zastrzeżenie.",
+            "body": "{name}, w Twoich danych status PESEL to: zastrzeżony.\n\nNie ma potrzeby przygotowywania ponownego zastrzeżenia. W usługach możesz sprawdzić dostępne funkcje ochrony danych.",
+            "action": "Otwórz ochronę danych"
+          },
+          "peselUnreserved": {
+            "sender": "Ochrona danych",
+            "title": "PESEL nie jest zastrzeżony",
+            "preview": "Sprawdź możliwość zastrzeżenia numeru PESEL.",
+            "body": "{name}, w Twoich danych PESEL nie jest zastrzeżony.\n\nOtwórz usługę ochrony danych albo zapytaj asystenta „Osobisty Bielki” o przygotowanie dyspozycji. Każda przygotowana czynność wymaga osobnego potwierdzenia.",
+            "action": "Przejdź do usługi PESEL"
+          },
+          "peselUnknown": {
+            "sender": "Ochrona danych",
+            "title": "Brak informacji o statusie PESEL",
+            "preview": "Nie znamy bieżącego statusu zastrzeżenia.",
+            "body": "{name}, brak informacji o zastrzeżeniu Twojego numeru PESEL.\n\nNie oznacza to ani aktywnego zastrzeżenia, ani jego braku. Nie przygotowujemy dyspozycji na podstawie nieznanego statusu.",
+            "action": "Zobacz usługi ochrony"
+          },
+          "identityExpiry": {
+            "sender": "Dokumenty",
+            "title": "Sprawdź ważność mDowodu",
+            "preview": "Termin ważności dokumentu: {deadline}.",
+            "body": "{name}, termin ważności Twojego mDowodu to {deadline}.\n\nOtwórz dokument, aby sprawdzić dane i status. Tę datę znajdziesz też na liście spraw.",
+            "action": "Otwórz mDowód"
+          },
+          "identityReady": {
+            "sender": "Dokumenty",
+            "title": "Twój mDowód jest dostępny",
+            "preview": "Dokument ważny do {deadline}.",
+            "body": "{name}, Twój mDowód jest dostępny w aplikacji i ma termin ważności {deadline}.\n\nOtwórz kartę, aby wyświetlić dane albo pokazać kod QR dokumentu.",
+            "action": "Otwórz mDowód"
+          },
+          "healthPrivate": {
+            "sender": "Karta zdrowia",
+            "title": "Udostępnianie karty jest wyłączone",
+            "preview": "Dane zdrowotne nie są udostępniane przez QR.",
+            "body": "{name}, karta ma wyłączone udostępnianie oraz publiczny kontakt ICE.\n\nWłasne wpisy możesz odczytać po otwarciu dokumentu. Edycja tego ustawienia nie jest jeszcze obsługiwana.",
+            "action": "Sprawdź kartę zdrowia"
+          },
+          "healthIce": {
+            "sender": "Karta ratunkowa",
+            "title": "Kontakt ICE jest publicznie dostępny",
+            "preview": "Sprawdź kontakt i brakujące wpisy w karcie.",
+            "body": "Kontakt do osoby bliskiej: {contact}.\n\nZwykły czytający otrzymuje wyłącznie ten kontakt. Udostępnione dane medyczne są dostępne dla osoby z uprawnieniami medycznymi.\n\nBrakujące informacje: {missing}. Edycja karty nie jest jeszcze dostępna.",
+            "action": "Otwórz kartę ratunkową"
+          },
+          "healthMissing": {
+            "sender": "Karta zdrowia",
+            "title": "W karcie brakuje informacji",
+            "preview": "Brakujące pola: {count}.",
+            "body": "{name}, w Twojej karcie zdrowia nie podano następujących informacji: {missing}.\n\nBrak wpisu nie oznacza braku choroby, alergii lub leczenia. Możesz przejrzeć kartę; edycja danych nie jest jeszcze dostępna.",
+            "action": "Sprawdź brakujące dane"
+          },
+          "healthReady": {
+            "sender": "Karta zdrowia",
+            "title": "Podstawowe dane są wpisane",
+            "preview": "Sprawdź kartę przed pokazaniem kodu ratunkowego.",
+            "body": "{name}, podstawowe pola Twojej karty są uzupełnione.\n\nPrzejrzyj wpisy o lekach, chorobach, alergiach i kontakcie. Kompletność pól nie oznacza medycznego potwierdzenia danych.",
+            "action": "Otwórz kartę zdrowia"
+          },
+          "temporaryDriving": {
+            "sender": "Kierowca",
+            "title": "B2 — sprawdź termin uprawnień",
+            "preview": "Tymczasowy dokument ważny do {deadline}.",
+            "body": "{name}, tymczasowe prawo jazdy B2 ma termin ważności {deadline}.\n\nSprawdź dane i rodzaj dokumentu. To termin wpisany dla tymczasowego uprawnienia.",
+            "action": "Otwórz tymczasowe prawo jazdy"
+          },
+          "drivingExpiry": {
+            "sender": "Kierowca",
+            "title": "Prawo jazdy niedługo wygasa",
+            "preview": "Data ważności: {deadline}.",
+            "body": "{name}, termin ważności prawa jazdy to {deadline}.\n\nOtwórz dokument i sprawdź kategorie. Aplikacja nie przedłuża uprawnień automatycznie.",
+            "action": "Sprawdź prawo jazdy"
+          },
+          "drivingReady": {
+            "sender": "Kierowca",
+            "title": "Sprawdź kategorie prawa jazdy",
+            "preview": "Dokument ważny do {deadline}.",
+            "body": "{name}, na karcie prawa jazdy znajdziesz przypisane kategorie i termin ważności {deadline}.\n\nTo odczyt danych dokumentu, bez sprawdzania punktów karnych w zewnętrznym rejestrze.",
+            "action": "Otwórz prawo jazdy"
+          },
+          "inspectionSoon": {
+            "sender": "Twój pojazd",
+            "title": "Zbliża się termin przeglądu",
+            "preview": "{vehicle} · {registration} — {deadline}.",
+            "body": "{name}, termin badania technicznego auta {vehicle}, rejestracja {registration}, to {deadline}.\n\nW karcie pojazdu jest również osobny termin OC.",
+            "action": "Sprawdź dokument pojazdu"
+          },
+          "vehicleReady": {
+            "sender": "Twój pojazd",
+            "title": "Dokumenty auta przed wyjazdem",
+            "preview": "{vehicle} · {registration}.",
+            "body": "{name}, sprawdź dane auta {vehicle}, rejestracja {registration}.\n\nTermin badania technicznego: {deadline}. OC ma osobną datę widoczną w dokumencie.",
+            "action": "Otwórz kartę pojazdu"
+          },
+          "education": {
+            "sender": "Nauka",
+            "title": "Twoja legitymacja jest dostępna",
+            "preview": "{document} · ważna do {deadline}.",
+            "body": "{name}, dokument {document} jest ważny do {deadline}.\n\nOtwórz go, aby sprawdzić dane szkoły lub uczelni i numer dokumentu.",
+            "action": "Otwórz legitymację"
+          },
+          "family": {
+            "sender": "Twoja rodzina",
+            "title": "Karta Dużej Rodziny gotowa do okazania",
+            "preview": "Sprawdź dokument swojej rodziny.",
+            "body": "{name}, Twoja Karta Dużej Rodziny jest dostępna na liście dokumentów.\n\nOtwórz ją przed okazaniem i sprawdź dane przypisane do rodziny.",
+            "action": "Otwórz kartę rodziny"
+          },
+          "benefit": {
+            "sender": "Świadczenia",
+            "title": "Twoja legitymacja jest w aplikacji",
+            "preview": "Dokument uprawnienia, bez informacji o wypłacie.",
+            "body": "{name}, legitymację emeryta lub rencisty znajdziesz w dokumentach.\n\nMożesz sprawdzić jej rodzaj, numer i dane. W karcie nie ma informacji o wysokości ani dacie wypłaty świadczenia.",
+            "action": "Otwórz legitymację"
+          },
+          "professional": {
+            "sender": "Dokumenty zawodowe",
+            "title": "Sprawdź swój dokument zawodowy",
+            "preview": "{document} jest dostępny w aplikacji.",
+            "body": "{name}, otwórz dokument {document}, aby sprawdzić numer oraz wpisane kwalifikacje lub specjalizację.\n\nPrzed okazaniem dokumentu możesz przejrzeć jego szczegóły lub wyświetlić kod QR.",
+            "action": "Otwórz dokument zawodowy"
+          },
+          "residence": {
+            "sender": "Dokumenty pobytowe",
+            "title": "Termin dokumentu ochrony czasowej",
+            "preview": "{city} · dokument ważny do {deadline}.",
+            "body": "{name}, sprawdź dokument ochrony czasowej dla miasta {city}.\n\nWpisana data ważności: {deadline}. Otwarcie tej wiadomości nie przedłuża dokumentu.",
+            "action": "Otwórz dokument ochrony"
+          },
+          "deadlineExpired": {
+            "sender": "Sprawy do załatwienia",
+            "title": "Termin dokumentu już minął",
+            "preview": "{document}: {deadlineLabel} — {deadline}.",
+            "body": "{name}, termin {deadlineLabel} dokumentu {document} minął {deadline}.\n\nOtwórz listę spraw, aby przejść do dokumentu i sprawdzić jego dane.",
+            "action": "Zobacz sprawy po terminie"
+          },
+          "identityExpired": {
+            "sender": "Dokumenty",
+            "title": "mDowód jest nieważny",
+            "preview": "Termin ważności minął {deadline}.",
+            "body": "{name}, Twój mDowód ma datę ważności {deadline}, która już minęła.\n\nOtwórz dokument, aby sprawdzić dane i czerwony status ważności.",
+            "action": "Sprawdź nieważny mDowód"
+          },
+          "drivingExpired": {
+            "sender": "Kierowca",
+            "title": "Prawo jazdy straciło ważność",
+            "preview": "Dokument nieważny od upływu terminu {deadline}.",
+            "body": "{name}, termin ważności Twojego prawa jazdy minął {deadline}.\n\nKarta jest oznaczona na czerwono jako nieważna. Otwórz ją, aby sprawdzić datę i kategorie. Aplikacja nie przedłuża dokumentu automatycznie.",
+            "action": "Otwórz nieważne prawo jazdy"
+          },
+          "inspectionExpired": {
+            "sender": "Twój pojazd",
+            "title": "Termin przeglądu już minął",
+            "preview": "{vehicle} · {registration} — {deadline}.",
+            "body": "{name}, wpisany termin badania technicznego auta {vehicle}, rejestracja {registration}, minął {deadline}.\n\nSprawdź dokument pojazdu. Termin OC jest podany osobno.",
+            "action": "Sprawdź dokument pojazdu"
+          }
+        },
+        "priority": {
+          "attention": "Wymaga uwagi",
+          "info": "Informacja",
+          "ready": "Aktualne"
+        },
+        "noDeadline": "Brak podanego terminu"
       },
       "inbox": "Skrzynka odbiorcza",
       "notifications": "Powiadomienia",
@@ -487,11 +899,11 @@
         }
       },
       "chat": {
-        "title": "Asystent",
+        "title": "Osobisty Bielki",
         "intro": "Zapytaj o swoje dokumenty, ochronę danych lub sprawy do załatwienia.",
         "conversation": "Rozmowa z asystentem",
         "you": "Ty",
-        "thinking": "Asystent odpowiada…",
+        "thinking": "Bielki pisze…",
         "reset": "Nowa rozmowa",
         "confirm": "Potwierdź",
         "confirmed": "Potwierdzenie zapisane.",
@@ -524,7 +936,97 @@
           "assistant_not_configured": "Asystent jest chwilowo niedostępny. Spróbuj ponownie później.",
           "confirmation_pending": "Najpierw potwierdź lub anuluj przygotowaną operację.",
           "busy": "Poczekaj na zakończenie poprzedniej odpowiedzi."
+        },
+        "scenariosLink": "Zobacz wszystkie scenariusze",
+        "collecting": "Zbieranie danych użytkownika…"
+      },
+      "scenarios": {
+        "pesel": {
+          "title": "Czy mój PESEL jest bezpieczny?",
+          "prompt": "Czy mam zastrzeżony PESEL? Jeśli nie, co mogę zrobić?",
+          "result": "Odczyt statusu Michała, propozycja przygotowania dyspozycji i osobna karta potwierdzenia. Bez zmiany rzeczywistego rejestru."
+        },
+        "lostDocument": {
+          "title": "Zgubiony dowód",
+          "prompt": "Nie mogę znaleźć swojego dowodu osobistego. Co zrobić w aplikacji?",
+          "result": "Rozróżnienie własnego i znalezionego dokumentu, instrukcja oraz podgląd zastrzeżenia własnego dowodu."
+        },
+        "scam": {
+          "title": "Telefon od rzekomego wnuczka",
+          "prompt": "Ktoś dzwonił jako mój wnuczek i prosił o pilny przelew. Czy to może być oszustwo?",
+          "result": "Spokojne ustalenie, czy przekazano pieniądze lub dane, bez proszenia o kody. Wskazanie bezpiecznej weryfikacji i własnego statusu PESEL."
+        },
+        "collision": {
+          "title": "Stłuczka na parkingu",
+          "prompt": "Miałem stłuczkę na parkingu. Co mam teraz zrobić?",
+          "result": "Najpierw pytanie o rannych i bezpieczeństwo. Przy bezpiecznej kolizji bez rannych — szkic opisu do sprawdzenia, bez przypisywania winy."
+        },
+        "railway": {
+          "title": "Auto utknęło na torach",
+          "prompt": "Moja ciężarówka utknęła na przejeździe kolejowym. Co robić?",
+          "result": "Priorytet: ludzie poza pojazdem i przejazdem, kontakt z 112. Numer Żółtej Naklejki tylko z bezpiecznego miejsca, nigdy kosztem opóźnienia pomocy."
+        },
+        "crossing": {
+          "title": "Awaria rogatek",
+          "prompt": "Rogatka na przejeździe nie działa. Chcę zgłosić awarię.",
+          "result": "Ocena bezpośredniego zagrożenia. Gdy nie ma zagrożenia — dane miejsca i ewentualny numer przejazdu, potem szkic zgłoszenia."
+        },
+        "animal": {
+          "title": "Zwierzę na drodze",
+          "prompt": "Na drodze leży potrącone zwierzę. Chcę to zgłosić.",
+          "result": "Pytanie o bezpieczeństwo ludzi i ruchu. Bez zachęcania do wejścia na jezdnię; pilne zagrożenie kierowane do 112, pozostałe do szkicu."
+        },
+        "deadlines": {
+          "title": "Co niedługo wygasa?",
+          "prompt": "Które moje dokumenty niedługo wygasają i jak dodać termin do kalendarza?",
+          "result": "Odczyt faktycznych terminów Tomasza, w tym prawa jazdy. Instrukcja przejścia do spraw i kalendarza, bez deklarowania zapisanego przypomnienia."
+        },
+        "vehicle": {
+          "title": "OC i przegląd mojego auta",
+          "prompt": "Do kiedy mam OC i przegląd auta? A co z ważnością prawa jazdy?",
+          "result": "Odczytuje pojazd Michała, terminy dokumentów i 6 aktywnych punktów karnych. Do limitu 24 pozostaje 18 punktów. Brak danych o mandatach pozostaje brakiem danych."
+        },
+        "health": {
+          "title": "Czego brakuje w karcie zdrowia?",
+          "prompt": "Sprawdź moją kartę zdrowia. Czego brakuje, żeby była przydatna w sytuacji awaryjnej?",
+          "result": "Wskazanie brakującej listy leków Ireny. Rozróżnienie pustej listy i braku danych, bez diagnozowania ani dobierania leków."
+        },
+        "privacy": {
+          "title": "Kto odczyta kartę ratunkową?",
+          "prompt": "Czy każda osoba, która zeskanuje mój kod ratunkowy, zobaczy moje choroby?",
+          "result": "Wyjaśnienie udostępniania Ireny: obywatel widzi kontakt ICE, medyczna rola w pokazie — udostępnioną kartę. Bez odczytu cudzych danych przez AI."
+        },
+        "appearance": {
+          "title": "Czytelniej dla seniora",
+          "prompt": "Włącz jasny motyw i wysoki kontrast, żebym lepiej widział tekst.",
+          "result": "Podgląd obu ustawień w jednej karcie. Wygląd zmienia się dopiero po kliknięciu potwierdzenia."
+        },
+        "search": {
+          "title": "Znajdź usługę bez szukania w menu",
+          "prompt": "Szukam usługi Zastrzeż PESEL.",
+          "result": "Narzędzie wyszukiwania pokazuje pasujące elementy aplikacji w rozmowie. Samo znalezienie usługi nie wykonuje operacji."
         }
+      },
+      "cardContext": {
+        "identity": "{age} lat · {city}",
+        "school": "Klasa {group} · {year}",
+        "student": "Semestr {semester}",
+        "family": "Rodzina · dzieci: {count}",
+        "protection": "Pobyt · {city}",
+        "healthPrivate": "Udostępnianie wyłączone",
+        "healthIce": "Publiczny kontakt ICE",
+        "healthMissing": "Brakujące dane: {count}",
+        "healthReady": "Podstawowe dane uzupełnione",
+        "doctoral": "Studia doktoranckie · rok {year}"
+      },
+      "expiredDocuments": "Dokument po terminie",
+      "expiredDocumentShort": "Nieważny",
+      "documentFace": {
+        "surname": "Nazwisko",
+        "givenNames": "Imiona",
+        "citizenship": "Obywatelstwo",
+        "birthPlace": "Miejsce urodzenia",
+        "birthDatePlace": "Data i miejsce urodzenia"
       }
     },
     "personas": {
@@ -565,7 +1067,11 @@
         "firstName": "Imię",
         "lastName": "Nazwisko",
         "age": "Wiek",
-        "description": "Opis"
+        "description": "Opis",
+        "city": "Miasto",
+        "role": "Profil osoby",
+        "peselStatus": "Ochrona PESEL",
+        "vision": "Wzrok"
       },
       "summaries": {
         "A01": "Uczennica szkoły średniej. Korzysta z legitymacji szkolnej i Karty Dużej Rodziny.",
@@ -583,7 +1089,7 @@
         "A13": "Korzysta z wózka i obsługuje aplikację jedną ręką lub klawiaturą. Ma przypisane legitymacje.",
         "A14": "Lekarka. Może dobrowolnie przyjmować alerty SOS, gdy jest dostępna.",
         "A15": "Ratownik medyczny. Pomaga świadkom zdarzeń i może przyjąć lub odrzucić alert.",
-        "A16": "Pracuje w biurze i nosi soczewki. Ma dobrowolną kartę SOS z informacją o padaczce.",
+        "A16": "Doktorantka informatyki na trzecim roku, pracuje też w biurze w Krakowie. Ma legitymację doktorancką i nosi soczewki. Jej dobrowolna karta SOS zawiera informacje o padaczce.",
         "A17": "Pracuje w sklepie. Korzysta z karty SOS z informacją o cukrzycy leczonej insuliną.",
         "A18": "Mieszka i pracuje w Rzeszowie. Korzysta z dokumentu ochrony czasowej.",
         "A19": "Chirurżka ogólna z Warszawy, 45 lat. Ma prawo wykonywania zawodu i może odczytywać udostępnione karty ratunkowe. Jeździ ciemnozielonym BMW Serii 5; korzysta z prawa jazdy kategorii B. Jej karta zdrowia jest uzupełniona, a kontakt alarmowy prowadzi do partnera Adama."
@@ -625,10 +1131,15 @@
         "A13": "Dostępna obsługa",
         "A14": "Pomoc lekarska",
         "A15": "Ratownik medyczny",
-        "A16": "Pracowniczka biurowa",
+        "A16": "Doktorantka informatyki",
         "A17": "Pracownik sklepu",
         "A18": "Ochrona czasowa",
         "A19": "Chirurżka ogólna"
+      },
+      "peselStatus": {
+        "unknown": "Brak danych",
+        "reserved": "Zastrzeżony",
+        "notReserved": "Niezastrzeżony"
       }
     },
     "health": {

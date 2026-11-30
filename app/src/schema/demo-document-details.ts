@@ -1,5 +1,6 @@
 import { DEMO_PERSONAS, type DemoDocumentKind, type DemoPersona } from "./demo-personas.ts";
 import { getDemoVehicle } from "./demo-vehicles.ts";
+import { getDemoDocumentHolder } from "./demo-document-holders.ts";
 
 type SecondaryKind = Exclude<DemoDocumentKind, "identity" | "medical">;
 export type DemoDetailField = Readonly<{ label: string; value: string; format: "text" | "date" | "message" }>;
@@ -11,18 +12,23 @@ function fieldsFor(person: DemoPersona, kind: SecondaryKind): DemoDetailField[] 
   const id = person.id;
   switch (kind) {
     case "driving": return [
+      field("surname", getDemoDocumentHolder(id)!.surname),
+      field("givenNames", getDemoDocumentHolder(id)!.givenNames),
+      field("birthDate", person.birthDate, "date"),
+      field("birthPlace", getDemoDocumentHolder(id)!.birthPlace),
       field("categories", id === "A02" ? "B2" : id === "A08" ? "B / C / CE" : "B"),
       field("documentType", id === "A02" ? "temporary" : "driving", "message"),
       field("issuedOn", id === "A02" ? "2026-11-20" : "2021-06-15", "date"),
-      field("validUntil", id === "A02" ? "2026-12-20" : id === "A04" ? "2026-12-12" : id === "A09" ? "2026-12-05" : "2028-06-30", "date"),
+      field("validUntil", id === "A10" ? "2026-10-31" : id === "A02" ? "2026-12-20" : id === "A04" ? "2026-12-12" : id === "A09" ? "2026-12-05" : "2028-06-30", "date"),
+      field("issuer", `Urząd Miasta — ${person.city}`),
     ];
     case "vehicle": return [
       field("registration", getDemoVehicle(id)!.registration),
       field("model", getDemoVehicle(id)!.model),
       field("vehicleType", id === "A08" ? "truck" : "passengerCar", "message"),
       field("fuel", id === "A08" ? "diesel" : "petrol", "message"),
-      field("inspectionUntil", id === "A04" ? "2026-12-05" : "2027-05-20", "date"),
-      field("insuranceUntil", "2027-03-31", "date"),
+      field("inspectionUntil", getDemoVehicle(id)!.inspectionUntil, "date"),
+      field("insuranceUntil", getDemoVehicle(id)!.insuranceUntil, "date"),
     ];
     case "school": return [
       field("school", "secondarySchool", "message"),
@@ -35,6 +41,14 @@ function fieldsFor(person: DemoPersona, kind: SecondaryKind): DemoDetailField[] 
       field("course", "computerScience", "message"),
       field("studentNumber", `S-${id}-2023`),
       field("semester", "5"),
+      field("validUntil", "2027-03-31", "date"),
+    ];
+    case "doctoral": return [
+      field("doctoralSchool", `Szkoła Doktorska — ${person.city}`),
+      field("discipline", "computerScience", "message"),
+      field("doctoralNumber", `DOK-2024-${id}`),
+      field("yearOfStudy", "3"),
+      field("issuedOn", "2024-10-01", "date"),
       field("validUntil", "2027-03-31", "date"),
     ];
     case "family": return [
@@ -77,7 +91,7 @@ function fieldsFor(person: DemoPersona, kind: SecondaryKind): DemoDetailField[] 
   }
 }
 
-const prefixes: Record<SecondaryKind, string> = { driving: "PJ", vehicle: "POJ", school: "LS", student: "ST", family: "KDR", pension: "ER", disability: "ON", professional: "PWZ", qualification: "KW", protection: "OCH" };
+const prefixes: Record<SecondaryKind, string> = { driving: "PJ", vehicle: "POJ", school: "LS", student: "ST", doctoral: "DOK", family: "KDR", pension: "ER", disability: "ON", professional: "PWZ", qualification: "KW", protection: "OCH" };
 const records: Readonly<Record<string, DemoDocumentDetails>> = Object.freeze(Object.fromEntries(DEMO_PERSONAS.flatMap(person =>
   person.documents.flatMap(kind => {
     if (kind === "identity" || kind === "medical") return [];

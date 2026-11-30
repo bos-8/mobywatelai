@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useLocale } from "next-intl";
-import { EMPTY_ASSISTANT, type AssistantEvent, type AssistantRequest, type AssistantState } from "@/schema/assistant";
+import { EMPTY_ASSISTANT, type AssistantEvent, type AssistantProgress, type AssistantRequest, type AssistantState } from "@/schema/assistant";
 import type { DemoPersonaId } from "@/schema/demo-personas";
 import { useTheme } from "../theme-provider";
 import { useContrast } from "../contrast-provider";
@@ -26,6 +26,7 @@ export function useAssistant(personaId: DemoPersonaId) {
   const [states, setStates] = useState<Record<string, AssistantState>>({});
   const [errors, setErrors] = useState<Record<string, string | null>>({});
   const [busyKey, setBusyKey] = useState<string | null>(null);
+  const [progress, setProgress] = useState<AssistantProgress | null>(null);
   const request = useRef<AbortController | null>(null), busy = useRef(false);
   const initialization = useRef<Promise<void>>(Promise.resolve());
   const applied = useRef(new Set<string>());
@@ -55,14 +56,14 @@ export function useAssistant(personaId: DemoPersonaId) {
   async function send(action: { message: string } | { confirmation: { operationId: string; accepted: boolean } } | { reset: true }) {
     if ("reset" in action) { request.current?.abort(); busy.current = false; }
     if (busy.current) return;
-    busy.current = true; setBusyKey(key); setErrors(current => ({ ...current, [key]: null }));
+    busy.current = true; setBusyKey(key); setProgress(null); setErrors(current => ({ ...current, [key]: null }));
     const controller = new AbortController(); request.current = controller;
     try {
       await initialization.current;
       controller.signal.throwIfAborted();
       const body: AssistantRequest = { personaId, locale, requestId: crypto.randomUUID(), contextId: getBrowserContext(), preferences: { theme, contrast }, ...action };
       if ("message" in action) setStates(current => ({ ...current, [key]: { ...(current[key] ?? EMPTY_ASSISTANT), messages: [...(current[key]?.messages ?? []), { id: body.requestId, createdAt: Date.now(), role: "user", text: action.message }] } }));
-      const response = await fetch("/api/assistant", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/x-ndjson" }, body: JSON.stringify(body), signal: controller.signal, cache: "no-store" });
+      const response = await fetch("/api/assistant", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/x-ndjson", "X-Assistant-Progress": "1" }, body: JSON.stringify(body), signal: controller.signal, cache: "no-store" });
       if (!response.ok) { const value = await response.json(); throw new Error(value.error || "upstream_error"); }
       const reader = response.body?.getReader();
       if (!reader) throw new Error("upstream_error");
@@ -70,7 +71,10 @@ export function useAssistant(personaId: DemoPersonaId) {
       function receive(event: AssistantEvent) {
         if (controller.signal.aborted || request.current !== controller) return;
         if (event.type === "ping") return;
+        if (event.type === "progress") { setProgress(event.phase); return; }
         if (event.type === "error") { setErrors(current => ({ ...current, [key]: event.code })); return; }
+        if (event.type !== "state" && event.type !== "delta") return;
+        if (event.type === "delta") setProgress("answering");
         setStates(current => {
           if (event.type === "state") return { ...current, [key]: event.state };
           const previous = current[key] ?? EMPTY_ASSISTANT;
@@ -92,10 +96,10 @@ export function useAssistant(personaId: DemoPersonaId) {
     } catch (error) {
       if (!controller.signal.aborted) setErrors(current => ({ ...current, [key]: error instanceof Error ? error.message : "upstream_error" }));
     } finally {
-      if (request.current === controller) { request.current = null; busy.current = false; setBusyKey(null); }
+      if (request.current === controller) { request.current = null; busy.current = false; setBusyKey(null); setProgress(null); }
     }
   }
-  return { state, busy: busyKey === key, error: errors[key] ?? null,
+  return { state, busy: busyKey === key, progress: busyKey === key ? progress : null, error: errors[key] ?? null,
     ask: (message: string) => send({ message }), confirm: (operationId: string, accepted: boolean) => send({ confirmation: { operationId, accepted } }), reset: () => send({ reset: true }) };
 }
 export type PhoneAssistantController = ReturnType<typeof useAssistant>;

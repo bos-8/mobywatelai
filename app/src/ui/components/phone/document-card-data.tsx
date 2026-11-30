@@ -6,6 +6,7 @@ import { getDemoIdentityDocument, getDocumentValidity } from "@/schema/demo-docu
 import { getDemoDocumentDetails } from "@/schema/demo-document-details";
 import { getEmergencyCard } from "@/schema/emergency-cards";
 import { CardFields } from "@/ui/basic/card";
+import { getDemoDocumentHolder } from "@/schema/demo-document-holders";
 
 /** On-card fields use the same fictional records as the detailed information below. */
 export function DocumentCardData({ persona, kind }: { persona: DemoPersona; kind: DemoDocumentKind }) {
@@ -20,16 +21,19 @@ export function DocumentCardData({ persona, kind }: { persona: DemoPersona; kind
     ]} />;
   }
   const identity = getDemoIdentityDocument(persona.id), document = getDemoDocumentDetails(persona.id, kind);
+  const holder = getDemoDocumentHolder(persona.id)!;
   // A physical-card summary has limited space; full fields remain in the table below.
   const summary: Partial<Record<DemoDocumentKind, readonly string[]>> = {
     driving: ["categories", "validUntil"], vehicle: ["registration", "inspectionUntil", "insuranceUntil"],
-    school: ["class", "schoolYear"], student: ["studentNumber", "semester"],
+    school: ["class", "schoolYear"], student: ["studentNumber", "semester"], doctoral: ["doctoralNumber", "yearOfStudy", "validUntil"],
     family: ["familyRole", "childrenCount"], pension: ["benefitType"],
     disability: ["degree"], professional: ["profession"],
     qualification: ["completedOn", "validUntil"], protection: ["residenceCountry", "validUntil"],
   };
   const fields = kind === "identity" ? [
     { label: t("identityDetails.birthDate"), value: date(persona.birthDate) },
+    { label: t("documentFace.citizenship"), value: t(`documentDetails.values.${holder.citizenship}`) },
+    { label: "PESEL", value: holder.peselMasked },
     { label: t("identityDetails.documentNumber"), value: identity?.number ?? t("identityDetails.noData") },
     { label: t("identityDetails.validUntil"), value: date(identity?.validUntil) },
     { label: t("identityDetails.city"), value: persona.city },

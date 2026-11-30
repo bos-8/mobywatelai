@@ -120,11 +120,18 @@
       "dataLabel": "Profil",
       "aboutTitle": "Behördengänge, einfacher",
       "description": "Auf dem Computer oder Tablet sehen Sie die App in einem Telefonrahmen. Auf dem Smartphone füllt derselbe Bildschirm das Fenster. Navigation und Einstellungen finden Sie im Menü.",
-      "sourceLicense": "Informationen zum Referenzmaterial"
+      "sourceLicense": "Informationen zum Referenzmaterial",
+      "assistantCitizen": "PESEL-Schutzstatus, Dokumente und Fristen der ausgewählten Person.",
+      "assistantSafety": "Fragen zur Sicherheit und Hilfe beim Entwurf einer Ereignisbeschreibung.",
+      "assistantTitle": "Osobisty Bielki",
+      "assistantGuide": "Anleitungen und Verknüpfungen zu konkreten Einstellungen.",
+      "assistantModel": "Derzeit antwortet Qwen. Bielik PERUN ist eine geplante Entwicklungsrichtung, keine aktive Integration.",
+      "assistantScenarios": "mBielki-Szenarien entdecken",
+      "assistantDescription": "Hilfe direkt in der App: Fragen Sie mit eigenen Worten. Der Assistent erklärt die Schritte und zeigt die passende Funktion."
     },
     "phone": {
       "unifiedSearch": {
-        "title": "Suchen und fragen",
+        "title": "Osobisty Bielki",
         "entry": "Suchen oder den Assistenten fragen",
         "placeholder": "Suchen oder fragen…",
         "intro": "Gib ein Dokument, einen Dienst oder eine Frage ein. Suchergebnisse erscheinen sofort.",
@@ -169,7 +176,84 @@
           "idea": "Idee vorschlagen",
           "deactivate": "App deaktivieren"
         },
-        "logout": "Abmelden"
+        "logout": "Abmelden",
+        "panels": {
+          "noData": "Nicht angegeben",
+          "noAccount": "Kein Konto konfiguriert",
+          "notConfigured": "Nicht konfiguriert",
+          "noCertificates": "Keine Zertifikate ausgestellt",
+          "noHistory": "Verlauf wird nicht gespeichert",
+          "theme": "Design",
+          "contrast": "Kontrast",
+          "language": "App-Sprache",
+          "themes": {
+            "system": "Systemeinstellung verwenden",
+            "light": "Hell",
+            "dark": "Dunkel"
+          },
+          "contrasts": {
+            "normal": "Standard",
+            "high": "Hoch"
+          },
+          "themeHint": "Änderungen gelten sofort. Ihre Auswahl wird in diesem Browser gespeichert.",
+          "contrastHint": "Hoher Kontrast verbessert die Lesbarkeit von Texten und Bedienelementen.",
+          "languageHint": "Die Sprache ändert sich; die ausgewählte Person und das aktuelle Panel bleiben erhalten.",
+          "openNotifications": "Mitteilungen öffnen",
+          "openInbox": "Nachrichten öffnen",
+          "askAssistant": "Osobisty Bielki fragen",
+          "openSetting": "Öffnen: {setting}",
+          "helpPrompt": "Wie verwende ich die Option „{setting}“ in der App?",
+          "fields": {
+            "name": "Vor- und Nachname",
+            "email": "E-Mail",
+            "phone": "Telefon",
+            "city": "Stadt im Profil",
+            "address": "Meldeadresse",
+            "passportNumber": "Reisepassnummer",
+            "passportValidity": "Gültigkeit des Reisepasses",
+            "account": "Benutzerkonto",
+            "status": "Status",
+            "profile": "Ausgewähltes Profil",
+            "history": "Verlauf",
+            "app": "Anwendung",
+            "assistant": "Assistent",
+            "model": "Sprachmodell"
+          },
+          "descriptions": {
+            "appearance": "Passen Sie die App an Ihre Bedürfnisse an. Wählen Sie Design und Kontrast.",
+            "language": "Wählen Sie die Sprache für Menüs, Beschreibungen und Antworten des Assistenten.",
+            "notifications": "Nachrichten und wichtige Hinweise für die ausgewählte Person stehen in zwei getrennten Listen.",
+            "contact": "Prüfen Sie die verfügbaren Kontaktdaten der ausgewählten Person.",
+            "residence": "Sehen Sie die im Profil verfügbaren Ortsangaben ein.",
+            "passport": "Reisepassdaten erscheinen hier, sobald sie dem Profil hinzugefügt werden.",
+            "password": "Ein Passwort schützt den Kontozugang. Konto- und Passwortdienste sind noch nicht angebunden.",
+            "biometrics": "Anmeldung per Fingerabdruck oder Gesicht benötigt einen eingerichteten Authentifizierungsdienst.",
+            "certificates": "Hier können Kontozertifikate und ihre Gültigkeit angezeigt werden.",
+            "activity": "Informationen zum Verlauf und zum aktuellen Profil.",
+            "about": "mObywatel.ai zeigt digitale Dokumente, eine Notfallkarte und einen persönlichen Assistenten.",
+            "support": "Brauchen Sie Hilfe? Osobisty Bielki findet Funktionen und erklärt die Schritte.",
+            "rating": "Bewerten Sie die App, sobald ein Feedbackkanal verfügbar ist.",
+            "idea": "Ideen helfen bei der Weiterentwicklung. Ein Formular zum Absenden ist noch nicht angebunden.",
+            "deactivate": "Eine Deaktivierung sollte eine bewusste Bestätigung erfordern und nur das eigene Konto betreffen."
+          },
+          "notes": {
+            "appearance": "Die Auswahl hier ändert das Aussehen sofort. Eine beim Assistenten beauftragte Änderung erfordert weiterhin eine Bestätigung im Chat.",
+            "language": "Verfügbare Sprachen: Polnisch, Englisch und Deutsch.",
+            "notifications": "Die Listen enthalten vorbereitete Beispiele für jede Person. System-Push-Mitteilungen und geplanter Versand sind nicht angebunden.",
+            "contact": "Fehlende Angaben bedeuten nicht, dass die Person kein Telefon oder keine E-Mail hat. Bearbeitung ist noch nicht verfügbar.",
+            "residence": "Die Stadt im Profil bestätigt keine amtliche Meldeadresse. Eine vollständige Adresse ist nicht angegeben.",
+            "passport": "Fehlende App-Daten bedeuten nicht, dass die Person keinen Reisepass besitzt.",
+            "password": "Geben Sie hier kein echtes Passwort, keine PIN und keinen Bankcode ein. Dieses Panel ändert keine Anmeldedaten.",
+            "biometrics": "Die Fingerabdrucktaste auf dem Sperrbildschirm bedient die Telefonvorschau. Sie liest keine biometrischen Daten.",
+            "certificates": "Dieses Panel stellt keine Zertifikate aus und widerruft sie nicht.",
+            "activity": "Gespräche nutzen temporären Speicher. Sie sind kein amtliches Register und kein dauerhafter Kontoverlauf.",
+            "about": "Ein unabhängiges Demonstrationsprojekt mit fiktiven Profilen. Bielik PERUN ready beschreibt die Entwicklungsrichtung; derzeit erzeugt Qwen die Antworten.",
+            "support": "Das Öffnen des Assistenten erstellt kein Supportticket und sendet keine Daten an ein Supportteam.",
+            "rating": "Die App ist mit keinem App-Store oder Bewertungssystem verbunden. Es wird keine Bewertung versendet.",
+            "idea": "Ideen werden nicht an ein externes System gesendet. Teilen Sie im Gespräch keine sensiblen Daten.",
+            "deactivate": "Ein Dienst zum Löschen von Konten ist nicht angebunden. Dieses Panel löscht keine Profile, Dokumente oder Registerdaten."
+          }
+        }
       },
       "documentDetails": {
         "showData": "Daten anzeigen",
@@ -230,7 +314,15 @@
           "protectionType": "Art des Schutzes",
           "residenceCountry": "Wohnsitzland",
           "city": "Ort",
-          "sharing": "Freigabe des Notfall-QR"
+          "sharing": "Freigabe des Notfall-QR",
+          "surname": "Nachname",
+          "givenNames": "Vornamen",
+          "birthDate": "Geburtsdatum",
+          "birthPlace": "Geburtsort",
+          "doctoralSchool": "Doktorandenschule",
+          "discipline": "Fachgebiet",
+          "doctoralNumber": "Ausweisnummer",
+          "yearOfStudy": "Studienjahr"
         },
         "values": {
           "temporary": "Vorläufiger Führerschein",
@@ -258,7 +350,8 @@
           "poland": "Polen",
           "enabled": "Aktiviert",
           "disabled": "Deaktiviert",
-          "generalSurgery": "Allgemeinchirurgie"
+          "generalSurgery": "Allgemeinchirurgie",
+          "ukraine": "Ukraine"
         }
       },
       "documents": "Dokumente",
@@ -275,7 +368,8 @@
         "professional": "Berufsausübungsrecht",
         "qualification": "Qualifikationen",
         "medical": "Gesundheitskarte",
-        "protection": "Dokument zum vorübergehenden Schutz"
+        "protection": "Dokument zum vorübergehenden Schutz",
+        "doctoral": "Promovierendenausweis"
       },
       "details": "Details",
       "vehicleLabel": "Personenkraftwagen",
@@ -333,7 +427,325 @@
             "body": "Im Bereich Datenschutz findest du Funktionen rund um deine PESEL-Nummer, deine Dokumente und Sicherheit im Internet.",
             "action": "Datenschutzdienste ansehen"
           }
-        }
+        },
+        "profiles": {
+          "A01": {
+            "sender": "Deine Schule",
+            "title": "Schülerausweis vor dem Ausflug",
+            "preview": "Prüfe Schul- und Familienkarte vor dem Start.",
+            "body": "{name}, Dein Schülerausweis ist bis {deadline} gültig.\n\nPrüfe vor dem Schulausflug die Angaben. Zu Deinen Dokumenten gehört auch die Karte für kinderreiche Familien.",
+            "action": "Schülerausweis öffnen"
+          },
+          "A02": {
+            "sender": "Fahrberechtigungen",
+            "title": "Dein vorläufiger Führerschein B2",
+            "preview": "Dein erstes Fahrdokument hat eine eigene Frist.",
+            "body": "{name}, Dein vorläufiger Führerschein hat die Klasse B2 und gilt bis {deadline}.\n\nPrüfe die Dokumentangaben. Damit werden keine unbefristeten Fahrberechtigungen bestätigt.",
+            "action": "Führerschein B2 prüfen"
+          },
+          "A03": {
+            "sender": "Studierendenangelegenheiten",
+            "title": "Studierendenausweis zum Semester",
+            "preview": "Deine Studiendaten und das Ablaufdatum zusammen.",
+            "body": "{name}, Dein Studierendenausweis gilt bis {deadline}.\n\nPrüfe vor dem Hochschulbesuch die Nummer, das Semester und die Angaben auf dem Dokument.",
+            "action": "Studierendenausweis öffnen"
+          },
+          "A04": {
+            "sender": "Dein Unternehmen und Fahrzeug",
+            "title": "Fahrzeugdokumente vorbereiten",
+            "preview": "{vehicle} · {registration} — prüfe die Angaben.",
+            "body": "{name}, zu Deinen Dokumenten gehört ein {vehicle} mit dem Kennzeichen {registration}.\n\nÖffne die Fahrzeugkarte und prüfe Untersuchungs- und Versicherungsfristen vor der nächsten Fahrt.",
+            "action": "Fahrzeugkarte öffnen"
+          },
+          "A05": {
+            "sender": "Deine Familie",
+            "title": "Familienkarte griffbereit",
+            "preview": "Prüfe vor der Reise die Angaben Deiner Familie.",
+            "body": "{name}, Deine Karte für kinderreiche Familien enthält einen Elternteil und drei Kinder.\n\nPrüfe die zugeordneten Angaben. Lena hat eine eigene Karte in ihrem Profil.",
+            "action": "Familienkarte öffnen"
+          },
+          "A06": {
+            "sender": "Berufliche Angelegenheiten",
+            "title": "Vor dem Termin Ordnung schaffen",
+            "preview": "Prüfe Dokumente und offene Aufgaben.",
+            "body": "{name}, prüfe vor einem Termin zur Arbeitssuche Deine Dokumente und Aufgaben.\n\nDie App enthält Deinen Ausweis. Diese Nachricht ist weder ein Leistungsbescheid noch eine Terminbestätigung.",
+            "action": "Deine Aufgaben ansehen"
+          },
+          "A07": {
+            "sender": "Familienangelegenheiten",
+            "title": "Deine Angelegenheiten an einem Ort",
+            "preview": "Prüfe Datenschutz und fehlende Angaben.",
+            "body": "{name}, die Aufgabenliste zeigt Deinen PESEL-Schutz und fehlende Angaben der Gesundheitskarte.\n\nSieh sie Dir in Ruhe an. Diese Nachricht ist kein Leistungsbescheid.",
+            "action": "Aufgaben durchsehen"
+          },
+          "A08": {
+            "sender": "Berufskraftfahrer",
+            "title": "Dokumente vor der nächsten Tour",
+            "preview": "Prüfe B / C / CE und die Lkw-Dokumente.",
+            "body": "{name}, Dein Führerschein enthält die Klassen B / C / CE.\n\nPrüfe ihn vor der Tour. Die Fahrzeugkarte enthält den MAN TGX, Kennzeichen {registration}, sowie Versicherungs- und Untersuchungsfristen.",
+            "action": "Fahrberechtigungen öffnen"
+          },
+          "A09": {
+            "sender": "Fahrberechtigungen",
+            "title": "Dein Führerschein läuft bald ab",
+            "preview": "Gültigkeit des Dokuments: {deadline}.",
+            "body": "{name}, Dein Führerschein gilt bis {deadline}.\n\nPrüfe das Datum im Dokument. Die Frist steht auch in Deinen Aufgaben und kann selbst im Kalender gespeichert werden.",
+            "action": "Führerscheinfrist prüfen"
+          },
+          "A10": {
+            "sender": "Dokumente für Senioren",
+            "title": "Rentenausweis auf dem Handy",
+            "preview": "Prüfe das Dokument vor Besuch oder Reise.",
+            "body": "{name}, Dein Rentenausweis ist in den Dokumenten verfügbar.\n\nPrüfe Nummer und Leistungsart. Diese Nachricht bestätigt weder Rentenhöhe noch Auszahlungstermin.",
+            "action": "Rentenausweis öffnen"
+          },
+          "A11": {
+            "sender": "Fahrzeug und Landwirtschaft",
+            "title": "Auto vor der Fahrt prüfen",
+            "preview": "{vehicle} · {registration} — Fristen auf der Karte.",
+            "body": "{name}, öffne die Karte Deines {vehicle} mit dem Kennzeichen {registration}.\n\nDort stehen die eingetragenen Versicherungs- und Untersuchungsfristen, ohne externe Registerabfrage.",
+            "action": "Fahrzeugdokument öffnen"
+          },
+          "A12": {
+            "sender": "Notfallkontakt",
+            "title": "Kontakt zur Tochter über QR",
+            "preview": "Vertrauensperson: {contact}.",
+            "body": "{name}, Dein Kontakt zur Vertrauensperson {contact} ist über die Notfallkarte öffentlich freigegeben.\n\nBürger sehen den Kontakt, keine Krankheiten oder Medikamente. Die Medikamentenliste fehlt weiterhin.",
+            "action": "Notfallkarte prüfen"
+          },
+          "A13": {
+            "sender": "Deine Berechtigungen",
+            "title": "Bescheinigung ohne Papiersuche",
+            "preview": "Prüfe Dokumentangaben und Gültigkeit.",
+            "body": "{name}, Dein Behindertendokument gilt bis {deadline}.\n\nPrüfe die Angaben auf der Karte. Zusätzlich ist ein eigener Erwerbsminderungsrentenausweis vorhanden.",
+            "action": "Bescheinigung öffnen"
+          },
+          "A14": {
+            "sender": "Medizinische Dokumente",
+            "title": "Berufszulassung griffbereit",
+            "preview": "Prüfe Dein Berufsdokument vor dem Dienst.",
+            "body": "{name}, Deine Berufskarte enthält die ärztliche Zulassungsnummer und die Spezialisierung Familienmedizin.\n\nÖffne das Dokument, um die Angaben zu prüfen oder seinen QR-Code vor dem Vorzeigen anzuzeigen.",
+            "action": "Berufsdokument öffnen"
+          },
+          "A15": {
+            "sender": "Rettungsdienst",
+            "title": "Deine Rettungsdienst-Qualifikation",
+            "preview": "Qualifikationsdokument gültig bis {deadline}.",
+            "body": "{name}, Deine Qualifikationskarte gilt bis {deadline}.\n\nPrüfe Nummer und Qualifikationsbereich. Dieses Dokument ist von einer ärztlichen Berufszulassung getrennt.",
+            "action": "Qualifikation öffnen"
+          },
+          "A16": {
+            "sender": "Deine Gesundheitskarte",
+            "title": "Notfallangaben zusammen",
+            "preview": "Prüfe eigene Einträge vor der Codefreigabe.",
+            "body": "{name}, Deine Karte enthält einen Epilepsieeintrag, ein Medikament und eine Vertrauensperson.\n\nPrüfe die eingetragenen Angaben. Die Karte liefert Informationen und ersetzt keine medizinische Beurteilung.",
+            "action": "Gesundheitskarte öffnen"
+          },
+          "A17": {
+            "sender": "Datenschutz der Gesundheitskarte",
+            "title": "Kartenfreigabe ist ausgeschaltet",
+            "preview": "Dein Notfall-QR gibt keine Gesundheitsdaten frei.",
+            "body": "{name}, die Freigabe Deiner Gesundheitskarte ist ausgeschaltet. Auch der öffentliche ICE-Kontakt ist deaktiviert.\n\nEigene Einträge kannst Du lesen. Eine Änderung dieser Einstellung ist noch nicht verfügbar.",
+            "action": "Eigene Karte ansehen"
+          },
+          "A18": {
+            "sender": "Aufenthaltsdokumente",
+            "title": "Vorübergehenden Schutz prüfen",
+            "preview": "Dokument und Aufenthaltsort: {city}.",
+            "body": "{name}, Dein Schutzdokument nennt {city} und gilt bis {deadline}.\n\nPrüfe die Angaben. Diese Nachricht verlängert den Schutz nicht und ist keine neue behördliche Entscheidung.",
+            "action": "Aufenthaltsdokument öffnen"
+          },
+          "A19": {
+            "sender": "Deine medizinische Praxis",
+            "title": "Dokumente vor dem Chirurgiedienst",
+            "preview": "Zulassung und Spezialisierung auf der Karte.",
+            "body": "{name}, Deine Berufskarte enthält Allgemeinchirurgie und Deine ärztliche Zulassungsnummer.\n\nÖffne das Dokument oder seinen QR-Code. Weitere Karten enthalten Deinen Führerschein und Deinen {vehicle}.",
+            "action": "Berufskarte öffnen"
+          }
+        },
+        "templates": {
+          "deadlineSoon": {
+            "sender": "Deine Aufgaben",
+            "title": "Eine wichtige Frist nähert sich",
+            "preview": "{document}: {deadlineLabel} — {deadline}.",
+            "body": "{name}, Deine nächste Frist ist {deadline}.\n\nDokument: {document}.\nFristart: {deadlineLabel}.\n\nPrüfe Aufgaben und Kalendervorschau. Den Termin musst Du selbst speichern.",
+            "action": "Fristen ansehen"
+          },
+          "documentOverview": {
+            "sender": "Deine Dokumente",
+            "title": "Dokumente und Fristen durchsehen",
+            "preview": "Anzahl der Dokumente: {documentCount}.",
+            "body": "{name}, Dir sind {documentCount} Dokumente zugeordnet.\n\nDie Aufgabenliste enthält vorhandene Fristen und wichtige Hinweise. Es wurde keine Erinnerung automatisch im Kalender gespeichert.",
+            "action": "Deine Aufgaben ansehen"
+          },
+          "peselReserved": {
+            "sender": "Datenschutz",
+            "title": "Dein PESEL ist gesperrt",
+            "preview": "PESEL-Schutz: aktive Sperre.",
+            "body": "{name}, Dein eingetragener PESEL-Status lautet: gesperrt.\n\nEine erneute Sperre ist nicht erforderlich. Verfügbare Datenschutzfunktionen stehen unter Dienste.",
+            "action": "Datenschutz öffnen"
+          },
+          "peselUnreserved": {
+            "sender": "Datenschutz",
+            "title": "Dein PESEL ist nicht gesperrt",
+            "preview": "Prüfe die Möglichkeit einer PESEL-Sperre.",
+            "body": "{name}, Dein eingetragener PESEL-Status lautet: nicht gesperrt.\n\nÖffne den Datenschutz oder bitte Osobisty Bielki, einen Auftrag vorzubereiten. Jeder vorbereitete Vorgang erfordert eine eigene Bestätigung.",
+            "action": "PESEL-Dienst öffnen"
+          },
+          "peselUnknown": {
+            "sender": "Datenschutz",
+            "title": "PESEL-Status ist unbekannt",
+            "preview": "Ein aktueller Sperrstatus ist nicht vorhanden.",
+            "body": "{name}, zum PESEL-Sperrstatus fehlen Angaben.\n\nDas bedeutet weder eine aktive Sperre noch deren Fehlen. Mit unbekanntem Status wird kein Auftrag vorbereitet.",
+            "action": "Schutzdienste ansehen"
+          },
+          "identityExpiry": {
+            "sender": "Dokumente",
+            "title": "Ausweisgültigkeit prüfen",
+            "preview": "Ablaufdatum: {deadline}.",
+            "body": "{name}, Dein Ausweis gilt bis {deadline}.\n\nPrüfe Angaben und Status im Dokument. Die Frist steht auch in Deinen Aufgaben.",
+            "action": "Ausweis öffnen"
+          },
+          "identityReady": {
+            "sender": "Dokumente",
+            "title": "Dein Ausweis ist verfügbar",
+            "preview": "Dokument gültig bis {deadline}.",
+            "body": "{name}, Dein Ausweis ist in der App verfügbar und gilt bis {deadline}.\n\nÖffne die Karte für Angaben oder den QR-Code.",
+            "action": "Ausweis öffnen"
+          },
+          "healthPrivate": {
+            "sender": "Gesundheitskarte",
+            "title": "Gesundheitsfreigabe ist aus",
+            "preview": "Gesundheitsdaten werden nicht über QR geteilt.",
+            "body": "{name}, Kartenfreigabe und öffentlicher ICE-Kontakt sind ausgeschaltet.\n\nEigene Einträge kannst Du im Dokument lesen. Eine Änderung der Einstellung ist noch nicht möglich.",
+            "action": "Gesundheitskarte prüfen"
+          },
+          "healthIce": {
+            "sender": "Notfallkarte",
+            "title": "ICE-Kontakt ist öffentlich",
+            "preview": "Prüfe Kontakt und fehlende Einträge.",
+            "body": "Vertrauensperson: {contact}.\n\nBürger erhalten nur diesen Kontakt. Freigegebene medizinische Felder sind berechtigten medizinischen Personen zugänglich.\n\nFehlende Angaben: {missing}. Eine Bearbeitung ist noch nicht möglich.",
+            "action": "Notfallkarte öffnen"
+          },
+          "healthMissing": {
+            "sender": "Gesundheitskarte",
+            "title": "Angaben auf der Karte fehlen",
+            "preview": "Fehlende Felder: {count}.",
+            "body": "{name}, diese Angaben fehlen auf Deiner Gesundheitskarte: {missing}.\n\nEin fehlender Eintrag bedeutet nicht das Fehlen einer Krankheit, Allergie oder Behandlung. Lesen ist möglich; Bearbeiten noch nicht.",
+            "action": "Fehlende Angaben prüfen"
+          },
+          "healthReady": {
+            "sender": "Gesundheitskarte",
+            "title": "Grundangaben sind eingetragen",
+            "preview": "Prüfe die Karte vor dem Anzeigen des Notfallcodes.",
+            "body": "{name}, die Grundfelder Deiner Karte sind ausgefüllt.\n\nPrüfe Medikamente, Krankheiten, Allergien und Kontakt. Vollständige Felder bedeuten keine medizinische Verifikation.",
+            "action": "Gesundheitskarte öffnen"
+          },
+          "temporaryDriving": {
+            "sender": "Fahrer",
+            "title": "B2 — Gültigkeit prüfen",
+            "preview": "Vorläufiges Dokument gültig bis {deadline}.",
+            "body": "{name}, Dein vorläufiger Führerschein B2 gilt bis {deadline}.\n\nPrüfe Angaben und Dokumentart. Dies ist die eingetragene Frist der vorläufigen Berechtigung.",
+            "action": "Vorläufigen Führerschein öffnen"
+          },
+          "drivingExpiry": {
+            "sender": "Fahrer",
+            "title": "Führerschein läuft bald ab",
+            "preview": "Gültigkeit: {deadline}.",
+            "body": "{name}, Dein Führerschein gilt bis {deadline}.\n\nPrüfe die Klassen im Dokument. Die App verlängert keine Berechtigungen automatisch.",
+            "action": "Führerschein prüfen"
+          },
+          "drivingReady": {
+            "sender": "Fahrer",
+            "title": "Führerscheinklassen prüfen",
+            "preview": "Dokument gültig bis {deadline}.",
+            "body": "{name}, Deine Führerscheinkarte zeigt die Klassen und die Gültigkeit bis {deadline}.\n\nDie Angaben stammen aus dem Dokument, ohne externe Punkteabfrage.",
+            "action": "Führerschein öffnen"
+          },
+          "inspectionSoon": {
+            "sender": "Dein Fahrzeug",
+            "title": "Untersuchung bald fällig",
+            "preview": "{vehicle} · {registration} — {deadline}.",
+            "body": "{name}, die Untersuchung für Deinen {vehicle}, Kennzeichen {registration}, ist bis {deadline} eingetragen.\n\nDie Fahrzeugkarte enthält außerdem eine eigene Versicherungsfrist.",
+            "action": "Fahrzeugdokument prüfen"
+          },
+          "vehicleReady": {
+            "sender": "Dein Fahrzeug",
+            "title": "Fahrzeugdokumente vor der Fahrt",
+            "preview": "{vehicle} · {registration}.",
+            "body": "{name}, prüfe Deinen {vehicle}, Kennzeichen {registration}.\n\nUntersuchungsfrist: {deadline}. Die Versicherung hat eine eigene Frist im Dokument.",
+            "action": "Fahrzeugkarte öffnen"
+          },
+          "education": {
+            "sender": "Bildung",
+            "title": "Dein Bildungsnachweis ist verfügbar",
+            "preview": "{document} · gültig bis {deadline}.",
+            "body": "{name}, Dein Dokument {document} gilt bis {deadline}.\n\nPrüfe Schul- oder Hochschulangaben und die Dokumentnummer.",
+            "action": "Ausweis öffnen"
+          },
+          "family": {
+            "sender": "Deine Familie",
+            "title": "Familienkarte zum Vorzeigen bereit",
+            "preview": "Prüfe das Dokument Deiner Familie.",
+            "body": "{name}, Deine Karte für kinderreiche Familien ist in den Dokumenten verfügbar.\n\nPrüfe vor dem Vorzeigen die eingetragenen Familienangaben.",
+            "action": "Familienkarte öffnen"
+          },
+          "benefit": {
+            "sender": "Leistungen",
+            "title": "Dein Berechtigungsausweis ist verfügbar",
+            "preview": "Berechtigungsnachweis ohne Auszahlungsdaten.",
+            "body": "{name}, Dein Renten- oder Erwerbsminderungsrentenausweis steht unter Dokumente.\n\nPrüfe Art, Nummer und Angaben. Er enthält weder Leistungshöhe noch Auszahlungstermin.",
+            "action": "Berechtigungsausweis öffnen"
+          },
+          "professional": {
+            "sender": "Berufsdokumente",
+            "title": "Berufsdokument prüfen",
+            "preview": "Dein Dokument {document} ist verfügbar.",
+            "body": "{name}, prüfe im Dokument {document} die Nummer und die eingetragenen Qualifikationen oder Spezialisierung.\n\nVor dem Vorzeigen kannst Du die Angaben prüfen oder den QR-Code anzeigen.",
+            "action": "Berufsdokument öffnen"
+          },
+          "residence": {
+            "sender": "Aufenthaltsdokumente",
+            "title": "Frist des Schutzdokuments",
+            "preview": "{city} · gültig bis {deadline}.",
+            "body": "{name}, prüfe Dein Schutzdokument für {city}.\n\nEingetragenes Ablaufdatum: {deadline}. Das Öffnen dieser Nachricht verlängert das Dokument nicht.",
+            "action": "Schutzdokument öffnen"
+          },
+          "deadlineExpired": {
+            "sender": "Deine Aufgaben",
+            "title": "Eine Dokumentfrist ist abgelaufen",
+            "preview": "{document}: {deadlineLabel} — {deadline}.",
+            "body": "{name}, die Frist {deadlineLabel} für {document} ist am {deadline} abgelaufen.\n\nÖffne Deine Aufgaben, um das Dokument und seine Angaben zu prüfen.",
+            "action": "Abgelaufene Fristen ansehen"
+          },
+          "identityExpired": {
+            "sender": "Dokumente",
+            "title": "Dein Ausweis ist abgelaufen",
+            "preview": "Das Ablaufdatum war {deadline}.",
+            "body": "{name}, das Ablaufdatum Deines Ausweises, {deadline}, ist überschritten.\n\nPrüfe im Dokument die Angaben und den roten Gültigkeitsstatus.",
+            "action": "Abgelaufenen Ausweis prüfen"
+          },
+          "drivingExpired": {
+            "sender": "Fahrer",
+            "title": "Dein Führerschein ist abgelaufen",
+            "preview": "Das Ablaufdatum war {deadline}.",
+            "body": "{name}, Dein Führerschein ist am {deadline} abgelaufen.\n\nDie Karte ist rot als abgelaufen markiert. Prüfe Datum und Klassen. Die App verlängert das Dokument nicht automatisch.",
+            "action": "Abgelaufenen Führerschein öffnen"
+          },
+          "inspectionExpired": {
+            "sender": "Dein Fahrzeug",
+            "title": "Untersuchungsfrist abgelaufen",
+            "preview": "{vehicle} · {registration} — {deadline}.",
+            "body": "{name}, die eingetragene Untersuchungsfrist für Deinen {vehicle}, Kennzeichen {registration}, ist am {deadline} abgelaufen.\n\nPrüfe das Fahrzeugdokument. Die Versicherungsfrist wird separat angegeben.",
+            "action": "Fahrzeugdokument prüfen"
+          }
+        },
+        "priority": {
+          "attention": "Handlungsbedarf",
+          "info": "Information",
+          "ready": "Aktuell"
+        },
+        "noDeadline": "Keine Frist angegeben"
       },
       "inbox": "Posteingang",
       "notifications": "Benachrichtigungen",
@@ -487,11 +899,11 @@
         }
       },
       "chat": {
-        "title": "Assistent",
+        "title": "Osobisty Bielki",
         "intro": "Frage nach deinen Dokumenten, Datenschutz oder anstehenden Aufgaben.",
         "conversation": "Gespräch mit dem Assistenten",
         "you": "Du",
-        "thinking": "Der Assistent antwortet…",
+        "thinking": "Bielki schreibt…",
         "reset": "Neues Gespräch",
         "confirm": "Bestätigen",
         "confirmed": "Bestätigung gespeichert.",
@@ -524,7 +936,97 @@
           "assistant_not_configured": "Der Assistent ist vorübergehend nicht verfügbar. Versuche es später erneut.",
           "confirmation_pending": "Bestätige oder verwerfe zuerst den ausstehenden Vorgang.",
           "busy": "Warte auf das Ende der vorherigen Antwort."
+        },
+        "scenariosLink": "Alle Szenarien ansehen",
+        "collecting": "Profildaten werden gesammelt…"
+      },
+      "scenarios": {
+        "pesel": {
+          "title": "Ist mein PESEL geschützt?",
+          "prompt": "Ist mein PESEL gesperrt? Falls nicht, was kann ich tun?",
+          "result": "Liest Michałs Status, schlägt einen Auftrag vor und zeigt eine separate Bestätigungskarte. Keine Änderung echter Register."
+        },
+        "lostDocument": {
+          "title": "Ausweis verloren",
+          "prompt": "Ich finde meinen Personalausweis nicht. Was kann ich in der App tun?",
+          "result": "Unterscheidet den eigenen verlorenen von einem fremden gefundenen Ausweis und bereitet gegebenenfalls eine Sperrvorschau vor."
+        },
+        "scam": {
+          "title": "Anruf vom angeblichen Enkel",
+          "prompt": "Jemand hat als mein Enkel angerufen und um eine dringende Überweisung gebeten. Ist das Betrug?",
+          "result": "Klärt ruhig, ob Geld oder Daten weitergegeben wurden, ohne Geheimcodes abzufragen, und erklärt sichere Verifikation."
+        },
+        "collision": {
+          "title": "Parkplatzunfall",
+          "prompt": "Ich hatte einen Zusammenstoß auf dem Parkplatz. Was soll ich jetzt tun?",
+          "result": "Fragt zuerst nach Verletzten und Gefahren. Bei sicherer Lage ohne Verletzte ist ein Beschreibungsentwurf möglich, ohne Schuldzuweisung."
+        },
+        "railway": {
+          "title": "Fahrzeug auf den Gleisen",
+          "prompt": "Mein Lkw steckt auf einem Bahnübergang fest. Was soll ich tun?",
+          "result": "Menschen und Sicherheit zuerst, dann 112. Die Nummer des gelben Aufklebers nur von einem sicheren Ort ablesen; den Notruf nicht verzögern."
+        },
+        "crossing": {
+          "title": "Defekte Bahnschranke",
+          "prompt": "Die Schranke am Bahnübergang funktioniert nicht. Ich möchte die Störung melden.",
+          "result": "Prüft akute Gefahr. Bei sicherer Lage werden Ort und gegebenenfalls Übergangsnummer für einen Meldungsentwurf erfragt."
+        },
+        "animal": {
+          "title": "Tier auf der Straße",
+          "prompt": "Ein angefahrenes Tier liegt auf der Straße. Ich möchte es melden.",
+          "result": "Fragt nach Gefahren für Menschen und Verkehr, ohne zum Betreten der Fahrbahn aufzufordern. Bei akuter Gefahr 112, sonst ein Entwurf."
+        },
+        "deadlines": {
+          "title": "Was läuft bald ab?",
+          "prompt": "Welche meiner Dokumente laufen bald ab, und wie trage ich die Frist im Kalender ein?",
+          "result": "Liest die tatsächlichen Fristen von Tomasz einschließlich des Führerscheins und erklärt Aufgaben und Kalender, ohne einen gespeicherten Termin zu behaupten."
+        },
+        "vehicle": {
+          "title": "Versicherung und Untersuchung",
+          "prompt": "Wann laufen meine Kfz-Versicherung und Untersuchung ab? Und mein Führerschein?",
+          "result": "Liest Michałs Fahrzeug, Dokumentfristen und 6 aktive Strafpunkte. Bis zur Grenze von 24 bleiben 18 Punkte. Fehlende Angaben zu Bußgeldern bleiben unbekannt."
+        },
+        "health": {
+          "title": "Fehlende Gesundheitsangaben",
+          "prompt": "Prüfe meine Gesundheitskarte. Was fehlt für einen Notfall?",
+          "result": "Erkennt Irenas fehlende Medikamentenliste und unterscheidet fehlende Angaben von einer leeren Liste, ohne Diagnose oder Behandlungsempfehlung."
+        },
+        "privacy": {
+          "title": "Wer liest die Notfallkarte?",
+          "prompt": "Kann jeder, der meinen Notfallcode scannt, meine Krankheiten sehen?",
+          "result": "Erklärt Irenas Freigabe: Bürger sehen nur den ICE-Kontakt, simulierte medizinische Rollen die freigegebene Karte. Die KI liest keine fremden Karten."
+        },
+        "appearance": {
+          "title": "Bessere Lesbarkeit",
+          "prompt": "Aktiviere das helle Design und hohen Kontrast, damit ich besser lesen kann.",
+          "result": "Beide Einstellungen erscheinen in einer Bestätigungskarte. Das Design ändert sich erst nach ausdrücklicher Bestätigung."
+        },
+        "search": {
+          "title": "Dienst ohne Menüsuche finden",
+          "prompt": "Suche den Dienst zur PESEL-Sperre.",
+          "result": "Das Suchwerkzeug zeigt passende App-Dienste im Gespräch. Das Finden führt keinen Vorgang aus."
         }
+      },
+      "cardContext": {
+        "identity": "{age} Jahre · {city}",
+        "school": "Klasse {group} · {year}",
+        "student": "Semester {semester}",
+        "family": "Familie · Kinder: {count}",
+        "protection": "Aufenthalt · {city}",
+        "healthPrivate": "Freigabe ausgeschaltet",
+        "healthIce": "Öffentlicher ICE-Kontakt",
+        "healthMissing": "Fehlende Felder: {count}",
+        "healthReady": "Grundangaben vollständig",
+        "doctoral": "Promotion · Jahr {year}"
+      },
+      "expiredDocuments": "Dokument bereits abgelaufen",
+      "expiredDocumentShort": "Abgelaufen",
+      "documentFace": {
+        "surname": "Nachname",
+        "givenNames": "Vornamen",
+        "citizenship": "Staatsangehörigkeit",
+        "birthPlace": "Geburtsort",
+        "birthDatePlace": "Geburtsdatum und -ort"
       }
     },
     "personas": {
@@ -565,7 +1067,11 @@
         "firstName": "Vorname",
         "lastName": "Nachname",
         "age": "Alter",
-        "description": "Beschreibung"
+        "description": "Beschreibung",
+        "city": "Stadt",
+        "role": "Profil",
+        "peselStatus": "PESEL-Schutz",
+        "vision": "Sehvermögen"
       },
       "summaries": {
         "A01": "Schülerin einer weiterführenden Schule. Nutzt einen Schülerausweis und eine Großfamilienkarte.",
@@ -583,7 +1089,7 @@
         "A13": "Nutzt einen Rollstuhl und bedient die App mit einer Hand oder Tastatur. Hat zugeordnete Ausweise.",
         "A14": "Ärztin. Kann bei Verfügbarkeit freiwillig SOS-Meldungen empfangen.",
         "A15": "Notfallsanitäter. Hilft Zeugen und kann eine Meldung annehmen oder ablehnen.",
-        "A16": "Büroangestellte mit Kontaktlinsen. Hat eine freiwillige SOS-Karte mit Angaben zu Epilepsie.",
+        "A16": "Informatik-Doktorandin im dritten Jahr, die auch in einem Büro in Kraków arbeitet. Hat einen Promovierendenausweis und trägt Kontaktlinsen. Ihre freiwillige SOS-Karte enthält Angaben zu Epilepsie.",
         "A17": "Arbeitet im Verkauf. Nutzt eine SOS-Karte mit Angaben zu insulinbehandeltem Diabetes.",
         "A18": "Lebt und arbeitet in Rzeszów. Nutzt ein Dokument zum vorübergehenden Schutz.",
         "A19": "45-jährige Allgemeinchirurgin aus Warschau mit Berufszulassung und Zugriff auf freigegebene Notfallkarten. Sie fährt einen dunkelgrünen BMW der 5er-Reihe und besitzt einen Führerschein der Klasse B. Ihre Gesundheitskarte ist vollständig; ihr Notfallkontakt ist ihr Partner Adam."
@@ -625,10 +1131,15 @@
         "A13": "Barrierefreie Bedienung",
         "A14": "Ärztliche Hilfe",
         "A15": "Medizinischer Notfallsanitäter",
-        "A16": "Im Büro",
+        "A16": "Informatik-Doktorandin",
         "A17": "Im Einzelhandel",
         "A18": "Vorübergehender Schutz",
         "A19": "Allgemeine Chirurgin"
+      },
+      "peselStatus": {
+        "unknown": "Keine Daten",
+        "reserved": "Gesperrt",
+        "notReserved": "Nicht gesperrt"
       }
     },
     "health": {

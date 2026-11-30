@@ -12,12 +12,14 @@ export function getQrWindow(now = Date.now()) {
 }
 
 // Fictional references only, not credentials. Keep the order stable across devices.
-const fallbackKinds: DemoDocumentKind[] = ["identity", "medical", "driving", "vehicle", "school", "student", "family", "pension", "disability", "professional", "qualification", "protection"];
+const fallbackKinds: DemoDocumentKind[] = ["identity", "medical", "driving", "vehicle", "school", "student", "family", "pension", "disability", "professional", "qualification", "protection", "doctoral"];
 const fallbackReferences = DEMO_PERSONAS.flatMap(person => fallbackKinds.filter(kind => person.documents.some(item => item === kind)).map(kind => ({ personaId: person.id, kind })));
 // Six reference digits and two checksum digits. Numeric references repeat after 10,000 windows;
 // production requires opaque, server-issued, expiring tokens instead of this public fixture mapping.
 const FALLBACK_WINDOWS = 10_000;
-if (fallbackReferences.length > 64) throw new Error("Numeric QR fixture capacity exceeded");
+// Four window digits and two document-index digits still fit the six-digit body.
+const FALLBACK_CAPACITY = 100;
+if (fallbackReferences.length > FALLBACK_CAPACITY) throw new Error("Numeric QR fixture capacity exceeded");
 
 export function createQrFallback(value: string, now = Date.now()): string {
   const parsed = parsePersonQr(value, now);
@@ -25,7 +27,7 @@ export function createQrFallback(value: string, now = Date.now()): string {
   const kind = parsed.kind === "document" ? parsed.documentKind : parsed.kind === "emergency" ? "medical" : "identity";
   const index = fallbackReferences.findIndex(item => item.personaId === parsed.personaId && item.kind === kind);
   if (index < 0) throw new Error("Unassigned document");
-  const body = String((getQrWindow(now).slot % FALLBACK_WINDOWS) * 64 + index).padStart(6, "0");
+  const body = String((getQrWindow(now).slot % FALLBACK_WINDOWS) * FALLBACK_CAPACITY + index).padStart(6, "0");
   return body + String(98 - (Number(body) * 100 % 97)).padStart(2, "0");
 }
 
@@ -34,8 +36,8 @@ export function parseQrFallback(value: string, now = Date.now()): string | null 
   const digits = value.replace(/[\s-]/g, "");
   if (!/^\d{8}$/.test(digits) || Number(digits) % 97 !== 1) return null;
   const body = Number(digits.slice(0, 6));
-  if (Math.floor(body / 64) !== getQrWindow(now).slot % FALLBACK_WINDOWS) return null;
-  const reference = fallbackReferences[body % 64];
+  if (Math.floor(body / FALLBACK_CAPACITY) !== getQrWindow(now).slot % FALLBACK_WINDOWS) return null;
+  const reference = fallbackReferences[body % FALLBACK_CAPACITY];
   return reference ? createDocumentQr(reference.kind, reference.personaId, now) : null;
 }
 

@@ -6,12 +6,29 @@
 .phone-communications-summary button:focus-visible { outline: 2px solid var(--phone-ink); }
 .phone-communications-list { display: grid; gap: 10px; }
 .phone-communications .phone-action-row { align-items: flex-start; padding: 14px 12px; gap: 10px; }
+.phone-communications [data-topic], .phone-message[data-topic] { --communication-ink: #315eac; --communication-tint: #315eac18; }
+.phone-communications [data-topic="health"], .phone-message[data-topic="health"] { --communication-ink: #ae365d; --communication-tint: #ae365d18; }
+.phone-communications [data-topic="security"], .phone-message[data-topic="security"] { --communication-ink: #7952b3; --communication-tint: #7952b318; }
+.phone-communications [data-topic="vehicle"], .phone-message[data-topic="vehicle"] { --communication-ink: #94600c; --communication-tint: #94600c18; }
+.phone-communications [data-topic="family"], .phone-message[data-topic="family"] { --communication-ink: #287653; --communication-tint: #28765318; }
+.phone-communications [data-topic="education"], .phone-message[data-topic="education"] { --communication-ink: #22747d; --communication-tint: #22747d18; }
+.phone-communications [data-topic="benefit"], .phone-message[data-topic="benefit"] { --communication-ink: #8c4d8e; --communication-tint: #8c4d8e18; }
+.phone-communications [data-topic="professional"], .phone-message[data-topic="professional"] { --communication-ink: #396983; --communication-tint: #39698318; }
+.phone-communications .phone-action-row { border-inline-start: 3px solid var(--communication-ink); }
+.phone-communications .phone-action-icon, .phone-message-sender > span { color: var(--communication-ink); background: var(--communication-tint); }
+.phone-communications .phone-action-row[data-unread="false"] { border-inline-start-color: var(--phone-line); }
 .phone-communications .phone-action-label { display: grid; gap: 6px; }
 .phone-message-meta { display: grid; gap: 2px; color: var(--phone-muted); font-size: 11px; line-height: 1.4; }
 .phone-message-meta > span { font-weight: 600; }
 .phone-communications .phone-action-label > strong { font-size: 14px; line-height: 1.4; }
 .phone-message-preview { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; color: var(--phone-muted); font-size: 12px; line-height: 1.5; }
-.phone-message-unread { display: inline-block; margin-inline-start: 6px; border: 1px solid currentColor; border-radius: 4px; padding: 1px 4px; color: var(--phone-red); font-size: 10px; font-weight: 700; }
+.phone-message-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.phone-message-priority, .phone-message-unread { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--phone-line); border-radius: 5px; padding: 2px 6px; font-size: 10px; font-weight: 650; line-height: 1.5; }
+.phone-message-priority > svg { width: 12px; height: 12px; flex-shrink: 0; }
+.phone-message-unread { color: var(--phone-red); }
+[data-priority="attention"] > .phone-action-label .phone-message-priority, .phone-message[data-priority="attention"] > .phone-message-priority { color: var(--phone-red); border-color: currentColor; }
+.phone-message > .phone-message-priority { margin-top: 20px; }
+.phone-message > .phone-message-priority + h2 { margin-top: 12px; }
 .phone-message-sender { display: flex; gap: 12px; align-items: center; padding-bottom: 16px; border-bottom: 1px solid var(--phone-line); }
 .phone-message-sender > span { display: grid; place-items: center; width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px; background: var(--phone-surface); }
 .phone-message-sender svg { width: 24px; height: 24px; }
@@ -20,3 +37,8 @@
 .phone-message-sender time { color: var(--phone-muted); font-size: 12px; }
 .phone-message h2 { font-size: 20px; line-height: 1.35; margin: 20px 0 12px; overflow-wrap: anywhere; }
 .phone-message p { margin: 0 0 24px; font-size: 14px; line-height: 1.7; white-space: pre-line; overflow-wrap: anywhere; }
+/* Respect both explicit and system theme through the phone's inherited palette. */
+.phone-communications :is(.phone-action-icon,.phone-message-sender > span) { color: color-mix(in srgb, var(--communication-ink) 55%, var(--phone-ink)); }
+.phone-message[data-topic] .phone-message-sender > span { background: var(--communication-tint); }
+:root[data-contrast="high"] .phone-communications :is(.phone-action-row,.phone-message-priority,.phone-message-unread) { border-color: var(--phone-ink); }
+:root[data-contrast="high"] .phone-communications :is(.phone-action-icon,.phone-message-sender > span) { background: var(--phone-bg); color: var(--phone-ink); }

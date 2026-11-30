@@ -1,0 +1,96 @@
+{
+  "projectSos": {
+    "back": "All scenarios",
+    "eyebrow": "01 · emergency card",
+    "title": "mObywatel . SOS",
+    "lead": "Someone needs help. A bystander can find a relative's contact while a doctor reads shared medical information without retyping the patient's records.",
+    "value": "Less manual entry and less risk of a transcription error when time matters.",
+    "rolesTitle": "Choose a perspective",
+    "rolesHint": "For an easy setup, display the patient on a computer and open the doctor's scanner on a phone. Repeat as an ordinary citizen. Each code below opens a role; it does not contain medical records.",
+    "age": "Age {age}",
+    "roleQrHint": "Scan with the system camera to open this view on another device.",
+    "roles": {
+      "patient": {
+        "label": "Patient",
+        "description": "An older person with dementia. She shares her health card and her daughter's contact. Her medication list is intentionally missing to demonstrate incomplete records.",
+        "access": "Displays her health card's QR code.",
+        "open": "Open the patient's card",
+        "qr": "Open Irena — patient"
+      },
+      "doctor": {
+        "label": "Doctor",
+        "description": "Ewa reads the same code with a simulated medical role. She sees all shared fields, including clear indications of missing data.",
+        "access": "Access to the shared medical card.",
+        "open": "Open the doctor's scanner",
+        "qr": "Open Ewa — doctor"
+      },
+      "citizen": {
+        "label": "Bystander",
+        "description": "Michał can help contact Irena's daughter. He does not receive conditions, medications, allergies or blood group.",
+        "access": "Publicly shared ICE contact only.",
+        "open": "Open the citizen's scanner",
+        "qr": "Open Michał — citizen"
+      }
+    },
+    "stepsTitle": "Run the demonstration",
+    "steps": {
+      "patient": {
+        "title": "Display the emergency card",
+        "text": "Open Irena and keep her QR visible. Alternatively, lock the simulated phone using the padlock button and expand the mObywatel notification. The in-app QR rotates every 2 minutes."
+      },
+      "doctor": {
+        "title": "Scan as the doctor",
+        "text": "Open Ewa on another device, enable the camera and scan Irena's QR. The result replaces the scanner area. You will see entered card fields and the missing medication list. Without a camera, choose Enter code."
+      },
+      "citizen": {
+        "title": "Compare with a citizen's view",
+        "text": "Switch the reader to Michał or open his button above and scan Irena's current code again. You will receive only the relative's contact. This is this patient's sharing preference, not a universal setting."
+      }
+    },
+    "accessTitle": "One code, different information",
+    "table": {
+      "data": "Information",
+      "doctor": "Doctor",
+      "citizen": "Citizen",
+      "contact": "Relative's contact",
+      "contactDoctor": "Daughter's contact",
+      "contactCitizen": "Daughter's contact",
+      "conditions": "Conditions and allergies",
+      "conditionsDoctor": "Entered health-card fields",
+      "conditionsCitizen": "No access",
+      "medication": "Medications",
+      "medicationDoctor": "Not entered — needs completion",
+      "medicationCitizen": "No access",
+      "blood": "Blood group",
+      "bloodDoctor": "Declared card entry",
+      "bloodCitizen": "No access"
+    },
+    "scope": "This demonstration uses fictional profiles. Selecting Ewa simulates a medical role and does not verify professional credentials. Production use requires real authorization and audit. Card entries, including blood group, do not replace medical verification. Contact numbers are fictional.",
+    "safetyTitle": "Help comes first",
+    "safety": "In an actual threat to life or health, call 112 and follow the operator's instructions. Do not delay calling to find a phone, open an app or scan a QR code.",
+    "safetySource": "Official guidance: reporting an emergency to 112",
+    "hospital": {
+      "stage": "Future direction · medical systems",
+      "title": "From an emergency card to a healthcare system",
+      "intro": "SOS could support both on-site assistance and registration or hospital admission. A future scan would prepare a preview of shared details in the facility's system, reducing retyping. Staff would check the information before attaching it to a patient record.",
+      "registration": {
+        "title": "Registration at a clinic or hospital",
+        "description": "The patient shows a code and authorized staff receive an agreed set of details for review. Instead of retyping a name repeatedly, staff see a prefilled form preview.",
+        "first": "The patient deliberately shares a code during registration.",
+        "second": "The facility's system previews available details and highlights missing information.",
+        "third": "Staff verify the details and approve linking to an existing record or creating a new one.",
+        "value": "Less retyping, fewer transcription errors and clearer information during registration."
+      },
+      "admission": {
+        "title": "An unconscious patient without documents",
+        "description": "An unconscious person arrives at a ward or emergency department. No identity document was found, but a phone has a previously shared emergency card. Its code could provide information for further verification.",
+        "first": "If the card is available, staff open the emergency notification without browsing private phone content. The demonstration uses a simulated lock screen.",
+        "second": "An authorized reader scans the code and reviews available identity information, entered conditions, medications, allergies and a trusted contact. Missing entries remain clearly marked.",
+        "third": "Staff compare the details with available sources and the facility's procedures. A phone alone must not trigger automatic linking of medical records to the patient.",
+        "value": "An additional lead when the patient cannot introduce themselves and identity documents are unavailable."
+      },
+      "scope": "The app currently reads fictional cards. Integration with registration, hospital systems and medical records has not been implemented. Real access from an operating system's lock screen requires a separate mobile integration; choosing a doctor in this demonstration simulates authorization.",
+      "verification": "A found phone may belong to someone else. Staff must verify the information; a QR does not replace identification procedures, medical assessment or the facility's records. An unavailable phone or code must not delay urgent care."
+    }
+  }
+}

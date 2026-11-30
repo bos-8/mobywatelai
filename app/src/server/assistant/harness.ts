@@ -7,6 +7,7 @@ import { assistantPrompt } from "./prompt.ts";
 import { readHarnessStream } from "./stream.ts";
 import { createAccessTokenProvider } from "./oauth.ts";
 import type { Conversation } from "./store.ts";
+import { requiredToolForMessage, type ProfileReadTool } from "./tool-routing.ts";
 
 const tools: HarnessTool[] = definitions.map(tool => ({ type: "inline_function", name: tool.name,
   // A JSON import is a Smithy Document; TS synthesizes optional undefined fields
@@ -28,12 +29,11 @@ export function createOAuthHarnessClient(oauth: ReturnType<typeof getAssistantCo
     }],
   });
 }
-export async function invokeHarness(conversation: Conversation, messages: HarnessMessage[], signal: AbortSignal, onText: (text: string) => void) {
+export type HarnessInvokeControl = { requiredTool?: ProfileReadTool };
+export async function invokeHarness(conversation: Conversation, messages: HarnessMessage[], signal: AbortSignal, onText: (text: string) => void, control: HarnessInvokeControl = {}) {
   const config = getAssistantConfig();
   const userText = messages.flatMap(message => message.content).find(block => block?.text)?.text ?? "";
-  // Safety decision points must produce real buttons, not a textual imitation.
-  const choiceRequired = !/krwaw|nieprzytom|rann|poszkodowan/i.test(userText) && !/\d{9}/.test(userText) && /stłuczk|kolizj|torach|rogatk|wszyscy.{0,50}(bezpiecz|poza)/i.test(userText);
-  const requestedTool = /^(zmień|ustaw|włącz)\s.*motyw.*(ciem|jasn|system)/i.test(userText) ? "prepare_preferences" : choiceRequired ? "offer_choices" : undefined;
+  const requestedTool = control.requiredTool ?? requiredToolForMessage(userText);
   const input: InvokeHarnessCommandInput = {
     harnessArn: config.arn, qualifier: config.qualifier, runtimeSessionId: conversation.id,
     messages, tools, allowedTools: definitions.map(tool => `@${tool.name}`),

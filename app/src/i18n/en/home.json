@@ -120,11 +120,18 @@
       "dataLabel": "Profile",
       "aboutTitle": "Your public services, simplified",
       "description": "On a computer or tablet, explore the app inside a phone frame. On a phone, the same screen fills the window. Open the menu for navigation and preferences.",
-      "sourceLicense": "Reference material information"
+      "sourceLicense": "Reference material information",
+      "assistantCitizen": "PESEL protection status, documents and deadlines for the selected person.",
+      "assistantSafety": "Safety questions and help preparing an incident description.",
+      "assistantTitle": "Osobisty Bielki",
+      "assistantGuide": "Instructions and shortcuts to specific settings.",
+      "assistantModel": "Qwen currently provides replies. Bielik PERUN is a planned direction, not an active integration.",
+      "assistantScenarios": "Explore mBielki scenarios",
+      "assistantDescription": "Help is close at hand: ask in your own words and the assistant will explain the steps and point to the right feature."
     },
     "phone": {
       "unifiedSearch": {
-        "title": "Search and ask",
+        "title": "Osobisty Bielki",
         "entry": "Search or ask the assistant",
         "placeholder": "Search or ask…",
         "intro": "Enter a document, service or question. Search results appear immediately.",
@@ -169,7 +176,84 @@
           "idea": "Suggest an idea",
           "deactivate": "Deactivate the app"
         },
-        "logout": "Log out"
+        "logout": "Log out",
+        "panels": {
+          "noData": "Not provided",
+          "noAccount": "No account configured",
+          "notConfigured": "Not configured",
+          "noCertificates": "No certificates issued",
+          "noHistory": "History is not recorded",
+          "theme": "Theme",
+          "contrast": "Contrast",
+          "language": "Application language",
+          "themes": {
+            "system": "Use system setting",
+            "light": "Light",
+            "dark": "Dark"
+          },
+          "contrasts": {
+            "normal": "Standard",
+            "high": "High"
+          },
+          "themeHint": "Changes apply immediately. Your choice is remembered in this browser.",
+          "contrastHint": "High contrast makes text and controls easier to read.",
+          "languageHint": "The interface language changes while keeping the selected person and current panel.",
+          "openNotifications": "Open notifications",
+          "openInbox": "Open messages",
+          "askAssistant": "Ask Osobisty Bielki",
+          "openSetting": "Open: {setting}",
+          "helpPrompt": "How do I use the “{setting}” option in the app?",
+          "fields": {
+            "name": "Full name",
+            "email": "Email",
+            "phone": "Phone",
+            "city": "Profile city",
+            "address": "Registered address",
+            "passportNumber": "Passport number",
+            "passportValidity": "Passport validity",
+            "account": "User account",
+            "status": "Status",
+            "profile": "Selected profile",
+            "history": "History",
+            "app": "Application",
+            "assistant": "Assistant",
+            "model": "Language model"
+          },
+          "descriptions": {
+            "appearance": "Adjust the app to your needs. Choose a theme and contrast level.",
+            "language": "Choose the language of menus, descriptions and assistant replies.",
+            "notifications": "Messages and important updates for the selected person are available in two separate lists.",
+            "contact": "Review the selected person's available contact information.",
+            "residence": "Review the location information available in the profile.",
+            "passport": "Passport information will appear here when it is added to the profile.",
+            "password": "A password protects account access. Account and password-change services are not connected yet.",
+            "biometrics": "Fingerprint or face sign-in requires a configured authentication service.",
+            "certificates": "A place for account certificates and their validity information.",
+            "activity": "Review the scope of history and the current profile.",
+            "about": "mObywatel.ai presents digital documents, an emergency card and a personal assistant.",
+            "support": "Need guidance? Osobisty Bielki can find a feature and explain the steps.",
+            "rating": "Share your rating once a feedback channel becomes available.",
+            "idea": "Ideas help improve the app. A submission form is not connected yet.",
+            "deactivate": "Deactivation should require deliberate confirmation and apply only to your own account."
+          },
+          "notes": {
+            "appearance": "A selection here changes the appearance immediately. A change requested through the assistant still requires confirmation in the chat.",
+            "language": "Available languages: Polish, English and German.",
+            "notifications": "The lists contain prepared examples for each person. System push notifications and scheduled delivery are not connected.",
+            "contact": "Missing information does not mean the person has no phone or email. Editing is not available yet.",
+            "residence": "The profile city is not proof of an officially registered address. A full address is not provided.",
+            "passport": "Missing app data does not mean the person has no passport.",
+            "password": "Do not enter a real password, PIN or banking code here. This panel does not change login details.",
+            "biometrics": "The fingerprint button on the lock screen operates the phone preview. It does not read biometric data.",
+            "certificates": "This panel does not issue or revoke certificates.",
+            "activity": "Conversations use temporary memory. They are not an official activity register or a permanent account history.",
+            "about": "This is an independent demonstration project with fictional profiles. Bielik PERUN ready describes a future direction; Qwen currently generates replies.",
+            "support": "Opening the assistant does not create a support ticket or send data to a support team.",
+            "rating": "The app is not connected to an app store or rating service. No rating is submitted.",
+            "idea": "Ideas are not sent to an external system. Do not share sensitive data in the conversation.",
+            "deactivate": "No account-deletion service is connected. This panel does not delete profiles, documents or registry data."
+          }
+        }
       },
       "documentDetails": {
         "showData": "Show data",
@@ -230,7 +314,15 @@
           "protectionType": "Protection type",
           "residenceCountry": "Country of residence",
           "city": "City",
-          "sharing": "Emergency QR sharing"
+          "sharing": "Emergency QR sharing",
+          "surname": "Surname",
+          "givenNames": "Given names",
+          "birthDate": "Date of birth",
+          "birthPlace": "Place of birth",
+          "doctoralSchool": "Doctoral school",
+          "discipline": "Discipline",
+          "doctoralNumber": "Student ID number",
+          "yearOfStudy": "Year of study"
         },
         "values": {
           "temporary": "Temporary driving licence",
@@ -258,7 +350,8 @@
           "poland": "Poland",
           "enabled": "Enabled",
           "disabled": "Disabled",
-          "generalSurgery": "General surgery"
+          "generalSurgery": "General surgery",
+          "ukraine": "Ukraine"
         }
       },
       "documents": "Documents",
@@ -275,7 +368,8 @@
         "professional": "Medical licence",
         "qualification": "Qualifications",
         "medical": "Health card",
-        "protection": "Temporary protection document"
+        "protection": "Temporary protection document",
+        "doctoral": "Doctoral student ID"
       },
       "details": "Details",
       "vehicleLabel": "Passenger car",
@@ -333,7 +427,325 @@
             "body": "The Data protection section contains services relating to your PESEL number, documents and online safety.",
             "action": "View data protection services"
           }
-        }
+        },
+        "profiles": {
+          "A01": {
+            "sender": "Your school",
+            "title": "School ID before your trip",
+            "preview": "Check your school and family cards before leaving.",
+            "body": "{name}, your school ID is valid until {deadline}.\n\nOpen it and check your details before your school trip. Your documents also include a Large Family Card.",
+            "action": "Open school ID"
+          },
+          "A02": {
+            "sender": "Driving entitlements",
+            "title": "Your temporary B2 driving licence",
+            "preview": "Your first driving document has its own expiry date.",
+            "body": "{name}, your temporary driving licence has category B2 and expires on {deadline}.\n\nCheck the document details. This does not confirm permanent driving entitlements.",
+            "action": "Check B2 driving licence"
+          },
+          "A03": {
+            "sender": "Student affairs",
+            "title": "Student ID for the next semester",
+            "preview": "Your student details and document expiry together.",
+            "body": "{name}, your student ID is valid until {deadline}.\n\nBefore going to university, check its number, semester and personal details.",
+            "action": "Open student ID"
+          },
+          "A04": {
+            "sender": "Your business and vehicle",
+            "title": "Prepare your vehicle documents",
+            "preview": "{vehicle} · {registration} — check the vehicle details.",
+            "body": "{name}, your documents include a {vehicle}, registration {registration}.\n\nOpen the vehicle card to check its inspection and insurance dates before your next trip.",
+            "action": "Open vehicle card"
+          },
+          "A05": {
+            "sender": "Your family",
+            "title": "Large Family Card at hand",
+            "preview": "Check your family's details before travelling.",
+            "body": "{name}, your Large Family Card includes a parent and three children.\n\nOpen it to review the family's details. Lena has her own card on her profile.",
+            "action": "Open Large Family Card"
+          },
+          "A06": {
+            "sender": "Employment matters",
+            "title": "Prepare for your appointment",
+            "preview": "Review your documents and outstanding matters.",
+            "body": "{name}, review your documents and tasks before an employment-related appointment.\n\nYour app includes an identity document. This message is not a benefit decision or appointment confirmation.",
+            "action": "View your tasks"
+          },
+          "A07": {
+            "sender": "Family matters",
+            "title": "Your matters in one place",
+            "preview": "Review data protection and missing information.",
+            "body": "{name}, your tasks include PESEL protection status and missing health-card information.\n\nReview them when convenient. This message is not a benefit award decision.",
+            "action": "Review your tasks"
+          },
+          "A08": {
+            "sender": "Professional driver",
+            "title": "Documents before your next route",
+            "preview": "Check categories B / C / CE and your truck's documents.",
+            "body": "{name}, your driving licence includes categories B / C / CE.\n\nCheck it before your route. The separate vehicle card contains your MAN TGX, registration {registration}, and insurance and inspection dates.",
+            "action": "Open driving entitlements"
+          },
+          "A09": {
+            "sender": "Driving entitlements",
+            "title": "Your driving licence expires soon",
+            "preview": "Document expiry: {deadline}.",
+            "body": "{name}, your driving licence expires on {deadline}.\n\nCheck its date in the document. You can also find this deadline in your tasks and add it to your calendar yourself.",
+            "action": "Check driving licence expiry"
+          },
+          "A10": {
+            "sender": "Senior documents",
+            "title": "Your pensioner card on your phone",
+            "preview": "Check your document before a visit or trip.",
+            "body": "{name}, your pensioner card is available in your documents.\n\nOpen it to check its number and benefit type. This message does not confirm a pension amount or payment date.",
+            "action": "Open pensioner card"
+          },
+          "A11": {
+            "sender": "Vehicle and farm",
+            "title": "Check your car before leaving",
+            "preview": "{vehicle} · {registration} — dates are on the card.",
+            "body": "{name}, open the card for your {vehicle}, registration {registration}.\n\nIt contains the entered insurance and inspection dates, without checking external registries.",
+            "action": "Open vehicle document"
+          },
+          "A12": {
+            "sender": "Emergency contact",
+            "title": "Your daughter's contact is available via QR",
+            "preview": "Trusted contact: {contact}.",
+            "body": "{name}, your trusted contact, {contact}, is publicly shared through your emergency card.\n\nAn ordinary reader sees the contact, not conditions or medications. Your medication list still needs to be entered.",
+            "action": "Check emergency card"
+          },
+          "A13": {
+            "sender": "Your entitlements",
+            "title": "Your certificate without paperwork",
+            "preview": "Check the document details and expiry date.",
+            "body": "{name}, your disability document is valid until {deadline}.\n\nOpen the card to check its details. A separate disability pension card is also available.",
+            "action": "Open certificate"
+          },
+          "A14": {
+            "sender": "Medical documents",
+            "title": "Medical licence at hand",
+            "preview": "Check your professional document before duty.",
+            "body": "{name}, your professional card contains your medical licence number and family medicine specialty.\n\nOpen the document to review its details or display its QR code before showing it.",
+            "action": "Open professional document"
+          },
+          "A15": {
+            "sender": "Emergency medical services",
+            "title": "Your paramedic qualifications",
+            "preview": "Qualification document expires on {deadline}.",
+            "body": "{name}, your paramedic qualification card is valid until {deadline}.\n\nCheck its number and qualification area. It is separate from a physician's medical licence.",
+            "action": "Open qualifications"
+          },
+          "A16": {
+            "sender": "Your health card",
+            "title": "Emergency information together",
+            "preview": "Review your own entries before sharing a code.",
+            "body": "{name}, your card contains an epilepsy entry, a medication and a trusted contact.\n\nOpen it to review the entered details. The card provides information and does not replace medical assessment.",
+            "action": "Open your health card"
+          },
+          "A17": {
+            "sender": "Health-card privacy",
+            "title": "Card sharing is switched off",
+            "preview": "Your emergency QR does not share your health data.",
+            "body": "{name}, sharing of your health card is currently off. Public ICE contact sharing is also off.\n\nYou can read your own entries in the app. Changing this sharing setting is not yet available.",
+            "action": "View your own card"
+          },
+          "A18": {
+            "sender": "Residence documents",
+            "title": "Check your temporary protection document",
+            "preview": "Document and city of residence: {city}.",
+            "body": "{name}, your temporary protection document lists {city} and expires on {deadline}.\n\nOpen it to review the details. This message does not extend protection or represent a new administrative decision.",
+            "action": "Open residence document"
+          },
+          "A19": {
+            "sender": "Your medical practice",
+            "title": "Documents before surgical duty",
+            "preview": "Your medical licence and specialty are on the card.",
+            "body": "{name}, your professional card lists general surgery and your medical licence number.\n\nOpen it or display its QR code. Your other cards include a driving licence and your {vehicle}.",
+            "action": "Open professional card"
+          }
+        },
+        "templates": {
+          "deadlineSoon": {
+            "sender": "Your tasks",
+            "title": "An important deadline is approaching",
+            "preview": "{document}: {deadlineLabel} — {deadline}.",
+            "body": "{name}, your nearest deadline is {deadline}.\n\nDocument: {document}.\nDeadline type: {deadlineLabel}.\n\nReview your tasks and the available calendar preview. Saving an event requires your own action.",
+            "action": "View deadlines"
+          },
+          "documentOverview": {
+            "sender": "Your documents",
+            "title": "Review your documents and dates",
+            "preview": "Number of documents: {documentCount}.",
+            "body": "{name}, you have {documentCount} assigned documents.\n\nYour tasks list contains their recorded deadlines and matters needing attention. No reminder has been added to a calendar automatically.",
+            "action": "View your tasks"
+          },
+          "peselReserved": {
+            "sender": "Data protection",
+            "title": "Your PESEL is reserved",
+            "preview": "PESEL protection: active reservation.",
+            "body": "{name}, your recorded PESEL status is reserved.\n\nThere is no need to prepare another reservation. Available data protection features are listed under services.",
+            "action": "Open data protection"
+          },
+          "peselUnreserved": {
+            "sender": "Data protection",
+            "title": "Your PESEL is not reserved",
+            "preview": "Review the option to reserve your PESEL.",
+            "body": "{name}, your recorded PESEL status is not reserved.\n\nOpen data protection or ask Osobisty Bielki to prepare an instruction. Every prepared operation requires separate confirmation.",
+            "action": "Open PESEL service"
+          },
+          "peselUnknown": {
+            "sender": "Data protection",
+            "title": "PESEL status is unknown",
+            "preview": "No current reservation status is available.",
+            "body": "{name}, no PESEL reservation status is available.\n\nThis means neither an active reservation nor its absence. An instruction cannot be prepared from an unknown status.",
+            "action": "View protection services"
+          },
+          "identityExpiry": {
+            "sender": "Documents",
+            "title": "Check your identity document's expiry",
+            "preview": "Document expiry: {deadline}.",
+            "body": "{name}, your identity document expires on {deadline}.\n\nOpen it to check the details and status. The date is also listed in your tasks.",
+            "action": "Open identity document"
+          },
+          "identityReady": {
+            "sender": "Documents",
+            "title": "Your identity document is available",
+            "preview": "Document valid until {deadline}.",
+            "body": "{name}, your identity document is available and valid until {deadline}.\n\nOpen the card to review its details or display its QR code.",
+            "action": "Open identity document"
+          },
+          "healthPrivate": {
+            "sender": "Health card",
+            "title": "Health-card sharing is off",
+            "preview": "Health information is not shared through QR.",
+            "body": "{name}, your card sharing and public ICE contact are both switched off.\n\nYou can read your own entries by opening the document. Editing this setting is not yet supported.",
+            "action": "Check health card"
+          },
+          "healthIce": {
+            "sender": "Emergency card",
+            "title": "Your ICE contact is publicly available",
+            "preview": "Review the contact and missing card entries.",
+            "body": "Trusted contact: {contact}.\n\nAn ordinary reader receives only this contact. Shared medical fields are available to an authorized medical reader.\n\nMissing entries: {missing}. Card editing is not yet available.",
+            "action": "Open emergency card"
+          },
+          "healthMissing": {
+            "sender": "Health card",
+            "title": "Your card has missing information",
+            "preview": "Missing fields: {count}.",
+            "body": "{name}, these health-card fields are missing: {missing}.\n\nA missing entry does not mean an absence of conditions, allergies or treatment. You can review the card; editing is not yet available.",
+            "action": "Review missing details"
+          },
+          "healthReady": {
+            "sender": "Health card",
+            "title": "Basic information is entered",
+            "preview": "Review the card before showing its emergency code.",
+            "body": "{name}, the basic fields of your card have been completed.\n\nReview medications, conditions, allergies and contact information. Complete fields do not mean medically verified data.",
+            "action": "Open health card"
+          },
+          "temporaryDriving": {
+            "sender": "Driver",
+            "title": "B2 — check the expiry date",
+            "preview": "Temporary document valid until {deadline}.",
+            "body": "{name}, your temporary B2 driving licence expires on {deadline}.\n\nCheck its details and document type. This is the date recorded for the temporary entitlement.",
+            "action": "Open temporary driving licence"
+          },
+          "drivingExpiry": {
+            "sender": "Driver",
+            "title": "Your driving licence expires soon",
+            "preview": "Expiry date: {deadline}.",
+            "body": "{name}, your driving licence expires on {deadline}.\n\nOpen it to check the categories. The app does not extend entitlements automatically.",
+            "action": "Check driving licence"
+          },
+          "drivingReady": {
+            "sender": "Driver",
+            "title": "Check your driving categories",
+            "preview": "Document valid until {deadline}.",
+            "body": "{name}, your driving card lists the assigned categories and expiry date {deadline}.\n\nThis reads document fields without querying an external penalty-point registry.",
+            "action": "Open driving licence"
+          },
+          "inspectionSoon": {
+            "sender": "Your vehicle",
+            "title": "Your vehicle inspection is due soon",
+            "preview": "{vehicle} · {registration} — {deadline}.",
+            "body": "{name}, the inspection deadline for your {vehicle}, registration {registration}, is {deadline}.\n\nYour vehicle card also contains a separate insurance date.",
+            "action": "Check vehicle document"
+          },
+          "vehicleReady": {
+            "sender": "Your vehicle",
+            "title": "Vehicle documents before a trip",
+            "preview": "{vehicle} · {registration}.",
+            "body": "{name}, review your {vehicle}, registration {registration}.\n\nInspection date: {deadline}. Insurance has a separate date displayed in the document.",
+            "action": "Open vehicle card"
+          },
+          "education": {
+            "sender": "Education",
+            "title": "Your student document is available",
+            "preview": "{document} · valid until {deadline}.",
+            "body": "{name}, your {document} is valid until {deadline}.\n\nOpen it to review the school or university details and document number.",
+            "action": "Open student document"
+          },
+          "family": {
+            "sender": "Your family",
+            "title": "Large Family Card ready to show",
+            "preview": "Check your family's document.",
+            "body": "{name}, your Large Family Card is available in your documents.\n\nOpen it and check the family's recorded details before showing it.",
+            "action": "Open family card"
+          },
+          "benefit": {
+            "sender": "Benefits",
+            "title": "Your entitlement card is available",
+            "preview": "An entitlement document, without payment details.",
+            "body": "{name}, your pensioner or disability pension card is in your documents.\n\nReview its type, number and details. It does not contain benefit amounts or payment dates.",
+            "action": "Open entitlement card"
+          },
+          "professional": {
+            "sender": "Professional documents",
+            "title": "Check your professional document",
+            "preview": "Your {document} is available in the app.",
+            "body": "{name}, open your {document} to review its number and recorded qualifications or specialty.\n\nBefore showing the document, review its details or display its QR code.",
+            "action": "Open professional document"
+          },
+          "residence": {
+            "sender": "Residence documents",
+            "title": "Temporary protection document expiry",
+            "preview": "{city} · document valid until {deadline}.",
+            "body": "{name}, review your temporary protection document for {city}.\n\nRecorded expiry: {deadline}. Opening this message does not extend the document.",
+            "action": "Open protection document"
+          },
+          "deadlineExpired": {
+            "sender": "Your tasks",
+            "title": "A document deadline has passed",
+            "preview": "{document}: {deadlineLabel} — {deadline}.",
+            "body": "{name}, the {deadlineLabel} deadline for {document} passed on {deadline}.\n\nOpen your tasks to review the document and its details.",
+            "action": "View overdue tasks"
+          },
+          "identityExpired": {
+            "sender": "Documents",
+            "title": "Your identity document has expired",
+            "preview": "The expiry date was {deadline}.",
+            "body": "{name}, your identity document's expiry date, {deadline}, has passed.\n\nOpen it to review its details and red validity status.",
+            "action": "Check expired identity document"
+          },
+          "drivingExpired": {
+            "sender": "Driver",
+            "title": "Your driving licence has expired",
+            "preview": "The document's expiry date was {deadline}.",
+            "body": "{name}, your driving licence expired on {deadline}.\n\nIts card is marked red as expired. Open it to check the date and categories. The app does not renew the document automatically.",
+            "action": "Open expired driving licence"
+          },
+          "inspectionExpired": {
+            "sender": "Your vehicle",
+            "title": "Vehicle inspection deadline passed",
+            "preview": "{vehicle} · {registration} — {deadline}.",
+            "body": "{name}, the recorded inspection deadline for your {vehicle}, registration {registration}, passed on {deadline}.\n\nCheck the vehicle document. The insurance date is listed separately.",
+            "action": "Check vehicle document"
+          }
+        },
+        "priority": {
+          "attention": "Needs attention",
+          "info": "Information",
+          "ready": "Up to date"
+        },
+        "noDeadline": "No deadline provided"
       },
       "inbox": "Inbox",
       "notifications": "Notifications",
@@ -487,11 +899,11 @@
         }
       },
       "chat": {
-        "title": "Assistant",
+        "title": "Osobisty Bielki",
         "intro": "Ask about your documents, data protection or upcoming tasks.",
         "conversation": "Conversation with the assistant",
         "you": "You",
-        "thinking": "The assistant is responding…",
+        "thinking": "Bielki is writing…",
         "reset": "New conversation",
         "confirm": "Confirm",
         "confirmed": "Confirmation saved.",
@@ -524,7 +936,97 @@
           "assistant_not_configured": "The assistant is temporarily unavailable. Try again later.",
           "confirmation_pending": "Confirm or cancel the pending action first.",
           "busy": "Wait for the previous response to finish."
+        },
+        "scenariosLink": "Explore all scenarios",
+        "collecting": "Gathering user data…"
+      },
+      "scenarios": {
+        "pesel": {
+          "title": "Is my PESEL protected?",
+          "prompt": "Is my PESEL reserved? If not, what can I do?",
+          "result": "Reads Michał's status, offers to prepare an instruction and displays a separate confirmation card. No actual registry changes."
+        },
+        "lostDocument": {
+          "title": "Lost identity document",
+          "prompt": "I cannot find my identity card. What can I do in the app?",
+          "result": "Distinguishes a lost personal document from one found belonging to someone else, then offers guidance and a preview for restricting your own document."
+        },
+        "scam": {
+          "title": "A call from a supposed grandchild",
+          "prompt": "Someone claiming to be my grandson called asking for an urgent transfer. Could this be a scam?",
+          "result": "Calmly checks whether money or data was shared without requesting secret codes, and explains safe verification."
+        },
+        "collision": {
+          "title": "A parking collision",
+          "prompt": "I had a collision in a car park. What should I do now?",
+          "result": "First checks for injuries and immediate danger. A safe collision without injuries can lead to a draft description, without assigning blame."
+        },
+        "railway": {
+          "title": "Vehicle stuck on railway tracks",
+          "prompt": "My truck is stuck on a railway crossing. What should I do?",
+          "result": "People and safety first, then 112. The yellow sticker number is obtained only from a safe place and must never delay emergency contact."
+        },
+        "crossing": {
+          "title": "Faulty crossing barrier",
+          "prompt": "The barrier at a railway crossing is not working. I want to report the fault.",
+          "result": "Checks immediate danger. When safe, collects the location and an available crossing number, then prepares a report draft."
+        },
+        "animal": {
+          "title": "An animal on the road",
+          "prompt": "An animal has been hit and is lying on the road. I want to report it.",
+          "result": "Checks risks to people and traffic without directing anyone onto the road. Urgent danger goes to 112; otherwise a draft can be prepared."
+        },
+        "deadlines": {
+          "title": "What is expiring soon?",
+          "prompt": "Which of my documents expire soon, and how do I add a deadline to my calendar?",
+          "result": "Reads Tomasz's actual deadlines, including her driving licence, and explains the tasks and calendar flow without claiming a reminder was saved."
+        },
+        "vehicle": {
+          "title": "My insurance and inspection",
+          "prompt": "When do my car insurance and inspection expire? What about my driving licence?",
+          "result": "Reads the vehicle of Michał, document deadlines and 6 active penalty points. There are 18 points remaining to the limit of 24. Missing fine information remains unknown."
+        },
+        "health": {
+          "title": "Missing health-card details",
+          "prompt": "Check my health card. What is missing for it to be useful in an emergency?",
+          "result": "Identifies Irena's missing medication list, distinguishes missing data from an empty list, and avoids diagnosis or treatment advice."
+        },
+        "privacy": {
+          "title": "Who can read the emergency card?",
+          "prompt": "Can anyone who scans my emergency code see my medical conditions?",
+          "result": "Explains Irena's sharing: citizens see ICE contact only, simulated medical roles see the shared card. AI never reads another person's card."
+        },
+        "appearance": {
+          "title": "Better readability",
+          "prompt": "Switch to a light theme and high contrast so I can read more easily.",
+          "result": "Both settings appear in one confirmation card. The appearance changes only after explicit confirmation."
+        },
+        "search": {
+          "title": "Find a service without browsing menus",
+          "prompt": "Find the PESEL reservation service.",
+          "result": "The search tool displays matching app services in the conversation. Finding a service does not perform an operation."
         }
+      },
+      "cardContext": {
+        "identity": "Age {age} · {city}",
+        "school": "Class {group} · {year}",
+        "student": "Semester {semester}",
+        "family": "Family · children: {count}",
+        "protection": "Residence · {city}",
+        "healthPrivate": "Sharing switched off",
+        "healthIce": "Public ICE contact",
+        "healthMissing": "Missing fields: {count}",
+        "healthReady": "Basic information complete",
+        "doctoral": "Doctoral studies · year {year}"
+      },
+      "expiredDocuments": "Document past its expiry date",
+      "expiredDocumentShort": "Expired",
+      "documentFace": {
+        "surname": "Surname",
+        "givenNames": "Given names",
+        "citizenship": "Citizenship",
+        "birthPlace": "Place of birth",
+        "birthDatePlace": "Date and place of birth"
       }
     },
     "personas": {
@@ -565,7 +1067,11 @@
         "firstName": "First name",
         "lastName": "Last name",
         "age": "Age",
-        "description": "Description"
+        "description": "Description",
+        "city": "City",
+        "role": "Profile",
+        "peselStatus": "PESEL protection",
+        "vision": "Vision"
       },
       "summaries": {
         "A01": "Secondary-school student. Uses a school ID and a Large Family Card.",
@@ -583,7 +1089,7 @@
         "A13": "Uses a wheelchair and operates the app with one hand or a keyboard. Has assigned entitlement cards.",
         "A14": "Doctor. Can voluntarily receive SOS alerts when available.",
         "A15": "Paramedic. Helps witnesses and can accept or decline an alert.",
-        "A16": "Office worker who wears contact lenses. Has an optional SOS card with epilepsy information.",
+        "A16": "Third-year computer science doctoral student who also works in an office in Kraków. Has a doctoral student ID and wears contact lenses. Her optional SOS card contains epilepsy information.",
         "A17": "Shop worker. Uses an SOS card with information about insulin-treated diabetes.",
         "A18": "Lives and works in Rzeszów. Uses a temporary protection document.",
         "A19": "A 45-year-old general surgeon from Warsaw with a medical licence and access to shared emergency cards. Drives a dark green BMW 5 Series and holds a category B driving licence. Her health card is complete; her emergency contact is her partner Adam."
@@ -625,10 +1131,15 @@
         "A13": "Accessible controls",
         "A14": "Medical doctor",
         "A15": "Emergency responder",
-        "A16": "Office worker",
+        "A16": "Doctoral student",
         "A17": "Shop worker",
         "A18": "Temporary protection",
         "A19": "General surgeon"
+      },
+      "peselStatus": {
+        "unknown": "No data",
+        "reserved": "Reserved",
+        "notReserved": "Not reserved"
       }
     },
     "health": {

@@ -2,6 +2,7 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import type { AssistantAction, AssistantLocale, AssistantPreferences, AssistantState } from "../../schema/assistant.ts";
 import type { DemoPersonaId } from "../../schema/demo-personas.ts";
+import { isInternalToolReply } from "./answer-gate.ts";
 
 export class AssistantError extends Error {
   status: number;
@@ -33,7 +34,9 @@ export function getConversation(owner: string, personaId: DemoPersonaId, locale:
   return conversation;
 }
 export function publicState(conversation: Conversation): AssistantState {
-  return structuredClone(conversation.state);
+  const state = structuredClone(conversation.state);
+  state.messages = state.messages.filter(message => message.role !== "assistant" || message.choices || message.searchQuery || message.setting || !isInternalToolReply(message.text));
+  return state;
 }
 export function resetConversation(conversation: Conversation) {
   conversation.id = randomUUID(); conversation.pending = null; conversation.statusRead = false; conversation.requests.clear();

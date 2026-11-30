@@ -5,3 +5,7 @@ export const PHONE_MORE_SECTIONS = [
 ] as const;
 
 export type PhoneMoreItem = typeof PHONE_MORE_SECTIONS[number]["items"][number];
+export const PHONE_MORE_ITEMS: readonly PhoneMoreItem[] = PHONE_MORE_SECTIONS.flatMap(section => [...section.items]);
+export function isPhoneMoreItem(value: unknown): value is PhoneMoreItem {
+  return typeof value === "string" && PHONE_MORE_ITEMS.some(item => item === value);
+}

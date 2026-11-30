@@ -7,7 +7,7 @@ tags: [llm, agentcore, nextjs, tools, sessions, integration]
 
 ## Uruchomienie i zakres
 
-Backend Next.js wywołuje wdrożony Harness we Frankfurcie, z modelem **Qwen3 Next 80B A3B** przez Mantle. Przeglądarka łączy się wyłącznie z własnym `/api/assistant`; nie otrzymuje poświadczeń AWS. Na ekranie AI pozostają wyszukiwanie dokumentów i usług, rozmowa ze strumieniowaniem odpowiedzi, nowa rozmowa oraz karty potwierdzeń. Nazwa interfejsu to „Asystent”; bieżący model nie jest Bielikiem.
+Backend Next.js wywołuje wdrożony Harness we Frankfurcie, z modelem **Qwen3 Next 80B A3B** przez Mantle. Przeglądarka łączy się wyłącznie z własnym `/api/assistant`; nie otrzymuje poświadczeń AWS. Na ekranie AI pozostają wyszukiwanie dokumentów i usług, rozmowa ze strumieniowaniem odpowiedzi, nowa rozmowa oraz karty potwierdzeń. Nazwa interfejsu to **„Osobisty Bielki”**, skrót **mBielki**; pisownia jest zamierzona. Autorski motyw bielika zastępuje strzałkę wysyłania. Bieżący model to Qwen. Oznaczenie „Bielik PERUN ready” na stronie projektu opisuje kierunek rozwoju, nie potwierdzoną integrację.
 
 DEV, QA i PROD korzystają z tego samego Harness i serwerowego OAuth `client_credentials`. Cognito wydaje godzinny JWT. Backend współdzieli token i jedno żądanie jego odświeżenia między rozmowami; pobiera nowy token minutę przed wygaśnięciem, przy następnym użyciu. Token, sekret i poświadczenia AWS nie są zwracane przeglądarce. Nie ma mostu Lambda ani dodatkowego API Gateway.
 
@@ -41,16 +41,50 @@ Przebieg odpowiada [oficjalnemu kontraktowi inline tools](https://docs.aws.amazo
 | `read_my_documents` | Dokumenty i istniejące daty bieżącej persony |
 | `read_citizen_check` | PESEL, terminy dokumentów/pojazdu i brakujące pola zdrowotne |
 | `read_health_card` | Wyłącznie własna karta zdrowia; nie diagnozuje i nie otwiera karty innej osoby |
+| `read_calendar_deadlines` | Istniejące terminy dokumentów, OC i przeglądu, bez tworzenia przypomnień |
+| `read_driver_documents` | Własne prawo jazdy, pojazd, punkty aktywne i tymczasowe, limit i wyliczona rezerwa; brak danych pozostaje null |
+| `read_emergency_access` | Ustawienia udostępniania własnej karty i publicznego ICE, bez cudzych danych |
+| `read_app_guide` | Zweryfikowane kroki obsługi; dla pozycji „Więcej” również przycisk przejścia do właściwego panelu |
+| `read_app_settings` | Bieżący motyw, kontrast, język oraz lista dostępnych paneli i zakres ich działania; bez zmian |
+| `show_app_setting` | Przycisk do jednego z 15 dozwolonych paneli „Więcej”; użytkownik sam otwiera widok |
 | `prepare_pesel_reservation` | Karta dyspozycji po odczycie statusu; blokada nieznanego/zastrzeżonego statusu i wariantu małoletniego |
 | `prepare_document_restriction` | Podgląd dyspozycji dotyczącej własnego dowodu |
 | `prepare_preferences` | Konkretna zmiana motywu i/lub kontrastu; po potwierdzeniu rzeczywiście aktualizuje istniejące preferencje UI |
 | `prepare_report` | Szkic zdarzenia lub pisma, zachowany w rozmowie po potwierdzeniu; nigdy zewnętrzna wysyłka |
+| `search_app` | Wyniki wyszukiwania w rozmowie, bez wykonywania operacji |
+| `offer_choices` | Pytanie z 2–4 odpowiedziami; wybór nie jest potwierdzeniem działania |
 
 Wszystkie operacje dotyczą fikcyjnych danych. Potwierdzenie dyspozycji PESEL/dowodu zapisuje wynik procesu w sesji, **nie zmienia rejestru ani wspólnego fixture persony**. Przy raporcie potwierdzenie oznacza zapis szkicu; nie jest podpisem drugiego kierowcy, zgłoszeniem szkody ani powiadomieniem służb. Brak danych medycznych różni się od jawnie pustej listy.
+
+Punkty kierowców są stałymi danymi `demo-driver-points.ts`, osobnymi dla 11 profili z kartą prawa jazdy. Przykłady: A04 i A16 mają 6 aktywnych punktów i 18 do limitu 24; A02 ma 4 punkty i 16 do limitu 20; A09 ma 22 aktywne i 2 tymczasowe, liczone osobno. A10 pokazuje nieznany stan punktów oraz wygasły dokument. Regułę limitów 20/24 i przekroczenia **powyżej**, nie przy osiągnięciu limitu, zweryfikowano 2026-11-30 w [usłudze GOV.pl](https://www.gov.pl/web/gov/sprawdz-swoje-punkty-karne). Limit wynika z daty pierwszego wydania uprawnień w scenariuszu, nie wieku ani odnowienia dokumentu. Obliczenia wykonuje kod; LLM otrzymuje gotowe `remainingToLimit` i `limitExceeded`. Brak odczytu CEPiK i brak danych o mandatach pozostają jawne.
+
+Przy bezpośrednich pytaniach o dane osobiste serwer wymaga właściwego natywnego odczytu przed odpowiedzią. Strumień NDJSON przekazuje przejściowy event `progress` z etapami `collecting` i `answering`, gdy klient wyśle nagłówek `X-Assistant-Progress: 1`; starsze otwarte klienty otrzymują dotychczasowe typy zdarzeń. UI pokazuje „Zbieranie danych użytkownika…” przed odczytem, następnie przygotowanie/strumieniowanie odpowiedzi. Status nie staje się wiadomością i nie jest dopisywany do historii. Zakończenie żądania, błąd lub reset usuwa go z interfejsu.
+
+Każda pozycja „Więcej” ma panel pod `/[locale]/more/[item]?persona=Axx`. Pytanie „Jak zmienić motyw na ciemny?” pobiera instrukcję i pokazuje przycisk „Otwórz: Wygląd”; nie zleca zmiany. „Pokaż ustawienia języka” pokazuje przycisk do panelu języka. Dopiero bezpośrednie polecenie zmiany motywu korzysta z dotychczasowego `prepare_preferences` i potwierdzenia. Link ustawienia pozostaje w stanie rozmowy; powrót z panelu zachowuje czat.
+
+W panelu „Wygląd” listy wyboru motywu i kontrastu od razu aktualizują istniejące preferencje i cookie przeglądarki. Panel języka przełącza PL/EN/DE, zachowując osobę i adres panelu. „Powiadomienia” otwierają istniejącą listę powiadomień lub wiadomości; nie włączają powiadomień systemowych. Pozostałe panele wyjaśniają zakres i prezentują dostępne dane. Nie podłączono zmiany hasła, biometrii, edycji danych, certyfikatów, ocen, wysyłki pomysłów ani usuwania kont. Narzędzie przyjmuje identyfikator panelu z zamkniętej listy, nigdy URL ani identyfikator innej osoby.
 
 Prompt obejmuje rozmowy o stłuczce, przejeździe, awarii rogatek, zagrożeniu, zwierzęciu na drodze, dokumentach, oszustwach, terminach, zdrowiu, wyglądzie i piśmie. To nie jest pełna implementacja wszystkich procesów z [katalogu scenariuszy](0113-llm-conversation-scenarios.pl.md): brakuje m.in. podpisania oświadczenia przez dwie osoby i integracji ze służbami. Formularz szkicu odmawia kontynuowania przy rannych lub bezpośrednim zagrożeniu; kolizja wymaga jawnego braku rannych i bezpiecznego miejsca.
 
 Lokalna karta bezpieczeństwa i `tel:112` pojawiają się dla rozpoznanych słów zagrożenia także przed odpowiedzią modelu. Nie ma automatycznego połączenia ani obietnicy wysłania pomocy. Ten pomocniczy filtr nie klasyfikuje niezawodnie każdej możliwej wypowiedzi.
+
+## Strony projektów i przykłady do uruchomienia
+
+Publiczny katalog `/{locale}/projects` zawiera podstrony `sos` i `mbielki` w PL, EN i DE. Ich QR zawierają linki do widoku i fikcyjnego ID persony, generowane dla bieżącego adresu aplikacji. Skanuje się je aparatem systemowym. Nie zawierają medycznego payloadu ani nie nadają uprawnień.
+
+Adres QR jest składany w przeglądarce z bieżącego `window.location.origin`: zachowuje publiczny protokół, domenę i port także za terminacją TLS, pod domeną własną lub adresem usługi Lightsail. Nie korzysta ze stałego adresu DEV ani zmiennej zapisanej podczas budowania kontenera. `createAppLaunchUrl` odrzuca cel prowadzący poza ten origin. Poprawny parametr `scenario` pozostaje w adresie widoku AI po normalizacji i odświeżeniu; nieznany przykład lub persona niezgodna z przykładem są odrzucane. Wewnętrzne QR dokumentów zachowują odrębny format i rotację.
+
+Fronty mDowodu i prawa jazdy mają stałe proporcje karty, osobne nazwisko i imiona oraz dane odsłaniane bez zmiany wysokości. Prawo jazdy pokazuje numerowane pola, datę i miejsce urodzenia, daty dokumentu, organ wydający, numer i kategorie. mDowód pokazuje obywatelstwo, datę urodzenia, maskę PESEL, fikcyjny numer i termin ważności; tabela zawiera dodatkowe pola. `demo-document-holders.ts` przechowuje stałe, fikcyjne metadane; maska PESEL nie zawiera pełnego numeru. Układ inspirowany jest [opisem mDowodu Ministerstwa Cyfryzacji](https://www.gov.pl/web/cyfryzacja/dokumenty-tozsamosci-ktore-musisz-znac-ministerstwo-cyfryzacji-wyjasnia-czym-sa-mdowod-e-dowod-dowod-osobisty-dowod-cyfrowy-i-elektroniczny) i [opisem pól prawa jazdy](https://eli.gov.pl/api/acts/DU/2025/1072/text/O/D20251072.pdf); grafika demonstracyjna nie jest dokumentem urzędowym.
+
+SOS otwiera pacjentkę Irenę A12 z kartą zdrowia, lekarkę Ewę A14 ze skanerem oraz obywatela Michała A04 ze skanerem. Dopiero skan **aktualnego kodu karty Ireny wewnątrz aplikacji**, ewentualnie wpisanie jego kodu liczbowego, zwraca wynik: udostępnioną kartę dla roli medycznej lub sam publiczny kontakt ICE dla zwykłego czytającego. Leki Ireny pozostają nieuzupełnione. Wybór persony lekarza jest symulacją uprawnień, a nie ich rzeczywistą weryfikacją. W nagłym zagrożeniu skanowanie nie może opóźniać wezwania pomocy; [oficjalne wskazówki 112](https://www.gov.pl/web/numer-alarmowy-112/jak-zglaszac).
+
+Strona mBielki zawiera 13 przykładów: status PESEL, zagubiony dowód, oszustwo na wnuczka, stłuczka, pojazd na torach, awaria rogatek, zwierzę na drodze, terminy dokumentów, OC/przegląd, braki karty zdrowia, prywatność SOS, wygląd i wyszukiwanie. Link z walidowanym `scenario` wybiera profil i wypełnia pole wiadomości, **bez automatycznego zapytania do LLM, resetowania rozmowy lub potwierdzenia operacji**. Zmiana treści przywraca zwykłe zachowanie wyszukiwania. Nieznany przykład lub niezgodna persona nie wstawia pytania.
+
+Podstrona SOS opisuje dodatkowo dwa docelowe zastosowania w placówce: rejestrację z podglądem danych zamiast ręcznego przepisywania oraz przyjęcie nieprzytomnej osoby bez dokumentów, przy której znaleziono telefon. To opis kierunku rozwoju, bez wdrożonej integracji z systemem szpitalnym lub dokumentacją medyczną. Skan ma dostarczyć dane do weryfikacji przez personel, nie automatycznie ustalać tożsamość ani łączyć rekordy. Telefon może należeć do innej osoby. Dostęp z rzeczywistego systemowego ekranu blokady wymaga osobnej integracji mobilnej; obecny pokaz symuluje blokadę i role.
+
+Dodatkowy prompt `prompt-scenarios.ts` kieruje pytania do odczytów i instrukcji. Nie pozwala utożsamiać braku danych z zerem punktów, nieuzupełnionych leków z brakiem leczenia ani fikcyjnego wpisu grupy krwi z medyczną weryfikacją. Edycja zdrowia/ICE, automatyczny zapis wydarzeń i zewnętrzna wysyłka nadal nie są dostępne. Katalog narzędzi aplikacja przekazuje przy każdym wywołaniu, więc zmiana domyślnej konfiguracji Harness nie jest wymagana do lokalnego sprawdzenia tych przykładów; wdrożenie nowej wersji aplikacji pozostaje osobną operacją.
+
+Weryfikacja lokalna: 64 testy aplikacji, typecheck, lint, build i 7 testów Terraform z mockowanym dostawcą zakończyły się powodzeniem. `node app/tests/projects.browser.mjs` sprawdził strony PL/EN/DE przy szerokości 320 px, portrety i QR ról, przygotowanie pytania bez żądania do modelu oraz odczyt kodu liczbowego Ireny jako Ewa i Michał. Lekarka widziała kartę, obywatel wyłącznie kontakt ICE; fizycznego aparatu nie testowano w tej zmianie. Dwa rzeczywiste zapytania do Qwen potwierdziły odpowiedzi o terminach OC/przeglądu i zakresie udostępniania SOS. Te strony i rozszerzenia nie zostały w tym kroku wdrożone do kontenera AWS.
 
 ## Sesje i limity
 

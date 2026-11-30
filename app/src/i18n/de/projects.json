@@ -1,0 +1,25 @@
+{
+  "projects": {
+    "eyebrow": "Projekte · Beispiele",
+    "title": "So funktioniert es.",
+    "lead": "Zwei Szenarien, konkrete Personen und vorbereitete Abläufe. Öffne die App auf mehreren Geräten und erlebe dasselbe Beispiel aus verschiedenen Perspektiven.",
+    "open": "Szenario ansehen",
+    "sos": {
+      "title": "mObywatel . SOS",
+      "description": "Eine Notfallkarte mit einem Scan. Die passenden Informationen für die helfende Person.",
+      "first": "Patientin, Ärztin und Zeuge",
+      "second": "Medizinische Angaben oder nur ICE-Kontakt",
+      "third": "Auch auf dem simulierten Sperrbildschirm"
+    },
+    "mbielki": {
+      "title": "mBielki",
+      "description": "Osobisty Bielki hilft, Dienste zu finden, eigene Daten zu lesen und den nächsten Schritt vorzubereiten.",
+      "first": "13 Gespräche zum Ausprobieren",
+      "second": "Fragen, Auswahl und Bestätigung",
+      "third": "Bielik PERUN ready · derzeit Qwen"
+    },
+    "howTitle": "Eine Vorführung, mehrere Perspektiven",
+    "howText": "Die QR-Codes auf diesen Seiten öffnen eine Rolle oder eine vorbereitete Frage. Scanne sie mit der Handykamera oder nutze die Schaltfläche. Die Notfallkarte selbst wird mit dem Scanner innerhalb der App gelesen.",
+    "scope": "Profile und Dokumente sind fiktiv. KI-Antworten entstehen live; bestätigte Vorgänge bleiben Simulationen ohne Kontakt zu Behörden oder Rettungsdiensten."
+  }
+}

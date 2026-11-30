@@ -1,0 +1,25 @@
+{
+  "projects": {
+    "eyebrow": "Projekty · przykłady",
+    "title": "Zobacz, jak to działa.",
+    "lead": "Dwa scenariusze, konkretne osoby i gotowe ścieżki do sprawdzenia. Otwórz aplikację na kilku urządzeniach i przejdź przez ten sam przykład z różnych perspektyw.",
+    "open": "Poznaj scenariusz",
+    "sos": {
+      "title": "mObywatel . SOS",
+      "description": "Karta ratunkowa dostępna jednym skanem. Właściwe informacje dla osoby, która właśnie pomaga.",
+      "first": "Pacjent, lekarka i świadek zdarzenia",
+      "second": "Dane medyczne lub sam kontakt ICE",
+      "third": "Przykład także z ekranu blokady"
+    },
+    "mbielki": {
+      "title": "mBielki",
+      "description": "Osobisty Bielki pomaga znaleźć usługę, odczytać własne dane i przygotować kolejną czynność.",
+      "first": "13 gotowych rozmów do wypróbowania",
+      "second": "Pytania, wybory i potwierdzenie działania",
+      "third": "Bielik PERUN ready · obecnie Qwen"
+    },
+    "howTitle": "Jeden pokaz, kilka perspektyw",
+    "howText": "Kody QR na tych stronach otwierają wybraną rolę lub pytanie. Zeskanuj je aparatem telefonu albo kliknij przycisk. Do skanowania karty ratunkowej użyj już skanera wewnątrz aplikacji.",
+    "scope": "Profile i dokumenty są fikcyjne. Odpowiedzi AI powstają na żywo, a potwierdzane czynności pozostają symulacją bez kontaktu z urzędami i służbami."
+  }
+}

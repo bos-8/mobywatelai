@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
-import { assistantLocale, assistantPersona, parseAssistantRequest } from "@/schema/assistant";
+import { assistantLocale, assistantPersona, parseAssistantRequest, type AssistantEvent } from "@/schema/assistant";
 import { getAssistantConfig } from "@/server/assistant/config";
 import { acquireTurn, replaceConversation, AssistantError, getConversation, publicState, SESSION_TTL_MS } from "@/server/assistant/store";
 import { runAssistantTurn } from "@/server/assistant/service";
@@ -72,10 +72,15 @@ export async function POST(request: NextRequest) {
     current.conversation.cancel = abort;
     request.signal.addEventListener("abort", abort, { once: true });
     const encoder = new TextEncoder();
+    // Older open clients only understand state/delta/error/ping events.
+    const includeProgress = request.headers.get("x-assistant-progress") === "1";
     let cancelled = false;
     const stream = new ReadableStream<Uint8Array>({
       async start(output) {
-        const emit = (event: unknown) => { if (!controller.signal.aborted && !cancelled) output.enqueue(encoder.encode(JSON.stringify(event) + "\n")); };
+        const emit = (event: AssistantEvent) => {
+          if (event.type === "progress" && !includeProgress) return;
+          if (!controller.signal.aborted && !cancelled) output.enqueue(encoder.encode(JSON.stringify(event) + "\n"));
+        };
         const heartbeat = setInterval(() => emit({ type: "ping" }), 10_000);
         try {
           await runAssistantTurn(current.conversation, input, controller.signal, emit);

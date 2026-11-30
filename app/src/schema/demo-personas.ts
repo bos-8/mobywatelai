@@ -74,6 +74,8 @@ export const DEMO_PERSONAS = [
     "documents": [
       "identity",
       "family",
+      "driving",
+      "vehicle",
       "medical"
     ],
     "portrait": "/avatars/a05.webp"
@@ -148,6 +150,8 @@ export const DEMO_PERSONAS = [
     "documents": [
       "identity",
       "pension",
+      "driving",
+      "vehicle",
       "medical"
     ],
     "portrait": "/avatars/a10.webp"
@@ -210,6 +214,8 @@ export const DEMO_PERSONAS = [
     "documents": [
       "identity",
       "professional",
+      "driving",
+      "vehicle",
       "medical"
     ],
     "portrait": "/avatars/a14.webp"
@@ -224,7 +230,9 @@ export const DEMO_PERSONAS = [
     "vision": "none",
     "documents": [
       "identity",
-      "qualification"
+      "qualification",
+      "driving",
+      "vehicle"
     ],
     "portrait": "/avatars/a15.webp"
   },
@@ -238,6 +246,9 @@ export const DEMO_PERSONAS = [
     "vision": "contacts",
     "documents": [
       "identity",
+      "doctoral",
+      "driving",
+      "vehicle",
       "medical"
     ],
     "portrait": "/avatars/a16.webp"

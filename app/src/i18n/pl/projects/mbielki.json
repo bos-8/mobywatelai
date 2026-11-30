@@ -1,0 +1,31 @@
+{
+  "projectBielki": {
+    "back": "Wszystkie scenariusze",
+    "lead": "Zapytaj własnymi słowami. Osobisty Bielki sprawdzi dostępne dane, zapyta o brakującą informację i pomoże przygotować kolejny krok — z decyzją po Twojej stronie.",
+    "modelNote": "Obecnie odpowiada Qwen. „Bielik PERUN ready” oznacza kierunek rozwoju; integracja z Bielikiem i PERUN nie jest jeszcze wdrożona ani zweryfikowana.",
+    "capabilitiesTitle": "Jak pomaga mBielki",
+    "capabilities": {
+      "read": {
+        "title": "Rozumie kontekst osoby",
+        "text": "Status PESEL, dokumenty, terminy i karta zdrowia pochodzą z narzędzi dla wybranego profilu. Brak danych pozostaje brakiem danych."
+      },
+      "ask": {
+        "title": "Prowadzi krok po kroku",
+        "text": "Jedno pytanie naraz, przyciski odpowiedzi i wyniki wyszukiwania w rozmowie. Odpowiedź pojawia się stopniowo."
+      },
+      "confirm": {
+        "title": "Najpierw proponuje",
+        "text": "Zmiana wyglądu wymaga potwierdzenia. Zastrzeżenia i zgłoszenia tworzą podgląd lub szkic — nie zmieniają rejestrów i nie wzywają służb."
+      }
+    },
+    "scenariosTitle": "Rozmowy do wypróbowania",
+    "scenariosHint": "Każdy przykład otwiera odpowiednią osobę i wpisuje pytanie do pola rozmowy. Sprawdź je i naciśnij bielika, aby wysłać. Możesz też wpisać własne pytanie. Nowy przykład nie usuwa wcześniejszej rozmowy.",
+    "try": "Wypróbuj rozmowę",
+    "showQr": "Pokaż QR do tego przykładu",
+    "qrHint": "Otwiera profil i przygotowuje pytanie. Nie wysyła wiadomości automatycznie.",
+    "limitsTitle": "Co robi ten pokaz",
+    "limits": "Rozmowa jest tymczasowa, utrzymywana w pamięci serwera, bez zapisu w bazie. Profile są stałe, fikcyjne i wspólne dla pokazu; rozmowy są rozdzielone według urządzenia/karty przeglądarki i osoby. Przygotowanie dyspozycji nie oznacza jej wykonania w rzeczywistym systemie.",
+    "safety": "W niebezpieczeństwie asystent kieruje do 112. Nie diagnozuje, nie dobiera leków i nie zgłasza zdarzeń do służb. Skan medyczny ma osobny zakres uprawnień — LLM nie odczytuje cudzych kart.",
+    "safetySource": "Oficjalne wskazówki: kontakt z 112"
+  }
+}

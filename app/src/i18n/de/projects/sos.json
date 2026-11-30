@@ -1,0 +1,96 @@
+{
+  "projectSos": {
+    "back": "Alle Szenarien",
+    "eyebrow": "01 · Notfallkarte",
+    "title": "mObywatel . SOS",
+    "lead": "Jemand braucht Hilfe. Ein Zeuge findet den Kontakt zu Angehörigen, während eine Ärztin freigegebene medizinische Angaben liest, ohne Patientendaten abtippen zu müssen.",
+    "value": "Weniger manuelle Eingaben und weniger Übertragungsfehler, wenn Zeit zählt.",
+    "rolesTitle": "Perspektive wählen",
+    "rolesHint": "Am einfachsten: die Patientin am Computer anzeigen und den Scanner der Ärztin am Handy öffnen. Anschließend als Bürger wiederholen. Jeder Code unten öffnet eine Rolle und enthält keine medizinischen Angaben.",
+    "age": "{age} Jahre",
+    "roleQrHint": "Mit der Systemkamera scannen, um diese Ansicht auf einem anderen Gerät zu öffnen.",
+    "roles": {
+      "patient": {
+        "label": "Patientin",
+        "description": "Eine Seniorin mit Demenz. Sie teilt ihre Gesundheitskarte und den Kontakt ihrer Tochter. Die Medikamentenliste fehlt absichtlich als Beispiel unvollständiger Angaben.",
+        "access": "Zeigt den QR-Code ihrer Gesundheitskarte.",
+        "open": "Patientenkarte öffnen",
+        "qr": "Irena öffnen — Patientin"
+      },
+      "doctor": {
+        "label": "Ärztin",
+        "description": "Ewa liest denselben Code mit einer simulierten medizinischen Rolle. Sie sieht alle freigegebenen Felder und deutlich gekennzeichnete fehlende Angaben.",
+        "access": "Zugang zur freigegebenen Gesundheitskarte.",
+        "open": "Scanner der Ärztin öffnen",
+        "qr": "Ewa öffnen — Ärztin"
+      },
+      "citizen": {
+        "label": "Zeuge",
+        "description": "Michał kann helfen, Irenas Tochter zu erreichen. Er erhält keine Krankheiten, Medikamente, Allergien oder Blutgruppe.",
+        "access": "Nur öffentlich freigegebener ICE-Kontakt.",
+        "open": "Scanner des Bürgers öffnen",
+        "qr": "Michał öffnen — Bürger"
+      }
+    },
+    "stepsTitle": "Vorführung Schritt für Schritt",
+    "steps": {
+      "patient": {
+        "title": "Notfallkarte anzeigen",
+        "text": "Öffne Irena und lasse ihren QR-Code sichtbar. Alternativ sperre das simulierte Handy mit dem Schloss und klappe die mObywatel-Mitteilung auf. Der Code in der App wechselt alle 2 Minuten."
+      },
+      "doctor": {
+        "title": "Als Ärztin scannen",
+        "text": "Öffne Ewa auf einem zweiten Gerät, aktiviere die Kamera und scanne Irenas Code. Das Ergebnis ersetzt den Scanner. Angezeigt werden die eingetragenen Felder und die fehlende Medikamentenliste. Ohne Kamera wähle Code eingeben."
+      },
+      "citizen": {
+        "title": "Bürgeransicht vergleichen",
+        "text": "Wechsle zu Michał oder öffne seine Schaltfläche oben und scanne Irenas aktuellen Code erneut. Du erhältst nur den Kontakt der Angehörigen. Das ist die Freigabe dieser Patientin, keine allgemeine Einstellung."
+      }
+    },
+    "accessTitle": "Ein Code, unterschiedliche Informationen",
+    "table": {
+      "data": "Information",
+      "doctor": "Ärztin",
+      "citizen": "Bürger",
+      "contact": "Kontakt zu Angehörigen",
+      "contactDoctor": "Kontakt der Tochter",
+      "contactCitizen": "Kontakt der Tochter",
+      "conditions": "Krankheiten und Allergien",
+      "conditionsDoctor": "Eingetragene Gesundheitsdaten",
+      "conditionsCitizen": "Kein Zugang",
+      "medication": "Medikamente",
+      "medicationDoctor": "Nicht eingetragen — ergänzen",
+      "medicationCitizen": "Kein Zugang",
+      "blood": "Blutgruppe",
+      "bloodDoctor": "Selbst deklarierter Eintrag",
+      "bloodCitizen": "Kein Zugang"
+    },
+    "scope": "Diese Vorführung nutzt fiktive Profile. Die Auswahl von Ewa simuliert eine medizinische Rolle und prüft keine berufliche Berechtigung. Für den echten Einsatz sind Autorisierung und Audit erforderlich. Kartenangaben einschließlich der Blutgruppe ersetzen keine medizinische Überprüfung. Kontaktnummern sind fiktiv.",
+    "safetyTitle": "Hilfe hat Vorrang",
+    "safety": "Bei einer echten Gefahr für Leben oder Gesundheit rufe 112 und befolge die Anweisungen der Leitstelle. Verzögere den Notruf nicht, um ein Handy zu suchen, eine App zu öffnen oder einen QR-Code zu scannen.",
+    "safetySource": "Offizielle Hinweise: einen Notfall unter 112 melden",
+    "hospital": {
+      "stage": "Entwicklungsrichtung · medizinische Systeme",
+      "title": "Von der Notfallkarte zum System der Einrichtung",
+      "intro": "SOS könnte sowohl die Hilfe am Ereignisort als auch Anmeldung und Krankenhausaufnahme unterstützen. Ein Scan würde künftig freigegebene Angaben zur Prüfung im System der Einrichtung vorbereiten und manuelle Eingaben reduzieren. Personal prüft die Daten vor der Zuordnung zu einer Patientenakte.",
+      "registration": {
+        "title": "Anmeldung in Praxis oder Krankenhaus",
+        "description": "Die Person zeigt einen Code und berechtigtes Personal erhält den vereinbarten Datenumfang zur Prüfung. Statt Namen mehrfach abzutippen, erscheint eine vorausgefüllte Formularvorschau.",
+        "first": "Die Person gibt den Code bei der Anmeldung bewusst frei.",
+        "second": "Das System der Einrichtung zeigt verfügbare Angaben und kennzeichnet fehlende Informationen.",
+        "third": "Personal prüft die Daten und bestätigt die Zuordnung zu einer vorhandenen oder neuen Patientenakte.",
+        "value": "Weniger manuelle Eingaben, weniger Übertragungsfehler und übersichtlichere Angaben bei der Anmeldung."
+      },
+      "admission": {
+        "title": "Bewusstlose Person ohne Dokumente",
+        "description": "Eine bewusstlose Person wird auf Station oder in der Notaufnahme aufgenommen. Ein Ausweis fehlt, aber ein Telefon mit zuvor freigegebener Notfallkarte ist vorhanden. Der Code könnte Hinweise für die weitere Überprüfung liefern.",
+        "first": "Ist die Karte verfügbar, öffnet Personal die Notfallmitteilung ohne private Inhalte zu durchsuchen. In der Vorführung ist der Sperrbildschirm simuliert.",
+        "second": "Eine berechtigte Person scannt den Code und liest verfügbare Identitätsangaben, eingetragene Krankheiten, Medikamente, Allergien und einen Kontakt. Fehlende Angaben bleiben markiert.",
+        "third": "Personal gleicht die Angaben mit verfügbaren Quellen und den Verfahren der Einrichtung ab. Ein Telefon allein darf keine automatische Zuordnung einer Patientenakte auslösen.",
+        "value": "Ein zusätzlicher Anhaltspunkt, wenn sich die Person nicht vorstellen kann und Dokumente fehlen."
+      },
+      "scope": "Aktuell können fiktive Karten in der App gelesen werden. Eine Integration mit Anmeldung, Krankenhaussystemen und Patientenakten ist noch nicht umgesetzt. Echter Zugriff über den Betriebssystem-Sperrbildschirm erfordert eine eigene mobile Integration; die Arztwahl simuliert hier eine Berechtigung.",
+      "verification": "Ein gefundenes Telefon kann einer anderen Person gehören. Personal muss die Angaben prüfen; ein QR ersetzt weder Identifizierungsverfahren noch medizinische Beurteilung oder die Dokumentation der Einrichtung. Ein fehlendes Telefon oder ein fehlender Code darf dringende Hilfe nicht verzögern."
+    }
+  }
+}

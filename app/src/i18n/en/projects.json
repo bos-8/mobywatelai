@@ -1,0 +1,25 @@
+{
+  "projects": {
+    "eyebrow": "Projects · examples",
+    "title": "See it in action.",
+    "lead": "Two scenarios, specific people and ready-to-use paths. Open the app on multiple devices to explore the same example from different perspectives.",
+    "open": "Explore scenario",
+    "sos": {
+      "title": "mObywatel . SOS",
+      "description": "An emergency card available with one scan. Relevant information for the person helping.",
+      "first": "A patient, a doctor and a bystander",
+      "second": "Medical fields or an ICE contact only",
+      "third": "Also available on the simulated lock screen"
+    },
+    "mbielki": {
+      "title": "mBielki",
+      "description": "Osobisty Bielki helps find services, read your own records and prepare the next step.",
+      "first": "13 conversations to try",
+      "second": "Questions, choices and action confirmation",
+      "third": "Bielik PERUN ready · currently Qwen"
+    },
+    "howTitle": "One demonstration, several perspectives",
+    "howText": "QR codes on these pages open a role or a prepared question. Scan them with your phone camera or select the button. Use the app's own scanner to read the emergency card itself.",
+    "scope": "Profiles and documents are fictional. AI responses are generated live; confirmed operations remain simulations without contacting authorities or emergency services."
+  }
+}

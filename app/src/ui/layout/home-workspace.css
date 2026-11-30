@@ -11,15 +11,19 @@ body:has([data-home-workspace]) #main-content { min-height: 0; }
 .workspace-panel-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 20px; }
 .workspace-lock-toggle { display: flex; width: 100%; min-height: 44px; justify-content: center; gap: 8px; margin-bottom: 20px; }
 .workspace-lock-toggle svg { width: 18px; height: 18px; flex-shrink: 0; }
-.workspace-info + .workspace-info { margin-top: 28px; border-top: 1px solid hsl(var(--border)); padding-top: 24px; }
-.workspace-info h2 { margin: 6px 0 10px; font-size: 18px; font-weight: 600; letter-spacing: -.025em; }
-.workspace-info p { font-size: 14px; line-height: 1.65; color: hsl(var(--muted-foreground)); }
-.workspace-kicker { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: hsl(var(--muted-foreground)); }
-.workspace-facts { margin-top: 20px; font-size: 13px; }
-.workspace-facts div { display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid hsl(var(--border)); padding: 10px 0; }
-.workspace-facts dt { color: hsl(var(--muted-foreground)); }
-.workspace-facts dd { text-align: right; font-weight: 500; }
 .workspace-source-link { display: inline-block; margin-top: 24px; border-radius: 3px; font-size: 12px; color: hsl(var(--muted-foreground)); text-decoration: underline; text-underline-offset: 3px; }
+.workspace-bielki { border-top: 1px solid hsl(var(--border)); padding-top: 22px; }
+.workspace-bielki-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.workspace-bielki-mark { width: 42px; height: 42px; flex-shrink: 0; color: hsl(var(--primary)); }
+.workspace-bielki-heading h2 { margin: 0 0 5px; font-size: 17px; font-weight: 650; line-height: 1.3; }
+.workspace-bielki-badge { display: inline-block; font-size: 11px; line-height: 1.5; font-weight: 650; color: hsl(var(--muted-foreground)); }
+.workspace-bielki > p, .workspace-bielki li { color: hsl(var(--muted-foreground)); font-size: 13px; line-height: 1.6; }
+.workspace-bielki ul { margin: 12px 0; padding-left: 18px; list-style: disc; }
+.workspace-bielki li + li { margin-top: 5px; }
+.workspace-bielki .workspace-bielki-model { margin-top: 14px; font-size: 12px; }
+.workspace-bielki-link { display: inline-flex; align-items: center; min-height: 44px; padding-block: 8px; color: hsl(var(--foreground)); font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.workspace-bielki-link:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 3px; border-radius: 3px; }
+.workspace-mobile-controls { margin-top: 24px; border-top: 1px solid hsl(var(--border)); padding-top: 20px; }
 .workspace-rail { display: none; height: 100%; justify-content: center; padding-top: 10px; }
 .home-workspace[data-expanded="false"] .workspace-panel { display: none; }
 .home-workspace[data-expanded="false"] .workspace-rail { display: flex; }

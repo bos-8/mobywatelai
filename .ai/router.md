@@ -1,10 +1,12 @@
 ---
 file: .ai/router.md
 brief: "Repository memory router."
-updated: 2026-11-30T00:34:44+01:00
+updated: 2026-11-30T10:29:13+01:00
 ---
 
 # Repository memory
+
+- [Aktualny stan: persony, ustawienia, 16 narzędzi LLM i punkty karne](./memories/2026-11-30/20261130-102913-d3675c13-llm-personas-settings-handoff.md)
 
 - [Aktualny stan: OAuth/JWT, streaming, wdrożony agent i Lightsail v2](./memories/2026-11-30/20261130-003444-29fab29c-oauth-streaming-lightsail-handoff.md)
 
@@ -48,17 +50,17 @@ updated: 2026-11-30T00:34:44+01:00
 
 ## Planned
 
-- Dalszy odbiór eksploatacyjny oraz ewentualny wspólny magazyn wielu instancji. Harness, integracja Qwen, lokalne QA Docker i publiczny Lightsail są już wdrożone; szczegóły w najnowszej notatce.
+- Dalszy odbiór eksploatacyjny oraz ewentualny wspólny magazyn wielu instancji. Poprzedni odbiór Harness, Qwen, QA Docker i publicznego Lightsail opisuje [notatka infrastruktury](./memories/2026-11-30/20261130-003444-29fab29c-oauth-streaming-lightsail-handoff.md). Najnowsze funkcje aplikacji są lokalne i nie zostały jeszcze opublikowane w tych zadaniach.
 
-- Obecny Qwen obsługuje wąskie narzędzia: pomoc, odczyt PESEL, przygotowanie zgód, wyszukiwanie, zmianę motywu i szkice raportów. Bielik oraz prawdziwe integracje służb/rejestrów pozostają do wdrożenia. [Zakres](../docs/0212-llm-application-integration.pl.md).
+- Obecny katalog ma 16 wąskich narzędzi: odczyty danych persony, pomoc, bezpieczne przyciski ustawień, przygotowanie zgód, wyszukiwanie, zmianę wyglądu i szkice raportów. Bielik oraz prawdziwe integracje służb/rejestrów pozostają do wdrożenia. [Zakres](../docs/0212-llm-application-integration.pl.md).
 - Kanoniczne [12 scenariuszy rozmów LLM](../docs/0113-llm-conversation-scenarios.pl.md) zawierają rozgałęzienia i odbiór. Wybrane ścieżki działają już przez narzędzia, lecz cały katalog nie ma odbioru. Instrukcje pilnej pomocy i kontakt alarmowy muszą działać bez modelu.
 
 ## Project direction
 
 - Routing telefonu jest już oparty o URL: prefiks języka, `?persona=Axx`, szczegóły dokumentów, usługi, sprawy, AI i etapy QR. Wspólny layout `(phone)` zachowuje workspace podczas przejść standardowym routerem Next.js; odświeżanie, historia i zmiana języka odtwarzają osobę i ekran. Ten stan zastępuje wcześniejsze opisy wyłącznie lokalnej nawigacji. [Kontrakt i testy](./memories/2026-11-29/20261129-014043-7c94a6e1-document-details-url-navigation.md).
-- Szczegóły kart mają osobny status, tabelkę pól i cztery okrągłe akcje. Pokaż/Ukryj dane odsłania kompaktowe pola obok zdjęcia w stałym formacie 358:234; nie wolno powiększać karty. Pełne dane są poniżej. Ważność wynika z fixture; zdrowie pokazuje kompletność/deklarację. Niepodłączone akcje nadal są makietą.
-- Po odczycie QR skaner znika, pojawiają się dane subject i dolny Zeskanuj ponownie. Persona czytającego i ograniczenia zdrowia pozostają bez zmian. Dolne Więcej prowadzi do /more z trzema sekcjami, 15 pozycjami i czerwonym wylogowaniem. Akcje Więcej nadal są makietą; koperta i dzwonek otwierają już podstrony poczty i powiadomień. [Bieżący kontrakt](./memories/2026-11-29/20261129-210026-b9014a2e-inbox-notifications-llm-scenarios.md).
-- Wiążący nagłówek: godło → tytuł z dropdownem na głównej / Cofnij przy tytule na podstronach → koperta → dzwonek; także w QR. Lupka usunięta z góry. AI/wyszukiwanie współdzielą dolną zakładkę AI ze statyczną ikoną chmurki i lupy. Panel projektu otwiera się z dropdownu tytułu, bez dodatkowego hamburgera. [Aktualna implementacja](./memories/2026-11-29/20261129-210026-b9014a2e-inbox-notifications-llm-scenarios.md).
+- Szczegóły kart mają osobny status, tabelkę pól i cztery okrągłe akcje. Pokaż/Ukryj dane odsłania kompaktowe pola obok zdjęcia bez powiększania karty. Szczegóły mDowodu/prawa jazdy mają proporcje 85.6/53.98; stos główny zachowuje 358/234. Pełne dane są poniżej. Ważność wynika z fixture; zdrowie pokazuje kompletność/deklarację. Zachować oryginalne nasycone grafiki kart; wygasłe prawo jazdy A10 jest czerwone.
+- Po odczycie QR skaner znika, pojawiają się dane subject i dolny Zeskanuj ponownie. Persona czytającego i ograniczenia zdrowia pozostają bez zmian. Więcej ma trzy sekcje, 15 pozycji z panelami /more/[item] i czerwone wylogowanie. Wygląd i język mają działające selecty; pozostałe panele wyjaśniają zakres lub prowadzą do list. Koperta/dzwonek mają zróżnicowane treści dla person. Brak rzeczywistych usług konta i edycji danych. [Bieżący stan](./memories/2026-11-30/20261130-102913-d3675c13-llm-personas-settings-handoff.md).
+- Wiążący nagłówek: godło → tytuł z dropdownem na głównej / Cofnij przy tytule na podstronach → koperta → dzwonek; także w QR. Lupka usunięta z góry. Dolne AI/wyszukiwanie ma wspólny symbol bielika z rozłożonymi skrzydłami i małą lupą, bez migania. Ten sam bielik jest w wysyłaniu, asystencie i aside. Panel projektu otwiera się z dropdownu tytułu. [Bieżący stan](./memories/2026-11-30/20261130-102913-d3675c13-llm-personas-settings-handoff.md).
 
 - Główna: wyszarzone Dodaj dokument po prawej, szerokie Sprawy do załatwienia z jedną czerwoną liczbą; kliknięcie otwiera osobny ekran listy, nie akordeon. Zbędny tekst o dokumentach i sprawach usunięty. Zdrowie/kalendarz wracają na listę.
 - Usługi: 10 kolorowych sekcji/36 wskazanych pozycji, wspólny PhoneActionRow z QR. Ikony mają kolor sekcji; nowe usługi są makietą, karta zdrowia pozostaje czynna przy przypisaniu.
@@ -74,5 +76,5 @@ updated: 2026-11-30T00:34:44+01:00
 - Blokada aplikacji ma wspólny stan w HomeWorkspace: przycisk „Zablokuj telefon”/„Odblokuj” u góry menu i klikalne Lock/Unlock przed ikonami sieci w symulowanym pasku. Ikony UI pochodzą z react-bootstrap-icons; menu mobilne działa także przy blokadzie.
 
 - Pełna synchronizacja/przypomnienia kalendarza, SOS, dostępność, rzeczywiste operacje dokumentów/PESEL, Bielik i MCP pozostają do wyboru zakresu i implementacji; [pomysły](../docs/0103-feature-ideas.pl.md), [scenariusze i Check](../docs/0108-scenarios-citizen-check.pl.md), [choroby i moduły](../docs/0109-health-card-modules.pl.md).
-- W aside obowiązują: selektor osób z wyszukiwaniem i sortowaniem po wieku zamiast karuzeli, szczegółowy opis pod wyborem oraz podgląd bez zmiany osoby, portrety A01–A19 i mDowód dla wszystkich. DEMO jest przy godzinie oraz — według najnowszego polecenia — czerwone kursywą po obu stronach dolnego paska Home. Karty dokumentów są bez szewronów i mają wspólne pozycjonowanie emblematów. [Bazowy kontrakt UI](../docs/0206-nextjs-source-structure.pl.md); późniejsze zmiany opisuje najnowsza notatka pamięci.
+- W aside obowiązuje kolejność: blokada telefonu, dropdown persony sortowany po wieku, tabela wybranej osoby i sekcja Osobisty Bielki / Bielik PERUN ready! z jawnym wskazaniem Qwen. Pozostają podglądy bez zmiany osoby, portrety A01–A19 i mDowód dla wszystkich; A16 ma także jedyną legitymację doktorancką. DEMO jest przy godzinie i czerwone kursywą po obu stronach paska Home. Karty dokumentów są bez szewronów i mają wspólne pozycjonowanie emblematów. [Bieżący stan](./memories/2026-11-30/20261130-102913-d3675c13-llm-personas-settings-handoff.md).
 - Zasady folderów i tłumaczeń: [struktura kodu Next.js](../docs/0206-nextjs-source-structure.pl.md).
